@@ -1,10 +1,12 @@
 export interface ClientContractItem {
   id: string;
   name: string;
+  shortName?: string;
   category: "Aviation & Transport" | "Higher Education" | "Healthcare & Hospitals" | "Government & Ministries" | "Industrial & Commercial";
   scope: string;
   location: string;
   staffCount: number;
+  logo?: string;
 }
 
 export interface ServiceItem {
@@ -155,82 +157,112 @@ export const VERIFIED_CLIENTS: ClientContractItem[] = [
   {
     id: "airport-aviation",
     name: "Airport & Aviation Services (Sri Lanka)",
+    shortName: "Airport & Aviation Services (BIA)",
     category: "Aviation & Transport",
     scope: "Bandaranaike International Airport (BIA) Arrival Terminal",
     location: "Katunayake, Western Province",
     staffCount: 190,
+    logo: "/images/clients/airport-aviation.png",
   },
   {
     id: "ministry-public-admin",
     name: "Ministry of Public Administration & Local Government",
+    shortName: "Ministry of Public Administration",
     category: "Government & Ministries",
     scope: "National Ministry Headquarters & Administrative Complex",
     location: "Independence Square, Colombo 07",
     staffCount: 40,
+    logo: "/images/clients/ministry-public-admin.png",
   },
   {
     id: "department-of-pensions",
-    name: "Department of Pensions",
+    name: "Department of Pensions (Sri Lanka)",
+    shortName: "Sri Lanka Pension",
     category: "Government & Ministries",
     scope: "Departmental Headquarters & Pension Operations Complex",
     location: "Maligawatta, Colombo 10",
     staffCount: 25,
+    logo: "/images/clients/sri-lanka-pension.png",
   },
   {
     id: "sri-jayewardenepura-hospital",
     name: "Sri Jayewardenepura General Hospital",
+    shortName: "SJGH General Hospital",
     category: "Healthcare & Hospitals",
-    scope: "Specialized Hospital Grounds & Garden Environmental Maintenance",
+    scope: "Specialized Hospital Grounds & Environmental Maintenance",
     location: "Nugegoda / Sri Jayawardenepura Kotte",
     staffCount: 20,
+    logo: "/images/clients/sjgh-hospital.png",
   },
   {
-    id: "milco-highland",
-    name: "Milco (Pvt) Ltd (Highland)",
+    id: "milco",
+    name: "Milco (Pvt) Ltd",
+    shortName: "Milco (Pvt) Ltd",
     category: "Industrial & Commercial",
     scope: "Head Office Complex & Food Processing Factory Premises",
     location: "Colombo Head Office & Factory",
     staffCount: 25,
+    logo: "/images/clients/milco.png",
+  },
+  {
+    id: "highland",
+    name: "Highland Dairy Products",
+    shortName: "Highland",
+    category: "Industrial & Commercial",
+    scope: "Dairy Production Facilities & Islandwide Distribution",
+    location: "Colombo & Regional Dairies",
+    staffCount: 25,
+    logo: "/images/clients/highland.jpg",
   },
   {
     id: "rajarata-university-main",
     name: "Rajarata University of Sri Lanka",
+    shortName: "Rajarata University",
     category: "Higher Education",
     scope: "Mihintale Main University Campus & Administrative Facilities",
     location: "Mihintale, North Central Province",
     staffCount: 105,
+    logo: "/images/clients/rajarata-university.png",
   },
   {
     id: "rajarata-medicine",
     name: "Rajarata University Faculty of Medicine & Allied Sciences",
+    shortName: "Rajarata Medical Faculty",
     category: "Higher Education",
     scope: "Medical Faculty Academic Complex, Laboratories & Lecture Halls",
     location: "Saliyapura, Anuradhapura",
     staffCount: 70,
+    logo: "/images/clients/rajarata-university.png",
   },
   {
     id: "south-eastern-university",
     name: "South Eastern University of Sri Lanka",
+    shortName: "South Eastern University",
     category: "Higher Education",
     scope: "University Campus Academic & Administrative Blocks",
     location: "Oluvil, Eastern Province",
     staffCount: 72,
+    logo: "/images/clients/south-eastern-university.png",
   },
   {
     id: "uva-provincial-council",
-    name: "Uva Provincial Council - Regional Hospitals",
+    name: "Divisional Hospital Buttala (Uva Provincial Council)",
+    shortName: "Buttala Regional Hospital",
     category: "Healthcare & Hospitals",
     scope: "Buttala & Kataragama Regional Hospitals Sanitation & Care",
     location: "Buttala & Kataragama, Uva Province",
     staffCount: 9,
+    logo: "/images/clients/buttala-hospital.jpg",
   },
   {
-    id: "homeopathy-hospital",
-    name: "Homeopathy Hospital",
+    id: "welisara-hospital",
+    name: "National Hospital for Respiratory Diseases / Welisara",
+    shortName: "Welisara Hospital",
     category: "Healthcare & Hospitals",
     scope: "Hospital Wards & Healthcare Outpatient Premises Cleaning",
     location: "Welisara, Western Province",
     staffCount: 8,
+    logo: "/images/clients/welisara-hospital.png",
   },
 ];
 

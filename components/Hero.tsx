@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MessageSquare, ShieldCheck, Sparkles, CheckCircle, Leaf } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
+import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 
 export default function Hero() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
@@ -174,22 +175,27 @@ export default function Hero() {
           </div>
 
           {/* Real Client Trust Strip: Verified Ongoing Contracts */}
-          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B5351] block">
-                Trusted by National Institutions &amp; State Enterprises
-              </span>
-              <p className="text-xs text-slate-600 mt-0.5">
-                550+ staff deployed across Airport &amp; Aviation Services, Ministry of Public Administration, state hospitals &amp; universities.
-              </p>
+          <div className="mt-8 pt-6 border-t border-slate-100">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left mb-4">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B5351] block">
+                  Trusted by National Institutions &amp; State Enterprises
+                </span>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  550+ staff deployed across Airport &amp; Aviation Services, Ministry of Public Administration, state hospitals &amp; universities.
+                </p>
+              </div>
+              <Link
+                href="#clients"
+                className="shrink-0 px-3.5 py-1.5 rounded-xl bg-[#EAF6F2] hover:bg-[#d8ece6] text-[#0B5351] text-xs font-bold border border-[#0B5351]/20 transition-all btn-pressable flex items-center gap-1.5"
+              >
+                <span>View Client Portfolio</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
-            <Link
-              href="#clients"
-              className="shrink-0 px-3.5 py-1.5 rounded-xl bg-[#EAF6F2] hover:bg-[#d8ece6] text-[#0B5351] text-xs font-bold border border-[#0B5351]/20 transition-all btn-pressable flex items-center gap-1.5"
-            >
-              <span>View Client Portfolio</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+
+            {/* Seamless Infinite Moving Client Logos */}
+            <ClientLogoMarquee showControls={false} initialDirection="left" />
           </div>
         </div>
       </div>
