@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, MessageSquare, ShieldCheck, Sparkles, Star, CheckCircle, Leaf } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 
@@ -153,6 +154,34 @@ export default function Hero() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Trusted Brand Network & Target Fitness Partnership Strip */}
+          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="text-center md:text-left">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                Official Hygiene Partner &amp; Corporate Clients
+              </span>
+              <p className="text-xs text-slate-600">
+                Led by <strong>{SITE_CONFIG.owner.name}</strong> • Trusted across premier Colombo brands
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-teal-50/80 border border-teal-200 text-[#0F766E] font-bold text-xs">
+                <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                <span>TARGET FITNESS (Gym Cleaning Partner)</span>
+              </div>
+              <div className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">
+                COLOMBO RESIDENCIES
+              </div>
+              <div className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">
+                LANKA TECH HUB
+              </div>
+              <div className="hidden lg:block px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">
+                CINNAMON SUITES
+              </div>
+            </div>
           </div>
         </div>
       </div>

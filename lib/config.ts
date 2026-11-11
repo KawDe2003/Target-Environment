@@ -60,8 +60,33 @@ export const SITE_CONFIG = {
   name: "Target Environment Services",
   tagline: "Colombo's Premier Eco-Friendly Cleaning Specialists",
   shortName: "Target Services",
-  description: "Target Environment Services provides professional residential, office, and deep cleaning services across Kotahena and Greater Colombo, Sri Lanka. 100% eco-friendly, background-checked staff, and satisfaction guaranteed.",
+  description: "Target Environment Services provides professional residential, office, and deep cleaning services across Kotahena and Greater Colombo, Sri Lanka. Founded by Mr. Sidath Rathnayake. 100% eco-friendly, background-checked staff, and satisfaction guaranteed.",
   url: "https://targetenvironmentservices.lk",
+  
+  // Leadership & Ownership
+  owner: {
+    name: "Mr. Sidath Rathnayake",
+    title: "Founder & Managing Director",
+    credentials: "Director of Facility Hygiene & Environmental Safety",
+    quote: "Our founding commitment is absolute hygiene without chemical compromise. Every home, corporate suite, and fitness facility we touch in Colombo receives hospital-grade care that protects families, employees, and our island's environment.",
+  },
+
+  // Brands, Sister Divisions & Strategic Partners
+  brandNetwork: {
+    primaryBrand: "Target Environment Services",
+    fitnessDivision: {
+      name: "Target Fitness Cleaning Service",
+      badge: "Specialized Gym & Sports Sanitization",
+      description: "Dedicated athletic and fitness facility sanitation division powering Target Fitness and commercial workout centers across Colombo. Utilizing hospital-grade, sweat-pathogen biocides safe for high-contact gym machinery, rubber flooring, and locker rooms.",
+    },
+    clientBrands: [
+      { name: "Target Fitness", category: "Athletic & Fitness Centers", logoText: "TARGET FITNESS" },
+      { name: "Colombo Residencies", category: "High-Rise Residential", logoText: "COLOMBO RESIDENCIES" },
+      { name: "Lanka Tech Hub", category: "Corporate IT Parks", logoText: "LANKA TECH HUB" },
+      { name: "Cinnamon Gardens Suites", category: "Luxury Apartments", logoText: "CINNAMON SUITES" },
+      { name: "Fort Commercial Center", category: "Commercial Offices", logoText: "FORT COMMERCIAL" },
+    ],
+  },
   
   // Contact details with placeholders clearly demarcated
   contact: {
@@ -371,6 +396,42 @@ export const SERVICES: ServiceItem[] = [
           "Glass wetting with biodegradable foaming surfactant",
           "Precision rubber-blade squeegee extraction",
           "Perimeter detailing with dry lint-free microfiber towels",
+        ],
+      },
+    ],
+  },
+  {
+    id: "gym-fitness-cleaning",
+    title: "Gym & Fitness Center Sanitization (Target Fitness Standard)",
+    shortDesc: "Specialized athletic facility and fitness equipment sanitization powered by our Target Fitness cleaning division. Odor elimination, sweat pathogen kill, and high-touch machine hygiene.",
+    fullDesc: "Gyms and athletic facilities require specialized microbial care beyond standard office janitorial routines. Developed under the supervision of Mr. Sidath Rathnayake in partnership with Target Fitness, our fitness cleaning protocol targets sweat acid residue, MRSA, fungal spores, and bacterial buildup on gym machines, free weights, yoga mats, and locker room wet zones.",
+    iconName: "Zap",
+    startingPrice: "LKR 16,500",
+    turnaroundTime: "Daily / Off-Peak Shift Schedules",
+    idealFor: "Gyms, CrossFit boxes, yoga studios, sports academies, and condominium wellness clubs across Colombo.",
+    features: [
+      "Official hygiene provider for Target Fitness and Colombo workout centers",
+      "Hospital-grade, sweat-pathogen botanical biocides safe for leather pads & rubber grips",
+      "Locker room, steam sauna, and shower mold/mildew eradication",
+      "Rubber floor high-traction scrubbing & athletic mat sanitizing",
+    ],
+    whatsIncluded: [
+      {
+        title: "Workout Floor & Equipment",
+        items: [
+          "Cardio machine screens, hand grips, and treadmills anti-bacterial wiping",
+          "Free weights, barbells, dumbbells, and kettlebells sanitizing dip and wipe",
+          "Vinyl bench and cable attachment non-corrosive bio-disinfection",
+          "High-impact rubber gym floor rotary scrub and dust removal",
+        ],
+      },
+      {
+        title: "Locker Rooms & Wet Areas",
+        items: [
+          "Shower tile scrub and hard-water soap scum stripping",
+          "Steam room and sauna antimicrobial cedar/tile safe treatment",
+          "Locker door interior/exterior disinfection and deodorizing",
+          "Restroom high-frequency sanitization pass",
         ],
       },
     ],

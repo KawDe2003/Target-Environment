@@ -97,6 +97,7 @@ export const serviceIconMap: Record<string, LucideIcon> = {
   Trash2,
   Shield,
   Droplets,
+  Zap,
 };
 
 export function getServiceIcon(iconName: string): LucideIcon {

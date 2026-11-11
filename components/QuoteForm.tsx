@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { MessageSquare, Mail, Send, CheckCircle2, Sparkles, AlertCircle } from "@/components/icons";
 import { SITE_CONFIG, SERVICES, PRICING_TIERS } from "@/lib/config";
 
@@ -10,15 +11,30 @@ interface QuoteFormProps {
 }
 
 export default function QuoteForm({ initialServiceId, initialTierId }: QuoteFormProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    propertyType: "Apartment / Condo",
-    serviceId: initialServiceId || SERVICES[0].id,
-    propertySize: "2 Bedrooms (2 BHK)",
-    preferredDate: "",
-    colomboArea: "Kotahena (Colombo 13)",
-    specialNotes: "",
+  const searchParams = useSearchParams();
+  const paramService = searchParams?.get("service");
+  const paramTier = searchParams?.get("tier");
+
+  const [formData, setFormData] = useState(() => {
+    let defaultService = initialServiceId || SERVICES[0].id;
+    if (paramService && SERVICES.some((s) => s.id === paramService)) {
+      defaultService = paramService;
+    } else if (paramTier === "deep-sanitization") {
+      defaultService = "deep-cleaning";
+    } else if (paramTier === "standard-care") {
+      defaultService = "residential-house-cleaning";
+    }
+
+    return {
+      name: "",
+      phone: "",
+      propertyType: "Apartment / Condo",
+      serviceId: defaultService,
+      propertySize: "2 Bedrooms (2 BHK)",
+      preferredDate: "",
+      colomboArea: "Kotahena (Colombo 13)",
+      specialNotes: paramTier ? `Inquiring about ${paramTier.replace(/-/g, " ")} package.` : "",
+    };
   });
 
   const [submitted, setSubmitted] = useState(false);

@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import PricingTable from "@/components/PricingTable";
+import PricingCalculator from "@/components/PricingCalculator";
 import QuoteForm from "@/components/QuoteForm";
 import FaqAccordion from "@/components/FaqAccordion";
 import { Sparkles, ShieldCheck, HeartHandshake } from "@/components/icons";
@@ -32,6 +33,9 @@ export default function PricingPage() {
 
       {/* Tiered Packages Section */}
       <PricingTable isFullPage />
+
+      {/* Interactive Pricing Estimator */}
+      <PricingCalculator />
 
       {/* Interactive Quote Form Section */}
       <section className="py-16 bg-slate-100 border-t border-slate-200" id="quote-generator">
