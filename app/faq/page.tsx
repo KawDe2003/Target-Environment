@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function FaqPage() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
         "Hello Target Environment Services! I have a question about your cleaning services in Colombo."

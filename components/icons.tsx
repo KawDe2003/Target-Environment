@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   Phone,
@@ -106,4 +108,15 @@ export const serviceIconMap: Record<string, LucideIcon> = {
 
 export function getServiceIcon(iconName: string): LucideIcon {
   return serviceIconMap[iconName] || Sparkles;
+}
+
+export function ServiceIcon({
+  iconName,
+  className = "w-6 h-6",
+}: {
+  iconName: string;
+  className?: string;
+}) {
+  const Icon = serviceIconMap[iconName] || Sparkles;
+  return <Icon className={className} />;
 }

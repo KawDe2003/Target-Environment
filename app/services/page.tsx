@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES, SITE_CONFIG } from "@/lib/config";
-import { getServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/components/icons";
+import { ServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/components/icons";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -45,8 +45,6 @@ export default function ServicesPage() {
       {/* 8 Detailed Service Sections */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         {SERVICES.map((service) => {
-          const Icon = getServiceIcon(service.iconName);
-
           const serviceWaUrl = hasWa
             ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
                 `Hello Target Environment Services! I would like to inquire about "${service.title}" in Colombo.`
@@ -65,7 +63,7 @@ export default function ServicesPage() {
                   {/* Title & Icon Header */}
                   <div className="flex items-start gap-4">
                     <div className="w-14 h-14 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0 shadow-xs">
-                      <Icon className="w-8 h-8" />
+                      <ServiceIcon iconName={service.iconName} className="w-8 h-8" />
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1">

@@ -2,9 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Check } from "@/components/icons";
+import { ArrowRight, Clock, Check, ServiceIcon } from "@/components/icons";
 import { SERVICES } from "@/lib/config";
-import { getServiceIcon } from "@/components/icons";
 
 interface ServicesGridProps {
   showAll?: boolean;
@@ -89,18 +88,15 @@ export default function ServicesGrid({
 
         {/* Flatter, Icon-Led List Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 divide-y md:divide-y-0 divide-slate-100">
-          {displayedServices.map((service) => {
-            const IconComponent = getServiceIcon(service.iconName);
-
-            return (
-              <div
-                key={service.id}
-                className="pt-6 md:pt-0 flex items-start gap-4 sm:gap-5 group p-4 sm:p-5 rounded-2xl hover:bg-[#EAF6F2]/40 transition-all duration-200 animate-fade-in card-hover-lift"
-              >
-                {/* Flat Minimal Icon Container */}
-                <div className="w-13 h-13 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0 group-hover:bg-[#0B5351] group-hover:text-white transition-all duration-200 shadow-2xs icon-bounce">
-                  <IconComponent className="w-6 h-6" />
-                </div>
+          {displayedServices.map((service) => (
+            <div
+              key={service.id}
+              className="pt-6 md:pt-0 flex items-start gap-4 sm:gap-5 group p-4 sm:p-5 rounded-2xl hover:bg-[#EAF6F2]/40 transition-all duration-200 animate-fade-in card-hover-lift"
+            >
+              {/* Flat Minimal Icon Container */}
+              <div className="w-13 h-13 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0 group-hover:bg-[#0B5351] group-hover:text-white transition-all duration-200 shadow-2xs icon-bounce">
+                <ServiceIcon iconName={service.iconName} className="w-6 h-6" />
+              </div>
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
@@ -132,8 +128,7 @@ export default function ServicesGrid({
                   </div>
                 </div>
               </div>
-            );
-          })}
+          ))}
         </div>
 
         {/* Bottom Callout */}

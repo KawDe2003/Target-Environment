@@ -179,7 +179,7 @@ export default function ClientContracts({
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
             <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+              href={`tel:${SITE_CONFIG.contact.phoneRaw || "+94114361614"}`}
               className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4" />
@@ -187,7 +187,7 @@ export default function ClientContracts({
             </a>
 
             <a
-              href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}`}
+              href={`https://wa.me/${(SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all btn-pressable flex items-center justify-center gap-2"

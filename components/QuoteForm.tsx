@@ -33,7 +33,7 @@ export default function QuoteForm() {
   const [copied, setCopied] = useState(false);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
 
   const selectedService = SERVICES.find((s) => s.id === formData.serviceId) || SERVICES[0];
 

@@ -6,7 +6,7 @@ import { SITE_CONFIG, SERVICES } from "@/lib/config";
 
 export default function Footer() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWa = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+  const cleanWa = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
         "Hello Target Environment Services! I would like to book a cleaning service in Colombo."
