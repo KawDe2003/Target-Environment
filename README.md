@@ -9,48 +9,34 @@
 - **Location:** Kotahena, Colombo 13, Western Province, Sri Lanka
 - **Primary Service Coverage:** Colombo 1 through 15 (Fort, Pettah, Maradana, Kollupitiya, Cinnamon Gardens, Havelock Town, Wellawatte, Mutwal) & suburbs (Dehiwala, Mount Lavinia, Nugegoda, Rajagiriya).
 - **Tech Stack:** Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Lucide Icons.
-- **Key UX Highlight:** Zero-backend quote generator compiling entries directly into pre-filled WhatsApp deep-links (`https://wa.me/94XXXXXXXXX?text=...`) + mailto fallback.
+- **Key UX Highlight:** Zero-backend quote generator compiling entries directly into pre-filled WhatsApp deep-links (`https://wa.me/...`) + mailto fallback.
 
 ---
 
 ## 2. Brand Identity & Design System
-- **Primary Teal:** `#0D9488` (Header, icons, links, section accents)
-- **Primary Dark:** `#0F766E` (Hover states, borders)
-- **Eco Accent Green:** `#22C55E` (Checkmarks, eco-friendly certifications)
-- **CTA Accent Amber:** `#F59E0B` (Every "Get a Quote" / "Book Now" button)
-- **Dark Sections:** `#0F172A` (Footer, utility bar, contrast cards)
-- **Typography:** Poppins (Headings) + Inter (Body Copy)
+- **Deep Teal (Primary):** `#0B5351` (Header, icons, links, section accents)
+- **Seafoam Mint (Backgrounds):** `#EAF6F2` (Section backgrounds, badges)
+- **Sun-Gold (CTA Accent):** `#F2A341` (Strictly used for primary action buttons only)
+- **Leaf Green (Eco Badges):** `#3E8E5A` (Checkmarks, eco-safe badges)
+- **Ink (Body Text):** `#1C2B2A` (Crisp readable dark ink)
+- **Typography:** Sora (Headings) + Work Sans (Body Copy)
 
 ---
 
 ## 3. Site Architecture & Pages
-- **`/` (Home):** Hero with trust badges, 8-service icon grid, Why Choose Us (6 USPs), 4-step process, before/after slider teaser, client reviews carousel, Kotahena Google Maps embed, 3 pricing tiers, FAQ accordion, and dual CTAs.
-- **`/services`:** Deep-dive into all 8 services (Residential House Cleaning, Office & Commercial Cleaning, Deep Cleaning, Move-In / Move-Out, Carpet & Upholstery, Post-Construction, Disinfection & Sanitization, Window & Glass) with checklists and instant booking CTAs.
-- **`/about`:** Company story in Kotahena, 4 core pillars, hospital-grade equipment, and safety vetting.
-- **`/gallery`:** Interactive before-and-after slider comparisons with category filters (Kitchen, Bathroom, Carpet, Post-Construction).
-- **`/testimonials`:** Client reviews categorized by service with star ratings and Colombo suburbs.
-- **`/pricing`:** Tiered pricing table in Sri Lankan Rupees (LKR) + Interactive quote generator.
-- **`/faq`:** Categorized knowledge base with live search/filter.
-- **`/contact`:** Kotahena location map, operating hours, direct channels, and WhatsApp contact form.
-- **Global Elements:** Sticky Navbar, Floating WhatsApp button, Mobile Sticky Action Bar, Back-To-Top button, and Setup Notice banner.
+- **`/` (Home):** Hero with trust badges, 8-service icon-led list, Why Choose Us (6 USPs), 4-step process, before/after slider teaser, client reviews placeholder, Kotahena Google Maps embed, 3 pricing tiers, FAQ accordion, and dual CTAs.
+- **`/services`:** Detailed breakdown of all 8 genuine services (Residential House Cleaning, Office & Commercial Cleaning, Deep Cleaning, Move-In / Move-Out, Carpet & Upholstery, Post-Construction, Disinfection & Sanitization, Window & Glass) with checklists and instant booking CTAs.
+- **`/about`:** Honest leadership placeholder, company story in Kotahena, and core service values.
+- **`/gallery`:** Interactive before-and-after slider comparisons with distinct image pairs for all 4 case studies (Kitchen, Bathroom, Carpet, Post-Construction).
+- **`/testimonials`:** Sample copy / empty placeholder state for connecting Google Reviews or real client reviews.
+- **`/pricing`:** Tiered pricing table in Sri Lankan Rupees (LKR) with draft pricing disclaimer + interactive cost calculator.
+- **`/faq`:** Categorized knowledge base with category filters.
+- **`/contact`:** Kotahena location map, operating hours, direct channels, and quote request form.
+- **Global Elements:** Sticky Navbar, Floating WhatsApp button, Mobile Sticky Action Bar, Back-To-Top button.
 
 ---
 
-## 4. Business Owner Handover & Setup Checklist
-To customize the website for live launch, edit [`lib/config.ts`](./lib/config.ts):
-
-| Field | Current Placeholder | Description |
-| :--- | :--- | :--- |
-| **Phone Number** | `+94 (0) 7X XXX XXXX [INSERT PHONE NUMBER]` | Direct telephone click-to-call |
-| **WhatsApp Number** | `94770000000 [INSERT WHATSAPP NUMBER]` | Country code format without `+` or spaces for wa.me links |
-| **Email Address** | `info@targetenvironmentservices.lk [INSERT EMAIL]` | Business inquiries and mailto links |
-| **Street Address** | `[INSERT FULL ADDRESS, KOTAHENA, COLOMBO 13]` | Physical address for Google Maps and schema |
-| **Established Year** | `[INSERT YEAR]` | Founding date or default copy |
-| **Social Links** | `[FACEBOOK URL]`, `[INSTAGRAM URL]` | Social media links |
-
----
-
-## 5. Development & Deployment
+## 4. Development & Deployment
 
 ### Local Development
 ```bash
@@ -63,6 +49,3 @@ Open [http://localhost:3000](http://localhost:3000) to view in browser.
 npm run build
 npm start
 ```
-
-### Deploy on Vercel
-Push this repository to GitHub or GitLab, connect to [Vercel](https://vercel.com), and deploy in one click.

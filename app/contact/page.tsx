@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, MessageSquare, Mail, MapPin, Clock, Send, CheckCircle2, Sparkles } from "@/components/icons";
+import { Phone, MessageSquare, Mail, MapPin, Clock, Send, CheckCircle2 } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 
 export default function ContactPage() {
@@ -15,11 +15,16 @@ export default function ContactPage() {
 
   const [submitted, setSubmitted] = useState(false);
 
+  const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+
+  const hasPhone = Boolean(SITE_CONFIG.contact.phoneRaw && SITE_CONFIG.contact.phoneRaw.length > 5);
+  const hasEmail = Boolean(SITE_CONFIG.contact.emailRaw && SITE_CONFIG.contact.emailRaw.length > 3);
 
   const handleWhatsAppSend = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `*NEW CONTACT MESSAGE - TARGET ENVIRONMENT SERVICES*
+    if (hasWa) {
+      const msg = `*NEW CONTACT MESSAGE - TARGET ENVIRONMENT SERVICES*
 ----------------------------------------
 *Name:* ${formData.name || "[Not provided]"}
 *Phone:* ${formData.phone || "[Not provided]"}
@@ -27,11 +32,12 @@ export default function ContactPage() {
 *Subject:* ${formData.subject}
 *Message:* ${formData.message || "[No message content]"}
 ----------------------------------------
-_Sent via targetenvironmentservices.lk contact form_`;
+_Sent via target-env.vercel.app contact form_`;
 
-    const encoded = encodeURIComponent(msg);
-    const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
-    window.open(waUrl, "_blank", "noopener,noreferrer");
+      const encoded = encodeURIComponent(msg);
+      const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
     setSubmitted(true);
   };
 
@@ -40,23 +46,21 @@ _Sent via targetenvironmentservices.lk contact form_`;
     const body = encodeURIComponent(
       `Name: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
     );
-    window.location.href = `mailto:${SITE_CONFIG.contact.emailRaw}?subject=${subject}&body=${body}`;
+    const targetEmail = SITE_CONFIG.contact.emailRaw || "info@target-env.vercel.app";
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
   };
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* Header */}
-      <section className="bg-gradient-to-b from-teal-50 to-white py-16 md:py-20 border-b border-slate-200">
+      {/* Header (No Eyebrow) */}
+      <section className="bg-gradient-to-b from-[#EAF6F2] to-white py-16 md:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100/70 text-[#0F766E] text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
-            <span>Connect With Our Team</span>
-          </div>
-          <h1 className="fluid-h1 font-extrabold text-[#0F172A] tracking-tight max-w-4xl mx-auto">
+          <h1 className="fluid-h1 font-extrabold text-[#1C2B2A] tracking-tight max-w-4xl mx-auto">
             Contact Target Environment Services
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Reach out for quotes, emergency cleanings, recurring office schedules, or general inquiries in Colombo.
+          <p className="mt-4 text-base sm:text-lg text-[#1C2B2A]/80 max-w-2xl mx-auto leading-relaxed">
+            Reach out for cleaning quotes, recurring office schedules, or questions across Colombo.
           </p>
         </div>
       </section>
@@ -67,83 +71,101 @@ _Sent via targetenvironmentservices.lk contact form_`;
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Contact Details & Info (Left) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
-                <h2 className="text-xl font-bold text-[#0F172A] font-heading mb-6">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 className="text-xl font-bold text-[#1C2B2A] font-heading mb-6">
                   Contact Information &amp; Hours
                 </h2>
 
                 <div className="space-y-6 text-sm">
                   {/* Phone */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#F59E0B] flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
+                      <Phone className="w-5 h-5 text-[#F2A341]" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Phone Call
+                        Direct Phone Call
                       </span>
-                      <a
-                        href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                        className="font-bold text-slate-900 hover:text-[#0D9488] transition-colors"
-                      >
-                        {SITE_CONFIG.contact.phoneDisplay}
-                      </a>
+                      {hasPhone ? (
+                        <a
+                          href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                          className="font-bold text-[#1C2B2A] hover:text-[#0B5351] transition-colors"
+                        >
+                          {SITE_CONFIG.contact.phoneDisplay}
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-slate-600 block">
+                          {SITE_CONFIG.contact.phoneDisplay}
+                        </span>
+                      )}
                       <span className="text-[11px] text-slate-500 block">7:30 AM – 7:30 PM (7 Days)</span>
                     </div>
                   </div>
 
                   {/* WhatsApp */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#22C55E] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#3E8E5A] flex items-center justify-center shrink-0">
                       <MessageSquare className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        WhatsApp Click-to-Chat
+                        WhatsApp Channel
                       </span>
-                      <a
-                        href={`https://wa.me/${cleanWaNumber}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-bold text-[#0D9488] hover:underline"
-                      >
-                        {SITE_CONFIG.contact.whatsappDisplay}
-                      </a>
-                      <span className="text-[11px] text-slate-500 block">Fastest response for quotes &amp; photos</span>
+                      {hasWa ? (
+                        <a
+                          href={`https://wa.me/${cleanWaNumber}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-[#0B5351] hover:underline"
+                        >
+                          {SITE_CONFIG.contact.whatsappDisplay}
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-slate-600 block">
+                          {SITE_CONFIG.contact.whatsappDisplay}
+                        </span>
+                      )}
+                      <span className="text-[11px] text-slate-500 block">Instant photo sharing for quick pricing</span>
                     </div>
                   </div>
 
                   {/* Email */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Email Support
+                        Email Inquiry
                       </span>
-                      <a
-                        href={`mailto:${SITE_CONFIG.contact.emailRaw}`}
-                        className="font-semibold text-slate-900 hover:text-[#0D9488] transition-colors"
-                      >
-                        {SITE_CONFIG.contact.email}
-                      </a>
+                      {hasEmail ? (
+                        <a
+                          href={`mailto:${SITE_CONFIG.contact.emailRaw}`}
+                          className="font-semibold text-[#1C2B2A] hover:text-[#0B5351] transition-colors"
+                        >
+                          {SITE_CONFIG.contact.email}
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-slate-600 block">
+                          {SITE_CONFIG.contact.email}
+                        </span>
+                      )}
                     </div>
                   </div>
 
                   {/* Address */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-[#3E8E5A]" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Headquarters &amp; Dispatch Base
+                        Dispatch Base
                       </span>
-                      <p className="font-semibold text-slate-900 leading-snug">
+                      <p className="font-semibold text-[#1C2B2A] leading-snug">
                         {SITE_CONFIG.contact.address}
                       </p>
-                      <span className="text-[11px] text-teal-700 font-semibold mt-1 block">
+                      <span className="text-[11px] text-[#0B5351] font-semibold mt-1 block">
                         Serving Kotahena, Colombo 1–15 &amp; Suburbs
                       </span>
                     </div>
@@ -151,7 +173,7 @@ _Sent via targetenvironmentservices.lk contact form_`;
 
                   {/* Operating Hours */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
@@ -164,27 +186,19 @@ _Sent via targetenvironmentservices.lk contact form_`;
                     </div>
                   </div>
                 </div>
-
-                {/* Social media placeholder tags */}
-                <div className="mt-8 pt-6 border-t border-slate-100 text-xs text-slate-500">
-                  <span className="font-bold text-slate-700 block mb-1">Social Channels:</span>
-                  <div className="space-y-1">
-                    <p>Facebook: <code>{SITE_CONFIG.socials.facebook}</code></p>
-                    <p>Instagram: <code>{SITE_CONFIG.socials.instagram}</code></p>
-                  </div>
-                </div>
               </div>
 
               {/* Map Card */}
-              <div className="bg-white rounded-3xl p-4 shadow-md border border-slate-200 overflow-hidden">
+              <div className="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 overflow-hidden">
                 <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-100">
                   <iframe
-                    title="Target Environment Services Location Map"
+                    title="Target Environment Services Location"
                     src="https://maps.google.com/maps?q=Kotahena,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
                     loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
                     className="w-full h-full"
                   />
                 </div>
@@ -193,45 +207,42 @@ _Sent via targetenvironmentservices.lk contact form_`;
 
             {/* Direct Message Form (Right) */}
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200">
-                <div className="mb-6">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] font-heading">
-                    Send a Direct Message
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                    Fill in your details below and hit send. It immediately formats into a pre-filled WhatsApp message or sends via email.
-                  </p>
-                </div>
+              <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B2A] font-heading mb-2">
+                  Send a Direct Message
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mb-6">
+                  Fill in your details below and choose whether to send via WhatsApp or Email.
+                </p>
 
                 <form onSubmit={handleWhatsAppSend} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-name">
-                        Your Name <span className="text-rose-500">*</span>
+                        Your Full Name <span className="text-rose-500">*</span>
                       </label>
                       <input
                         id="c-name"
                         type="text"
                         required
-                        placeholder="e.g. Dilshan Perera"
+                        placeholder="e.g. A. Perera"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0D9488] focus:ring-2 focus:ring-teal-100"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
                       />
                     </div>
-
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-phone">
-                        Phone Number <span className="text-rose-500">*</span>
+                        Phone / WhatsApp <span className="text-rose-500">*</span>
                       </label>
                       <input
                         id="c-phone"
                         type="tel"
                         required
-                        placeholder="e.g. 077 987 6543"
+                        placeholder="e.g. 077 123 4567"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0D9488] focus:ring-2 focus:ring-teal-100"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
                       />
                     </div>
                   </div>
@@ -239,7 +250,7 @@ _Sent via targetenvironmentservices.lk contact form_`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-email">
-                        Email Address (Optional)
+                        Email Address
                       </label>
                       <input
                         id="c-email"
@@ -247,10 +258,9 @@ _Sent via targetenvironmentservices.lk contact form_`;
                         placeholder="yourname@gmail.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0D9488]"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
                       />
                     </div>
-
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-subject">
                         Subject
@@ -259,54 +269,55 @@ _Sent via targetenvironmentservices.lk contact form_`;
                         id="c-subject"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0D9488] bg-white"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] bg-white"
                       >
                         <option value="General Inquiry">General Cleaning Inquiry</option>
-                        <option value="Commercial Office Contract">Commercial / Office Cleaning Contract</option>
-                        <option value="Urgent / Same-Day Booking">Urgent / Same-Day Cleaning</option>
-                        <option value="Feedback / Question">Feedback or Question</option>
+                        <option value="Residential House Cleaning">Residential House Cleaning</option>
+                        <option value="Office / Commercial Cleaning">Office / Commercial Cleaning</option>
+                        <option value="Move-In / Move-Out Clean">Move-In / Move-Out Clean</option>
+                        <option value="Carpet & Sofa Shampoo">Carpet &amp; Sofa Shampoo</option>
+                        <option value="Post-Construction Clean">Post-Construction Clean</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-message">
-                      Message / Property Requirements <span className="text-rose-500">*</span>
+                      Your Message <span className="text-rose-500">*</span>
                     </label>
                     <textarea
                       id="c-message"
-                      rows={5}
+                      rows={4}
                       required
-                      placeholder="Please let us know how we can assist you with your cleaning in Colombo..."
+                      placeholder="Describe your property layout, location in Colombo, preferred schedule, and cleaning needs..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0D9488] focus:ring-2 focus:ring-teal-100"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
                     />
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <button
                       type="submit"
-                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-slate-900 bg-[#F59E0B] hover:bg-[#D97706] shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
+                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-lg shadow-[#F2A341]/20 transition-all flex items-center justify-center gap-2"
                     >
-                      <MessageSquare className="w-5 h-5 text-slate-900" />
-                      <span>Send via WhatsApp (Fastest)</span>
+                      <MessageSquare className="w-4 h-4 text-[#1C2B2A]" />
+                      <span>{hasWa ? "Send via WhatsApp" : "Submit Message"}</span>
                     </button>
-
                     <button
                       type="button"
                       onClick={handleEmailSend}
                       className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2 text-sm"
                     >
                       <Mail className="w-4 h-4 text-slate-600" />
-                      <span>Send Email Fallback</span>
+                      <span>Send via Email</span>
                     </button>
                   </div>
 
                   {submitted && (
                     <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
-                      <span>WhatsApp chat opened with your formatted message!</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#3E8E5A]" />
+                      <span>Your message has been initiated. Our team will respond shortly.</span>
                     </div>
                   )}
                 </form>

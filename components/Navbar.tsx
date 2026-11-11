@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
-import { Phone, MessageSquare, Menu, X, ArrowRight, ShieldCheck, MapPin, Clock } from "@/components/icons";
+import { Phone, MessageSquare, Menu, X, ArrowRight, MapPin, Clock } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 
 const NAV_LINKS = [
@@ -31,51 +31,74 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on page transition
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
-  const whatsappUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-    "Hello Target Environment Services! I would like to inquire about your cleaning services in Colombo."
-  )}`;
+  const whatsappUrl = hasWa
+    ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
+        "Hello Target Environment Services! I would like to inquire about your cleaning services in Colombo."
+      )}`
+    : "/contact";
+
+  const hasPhone = Boolean(SITE_CONFIG.contact.phoneRaw && SITE_CONFIG.contact.phoneRaw.length > 5);
 
   return (
     <>
       {/* Top Utility Bar (Desktop & Tablet) */}
-      <div className="bg-[#0F172A] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden sm:block">
+      <div className="bg-[#1C2B2A] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden sm:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-[#22C55E]" />
-              <span>Serving Kotahena, Colombo 1–15 & Suburbs</span>
+              <MapPin className="w-3.5 h-3.5 text-[#3E8E5A]" />
+              <span>Serving Kotahena, Colombo 1–15 &amp; Suburbs</span>
             </div>
             <div className="hidden lg:flex items-center gap-1.5 text-slate-400">
-              <Clock className="w-3.5 h-3.5 text-[#0D9488]" />
+              <Clock className="w-3.5 h-3.5 text-[#0B5351]" />
               <span>Mon – Sun: 7:30 AM – 7:30 PM</span>
             </div>
           </div>
 
           <div className="flex items-center gap-5">
-            <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
-              title="Call Target Environment Services"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#F59E0B]" />
-              <span className="font-semibold text-slate-200">{SITE_CONFIG.contact.phoneDisplay}</span>
-            </a>
+            {hasPhone ? (
+              <a
+                href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                className="flex items-center gap-1.5 hover:text-white transition-colors"
+                title="Call Target Environment Services"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#F2A341]" />
+                <span className="font-semibold text-slate-200">{SITE_CONFIG.contact.phoneDisplay}</span>
+              </a>
+            ) : (
+              <span className="flex items-center gap-1.5 text-slate-400" title="Contact number not yet added">
+                <Phone className="w-3.5 h-3.5 text-slate-500" />
+                <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+              </span>
+            )}
+
             <span className="text-slate-600">|</span>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-[#22C55E] hover:text-emerald-400 font-medium transition-colors"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>WhatsApp Quick Chat</span>
-            </a>
+
+            {hasWa ? (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-[#3E8E5A] hover:text-[#52B69A] font-medium transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>WhatsApp Quick Chat</span>
+              </a>
+            ) : (
+              <Link
+                href="/contact"
+                className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-[#3E8E5A]" />
+                <span>Contact Online</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -101,8 +124,8 @@ export default function Navbar() {
                   href={link.href}
                   className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? "text-[#0D9488] bg-teal-50/80 font-semibold"
-                      : "text-slate-700 hover:text-[#0D9488] hover:bg-slate-50"
+                      ? "text-[#0B5351] bg-[#EAF6F2] font-semibold"
+                      : "text-[#1C2B2A] hover:text-[#0B5351] hover:bg-slate-50"
                   }`}
                 >
                   {link.name}
@@ -113,25 +136,9 @@ export default function Navbar() {
 
           {/* Header Action CTAs */}
           <div className="hidden lg:flex items-center gap-3">
-            <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="p-2 rounded-lg text-slate-700 hover:text-[#0D9488] hover:bg-teal-50 transition-colors flex items-center gap-2 text-sm font-semibold"
-              aria-label="Call cleaning team"
-            >
-              <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-[#0D9488]">
-                <Phone className="w-4 h-4" />
-              </div>
-              <span className="text-xs text-slate-500 block text-left">
-                Direct Call
-                <strong className="block text-slate-800 text-xs truncate max-w-[120px]">
-                  {SITE_CONFIG.contact.phoneDisplay}
-                </strong>
-              </span>
-            </a>
-
             <Link
               href="/pricing"
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-semibold text-sm text-slate-900 bg-[#F59E0B] hover:bg-[#D97706] shadow-sm hover:shadow transition-all duration-200 transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-bold text-sm text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm hover:shadow transition-all duration-200 transform hover:-translate-y-0.5"
             >
               <span>Get a Free Quote</span>
               <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -142,13 +149,13 @@ export default function Navbar() {
           <div className="flex md:hidden items-center gap-2">
             <Link
               href="/pricing"
-              className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-900 bg-[#F59E0B] hover:bg-[#D97706]"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E]"
             >
               Quote
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-700 hover:text-[#0D9488] hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              className="p-2 rounded-lg text-[#1C2B2A] hover:text-[#0B5351] hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0B5351]"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -170,8 +177,8 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`block px-3 py-2.5 rounded-lg text-base font-medium ${
                       isActive
-                        ? "text-[#0D9488] bg-teal-50 font-bold"
-                        : "text-slate-700 hover:text-[#0D9488] hover:bg-slate-50"
+                        ? "text-[#0B5351] bg-[#EAF6F2] font-bold"
+                        : "text-[#1C2B2A] hover:text-[#0B5351] hover:bg-slate-50"
                     }`}
                   >
                     {link.name}
@@ -183,29 +190,32 @@ export default function Navbar() {
                 <Link
                   href="/pricing"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-slate-900 bg-[#F59E0B] hover:bg-[#D97706] shadow-sm text-center"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm text-center"
                 >
                   <span>Request a Free Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-[#0D9488] hover:bg-[#0F766E] text-center"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Chat on WhatsApp</span>
-                </a>
-
-                <a
-                  href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 text-center text-sm"
-                >
-                  <Phone className="w-4 h-4 text-[#F59E0B]" />
-                  <span>Call: {SITE_CONFIG.contact.phoneDisplay}</span>
-                </a>
+                {hasWa ? (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-[#0B5351] hover:bg-[#083E3D] text-center"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                ) : (
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-[#0B5351] bg-[#EAF6F2] text-center"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Contact Us</span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>

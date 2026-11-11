@@ -10,11 +10,11 @@ import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: {
-    default: "Target Environment Services | Eco-Friendly Cleaning in Colombo, Sri Lanka",
-    template: "%s | Target Environment Services Colombo",
+    default: "Target Environment Services | Cleaning in Kotahena, Colombo",
+    template: "%s | Target Environment Services — Cleaning in Kotahena, Colombo",
   },
   description:
-    "Colombo's trusted eco-friendly cleaning service based in Kotahena. Professional residential house cleaning, corporate office cleaning, deep sanitization, carpet & sofa restoration across Colombo 1–15 and suburbs.",
+    "Target Environment Services provides professional residential, office, and deep cleaning services across Kotahena and Greater Colombo, Sri Lanka. Eco-friendly cleaning, vetted staff, and satisfaction guaranteed.",
   keywords: [
     "cleaning services Colombo",
     "house cleaning Kotahena",
@@ -24,20 +24,19 @@ export const metadata: Metadata = {
     "carpet cleaning Colombo",
     "move out cleaning Colombo 7",
     "disinfection services Colombo",
-    "maid service Colombo",
     "commercial cleaning Colombo 1",
   ],
   authors: [{ name: "Target Environment Services" }],
   creator: "Target Environment Services",
-  metadataBase: new URL("https://targetenvironmentservices.lk"),
+  metadataBase: new URL("https://target-env.vercel.app"),
   openGraph: {
     type: "website",
     locale: "en_LK",
-    url: "https://targetenvironmentservices.lk",
+    url: "https://target-env.vercel.app",
     siteName: "Target Environment Services",
-    title: "Target Environment Services | Professional Cleaning in Colombo",
+    title: "Target Environment Services | Cleaning in Kotahena, Colombo",
     description:
-      "Spotless homes and offices with zero harsh chemicals. Serving Kotahena, Colombo 1–15, Dehiwala, and Nugegoda. Get a free instant WhatsApp quote today.",
+      "Eco-friendly residential, commercial, and deep cleaning in Kotahena and Greater Colombo, Sri Lanka.",
     images: [
       {
         url: "/images/og-preview.svg",
@@ -49,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Target Environment Services | Cleaning Experts Colombo",
-    description: "Eco-friendly residential & commercial cleaning in Colombo. 100% satisfaction guaranteed.",
+    title: "Target Environment Services | Cleaning in Kotahena, Colombo",
+    description: "Eco-friendly residential & commercial cleaning in Kotahena, Colombo. Satisfaction guaranteed.",
   },
   robots: {
     index: true,
@@ -63,25 +62,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Schema.org LocalBusiness JSON-LD markup
+  // Schema.org LocalBusiness JSON-LD markup (truthful, verified details only)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": SITE_CONFIG.name,
-    "alternateName": "Target Cleaning Colombo",
-    "image": "https://targetenvironmentservices.lk/images/og-preview.svg",
-    "telephone": SITE_CONFIG.contact.phoneRaw,
-    "email": SITE_CONFIG.contact.emailRaw,
-    "url": SITE_CONFIG.url,
-    "founder": {
-      "@type": "Person",
-      "name": SITE_CONFIG.owner.name,
-      "jobTitle": SITE_CONFIG.owner.title,
-    },
-    "brand": [
-      { "@type": "Brand", "name": "Target Environment Services" },
-      { "@type": "Brand", "name": "Target Fitness Cleaning Service" },
-    ],
+    "alternateName": "Target Services Colombo",
+    "image": "https://target-env.vercel.app/images/og-preview.svg",
+    "telephone": SITE_CONFIG.contact.phoneRaw || undefined,
+    "email": SITE_CONFIG.contact.emailRaw || undefined,
+    "url": "https://target-env.vercel.app",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": SITE_CONFIG.contact.address,
@@ -136,13 +126,15 @@ export default function RootLayout({
     ],
   };
 
+  const isDevMode = process.env.NODE_ENV !== "production";
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
         <script
@@ -150,9 +142,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-white text-slate-800 selection:bg-teal-100 selection:text-teal-900">
-        {/* Placeholder banner notifying client about input tags */}
-        <PlaceholderNotice />
+      <body className="antialiased bg-white text-[#1C2B2A] selection:bg-[#EAF6F2] selection:text-[#0B5351]">
+        {/* Gate setup notice behind non-production so live visitors never see it */}
+        {isDevMode && <PlaceholderNotice />}
 
         {/* Sticky Header */}
         <Navbar />

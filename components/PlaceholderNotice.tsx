@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Info, X, Check, ChevronDown, ChevronUp } from "@/components/icons";
+import { X, ChevronDown, ChevronUp } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 
 export default function PlaceholderNotice() {
@@ -18,7 +18,7 @@ export default function PlaceholderNotice() {
             !
           </span>
           <p className="font-medium text-amber-900">
-            <strong className="font-semibold">Business Owner Setup Mode:</strong> All placeholder business details (Phone, Address, Registration) are visibly tagged with <code className="bg-amber-100 px-1 py-0.5 rounded text-amber-800">[INSERT ...]</code> for easy handover.
+            <strong className="font-semibold">Development Preview Mode:</strong> Contact numbers and founder bio are configured via <code className="bg-amber-100 px-1 py-0.5 rounded text-amber-800">lib/config.ts</code>. (Hidden in production)
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default function PlaceholderNotice() {
           <div className="bg-white/80 p-2 rounded border border-amber-200/60">
             <span className="font-semibold block text-slate-800">1. Contact Numbers</span>
             <code>{SITE_CONFIG.contact.phoneDisplay}</code>
-            <span className="text-[11px] text-slate-500 block">WhatsApp: {SITE_CONFIG.contact.whatsappPlaceholderNotice}</span>
+            <span className="text-[11px] text-slate-500 block">WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
           </div>
           <div className="bg-white/80 p-2 rounded border border-amber-200/60">
             <span className="font-semibold block text-slate-800">2. Business Address</span>
@@ -54,9 +54,9 @@ export default function PlaceholderNotice() {
             <span className="text-[11px] text-slate-500 block">Location: Kotahena, Colombo 13</span>
           </div>
           <div className="bg-white/80 p-2 rounded border border-amber-200/60">
-            <span className="font-semibold block text-slate-800">3. Email & Social Links</span>
+            <span className="font-semibold block text-slate-800">3. Email &amp; Social Links</span>
             <code>{SITE_CONFIG.contact.email}</code>
-            <span className="text-[11px] text-slate-500 block">Facebook & Instagram page URLs</span>
+            <span className="text-[11px] text-slate-500 block">Facebook &amp; Instagram page URLs</span>
           </div>
         </div>
       )}

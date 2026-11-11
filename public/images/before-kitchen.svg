@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-kitchen-before" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D2824" />
+      <stop offset="60%" stop-color="#3D342C" />
+      <stop offset="100%" stop-color="#221E1B" />
+    </linearGradient>
+    <linearGradient id="grease-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8C531B" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#4A2800" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#1F1000" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="grime-blur">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+
+  <!-- Background Kitchen Wall & Splashback (Stained) -->
+  <rect width="800" height="500" fill="url(#bg-kitchen-before)" />
+
+  <!-- Dirty Subway Tile Grid -->
+  <g opacity="0.35" stroke="#1A1614" stroke-width="2">
+    <pattern id="dirty-tiles" width="100" height="40" patternUnits="userSpaceOnUse">
+      <rect width="100" height="40" fill="#6E6259" />
+      <path d="M 0 0 L 100 0 M 0 40 L 100 40 M 100 0 L 100 40" stroke="#40362F" stroke-width="2" />
+    </pattern>
+    <rect x="0" y="40" width="800" height="220" fill="url(#dirty-tiles)" />
+  </g>
+
+  <!-- Baked Grease Splatters on Wall -->
+  <g fill="#5A3414" opacity="0.75" filter="url(#grime-blur)">
+    <circle cx="280" cy="140" r="45" />
+    <circle cx="480" cy="110" r="55" />
+    <circle cx="360" cy="180" r="30" />
+    <ellipse cx="620" cy="160" rx="70" ry="35" />
+    <circle cx="160" cy="170" r="38" />
+  </g>
+  <g fill="#2B1503" opacity="0.8">
+    <circle cx="275" cy="138" r="22" />
+    <circle cx="485" cy="112" r="28" />
+    <circle cx="615" cy="158" r="32" />
+    <circle cx="355" cy="178" r="14" />
+  </g>
+
+  <!-- Range Hood (Greasy, dull yellowed stainless) -->
+  <polygon points="180,0 620,0 660,90 140,90" fill="#4A453F" />
+  <rect x="140" y="90" width="520" height="25" fill="#3B3631" />
+  <!-- Greasy film on hood -->
+  <rect x="150" y="85" width="500" height="28" fill="#78501E" opacity="0.55" filter="url(#grime-blur)" />
+
+  <!-- Countertop (Dark, stained granite) -->
+  <rect x="0" y="260" width="800" height="240" fill="#24211E" />
+  <rect x="0" y="260" width="800" height="12" fill="#181614" />
+
+  <!-- Gas Hob Stovetop (Burnt rings & carbon crust) -->
+  <rect x="120" y="285" width="560" height="180" rx="14" fill="#383430" stroke="#1F1C1A" stroke-width="3" />
+  
+  <!-- Left Burner (Burnt carbon ring) -->
+  <circle cx="280" cy="375" r="70" fill="#24201D" stroke="#171513" stroke-width="4" />
+  <circle cx="280" cy="375" r="55" fill="none" stroke="#663A0F" stroke-width="14" opacity="0.8" />
+  <circle cx="280" cy="375" r="38" fill="#171412" />
+  <circle cx="280" cy="375" r="22" fill="#472A0D" />
+  <!-- Oil spills -->
+  <ellipse cx="310" cy="405" rx="28" ry="12" fill="#734714" opacity="0.85" filter="url(#grime-blur)" />
+  <ellipse cx="230" cy="350" rx="22" ry="15" fill="#522F08" opacity="0.9" />
+
+  <!-- Right Burner (Heavy carbon build-up) -->
+  <circle cx="520" cy="375" r="70" fill="#24201D" stroke="#171513" stroke-width="4" />
+  <circle cx="520" cy="375" r="55" fill="none" stroke="#542F09" stroke-width="16" opacity="0.85" />
+  <circle cx="520" cy="375" r="38" fill="#171412" />
+  <circle cx="520" cy="375" r="22" fill="#3B2207" />
+  <!-- Grease puddle -->
+  <ellipse cx="500" cy="415" rx="35" ry="16" fill="#804D13" opacity="0.75" filter="url(#grime-blur)" />
+
+  <!-- Burner Grates (Greasy, dull) -->
+  <path d="M 230 375 L 330 375 M 280 325 L 280 425" stroke="#141210" stroke-width="10" stroke-linecap="round" />
+  <path d="M 470 375 L 570 375 M 520 325 L 520 425" stroke="#141210" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Status Pill Header -->
+  <g transform="translate(30, 30)">
+    <rect width="140" height="34" rx="8" fill="#1C1815" fill-opacity="0.9" stroke="#543A24" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="5" fill="#E65100" />
+    <text x="34" y="22" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFB74D" letter-spacing="1">BEFORE</text>
+  </g>
+  <text x="30" y="475" font-family="sans-serif" font-size="14" font-weight="600" fill="#A89F91">Baked-on grease, carbon build-up &amp; oil film</text>
+</svg>

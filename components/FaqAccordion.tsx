@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ArrowRight } from "@/components/icons";
-import { FAQS, FaqItem } from "@/lib/config";
+import { FAQS } from "@/lib/config";
 
 interface FaqAccordionProps {
   limit?: number;
@@ -31,17 +31,15 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
   const displayedFaqs = limit ? filteredFaqs.slice(0, limit) : filteredFaqs;
 
   return (
-    <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200/70" id="faq">
+    <section className="py-16 md:py-24 bg-[#EAF6F2]/30 border-t border-[#EAF6F2]" id="faq">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header (No Eyebrow) */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[#0F766E] text-xs font-bold uppercase tracking-wider mb-3">
-            <span>Got Questions?</span>
-          </div>
-          <h2 className="fluid-h2 font-extrabold text-[#0F172A] tracking-tight">
+          <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Everything you need to know about our cleaning processes, eco-friendly supplies, and Colombo service coverage.
+          <p className="mt-3 text-sm sm:text-base text-[#1C2B2A]/80 leading-relaxed">
+            Everything you need to know about our cleaning methods, eco-friendly supplies, and Colombo service coverage.
           </p>
         </div>
 
@@ -54,7 +52,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   selectedCategory === cat
-                    ? "bg-[#0D9488] text-white shadow-xs"
+                    ? "bg-[#0B5351] text-white shadow-xs"
                     : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
@@ -64,27 +62,27 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
           </div>
         )}
 
-        {/* Accordion Stack */}
+        {/* FAQ Accordion List */}
         <div className="space-y-3.5">
           {displayedFaqs.map((faq) => {
-            const isOpen = !!openIds[faq.id];
+            const isOpen = Boolean(openIds[faq.id]);
 
             return (
               <div
                 key={faq.id}
-                className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden transition-all duration-200"
+                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:border-[#0B5351]/30 transition-colors"
               >
                 <button
                   onClick={() => toggle(faq.id)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none focus:bg-teal-50/30"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:bg-[#EAF6F2]"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-bold text-sm sm:text-base text-[#0F172A] font-heading">
+                  <span className="font-bold text-sm sm:text-base text-[#1C2B2A] font-heading pr-2">
                     {faq.question}
                   </span>
                   <div
-                    className={`w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 bg-teal-100 text-[#0D9488]" : ""
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen ? "bg-[#0B5351] text-white rotate-180" : "bg-[#EAF6F2] text-[#0B5351]"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -92,12 +90,10 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-in fade-in duration-200">
                     <p>{faq.answer}</p>
-                    <div className="mt-3 flex items-center gap-2 text-[11px] text-teal-700 font-semibold">
-                      <span className="px-2 py-0.5 rounded bg-teal-50 border border-teal-200/60">
-                        {faq.category}
-                      </span>
+                    <div className="mt-3 flex items-center gap-2 text-[11px] text-[#0B5351] font-semibold">
+                      <span>Category: {faq.category}</span>
                     </div>
                   </div>
                 )}
@@ -106,17 +102,19 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
           })}
         </div>
 
-        {limit && (
-          <div className="mt-10 text-center">
-            <Link
-              href="/faq"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0D9488] hover:text-[#0F766E] hover:underline"
-            >
-              <span>View All Frequently Asked Questions</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        )}
+        {/* Still have questions */}
+        <div className="mt-12 text-center">
+          <p className="text-xs sm:text-sm text-slate-600 mb-3">
+            Have a question specific to your Colombo home or office?
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B5351] hover:underline"
+          >
+            <span>Speak directly with our team</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

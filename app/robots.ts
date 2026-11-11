@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://targetenvironmentservices.lk/sitemap.xml",
+    sitemap: "https://target-env.vercel.app/sitemap.xml",
   };
 }

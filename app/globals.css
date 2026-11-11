@@ -1,36 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0D9488;
-  --color-primary-hover: #0F766E;
-  --color-primary-light: #CCFBF1;
-  --color-primary-50: #F0FDFA;
-  --color-eco: #22C55E;
-  --color-eco-dark: #16A34A;
-  --color-eco-light: #DCFCE7;
-  --color-cta: #F59E0B;
-  --color-cta-hover: #D97706;
-  --color-dark: #0F172A;
-  --color-dark-light: #1E293B;
-  --color-surface-light: #F8FAFC;
-  --font-heading: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-primary: #0B5351;
+  --color-primary-hover: #083E3D;
+  --color-primary-light: #EAF6F2;
+  --color-mint: #EAF6F2;
+  --color-cta: #F2A341;
+  --color-cta-hover: #D98C2E;
+  --color-leaf: #3E8E5A;
+  --color-ink: #1C2B2A;
+  --color-ink-muted: #4A5D5B;
+  --color-surface-mint: #EAF6F2;
+  --font-heading: var(--font-sora), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-worksans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
-  --font-poppins: 'Poppins', sans-serif;
-  --font-inter: 'Inter', sans-serif;
+  --font-sora: 'Sora', sans-serif;
+  --font-worksans: 'Work Sans', sans-serif;
+  --color-deep-teal: #0B5351;
+  --color-seafoam-mint: #EAF6F2;
+  --color-sun-gold: #F2A341;
+  --color-leaf-green: #3E8E5A;
+  --color-ink: #1C2B2A;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-body);
-  color: #1E293B;
+  color: #1C2B2A;
   background-color: #FFFFFF;
+}
+
+body {
+  color: #1C2B2A;
+  background-color: #FFFFFF;
+  font-family: var(--font-body);
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  font-weight: 600;
+  color: #1C2B2A;
 }
 
 /* Custom scrollbar */
@@ -38,45 +49,40 @@ h1, h2, h3, h4, h5, h6 {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #EAF6F2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #0B5351;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0D9488;
+  background: #083E3D;
 }
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #0D9488;
+  outline: 2px solid #0B5351;
   outline-offset: 2px;
 }
 
 /* Fluid responsive clamp typography */
 .fluid-h1 {
-  font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+  font-size: clamp(2.1rem, 3.5vw + 1rem, 3.5rem);
   line-height: 1.15;
 }
 
 .fluid-h2 {
-  font-size: clamp(1.85rem, 3vw + 0.8rem, 2.75rem);
+  font-size: clamp(1.75rem, 2.5vw + 0.8rem, 2.5rem);
   line-height: 1.2;
 }
 
-/* Animations */
-@keyframes pulseSubtle {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 0.9;
-  }
+/* Primary CTA button class to enforce strict single-accent guideline */
+.btn-cta-primary {
+  background-color: #F2A341;
+  color: #1C2B2A;
+  font-weight: 700;
+  transition: all 0.2s ease;
 }
-
-.animate-pulse-subtle {
-  animation: pulseSubtle 3s infinite ease-in-out;
+.btn-cta-primary:hover {
+  background-color: #D98C2E;
 }
