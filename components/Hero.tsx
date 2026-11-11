@@ -156,7 +156,7 @@ export default function Hero() {
             {SITE_CONFIG.trustBadges.map((badge, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-100 shadow-xs hover:border-[#0B5351]/30 transition-colors"
+                className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-100 shadow-xs hover:border-[#0B5351]/30 transition-all card-hover-lift"
               >
                 <div className="w-8 h-8 rounded-lg bg-[#EAF6F2] flex items-center justify-center text-[#0B5351] shrink-0">
                   <CheckCircle className="w-4 h-4 text-[#3E8E5A]" />

@@ -92,6 +92,34 @@ export default function GalleryPage() {
                       {item.description}
                     </p>
 
+                    {/* Quick 1-Click Comparison Presets */}
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs text-slate-500">Drag or click presets:</span>
+                      <div className="flex items-center gap-1.5 bg-[#EAF6F2] p-1 rounded-xl text-xs font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => updatePosition(item.id, 100)}
+                          className={`px-2.5 py-0.5 rounded-lg transition-all ${pos === 100 ? "bg-white text-[#1C2B2A] shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+                        >
+                          Before
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updatePosition(item.id, 50)}
+                          className={`px-2.5 py-0.5 rounded-lg transition-all ${pos === 50 ? "bg-[#0B5351] text-white shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+                        >
+                          50/50
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updatePosition(item.id, 0)}
+                          className={`px-2.5 py-0.5 rounded-lg transition-all ${pos === 0 ? "bg-white text-[#1C2B2A] shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+                        >
+                          After
+                        </button>
+                      </div>
+                    </div>
+
                     {/* Interactive Slider with Distinct Images per Pair */}
                     <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden select-none border border-slate-200 mb-4">
                       {/* After view (Base) */}

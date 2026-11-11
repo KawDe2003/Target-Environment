@@ -73,7 +73,7 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#0B5351]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#0B5351]/40 card-hover-lift flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

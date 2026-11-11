@@ -20,18 +20,18 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
   return (
     <section className="py-16 md:py-24 bg-[#EAF6F2]/40 border-t border-[#EAF6F2]" id="before-after">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header (No Eyebrow) */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
             Before &amp; After Restoration
           </h2>
           <p className="mt-3 text-base text-[#1C2B2A]/80 leading-relaxed">
-            Drag the interactive slider below to see how our eco-friendly techniques dissolve stubborn grease, limescale, and grime across Colombo properties.
+            Drag the interactive slider below or click the quick presets to inspect how our eco-friendly techniques dissolve grease, limescale, and grime.
           </p>
         </div>
 
         {/* Tab Selectors */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
           {items.map((item, idx) => (
             <button
               key={item.id}
@@ -42,7 +42,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 activeItemIndex === idx
                   ? "bg-[#0B5351] text-white shadow-sm"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                  : "bg-white text-slate-700 hover:bg-[#EAF6F2] border border-slate-200"
               }`}
             >
               {item.category}: {item.title.split(" ")[0]}
@@ -51,8 +51,8 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
         </div>
 
         {/* Interactive Comparison Card */}
-        <div className="max-w-4xl mx-auto bg-white rounded-3xl p-4 sm:p-6 shadow-lg border border-slate-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div className="max-w-4xl mx-auto bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-slate-200 card-hover-lift">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h3 className="text-lg sm:text-xl font-bold text-[#1C2B2A] font-heading">
                 {current.title}
@@ -64,9 +64,31 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
                 <span className="font-semibold text-[#0B5351]">{current.category} Clean</span>
               </div>
             </div>
-            <span className="text-xs text-slate-500 bg-[#EAF6F2] px-3 py-1.5 rounded-full font-medium">
-              Drag slider horizontally to compare
-            </span>
+
+            {/* Quick 1-Click Comparison Presets for Mobile & Desktop */}
+            <div className="flex items-center gap-1.5 bg-[#EAF6F2] p-1 rounded-xl text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setSliderPosition(100)}
+                className={`px-2.5 py-1 rounded-lg transition-all ${sliderPosition === 100 ? "bg-white text-[#1C2B2A] shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+              >
+                Before
+              </button>
+              <button
+                type="button"
+                onClick={() => setSliderPosition(50)}
+                className={`px-2.5 py-1 rounded-lg transition-all ${sliderPosition === 50 ? "bg-[#0B5351] text-white shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+              >
+                Split 50/50
+              </button>
+              <button
+                type="button"
+                onClick={() => setSliderPosition(0)}
+                className={`px-2.5 py-1 rounded-lg transition-all ${sliderPosition === 0 ? "bg-white text-[#1C2B2A] shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+              >
+                After
+              </button>
+            </div>
           </div>
 
           {/* Slider Container */}
@@ -79,7 +101,6 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
                 fill
                 className="object-cover"
               />
-              {/* Tag: After */}
               <div className="absolute top-4 right-4 bg-[#0B5351] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">
                 AFTER
               </div>
@@ -96,7 +117,6 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
                 fill
                 className="object-cover"
               />
-              {/* Tag: Before */}
               <div className="absolute top-4 left-4 bg-[#1C2B2A] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">
                 BEFORE
               </div>
@@ -114,7 +134,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
               </div>
             </div>
 
-            {/* Transparent Drag Input Range Overlay */}
+            {/* Drag Input Range Overlay */}
             <input
               type="range"
               min={0}

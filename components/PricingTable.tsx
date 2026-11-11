@@ -35,10 +35,10 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
             return (
               <div
                 key={tier.id}
-                className={`relative flex flex-col justify-between p-8 rounded-3xl transition-all duration-200 ${
+                className={`relative flex flex-col justify-between p-8 rounded-3xl transition-all duration-300 card-hover-lift ${
                   isPopular
                     ? "bg-[#0B5351] text-white shadow-2xl ring-4 ring-[#0B5351]/20 transform lg:-translate-y-2 border-2 border-[#0B5351]"
-                    : "bg-white border-2 border-slate-200 text-[#1C2B2A] hover:border-[#0B5351]/40 hover:shadow-xl"
+                    : "bg-white border-2 border-slate-200 text-[#1C2B2A] hover:border-[#0B5351]/40 shadow-sm"
                 }`}
               >
                 {/* Popular Badge */}

@@ -30,30 +30,35 @@ html {
   font-family: var(--font-body);
   color: #1C2B2A;
   background-color: #FFFFFF;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   color: #1C2B2A;
   background-color: #FFFFFF;
   font-family: var(--font-body);
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 600;
   color: #1C2B2A;
+  letter-spacing: -0.02em;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
   background: #EAF6F2;
 }
 ::-webkit-scrollbar-thumb {
   background: #0B5351;
-  border-radius: 5px;
+  border-radius: 9999px;
+  border: 2px solid #EAF6F2;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #083E3D;
@@ -67,13 +72,37 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Fluid responsive clamp typography */
 .fluid-h1 {
-  font-size: clamp(2.1rem, 3.5vw + 1rem, 3.5rem);
+  font-size: clamp(2.15rem, 4vw + 0.8rem, 3.65rem);
   line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 .fluid-h2 {
   font-size: clamp(1.75rem, 2.5vw + 0.8rem, 2.5rem);
   line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* Safe area for mobile sticky navigation bar on iOS */
+.safe-area-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Tactile button interaction */
+.btn-pressable {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-pressable:active {
+  transform: scale(0.98);
+}
+
+/* Subtle elevation card */
+.card-hover-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+.card-hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -6px rgba(11, 83, 81, 0.08), 0 4px 12px -2px rgba(11, 83, 81, 0.04);
 }
 
 /* Primary CTA button class to enforce strict single-accent guideline */
@@ -85,4 +114,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn-cta-primary:hover {
   background-color: #D98C2E;
+  box-shadow: 0 10px 20px -5px rgba(242, 163, 65, 0.35);
+}
+
+/* Soft shimmer animation */
+@keyframes shimmerWave {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(234,246,242,0.4) 25%, rgba(255,255,255,0.7) 50%, rgba(234,246,242,0.4) 75%);
+  background-size: 200% 100%;
+  animation: shimmerWave 2.5s infinite;
 }

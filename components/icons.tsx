@@ -42,6 +42,7 @@ import {
   Sliders,
   DollarSign,
   Calculator,
+  Copy,
   type LucideIcon,
 } from "lucide-react";
 
@@ -88,6 +89,7 @@ export {
   Sliders,
   DollarSign,
   Calculator,
+  Copy,
 };
 
 export const serviceIconMap: Record<string, LucideIcon> = {
