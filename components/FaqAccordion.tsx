@@ -70,19 +70,19 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
             return (
               <div
                 key={faq.id}
-                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:border-[#0B5351]/30 transition-colors"
+                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:border-[#0B5351]/30 transition-all duration-200 card-hover-lift"
               >
                 <button
                   onClick={() => toggle(faq.id)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:bg-[#EAF6F2]"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:bg-[#EAF6F2] btn-pressable"
                   aria-expanded={isOpen}
                 >
                   <span className="font-bold text-sm sm:text-base text-[#1C2B2A] font-heading pr-2">
                     {faq.question}
                   </span>
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? "bg-[#0B5351] text-white rotate-180" : "bg-[#EAF6F2] text-[#0B5351]"
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                      isOpen ? "bg-[#0B5351] text-white rotate-180 scale-105" : "bg-[#EAF6F2] text-[#0B5351]"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -90,7 +90,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-in fade-in duration-200">
+                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-fade-in">
                     <p>{faq.answer}</p>
                     <div className="mt-3 flex items-center gap-2 text-[11px] text-[#0B5351] font-semibold">
                       <span>Category: {faq.category}</span>

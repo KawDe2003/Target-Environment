@@ -24,15 +24,15 @@ export default function Hero() {
           {/* Left Text & CTAs Column */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             {/* Sole Eyebrow on Page */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF6F2] border border-[#0B5351]/20 text-[#0B5351] text-xs sm:text-sm font-semibold">
-              <span className="flex h-2 w-2 rounded-full bg-[#3E8E5A]" />
+            <div className="animate-fade-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF6F2] border border-[#0B5351]/20 text-[#0B5351] text-xs sm:text-sm font-semibold">
+              <span className="flex h-2 w-2 rounded-full bg-[#3E8E5A] animate-pulse-subtle" />
               <span>Eco-Friendly Cleaning Specialists</span>
               <span className="text-[#0B5351]/40">•</span>
               <span className="text-[#1C2B2A]/80 font-normal">Kotahena, Colombo</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="fluid-h1 font-extrabold text-[#1C2B2A] tracking-tight">
+            <h1 className="animate-fade-in-up fluid-h1 font-extrabold text-[#1C2B2A] tracking-tight">
               Pristine Clean Spaces.{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5351] via-[#0B5351] to-[#3E8E5A]">
                 Zero Harsh Chemicals.
@@ -40,18 +40,18 @@ export default function Hero() {
             </h1>
 
             {/* Subheadline (plainer, locally-credible language, no stacked superlatives) */}
-            <p className="text-base sm:text-lg text-[#1C2B2A]/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="animate-fade-in-up delay-75 text-base sm:text-lg text-[#1C2B2A]/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Target Environment Services provides thorough, eco-conscious residential and commercial cleaning across Kotahena, Colombo 1–15, and surrounding suburbs. Vetted staff, upfront LKR pricing, and a spotless satisfaction guarantee.
             </p>
 
             {/* Dual CTAs - Sun-gold #F2A341 accent used strictly on primary action */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <div className="animate-fade-in-up delay-150 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
               <Link
                 href="/pricing"
-                className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl font-bold text-base text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-lg shadow-[#F2A341]/20 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl font-bold text-base text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-lg shadow-[#F2A341]/20 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center justify-center gap-2"
               >
                 <span>Get a Free Quote</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
 
               {hasWa ? (
@@ -59,7 +59,7 @@ export default function Hero() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl font-semibold text-base text-[#0B5351] bg-[#EAF6F2] hover:bg-[#d8ece6] border border-[#0B5351]/20 transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl font-semibold text-base text-[#0B5351] bg-[#EAF6F2] hover:bg-[#d8ece6] border border-[#0B5351]/20 transition-all duration-200 active:scale-98 flex items-center justify-center gap-2"
                 >
                   <MessageSquare className="w-5 h-5 text-[#3E8E5A]" />
                   <span>Chat on WhatsApp</span>
@@ -67,7 +67,7 @@ export default function Hero() {
               ) : (
                 <Link
                   href="/contact"
-                  className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl font-semibold text-base text-[#0B5351] bg-[#EAF6F2] hover:bg-[#d8ece6] border border-[#0B5351]/20 transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl font-semibold text-base text-[#0B5351] bg-[#EAF6F2] hover:bg-[#d8ece6] border border-[#0B5351]/20 transition-all duration-200 active:scale-98 flex items-center justify-center gap-2"
                 >
                   <MessageSquare className="w-5 h-5 text-[#3E8E5A]" />
                   <span>Contact Our Team</span>
@@ -76,7 +76,7 @@ export default function Hero() {
             </div>
 
             {/* Honest Trust Badges List (no fake ratings or stats) */}
-            <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-[#1C2B2A]/70">
+            <div className="animate-fade-in-up delay-225 pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-[#1C2B2A]/70">
               <span className="flex items-center gap-1.5 font-medium">
                 <CheckCircle className="w-4 h-4 text-[#3E8E5A]" />
                 100% Biodegradable Formulations
@@ -93,7 +93,7 @@ export default function Hero() {
           </div>
 
           {/* Right Visual Column */}
-          <div className="lg:col-span-5 relative">
+          <div className="lg:col-span-5 relative animate-scale-in delay-150">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Hero Photography Frame */}
               <div className="rounded-3xl bg-gradient-to-tr from-[#0B5351] to-[#3E8E5A] p-1.5 shadow-2xl shadow-[#0B5351]/15">
@@ -120,7 +120,7 @@ export default function Hero() {
               </div>
 
               {/* Floating Badge 1 - Bottom Left */}
-              <div className="absolute -bottom-6 -left-4 sm:-left-6 bg-white rounded-2xl p-3.5 shadow-xl border border-slate-100 flex items-center gap-3">
+              <div className="absolute -bottom-6 -left-4 sm:-left-6 bg-white rounded-2xl p-3.5 shadow-xl border border-slate-100 flex items-center gap-3 animate-float">
                 <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] flex items-center justify-center text-[#3E8E5A] shrink-0">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
@@ -135,7 +135,7 @@ export default function Hero() {
               </div>
 
               {/* Floating Badge 2 - Top Right */}
-              <div className="absolute -top-4 -right-2 sm:-right-4 bg-white rounded-2xl p-3 shadow-lg border border-slate-100 flex items-center gap-2.5">
+              <div className="absolute -top-4 -right-2 sm:-right-4 bg-white rounded-2xl p-3 shadow-lg border border-slate-100 flex items-center gap-2.5 animate-float delay-150">
                 <div className="w-8 h-8 rounded-lg bg-[#EAF6F2] flex items-center justify-center text-[#0B5351]">
                   <Leaf className="w-4 h-4 text-[#3E8E5A]" />
                 </div>

@@ -77,9 +77,9 @@ export default function ServiceAreaMap() {
                     key={idx}
                     type="button"
                     onClick={() => setSelectedArea(area.name)}
-                    className={`p-2 rounded-xl text-left flex items-center justify-between transition-all duration-150 ${
+                    className={`p-2 rounded-xl text-left flex items-center justify-between btn-pressable transition-all duration-150 ${
                       selectedArea === area.name
-                        ? "bg-[#0B5351] text-white shadow-xs font-semibold"
+                        ? "bg-[#0B5351] text-white shadow-xs font-semibold scale-101"
                         : "bg-[#EAF6F2]/50 text-[#1C2B2A] hover:bg-[#EAF6F2] border border-slate-100"
                     }`}
                   >
@@ -92,7 +92,7 @@ export default function ServiceAreaMap() {
               </div>
 
               {/* Real-time Suburb Confirmation Card */}
-              <div className="mt-4 p-4 rounded-2xl bg-[#EAF6F2] border border-[#0B5351]/20 text-xs text-[#1C2B2A] space-y-2">
+              <div key={currentAreaObj.name} className="mt-4 p-4 rounded-2xl bg-[#EAF6F2] border border-[#0B5351]/20 text-xs text-[#1C2B2A] space-y-2 animate-fade-in">
                 <div className="flex items-center justify-between font-bold text-sm text-[#0B5351]">
                   <span>{currentAreaObj.name} ({currentAreaObj.postal})</span>
                   <span className="text-[10px] bg-white px-2 py-0.5 rounded-full text-[#3E8E5A] border border-[#3E8E5A]/30">

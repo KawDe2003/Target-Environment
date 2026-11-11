@@ -30,11 +30,11 @@ export default function AboutPage() {
       {/* Leadership Section: Verified Founder & Managing Director */}
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#EAF6F2]/50 rounded-3xl p-6 sm:p-10 border border-[#0B5351]/15 shadow-sm">
+          <div className="bg-[#EAF6F2]/50 rounded-3xl p-6 sm:p-10 border border-[#0B5351]/15 shadow-sm card-hover-lift animate-fade-in-up">
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               {/* Founder Portrait */}
-              <div className="shrink-0 w-full sm:w-72 md:w-80">
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white">
+              <div className="shrink-0 w-full sm:w-72 md:w-80 group">
+                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white transition-transform duration-300 group-hover:scale-101">
                   <Image
                     src={SITE_CONFIG.founder.image}
                     alt={SITE_CONFIG.founder.name}

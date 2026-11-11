@@ -75,9 +75,9 @@ export default function ServicesGrid({
                 key={cat.id}
                 type="button"
                 onClick={() => setFilter(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-150 ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold btn-pressable transition-all duration-200 ${
                   filter === cat.id
-                    ? "bg-[#0B5351] text-white shadow-xs"
+                    ? "bg-[#0B5351] text-white shadow-xs scale-102"
                     : "bg-[#EAF6F2]/70 text-[#0B5351] hover:bg-[#EAF6F2] border border-[#0B5351]/10"
                 }`}
               >
@@ -95,10 +95,10 @@ export default function ServicesGrid({
             return (
               <div
                 key={service.id}
-                className="pt-6 md:pt-0 flex items-start gap-4 sm:gap-5 group p-4 sm:p-5 rounded-2xl hover:bg-[#EAF6F2]/30 transition-colors duration-200"
+                className="pt-6 md:pt-0 flex items-start gap-4 sm:gap-5 group p-4 sm:p-5 rounded-2xl hover:bg-[#EAF6F2]/40 transition-all duration-200 animate-fade-in card-hover-lift"
               >
                 {/* Flat Minimal Icon Container */}
-                <div className="w-13 h-13 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0 group-hover:bg-[#0B5351] group-hover:text-white transition-colors duration-200 shadow-2xs">
+                <div className="w-13 h-13 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0 group-hover:bg-[#0B5351] group-hover:text-white transition-all duration-200 shadow-2xs icon-bounce">
                   <IconComponent className="w-6 h-6" />
                 </div>
 

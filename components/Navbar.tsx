@@ -149,13 +149,13 @@ export default function Navbar() {
           <div className="flex md:hidden items-center gap-2">
             <Link
               href="/pricing"
-              className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E]"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] btn-pressable active:scale-95 shadow-xs"
             >
               Quote
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#1C2B2A] hover:text-[#0B5351] hover:bg-[#EAF6F2] focus:outline-none focus:ring-2 focus:ring-[#0B5351]"
+              className="p-2 rounded-xl text-[#1C2B2A] hover:text-[#0B5351] hover:bg-[#EAF6F2] focus:outline-none focus:ring-2 focus:ring-[#0B5351] btn-pressable active:scale-95 transition-all duration-150"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -166,7 +166,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation Drawer with Overlay */}
         {mobileMenuOpen && (
-          <div className="md:hidden fixed inset-x-0 top-[57px] bg-white border-b border-slate-200 shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto">
+          <div className="md:hidden fixed inset-x-0 top-[57px] bg-white border-b border-slate-200 shadow-2xl animate-fade-in-down max-h-[85vh] overflow-y-auto">
             <div className="px-5 pt-3 pb-8 space-y-1">
               {NAV_LINKS.map((link) => {
                 const isActive = pathname === link.href;

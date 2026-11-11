@@ -43,7 +43,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
               >
                 {/* Popular Badge */}
                 {isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#F2A341] text-[#1C2B2A] px-4 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase shadow-md">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#F2A341] text-[#1C2B2A] px-4 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase shadow-md animate-pulse-subtle">
                     Most Popular in Colombo
                   </div>
                 )}
@@ -138,14 +138,14 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                 <div>
                   <Link
                     href={`/pricing?tier=${tier.id}`}
-                    className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 transition-all ${
+                    className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 btn-pressable group transition-all duration-200 ${
                       isPopular
-                        ? "bg-[#F2A341] hover:bg-[#D98C2E] text-[#1C2B2A] shadow-lg shadow-[#F2A341]/20"
-                        : "bg-[#0B5351] hover:bg-[#083E3D] text-white shadow-sm"
+                        ? "bg-[#F2A341] hover:bg-[#D98C2E] text-[#1C2B2A] shadow-lg shadow-[#F2A341]/20 active:scale-98"
+                        : "bg-[#0B5351] hover:bg-[#083E3D] text-white shadow-sm active:scale-98"
                     }`}
                   >
                     <span>{tier.ctaText}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>

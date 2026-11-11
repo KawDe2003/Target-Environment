@@ -73,11 +73,11 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#0B5351]/40 card-hover-lift flex flex-col justify-between"
+                className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#0B5351]/40 card-hover-lift flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center icon-bounce group-hover:bg-[#0B5351] group-hover:text-white transition-all duration-200">
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className="text-[11px] font-bold text-[#0B5351] bg-[#EAF6F2] px-2.5 py-0.5 rounded-full border border-[#0B5351]/15">

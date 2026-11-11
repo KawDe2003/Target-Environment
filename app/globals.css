@@ -110,11 +110,132 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #F2A341;
   color: #1C2B2A;
   font-weight: 700;
-  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-cta-primary:hover {
   background-color: #D98C2E;
+  transform: translateY(-1.5px);
   box-shadow: 0 10px 20px -5px rgba(242, 163, 65, 0.35);
+}
+.btn-cta-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Short Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+/* Snappy Animation Utility Classes */
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: subtleFloat 3.5s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2.2s ease-in-out infinite;
+}
+
+/* Stagger delay helpers */
+.delay-75 {
+  animation-delay: 75ms;
+  animation-fill-mode: backwards;
+}
+.delay-150 {
+  animation-delay: 150ms;
+  animation-fill-mode: backwards;
+}
+.delay-225 {
+  animation-delay: 225ms;
+  animation-fill-mode: backwards;
+}
+.delay-300 {
+  animation-delay: 300ms;
+  animation-fill-mode: backwards;
+}
+
+/* Micro-interaction for service and feature icons */
+.group:hover .icon-bounce {
+  transform: translateY(-2px) scale(1.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.icon-bounce {
+  transition: transform 0.25s ease;
 }
 
 /* Soft shimmer animation */
@@ -126,4 +247,14 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(90deg, rgba(234,246,242,0.4) 25%, rgba(255,255,255,0.7) 50%, rgba(234,246,242,0.4) 75%);
   background-size: 200% 100%;
   animation: shimmerWave 2.5s infinite;
+}
+
+/* Respect user accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

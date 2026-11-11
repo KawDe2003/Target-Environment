@@ -31,10 +31,10 @@ export default function CTASection() {
           {/* Primary CTA */}
           <Link
             href="/pricing"
-            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl font-extrabold text-base text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-xl shadow-[#F2A341]/20 hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl font-extrabold text-base text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-xl shadow-[#F2A341]/20 hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-98 btn-pressable group flex items-center justify-center gap-2"
           >
             <span>Get a Free Instant Quote</span>
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
 
           {/* WhatsApp Secondary Button */}

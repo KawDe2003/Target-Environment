@@ -70,21 +70,21 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
               <button
                 type="button"
                 onClick={() => setSliderPosition(100)}
-                className={`px-2.5 py-1 rounded-lg transition-all ${sliderPosition === 100 ? "bg-white text-[#1C2B2A] shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+                className={`px-2.5 py-1 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 100 ? "bg-white text-[#1C2B2A] shadow-xs font-bold scale-102" : "text-slate-600 hover:text-[#0B5351]"}`}
               >
                 Before
               </button>
               <button
                 type="button"
                 onClick={() => setSliderPosition(50)}
-                className={`px-2.5 py-1 rounded-lg transition-all ${sliderPosition === 50 ? "bg-[#0B5351] text-white shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+                className={`px-2.5 py-1 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 50 ? "bg-[#0B5351] text-white shadow-xs font-bold scale-102" : "text-slate-600 hover:text-[#0B5351]"}`}
               >
                 Split 50/50
               </button>
               <button
                 type="button"
                 onClick={() => setSliderPosition(0)}
-                className={`px-2.5 py-1 rounded-lg transition-all ${sliderPosition === 0 ? "bg-white text-[#1C2B2A] shadow-xs font-bold" : "text-slate-600 hover:text-[#0B5351]"}`}
+                className={`px-2.5 py-1 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 0 ? "bg-white text-[#1C2B2A] shadow-xs font-bold scale-102" : "text-slate-600 hover:text-[#0B5351]"}`}
               >
                 After
               </button>
@@ -127,7 +127,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
               className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-20 shadow-md"
               style={{ left: `${sliderPosition}%` }}
             >
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white shadow-xl border-2 border-[#0B5351] flex items-center justify-center text-[#0B5351]">
+              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white shadow-xl border-2 border-[#0B5351] flex items-center justify-center text-[#0B5351] transition-transform duration-150 hover:scale-110 active:scale-95">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
                 </svg>
