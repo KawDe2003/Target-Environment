@@ -9,25 +9,29 @@ interface PricingTableProps {
 
 export default function PricingTable({ isFullPage = false }: PricingTableProps) {
   return (
-    <section className="py-16 md:py-24 bg-white scroll-mt-20" id="pricing">
+    <section className="py-16 md:py-24 bg-white scroll-mt-20 border-b border-slate-200" id="pricing">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header (No Eyebrow) */}
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
+            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+            <span>Honest &amp; Upfront</span>
+          </div>
+          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
             Transparent Rates in Sri Lankan Rupees (LKR)
           </h2>
-          <p className="mt-3 text-base text-[#1C2B2A]/80 leading-relaxed">
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Choose the cleaning tier that matches your property size and cleaning requirements.
           </p>
 
-          {/* Prompt Item 6: Clearly labeled draft pricing banner */}
-          <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold">
+          {/* Clearly labeled draft pricing banner */}
+          <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">
             <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
             <span>{SITE_CONFIG.draftPricingNotice}</span>
           </div>
         </div>
 
-        {/* 3 Tier Cards: Distinct Bordered & Elevated Treatment (Prompt Item 17) */}
+        {/* 3 Tier Cards: Distinct Bordered & Elevated Treatment */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch pt-4">
           {PRICING_TIERS.map((tier) => {
             const isPopular = tier.popular;
@@ -37,13 +41,13 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                 key={tier.id}
                 className={`relative flex flex-col justify-between p-8 rounded-3xl transition-all duration-300 card-hover-lift ${
                   isPopular
-                    ? "bg-[#0B5351] text-white shadow-2xl ring-4 ring-[#0B5351]/20 transform lg:-translate-y-2 border-2 border-[#0B5351]"
-                    : "bg-white border-2 border-slate-200 text-[#1C2B2A] hover:border-[#0B5351]/40 shadow-sm"
+                    ? "bg-[#1B3B8B] text-white shadow-2xl ring-4 ring-[#1B3B8B]/20 transform lg:-translate-y-2 border-2 border-[#1B3B8B]"
+                    : "bg-white border-2 border-slate-200 text-[#0F1E36] hover:border-[#1B3B8B]/40 shadow-sm"
                 }`}
               >
                 {/* Popular Badge */}
                 {isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#F2A341] text-[#1C2B2A] px-4 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase shadow-md animate-pulse-subtle">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D9252A] text-white px-4 py-1 rounded-full text-xs font-black tracking-wider uppercase shadow-md animate-pulse-subtle">
                     Most Popular in Colombo
                   </div>
                 )}
@@ -53,14 +57,14 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                   <div className="mb-6">
                     <h3
                       className={`text-xl font-bold font-heading mb-1 ${
-                        isPopular ? "text-white" : "text-[#1C2B2A]"
+                        isPopular ? "text-white" : "text-[#0F1E36]"
                       }`}
                     >
                       {tier.name}
                     </h3>
                     <p
                       className={`text-xs ${
-                        isPopular ? "text-[#EAF6F2]/80" : "text-slate-500"
+                        isPopular ? "text-[#E2EAF8]" : "text-slate-500"
                       }`}
                     >
                       {tier.tagline}
@@ -69,17 +73,17 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
 
                   {/* Price Block */}
                   <div className="mb-6 pb-6 border-b border-slate-200/40">
-                    <span className={`text-xs font-bold uppercase tracking-wider block mb-1 ${isPopular ? "text-[#EAF6F2]/70" : "text-slate-400"}`}>
+                    <span className={`text-xs font-bold uppercase tracking-wider block mb-1 ${isPopular ? "text-[#E2EAF8]/80" : "text-slate-400"}`}>
                       Draft Starting Rate
                     </span>
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl sm:text-4xl font-extrabold font-heading">
+                      <span className="text-3xl sm:text-4xl font-black font-heading">
                         {tier.startingPrice}
                       </span>
                     </div>
                     <span
-                      className={`text-xs mt-1 block font-medium ${
-                        isPopular ? "text-[#EAF6F2]" : "text-[#0B5351]"
+                      className={`text-xs mt-1 block font-bold ${
+                        isPopular ? "text-[#93C5FD]" : "text-[#1B3B8B]"
                       }`}
                     >
                       {tier.frequency}
@@ -88,31 +92,31 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
 
                   {/* Ideal For */}
                   <div
-                    className={`p-3 rounded-xl mb-6 text-xs leading-relaxed ${
-                      isPopular ? "bg-white/10 text-[#EAF6F2]" : "bg-[#EAF6F2] text-[#1C2B2A]"
+                    className={`p-3.5 rounded-xl mb-6 text-xs leading-relaxed ${
+                      isPopular ? "bg-white/10 text-[#E2EAF8]" : "bg-[#F0F4FA] text-[#0F1E36]"
                     }`}
                   >
-                    <strong className={isPopular ? "text-white" : "text-[#0B5351]"}>
+                    <strong className={isPopular ? "text-white" : "text-[#1B3B8B]"}>
                       Best for:
                     </strong>{" "}
                     {tier.idealFor}
                   </div>
 
-                  {/* Features List */}
+                  {/* Features List with Larger Icons */}
                   <div className="space-y-3 mb-8">
                     <span
                       className={`text-xs font-bold uppercase tracking-wider block ${
-                        isPopular ? "text-[#EAF6F2]/80" : "text-slate-700"
+                        isPopular ? "text-[#E2EAF8]/80" : "text-slate-700"
                       }`}
                     >
                       Included in Scope:
                     </span>
-                    <ul className="space-y-2.5 text-xs">
+                    <ul className="space-y-3 text-xs sm:text-sm">
                       {tier.highlights.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <Check className={`w-4 h-4 shrink-0 mt-0.5 ${isPopular ? "text-[#F2A341]" : "text-[#3E8E5A]"}`} />
+                          <Check className={`w-5 h-5 shrink-0 mt-0.5 ${isPopular ? "text-[#93C5FD]" : "text-[#22C55E]"}`} />
                           <span
-                            className={isPopular ? "text-white/95" : "text-[#1C2B2A]"}
+                            className={isPopular ? "text-white/95" : "text-[#0F1E36]"}
                           >
                             {item}
                           </span>
@@ -126,7 +130,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                               isPopular ? "text-white/40" : "text-slate-400"
                             }`}
                           >
-                            <X className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                            <X className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
                             <span className="line-through">{item}</span>
                           </li>
                         ))}
@@ -134,14 +138,14 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                   </div>
                 </div>
 
-                {/* Primary CTA Button: Sun-Gold Accent on popular, clean teal on others */}
+                {/* Primary CTA Button */}
                 <div>
                   <Link
-                    href={`/pricing?tier=${tier.id}`}
+                    href="/#contact"
                     className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 btn-pressable group transition-all duration-200 ${
                       isPopular
-                        ? "bg-[#F2A341] hover:bg-[#D98C2E] text-[#1C2B2A] shadow-lg shadow-[#F2A341]/20 active:scale-98"
-                        : "bg-[#0B5351] hover:bg-[#083E3D] text-white shadow-sm active:scale-98"
+                        ? "bg-[#D9252A] hover:bg-[#B91C1C] text-white shadow-lg shadow-[#D9252A]/30 active:scale-98"
+                        : "bg-[#1B3B8B] hover:bg-[#142C69] text-white shadow-sm active:scale-98"
                     }`}
                   >
                     <span>{tier.ctaText}</span>
@@ -154,18 +158,18 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
         </div>
 
         {/* Custom Quote Notice */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#EAF6F2] border border-[#0B5351]/20 max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-12 p-6 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/20 max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <h4 className="text-sm font-bold text-[#1C2B2A] mb-1">
-              Need a Custom Scope for Commercial or Large Spaces?
+            <h4 className="text-sm font-bold text-[#0F1E36] mb-1">
+              Need a Custom Scope for Commercial or Large Facilities?
             </h4>
             <p className="text-xs text-slate-600">
               We provide free on-site consultations for corporate offices, warehouses, and apartment residences.
             </p>
           </div>
           <Link
-            href="/contact"
-            className="shrink-0 px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-[#0B5351] hover:bg-[#083E3D] shadow-xs"
+            href="/#contact"
+            className="shrink-0 px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-xs"
           >
             Request Consultation
           </Link>

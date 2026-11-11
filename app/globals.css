@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0B5351;
-  --color-primary-hover: #083E3D;
-  --color-primary-light: #EAF6F2;
-  --color-mint: #EAF6F2;
-  --color-cta: #F2A341;
-  --color-cta-hover: #D98C2E;
-  --color-leaf: #3E8E5A;
-  --color-ink: #1C2B2A;
-  --color-ink-muted: #4A5D5B;
-  --color-surface-mint: #EAF6F2;
+  --color-primary: #1B3B8B;
+  --color-primary-hover: #142C69;
+  --color-primary-light: #F0F4FA;
+  --color-mint: #F0F4FA;
+  --color-cta: #D9252A;
+  --color-cta-hover: #B91C1C;
+  --color-leaf: #16A34A;
+  --color-ink: #0F1E36;
+  --color-ink-muted: #475569;
+  --color-surface-mint: #F0F4FA;
   --font-heading: var(--font-sora), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: var(--font-worksans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -18,11 +18,11 @@
 :root {
   --font-sora: 'Sora', sans-serif;
   --font-worksans: 'Work Sans', sans-serif;
-  --color-deep-teal: #0B5351;
-  --color-seafoam-mint: #EAF6F2;
-  --color-sun-gold: #F2A341;
-  --color-leaf-green: #3E8E5A;
-  --color-ink: #1C2B2A;
+  --color-deep-teal: #1B3B8B;
+  --color-seafoam-mint: #F0F4FA;
+  --color-sun-gold: #D9252A;
+  --color-leaf-green: #16A34A;
+  --color-ink: #0F1E36;
 }
 
 html {
@@ -53,20 +53,20 @@ h1, h2, h3, h4, h5, h6 {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #EAF6F2;
+  background: #F0F4FA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #0B5351;
+  background: #1B3B8B;
   border-radius: 9999px;
-  border: 2px solid #EAF6F2;
+  border: 2px solid #F0F4FA;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #083E3D;
+  background: #142C69;
 }
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #0B5351;
+  outline: 2px solid #1B3B8B;
   outline-offset: 2px;
 }
 

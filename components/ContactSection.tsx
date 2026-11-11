@@ -69,16 +69,16 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF6F2] text-[#0B5351] text-xs font-bold mb-3 border border-[#0B5351]/15">
-            <Phone className="w-3.5 h-3.5 text-[#F2A341]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
+            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
             <span>Direct Colombo Contact &amp; Booking</span>
           </div>
 
-          <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
             Get in Touch &amp; Book Your Clean
           </h2>
 
-          <p className="mt-3 text-base text-[#1C2B2A]/80 leading-relaxed">
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Need residential deep cleaning, commercial shift management, or a prompt quote? Contact our central operations team at Jethawana Road, Colombo 14.
           </p>
         </div>
@@ -87,73 +87,73 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Official Company Details & Operating Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#EAF6F2]/40 rounded-3xl p-6 sm:p-8 border border-[#0B5351]/15 shadow-sm">
-              <h3 className="text-xl font-extrabold text-[#1C2B2A] font-heading mb-4">
+            <div className="bg-[#F0F4FA]/70 rounded-3xl p-6 sm:p-8 border border-[#1B3B8B]/15 shadow-xs">
+              <h3 className="text-xl font-black text-[#0F1E36] font-heading mb-6">
                 Headquarters &amp; Direct Lines
               </h3>
 
-              <div className="space-y-5 text-sm">
-                {/* Landline Hotlines */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#0B5351] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
-                    <Phone className="w-5 h-5 text-[#F2A341]" />
+              <div className="space-y-6 text-sm">
+                {/* Landline Hotlines (Large Icon) */}
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white text-[#D9252A] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
+                    <Phone className="w-7 h-7 text-[#D9252A]" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-0.5">
                       Hotline Landlines
                     </span>
-                    <div className="flex flex-wrap gap-2 text-sm font-bold text-[#1C2B2A]">
+                    <div className="flex flex-wrap gap-2 text-base font-black text-[#0F1E36]">
                       <a
                         href="tel:0114361614"
-                        className="hover:text-[#0B5351] transition-colors"
+                        className="hover:text-[#1B3B8B] transition-colors"
                       >
                         011 436 1614
                       </a>
                       <span className="text-slate-400">/</span>
                       <a
                         href="tel:0114361615"
-                        className="hover:text-[#0B5351] transition-colors"
+                        className="hover:text-[#1B3B8B] transition-colors"
                       >
                         011 436 1615
                       </a>
                     </div>
-                    <span className="text-xs text-slate-500">Central Colombo Switchboard</span>
+                    <span className="text-xs text-slate-500 font-medium">Central Colombo Switchboard</span>
                   </div>
                 </div>
 
-                {/* Mobile & WhatsApp */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#3E8E5A] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
-                    <MessageSquare className="w-5 h-5" />
+                {/* Mobile & WhatsApp (Large Icon) */}
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white text-[#22C55E] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
+                    <MessageSquare className="w-7 h-7" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-0.5">
                       Mobile &amp; WhatsApp Support
                     </span>
                     <a
                       href={`https://wa.me/${cleanWaNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-bold text-[#1C2B2A] hover:text-[#3E8E5A] transition-colors block"
+                      className="text-base font-black text-[#0F1E36] hover:text-[#22C55E] transition-colors block"
                     >
                       {SITE_CONFIG.contact.whatsappDisplay}
                     </a>
-                    <span className="text-xs text-[#3E8E5A] font-medium">Instant Chat &amp; Site Photo Estimation</span>
+                    <span className="text-xs text-[#22C55E] font-bold">Instant Chat &amp; Site Photo Estimation</span>
                   </div>
                 </div>
 
-                {/* Official Email */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#0B5351] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
-                    <Mail className="w-5 h-5" />
+                {/* Official Email (Large Icon) */}
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white text-[#1B3B8B] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
+                    <Mail className="w-7 h-7" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-0.5">
                       Official Inquiries Email
                     </span>
                     <a
                       href={`mailto:${SITE_CONFIG.contact.email}`}
-                      className="text-sm font-bold text-[#1C2B2A] hover:text-[#0B5351] transition-colors break-all"
+                      className="text-sm sm:text-base font-bold text-[#0F1E36] hover:text-[#1B3B8B] transition-colors break-all"
                     >
                       {SITE_CONFIG.contact.email}
                     </a>
@@ -161,39 +161,39 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
                   </div>
                 </div>
 
-                {/* Registered Office Address */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#0B5351] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
-                    <MapPin className="w-5 h-5 text-[#3E8E5A]" />
+                {/* Registered Office Address (Large Icon) */}
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white text-[#D9252A] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
+                    <MapPin className="w-7 h-7" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-0.5">
                       Registered Company &amp; HQ
                     </span>
-                    <p className="font-semibold text-[#1C2B2A]">
+                    <p className="font-bold text-[#0F1E36]">
                       {SITE_CONFIG.legalName}
                     </p>
-                    <p className="text-xs text-slate-600 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
                       {SITE_CONFIG.contact.address}
                     </p>
                     {SITE_CONFIG.contact.fax && (
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <p className="text-[11px] text-slate-500 mt-0.5 font-medium">
                         Fax: {SITE_CONFIG.contact.fax}
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* Hours & Dispatch */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#0B5351] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
-                    <Clock className="w-5 h-5 text-[#0B5351]" />
+                {/* Hours & Dispatch (Large Icon) */}
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white text-[#1B3B8B] flex items-center justify-center shrink-0 border border-slate-200 shadow-2xs">
+                    <Clock className="w-7 h-7" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-0.5">
                       Operating Hours
                     </span>
-                    <p className="font-semibold text-[#1C2B2A]">
+                    <p className="font-bold text-[#0F1E36]">
                       {SITE_CONFIG.contact.workingHours}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -204,34 +204,34 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
               </div>
 
               {/* Guarantees Box */}
-              <div className="mt-6 pt-5 border-t border-slate-200/80 grid grid-cols-2 gap-3 text-xs">
-                <div className="flex items-center gap-1.5 text-slate-700">
-                  <ShieldCheck className="w-4 h-4 text-[#3E8E5A] shrink-0" />
+              <div className="mt-8 pt-6 border-t border-slate-200 grid grid-cols-2 gap-3 text-xs">
+                <div className="flex items-center gap-2 text-slate-700 font-medium">
+                  <ShieldCheck className="w-5 h-5 text-[#22C55E] shrink-0" />
                   <span>Police Vetted Crew</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#3E8E5A] shrink-0" />
+                <div className="flex items-center gap-2 text-slate-700 font-medium">
+                  <CheckCircle2 className="w-5 h-5 text-[#22C55E] shrink-0" />
                   <span>24hr Free Re-Clean</span>
                 </div>
               </div>
             </div>
 
             {/* Quick WhatsApp Action Banner */}
-            <div className="bg-[#1C2B2A] text-white rounded-3xl p-6 shadow-md border border-slate-800">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#3E8E5A]/20 flex items-center justify-center text-[#3E8E5A]">
-                  <MessageSquare className="w-6 h-6" />
+            <div className="bg-[#0F1E36] text-white rounded-3xl p-6 shadow-md border border-slate-800">
+              <div className="flex items-center gap-3.5 mb-3">
+                <div className="w-12 h-12 rounded-xl bg-[#22C55E]/20 flex items-center justify-center text-[#22C55E] shrink-0">
+                  <MessageSquare className="w-7 h-7" />
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-white">Need an Instant Estimate?</h4>
-                  <p className="text-xs text-slate-400">Send property photos via WhatsApp for rapid pricing.</p>
+                  <p className="text-xs text-slate-300">Send property photos via WhatsApp for rapid pricing.</p>
                 </div>
               </div>
               <a
                 href={`https://wa.me/${cleanWaNumber}?text=${encodeURIComponent("Hello! I would like to send photos of my property in Colombo to get an accurate cleaning quote.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm bg-[#3E8E5A] hover:bg-[#34764B] text-white transition-all shadow-sm btn-pressable"
+                className="w-full mt-2 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm bg-[#22C55E] hover:bg-[#16A34A] text-white transition-all shadow-sm btn-pressable"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Chat Now: {SITE_CONFIG.contact.whatsappDisplay}</span>
@@ -241,7 +241,7 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
 
           {/* Right Column: Direct Interactive Booking / Inquiry Form */}
           <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-md">
-            <h3 className="text-2xl font-extrabold text-[#1C2B2A] font-heading mb-2">
+            <h3 className="text-2xl font-black text-[#0F1E36] font-heading mb-2">
               Send an Online Booking Inquiry
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 mb-6">
@@ -249,9 +249,9 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
             </p>
 
             {submitted && (
-              <div className="mb-6 p-4 rounded-2xl bg-[#EAF6F2] border border-[#0B5351]/20 flex items-start gap-3 animate-fade-in">
-                <CheckCircle2 className="w-5 h-5 text-[#3E8E5A] shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm text-[#1C2B2A]">
+              <div className="mb-6 p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/20 flex items-start gap-3 animate-fade-in">
+                <CheckCircle2 className="w-5 h-5 text-[#22C55E] shrink-0 mt-0.5" />
+                <div className="text-xs sm:text-sm text-[#0F1E36]">
                   <strong className="block font-bold">Inquiry Dispatched!</strong>
                   Your request has been initiated. Our Colombo supervisor will review your property requirements and respond promptly.
                 </div>
@@ -262,7 +262,7 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Name */}
                 <div>
-                  <label className="block text-xs font-bold text-[#1C2B2A] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -271,13 +271,13 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
                     placeholder="e.g. Priyantha Fernando"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B5351] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
                   />
                 </div>
 
                 {/* Phone */}
                 <div>
-                  <label className="block text-xs font-bold text-[#1C2B2A] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1.5">
                     Phone / WhatsApp Number *
                   </label>
                   <input
@@ -286,7 +286,7 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
                     placeholder="e.g. 077 123 4567"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B5351] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -294,13 +294,13 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Service Dropdown */}
                 <div>
-                  <label className="block text-xs font-bold text-[#1C2B2A] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1.5">
                     Service Required
                   </label>
                   <select
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B5351] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.id} value={s.title}>
@@ -315,7 +315,7 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
 
                 {/* Area in Colombo */}
                 <div>
-                  <label className="block text-xs font-bold text-[#1C2B2A] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1.5">
                     Colombo Location / Suburb
                   </label>
                   <input
@@ -323,7 +323,7 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
                     placeholder="e.g. Kotahena, Kollupitiya, Rajagiriya"
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B5351] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -331,20 +331,20 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Preferred Date */}
                 <div>
-                  <label className="block text-xs font-bold text-[#1C2B2A] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1.5">
                     Preferred Cleaning Date
                   </label>
                   <input
                     type="date"
                     value={formData.preferredDate}
                     onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B5351] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
                   />
                 </div>
 
                 {/* Email (Optional) */}
                 <div>
-                  <label className="block text-xs font-bold text-[#1C2B2A] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1.5">
                     Email Address (Optional)
                   </label>
                   <input
@@ -352,14 +352,14 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
                     placeholder="e.g. yourname@domain.lk"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B5351] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors"
                   />
                 </div>
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-bold text-[#1C2B2A] mb-1.5">
+                <label className="block text-xs font-bold text-[#0F1E36] mb-1.5">
                   Property Size / Specific Requirements
                 </label>
                 <textarea
@@ -367,26 +367,26 @@ _Inquiry from Target Environmental Services Single-Page Website_`;
                   placeholder="e.g. 3-bedroom apartment on 4th floor, needs deep kitchen degreasing and tile scrubbing."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B5351] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] text-xs sm:text-sm bg-slate-50 focus:bg-white transition-colors resize-none"
                 />
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons in Red Brand CTA */}
               <div className="pt-3 flex flex-col sm:flex-row gap-3">
                 <button
                   type="submit"
-                  className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm hover:shadow transition-all duration-150 btn-pressable"
+                  className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-sm hover:shadow transition-all duration-150 btn-pressable"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#1C2B2A]" />
+                  <MessageSquare className="w-4 h-4 text-white" />
                   <span>Send via WhatsApp (Instant Reply)</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleEmailSend}
-                  className="sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm text-[#0B5351] bg-[#EAF6F2] hover:bg-[#d8ece6] border border-[#0B5351]/20 transition-all duration-150 btn-pressable"
+                  className="sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-all duration-150 btn-pressable"
                 >
-                  <Mail className="w-4 h-4 text-[#0B5351]" />
+                  <Mail className="w-4 h-4 text-[#1B3B8B]" />
                   <span>Send as SLT Email</span>
                 </button>
               </div>

@@ -55,14 +55,18 @@ const USPs = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-16 md:py-24 bg-[#EAF6F2]/50 border-y border-[#EAF6F2] scroll-mt-20" id="why-choose-us">
+    <section className="py-16 md:py-24 bg-[#F0F4FA]/60 border-y border-slate-200 scroll-mt-20" id="why-choose-us">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header (No Eyebrow) */}
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+            <span>The Target Standard</span>
+          </div>
+          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
             Why Colombo Residents &amp; Businesses Choose Us
           </h2>
-          <p className="mt-3 text-base text-[#1C2B2A]/80 leading-relaxed">
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Consistent cleaning standards, eco-conscious formulations, and reliable local service from Kotahena.
           </p>
         </div>
@@ -73,30 +77,30 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#0B5351]/40 card-hover-lift flex flex-col justify-between group"
+                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:border-[#1B3B8B]/40 card-hover-lift flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center icon-bounce group-hover:bg-[#0B5351] group-hover:text-white transition-all duration-200">
-                      <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-5">
+                    {/* Large Feature Icon */}
+                    <div className="w-16 h-16 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center icon-bounce group-hover:bg-[#1B3B8B] group-hover:text-white transition-all duration-200 border border-[#1B3B8B]/15 shadow-xs">
+                      <Icon className="w-8 h-8" />
                     </div>
-                    <span className="text-[11px] font-bold text-[#0B5351] bg-[#EAF6F2] px-2.5 py-0.5 rounded-full border border-[#0B5351]/15">
+                    <span className="text-[11px] font-bold text-[#1B3B8B] bg-[#F0F4FA] px-3 py-1 rounded-full border border-[#1B3B8B]/15">
                       {usp.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#1C2B2A] mb-2 font-heading">
+                  <h3 className="text-lg font-bold text-[#0F1E36] mb-2 font-heading group-hover:text-[#1B3B8B] transition-colors">
                     {usp.title}
                   </h3>
 
-                  <p className="text-sm text-[#1C2B2A]/75 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {usp.desc}
                   </p>
                 </div>
 
-                {/* Unique Distinction Detail per Card (No repetitive Verified Standard tag) */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#0B5351]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3E8E5A]" />
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-[#1B3B8B]">
+                  <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
                   <span>{usp.distinction}</span>
                 </div>
               </div>

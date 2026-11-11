@@ -15,23 +15,22 @@ export default function Logo({ variant = "default", className = "", showTagline 
   // Official Brand Colors from physical company signage
   const redColor = isLight ? "#EF4444" : "#D9252A";
   const blueColor = isLight ? "#93C5FD" : "#1B3B8B";
-  const whiteOrDark = isLight ? "#FFFFFF" : "#1C2B2A";
 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2.5 sm:gap-3 group focus:outline-none select-none ${className}`}
+      className={`inline-flex items-center gap-2.5 sm:gap-3 group focus:outline-none select-none shrink-0 whitespace-nowrap ${className}`}
       aria-label="Target Environmental Services Company (Pvt) Ltd."
     >
       {/* Official Recreated Target Bullseye Emblem (Concentric Blue & Red Circles) */}
       <div className="relative shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
         <svg
           viewBox="0 0 100 100"
-          className="w-10 h-10 sm:w-11 sm:h-11 drop-shadow-xs"
+          className="w-9 h-9 sm:w-11 sm:h-11 drop-shadow-xs shrink-0"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Background circle for contrast on dark backgrounds if needed */}
-          <circle cx="50" cy="50" r="48" fill={isLight ? "rgba(255,255,255,0.08)" : "#FFFFFF"} />
+          {/* Background circle for high-contrast clarity */}
+          <circle cx="50" cy="50" r="48" fill={isLight ? "rgba(255,255,255,0.06)" : "#FFFFFF"} />
 
           {/* Outer Royal Blue Ring */}
           <circle
@@ -47,7 +46,7 @@ export default function Logo({ variant = "default", className = "", showTagline 
           <circle
             cx="50"
             cy="50"
-            r="23"
+            r="24"
             stroke={redColor}
             strokeWidth="9"
             fill="none"
@@ -57,31 +56,31 @@ export default function Logo({ variant = "default", className = "", showTagline 
           <circle
             cx="50"
             cy="50"
-            r="9.5"
+            r="9"
             fill={redColor}
           />
         </svg>
       </div>
 
-      {/* Official Typography from Signage: Red 'TARGET' + Blue 'ENVIRONMENTAL COMPANY' */}
-      <div className="flex flex-col text-left">
-        <div className="flex items-baseline gap-1.5 leading-none">
+      {/* Official Typography: Non-collapsing, fixed horizontal structure */}
+      <div className="flex flex-col text-left shrink-0 whitespace-nowrap">
+        <div className="flex items-center gap-1.5 sm:gap-2 leading-none whitespace-nowrap">
           <span
-            className="font-black text-2xl sm:text-[26px] tracking-tight font-heading"
-            style={{ color: redColor, transform: "scaleY(1.05)" }}
+            className="font-black text-xl sm:text-2xl lg:text-[26px] tracking-tight font-heading whitespace-nowrap"
+            style={{ color: redColor, letterSpacing: "-0.03em" }}
           >
             TARGET
           </span>
-          <div className="flex flex-col justify-center leading-tight">
+          <div className="flex flex-col justify-center leading-tight shrink-0 whitespace-nowrap border-l-2 border-slate-300/70 pl-1.5 sm:pl-2">
             <span
-              className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider"
+              className="text-[9px] sm:text-[11px] lg:text-[11.5px] font-black uppercase tracking-wider whitespace-nowrap"
               style={{ color: blueColor }}
             >
               ENVIRONMENTAL
             </span>
             <span
-              className={`text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-wider ${
-                isLight ? "text-slate-300" : "text-[#1C2B2A]/85"
+              className={`text-[7.5px] sm:text-[8.5px] lg:text-[9.5px] font-extrabold uppercase tracking-wider whitespace-nowrap ${
+                isLight ? "text-slate-300" : "text-[#0F1E36]/90"
               }`}
             >
               COMPANY (PVT) LTD
@@ -90,7 +89,7 @@ export default function Logo({ variant = "default", className = "", showTagline 
         </div>
 
         {showTagline && (
-          <span className="text-[9.5px] tracking-wider uppercase text-slate-400 font-medium mt-1">
+          <span className="text-[8.5px] sm:text-[9.5px] tracking-wider uppercase text-slate-400 font-semibold mt-1 whitespace-nowrap">
             Colombo 14 • Quick &amp; Reliable Services
           </span>
         )}

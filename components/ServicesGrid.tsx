@@ -15,7 +15,7 @@ interface ServicesGridProps {
 export default function ServicesGrid({
   limit,
   title = "Our 8 Professional Cleaning Services in Colombo",
-  subtitle = "Tailored for private homes, high-rise condominiums, corporate offices, and institutional facilities across Colombo 01–15.",
+  subtitle = "Tailored for private residences, luxury condominiums, commercial headquarters, and institutional facilities across Colombo 01–15.",
 }: ServicesGridProps) {
   const [filter, setFilter] = useState<string>("All");
   const [activeModalService, setActiveModalService] = useState<ServiceItem | null>(null);
@@ -58,25 +58,19 @@ export default function ServicesGrid({
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
 
-  const handleBookService = (serviceTitle: string) => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section className="py-16 md:py-24 bg-white scroll-mt-20 border-b border-slate-200" id="services">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF6F2] text-[#0B5351] text-xs font-bold mb-3 border border-[#0B5351]/15">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
+            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
             <span>Specialized Hygiene Solutions</span>
           </div>
-          <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
             {title}
           </h2>
-          <p className="mt-3 text-base text-[#1C2B2A]/80 leading-relaxed">
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
             {subtitle}
           </p>
 
@@ -87,10 +81,10 @@ export default function ServicesGrid({
                 key={cat.id}
                 type="button"
                 onClick={() => setFilter(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold btn-pressable transition-all duration-200 ${
+                className={`px-4 py-2 rounded-full text-xs font-bold btn-pressable transition-all duration-200 ${
                   filter === cat.id
-                    ? "bg-[#0B5351] text-white shadow-xs scale-102"
-                    : "bg-[#EAF6F2]/70 text-[#0B5351] hover:bg-[#EAF6F2] border border-[#0B5351]/10"
+                    ? "bg-[#1B3B8B] text-white shadow-xs scale-102"
+                    : "bg-[#F0F4FA] text-[#1B3B8B] hover:bg-[#E2EAF8] border border-[#1B3B8B]/15"
                 }`}
               >
                 {cat.label}
@@ -99,8 +93,8 @@ export default function ServicesGrid({
           </div>
         </div>
 
-        {/* Flatter, Icon-Led List Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 divide-y md:divide-y-0 divide-slate-100">
+        {/* Flatter, Large-Icon List Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
           {displayedServices.map((service) => {
             const serviceWaUrl = hasWa
               ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
@@ -111,31 +105,31 @@ export default function ServicesGrid({
             return (
               <div
                 key={service.id}
-                className="pt-6 md:pt-0 flex items-start gap-4 sm:gap-5 group p-5 rounded-2xl hover:bg-[#EAF6F2]/40 transition-all duration-200 animate-fade-in card-hover-lift border border-slate-100/80 bg-white shadow-2xs"
+                className="flex items-start gap-5 group p-6 rounded-3xl hover:bg-[#F0F4FA]/60 transition-all duration-200 animate-fade-in card-hover-lift border border-slate-200/90 bg-white shadow-xs"
               >
-                {/* Minimal Icon Container */}
-                <div className="w-13 h-13 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0 group-hover:bg-[#0B5351] group-hover:text-white transition-all duration-200 shadow-2xs icon-bounce">
-                  <ServiceIcon iconName={service.iconName} className="w-6 h-6" />
+                {/* Large Prominent Service Icon Container */}
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0 group-hover:bg-[#1B3B8B] group-hover:text-white transition-all duration-200 shadow-xs icon-bounce border border-[#1B3B8B]/10">
+                  <ServiceIcon iconName={service.iconName} className="w-8 h-8 sm:w-9 sm:h-9" />
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <h3 className="text-base sm:text-lg font-bold text-[#1C2B2A] font-heading group-hover:text-[#0B5351] transition-colors">
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F1E36] font-heading group-hover:text-[#1B3B8B] transition-colors">
                       {service.title}
                     </h3>
-                    <span className="text-xs font-semibold text-[#0B5351] bg-[#EAF6F2] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                    <span className="text-xs font-bold text-[#1B3B8B] bg-[#F0F4FA] px-2.5 py-0.5 rounded-full border border-[#1B3B8B]/15 whitespace-nowrap">
                       From {service.startingPrice}
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 mb-3.5 leading-relaxed">
                     {service.shortDesc}
                   </p>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-slate-100/80">
-                    <span className="text-slate-500 flex items-center gap-1 text-[11px]">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-2.5 border-t border-slate-100">
+                    <span className="text-slate-500 flex items-center gap-1.5 text-xs">
+                      <Clock className="w-4 h-4 text-slate-400" />
                       <span>{service.turnaroundTime}</span>
                     </span>
 
@@ -143,7 +137,7 @@ export default function ServicesGrid({
                       <button
                         type="button"
                         onClick={() => setActiveModalService(service)}
-                        className="font-bold text-[#0B5351] hover:underline inline-flex items-center gap-1"
+                        className="font-bold text-[#1B3B8B] hover:text-[#D9252A] hover:underline inline-flex items-center gap-1 transition-colors"
                       >
                         <span>Checklist</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -153,9 +147,9 @@ export default function ServicesGrid({
                         href={serviceWaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-2.5 py-1 rounded-lg bg-[#0B5351] hover:bg-[#083E3D] text-white font-bold text-[11px] inline-flex items-center gap-1 transition-colors"
+                        className="px-3 py-1.5 rounded-xl bg-[#D9252A] hover:bg-[#B91C1C] text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-2xs transition-colors"
                       >
-                        <MessageSquare className="w-3 h-3 text-[#3E8E5A]" />
+                        <MessageSquare className="w-3.5 h-3.5" />
                         <span>Book</span>
                       </a>
                     </div>
@@ -167,8 +161,8 @@ export default function ServicesGrid({
         </div>
 
         {/* Bottom Callout */}
-        <div className="mt-14 pt-8 border-t border-slate-100 text-center">
-          <p className="text-sm text-[#1C2B2A]/80 mb-2">
+        <div className="mt-14 pt-8 border-t border-slate-200 text-center">
+          <p className="text-sm text-[#0F1E36] font-medium mb-2">
             Need customized shift timings or ongoing commercial facility maintenance in Colombo?
           </p>
           <a
@@ -177,7 +171,7 @@ export default function ServicesGrid({
               e.preventDefault();
               document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#0B5351] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#1B3B8B] hover:text-[#D9252A] hover:underline cursor-pointer transition-colors"
           >
             <span>Request a customized facility walk-through at Jethawana Road Colombo 14</span>
             <ArrowRight className="w-4 h-4" />
@@ -192,7 +186,7 @@ export default function ServicesGrid({
             {/* Close Button */}
             <button
               onClick={() => setActiveModalService(null)}
-              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-[#1C2B2A] hover:bg-slate-100 transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-[#0F1E36] hover:bg-slate-100 transition-colors"
               aria-label="Close modal"
             >
               <X className="w-6 h-6" />
@@ -200,14 +194,14 @@ export default function ServicesGrid({
 
             {/* Header */}
             <div className="flex items-start gap-4 mb-4 pr-10">
-              <div className="w-12 h-12 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
-                <ServiceIcon iconName={activeModalService.iconName} className="w-6 h-6" />
+              <div className="w-16 h-16 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0 border border-[#1B3B8B]/15">
+                <ServiceIcon iconName={activeModalService.iconName} className="w-8 h-8" />
               </div>
               <div>
-                <span className="text-xs font-bold text-[#0B5351] bg-[#EAF6F2] px-2.5 py-0.5 rounded-full inline-block mb-1">
+                <span className="text-xs font-bold text-[#1B3B8B] bg-[#F0F4FA] px-2.5 py-0.5 rounded-full inline-block mb-1 border border-[#1B3B8B]/15">
                   Draft From {activeModalService.startingPrice}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#1C2B2A] font-heading">
+                <h3 className="text-xl sm:text-2xl font-black text-[#0F1E36] font-heading">
                   {activeModalService.title}
                 </h3>
               </div>
@@ -219,13 +213,13 @@ export default function ServicesGrid({
 
             {/* Checklist */}
             <div className="mb-6 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B5351] mb-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#1B3B8B] mb-3">
                 Included Cleaning Scope &amp; Checklist
               </h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                 {activeModalService.features.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#3E8E5A] shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -234,12 +228,12 @@ export default function ServicesGrid({
 
             {/* Turnaround & Ideal For */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs">
-              <div className="p-3 rounded-xl bg-[#EAF6F2]/50 border border-[#0B5351]/10">
-                <strong className="text-[#0B5351] block mb-0.5">Est. Turnaround:</strong>
+              <div className="p-3.5 rounded-xl bg-[#F0F4FA] border border-[#1B3B8B]/15">
+                <strong className="text-[#1B3B8B] block mb-0.5">Est. Turnaround:</strong>
                 <span className="text-slate-700">{activeModalService.turnaroundTime}</span>
               </div>
-              <div className="p-3 rounded-xl bg-[#EAF6F2]/50 border border-[#0B5351]/10">
-                <strong className="text-[#0B5351] block mb-0.5">Recommended For:</strong>
+              <div className="p-3.5 rounded-xl bg-[#F0F4FA] border border-[#1B3B8B]/15">
+                <strong className="text-[#1B3B8B] block mb-0.5">Recommended For:</strong>
                 <span className="text-slate-700">{activeModalService.idealFor}</span>
               </div>
             </div>
@@ -252,7 +246,7 @@ export default function ServicesGrid({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm transition-all btn-pressable"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-sm transition-all btn-pressable"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Book This Service via WhatsApp</span>
@@ -264,7 +258,7 @@ export default function ServicesGrid({
                   setActiveModalService(null);
                   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="sm:w-auto inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm text-[#0B5351] bg-[#EAF6F2] hover:bg-[#d8ece6] transition-colors"
+                className="sm:w-auto inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-colors"
               >
                 <span>Request Custom Quote</span>
               </button>

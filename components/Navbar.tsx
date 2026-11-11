@@ -79,16 +79,16 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Utility Bar (Desktop & Tablet) */}
-      <div className="bg-[#1C2B2A] text-slate-300 text-xs py-2 px-4 border-b border-slate-800/80 hidden sm:block">
+      {/* Top Utility Bar (Desktop & Tablet) in Deep Brand Navy */}
+      <div className="bg-[#0F1E36] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden sm:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-[#3E8E5A]" />
+              <MapPin className="w-3.5 h-3.5 text-[#D9252A]" />
               <span>Kotahena &amp; Colombo 1–15 Operations • HQ: No. 38, Jethawana Rd</span>
             </div>
             <div className="hidden lg:flex items-center gap-1.5 text-slate-400">
-              <Clock className="w-3.5 h-3.5 text-[#0B5351]" />
+              <Clock className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>Daily Shifts: 7:30 AM – 7:30 PM</span>
             </div>
           </div>
@@ -100,8 +100,8 @@ export default function Navbar() {
                 className="flex items-center gap-1.5 hover:text-white transition-colors"
                 title="Call Target Environment Services Hotline"
               >
-                <Phone className="w-3.5 h-3.5 text-[#F2A341]" />
-                <span className="font-semibold text-slate-200">
+                <Phone className="w-3.5 h-3.5 text-[#D9252A]" />
+                <span className="font-bold text-slate-100">
                   {SITE_CONFIG.contact.phoneDisplay}
                 </span>
               </a>
@@ -119,7 +119,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[#3E8E5A] hover:text-[#52B69A] font-medium transition-colors"
+                className="flex items-center gap-1.5 text-[#22C55E] hover:text-[#4ADE80] font-semibold transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
@@ -129,7 +129,7 @@ export default function Navbar() {
                 href="/#contact"
                 className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-[#3E8E5A]" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#22C55E]" />
                 <span>Contact Online</span>
               </Link>
             )}
@@ -141,12 +141,13 @@ export default function Navbar() {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-sm py-2.5 border-b border-slate-100"
-            : "bg-white py-3.5 border-b border-slate-100"
+            ? "bg-white/95 backdrop-blur-md shadow-sm py-2.5 border-b border-slate-200"
+            : "bg-white py-3.5 border-b border-slate-200"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <Logo />
+          {/* Logo never collapses */}
+          <Logo className="shrink-0" />
 
           {/* Desktop Navigation Links (Single Page Smooth Scroll) */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Main Navigation">
@@ -158,10 +159,10 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.targetId)}
-                  className={`px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all duration-150 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition-all duration-150 cursor-pointer ${
                     isActive
-                      ? "text-[#0B5351] bg-[#EAF6F2] font-bold shadow-xs scale-102"
-                      : "text-[#1C2B2A] hover:text-[#0B5351] hover:bg-[#EAF6F2]/50"
+                      ? "text-[#1B3B8B] bg-[#F0F4FA] font-bold shadow-xs scale-102"
+                      : "text-[#0F1E36] hover:text-[#1B3B8B] hover:bg-[#F0F4FA]/70"
                   }`}
                 >
                   {link.name}
@@ -170,30 +171,30 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Header Action CTAs */}
+          {/* Header Action CTAs (Red Brand Accent #D9252A) */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "contact")}
-              className="inline-flex items-center justify-center px-4 py-2 rounded-xl font-bold text-xs text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm hover:shadow transition-all duration-150 btn-pressable"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-xl font-extrabold text-xs text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-sm hover:shadow transition-all duration-150 btn-pressable"
             >
               <span>Get Free Quote</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
             </Link>
           </div>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile Buttons */}
           <div className="flex md:hidden items-center gap-2">
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "contact")}
-              className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] btn-pressable active:scale-95 shadow-xs"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#D9252A] hover:bg-[#B91C1C] btn-pressable active:scale-95 shadow-xs"
             >
               Quote
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#1C2B2A] hover:text-[#0B5351] hover:bg-[#EAF6F2] focus:outline-none focus:ring-2 focus:ring-[#0B5351] btn-pressable active:scale-95 transition-all duration-150"
+              className="p-2 rounded-xl text-[#0F1E36] hover:text-[#1B3B8B] hover:bg-[#F0F4FA] focus:outline-none focus:ring-2 focus:ring-[#1B3B8B] btn-pressable active:scale-95 transition-all duration-150"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -218,8 +219,8 @@ export default function Navbar() {
                     }}
                     className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? "text-[#0B5351] bg-[#EAF6F2] font-bold"
-                        : "text-[#1C2B2A] hover:text-[#0B5351] hover:bg-slate-50"
+                        ? "text-[#1B3B8B] bg-[#F0F4FA] font-bold"
+                        : "text-[#0F1E36] hover:text-[#1B3B8B] hover:bg-slate-50"
                     }`}
                   >
                     {link.name}
@@ -234,7 +235,7 @@ export default function Navbar() {
                     handleNavClick(e, "contact");
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm text-center text-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-sm text-center text-sm"
                 >
                   <span>Request a Free Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -245,16 +246,16 @@ export default function Navbar() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-[#0B5351] hover:bg-[#083E3D] text-center text-xs"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-[#1B3B8B] hover:bg-[#142C69] text-center text-xs"
                   >
-                    <MessageSquare className="w-4 h-4 text-[#3E8E5A]" />
+                    <MessageSquare className="w-4 h-4 text-[#22C55E]" />
                     <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
                   </a>
                 ) : (
                   <Link
                     href="/#contact"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-[#0B5351] bg-[#EAF6F2] text-center text-xs"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-[#1B3B8B] bg-[#F0F4FA] text-center text-xs"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Contact Us</span>
