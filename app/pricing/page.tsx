@@ -6,7 +6,7 @@ import QuoteForm from "@/components/QuoteForm";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Pricing & Instant Quote | Target Environment Services — Cleaning in Kotahena, Colombo",
+  title: "Pricing",
   description:
     "Transparent cleaning rates in Sri Lankan Rupees (LKR). Review our tiered packages or calculate an estimate for house, office, and deep cleaning in Kotahena and Colombo.",
 };

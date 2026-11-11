@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/config";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Target Environment Services — Cleaning in Kotahena, Colombo",
+  title: "Frequently Asked Questions",
   description:
     "Find answers to common questions about cleaning prices in LKR, eco-friendly supplies, Kotahena dispatch, background-checked staff, and our 24h satisfaction guarantee.",
 };

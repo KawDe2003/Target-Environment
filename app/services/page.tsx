@@ -6,7 +6,7 @@ import { getServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/compo
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "Cleaning Services | Target Environment Services — Cleaning in Kotahena, Colombo",
+  title: "Services",
   description:
     "Explore our 8 eco-friendly cleaning services: Residential House Cleaning, Office Cleaning, Deep Cleaning, Move-In/Out Handover, Carpet Cleaning, Post-Construction, Disinfection, and Window Washing across Colombo.",
 };

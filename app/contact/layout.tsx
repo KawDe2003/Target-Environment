@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Target Environment Services — Cleaning in Kotahena, Colombo",
+  title: "Contact Us",
   description:
     "Contact Target Environment Services in Kotahena, Colombo 13. Direct WhatsApp booking, phone, operating hours, and location map.",
 };

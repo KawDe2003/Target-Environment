@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/config";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "About Us | Target Environment Services — Cleaning in Kotahena, Colombo",
+  title: "About Us",
   description:
     "Learn about Target Environment Services. Based in Kotahena, Colombo. Eco-friendly residential, commercial, and deep cleaning services across Greater Colombo.",
 };
