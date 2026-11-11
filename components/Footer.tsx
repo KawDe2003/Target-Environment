@@ -58,8 +58,12 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="footer" showTagline />
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Target Environment Services is Colombo&apos;s trusted professional cleaning partner. Based in Kotahena, we deliver immaculate residential, commercial, deep restoration, and sanitization services across Greater Colombo.
+              Target Environment Services is Colombo&apos;s trusted professional cleaning partner. Founded &amp; directed by <strong>{SITE_CONFIG.owner.name}</strong>, based in Kotahena, we deliver immaculate residential, commercial, and athletic fitness sanitization across Greater Colombo.
             </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-850 border border-slate-800 text-[11px] text-teal-300">
+              <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+              <span>Official Hygiene Partner of Target Fitness</span>
+            </div>
 
             <div className="pt-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-2">

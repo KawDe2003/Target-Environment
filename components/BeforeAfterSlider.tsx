@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Sparkles, MapPin } from "@/components/icons";
 import { BEFORE_AFTER_ITEMS } from "@/lib/config";
 
@@ -74,22 +75,38 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
           {/* Slider Container */}
           <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none shadow-inner border border-slate-200">
             {/* After Image View (Underneath full width) */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-teal-900 to-slate-900 flex flex-col items-center justify-center text-white p-6">
-              {/* After Representation Graphic */}
-              <div className="w-full h-full rounded-xl bg-gradient-to-br from-emerald-600/30 to-teal-500/20 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center border border-emerald-400/30">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-[#22C55E] mb-3">
-                  <Sparkles className="w-8 h-8" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-teal-900 to-slate-900 flex flex-col items-center justify-center text-white">
+              {current.category === "Kitchen" ? (
+                <Image
+                  src="/images/kitchen-before-after.jpg"
+                  alt="Restored kitchen after deep cleaning"
+                  fill
+                  className="object-cover"
+                />
+              ) : current.category === "Carpet & Upholstery" ? (
+                <Image
+                  src="/images/carpet-restoration.jpg"
+                  alt="Restored office carpet after deep cleaning"
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                /* After Representation Graphic */
+                <div className="w-full h-full rounded-xl bg-gradient-to-br from-emerald-600/30 to-teal-500/20 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center border border-emerald-400/30">
+                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-[#22C55E] mb-3">
+                    <Sparkles className="w-8 h-8" />
+                  </div>
+                  <span className="text-xs uppercase tracking-widest font-extrabold text-emerald-300 mb-1">
+                    Target Cleaned Result
+                  </span>
+                  <p className="text-sm sm:text-base font-bold text-white max-w-sm">
+                    {current.afterAlt}
+                  </p>
+                  <span className="mt-3 text-xs bg-emerald-950/80 text-emerald-300 px-3 py-1 rounded-full border border-emerald-500/30 font-semibold">
+                    100% Sanitized &amp; Restored
+                  </span>
                 </div>
-                <span className="text-xs uppercase tracking-widest font-extrabold text-emerald-300 mb-1">
-                  Target Cleaned Result
-                </span>
-                <p className="text-sm sm:text-base font-bold text-white max-w-sm">
-                  {current.afterAlt}
-                </p>
-                <span className="mt-3 text-xs bg-emerald-950/80 text-emerald-300 px-3 py-1 rounded-full border border-emerald-500/30 font-semibold">
-                  100% Sanitized &amp; Restored
-                </span>
-              </div>
+              )}
 
               {/* Tag: After */}
               <div className="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-md z-10">
@@ -99,24 +116,46 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
 
             {/* Before Image View (Clipped via clip-path) */}
             <div
-              className="absolute inset-0 bg-gradient-to-tr from-amber-950 to-slate-900 flex flex-col items-center justify-center text-white p-6 overflow-hidden"
+              className="absolute inset-0 bg-gradient-to-tr from-amber-950 to-slate-900 flex flex-col items-center justify-center text-white overflow-hidden"
               style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
             >
-              {/* Before Representation Graphic */}
-              <div className="w-full h-full rounded-xl bg-gradient-to-br from-amber-900/40 to-slate-800/80 flex flex-col items-center justify-center p-6 text-center border border-amber-500/20">
-                <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3">
-                  <span className="text-xl font-bold font-mono">DIRT</span>
+              {current.category === "Kitchen" ? (
+                <div className="relative w-full h-full filter sepia brightness-75 contrast-125">
+                  <Image
+                    src="/images/kitchen-before-after.jpg"
+                    alt="Kitchen before cleaning"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-amber-950/40" />
                 </div>
-                <span className="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-1">
-                  Initial Condition
-                </span>
-                <p className="text-sm sm:text-base font-semibold text-amber-100 max-w-sm">
-                  {current.beforeAlt}
-                </p>
-                <span className="mt-3 text-xs bg-amber-950/80 text-amber-300 px-3 py-1 rounded-full border border-amber-500/30 font-semibold">
-                  Grime, Grease &amp; Mineral Scales
-                </span>
-              </div>
+              ) : current.category === "Carpet & Upholstery" ? (
+                <div className="relative w-full h-full filter grayscale contrast-125 brightness-75">
+                  <Image
+                    src="/images/carpet-restoration.jpg"
+                    alt="Carpet before extraction cleaning"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-stone-900/40" />
+                </div>
+              ) : (
+                /* Before Representation Graphic */
+                <div className="w-full h-full rounded-xl bg-gradient-to-br from-amber-900/40 to-slate-800/80 flex flex-col items-center justify-center p-6 text-center border border-amber-500/20">
+                  <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3">
+                    <span className="text-xl font-bold font-mono">DIRT</span>
+                  </div>
+                  <span className="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-1">
+                    Initial Condition
+                  </span>
+                  <p className="text-sm sm:text-base font-semibold text-amber-100 max-w-sm">
+                    {current.beforeAlt}
+                  </p>
+                  <span className="mt-3 text-xs bg-amber-950/80 text-amber-300 px-3 py-1 rounded-full border border-amber-500/30 font-semibold">
+                    Grime, Grease &amp; Mineral Scales
+                  </span>
+                </div>
+              )}
 
               {/* Tag: Before */}
               <div className="absolute top-4 left-4 bg-slate-900/90 text-amber-400 text-xs font-extrabold px-3 py-1 rounded-full shadow-md z-10 border border-amber-400/30">

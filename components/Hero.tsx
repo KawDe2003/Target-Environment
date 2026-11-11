@@ -78,26 +78,27 @@ export default function Hero() {
           {/* Right Visual Column */}
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Graphic Card Illustration / Preview */}
-              <div className="rounded-3xl bg-gradient-to-tr from-[#0F766E] to-[#0D9488] p-1 shadow-2xl shadow-teal-900/20">
-                <div className="rounded-[22px] bg-slate-900 overflow-hidden relative aspect-[4/3] flex flex-col items-center justify-center text-white p-6 text-center">
-                  {/* Subtle Clean Room Graphic Pattern */}
-                  <div className="absolute inset-0 bg-[radial-gradient(#22c55e_1px,transparent_1px)] [background-size:16px_16px] opacity-20" />
-                  
-                  <div className="relative z-10 space-y-3">
-                    <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 mx-auto flex items-center justify-center text-[#22C55E] shadow-inner">
-                      <Sparkles className="w-8 h-8" />
+              {/* Real AI Generated Hero Photography Preview */}
+              <div className="rounded-3xl bg-gradient-to-tr from-[#0F766E] to-[#0D9488] p-1.5 shadow-2xl shadow-teal-900/20">
+                <div className="rounded-[22px] bg-slate-900 overflow-hidden relative aspect-[4/3] flex flex-col justify-end text-white">
+                  <Image
+                    src="/images/hero-cleaning-team.jpg"
+                    alt="Target Environment Services professional cleaning team in Colombo"
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                  {/* Subtle Gradient vignette for badge readability */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent flex flex-col justify-end p-5 relative z-10">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                        Vetted Colombo Crew
+                      </span>
                     </div>
-                    <h3 className="font-bold text-xl sm:text-2xl text-white font-heading">
-                      100% Eco-Safe Formulations
+                    <h3 className="font-bold text-lg text-white font-heading leading-snug">
+                      Hospital-Grade Clean • 100% Eco-Safe
                     </h3>
-                    <p className="text-slate-300 text-xs sm:text-sm max-w-xs mx-auto">
-                      Safe for infants, pets, elders, and delicate Colombo interior finishes.
-                    </p>
-                    <div className="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1 rounded-full text-emerald-300 text-xs font-semibold">
-                      <Leaf className="w-3.5 h-3.5" />
-                      <span>Zero Harsh Bleach or Fumes</span>
-                    </div>
                   </div>
                 </div>
               </div>

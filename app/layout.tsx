@@ -73,6 +73,15 @@ export default function RootLayout({
     "telephone": SITE_CONFIG.contact.phoneRaw,
     "email": SITE_CONFIG.contact.emailRaw,
     "url": SITE_CONFIG.url,
+    "founder": {
+      "@type": "Person",
+      "name": SITE_CONFIG.owner.name,
+      "jobTitle": SITE_CONFIG.owner.title,
+    },
+    "brand": [
+      { "@type": "Brand", "name": "Target Environment Services" },
+      { "@type": "Brand", "name": "Target Fitness Cleaning Service" },
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": SITE_CONFIG.contact.address,
