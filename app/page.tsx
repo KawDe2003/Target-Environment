@@ -2,6 +2,7 @@ import React from "react";
 import Hero from "@/components/Hero";
 import ServicesGrid from "@/components/ServicesGrid";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import ClientContracts from "@/components/ClientContracts";
 import ProcessSteps from "@/components/ProcessSteps";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
@@ -22,7 +23,10 @@ export default function Home() {
       {/* 3. Why Choose Us (6 USPs) */}
       <WhyChooseUs />
 
-      {/* 4. How It Works (4 Steps) */}
+      {/* 4. Verified Client Base & Major Contracts */}
+      <ClientContracts />
+
+      {/* 5. How It Works (4 Steps) */}
       <ProcessSteps />
 
       {/* 5. Before & After Gallery Teaser */}

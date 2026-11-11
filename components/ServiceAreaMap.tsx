@@ -36,8 +36,8 @@ export default function ServiceAreaMap() {
           <div className="lg:col-span-7 bg-white rounded-3xl p-4 shadow-md border border-slate-200 overflow-hidden card-hover-lift">
             <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-100">
               <iframe
-                title="Target Environment Services Kotahena Colombo Location"
-                src="https://maps.google.com/maps?q=Kotahena,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                title="Target Environmental Services Company Headquarters Colombo Location"
+                src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -50,11 +50,11 @@ export default function ServiceAreaMap() {
             <div className="mt-4 p-3 bg-[#EAF6F2] rounded-xl flex items-center justify-between text-xs text-[#1C2B2A]">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0B5351]" />
-                <span className="font-semibold text-[#1C2B2A]">Primary Dispatch Base:</span>
-                <span>Kotahena, Colombo 13, Sri Lanka</span>
+                <span className="font-semibold text-[#1C2B2A]">Headquarters &amp; Dispatch Base:</span>
+                <span>No. 38, Jethawana Road, Colombo 14 (Near Kotahena)</span>
               </div>
               <span className="text-[11px] font-bold text-[#0B5351] bg-white px-2.5 py-1 rounded-lg border border-[#0B5351]/20">
-                Central Hub
+                HQ &amp; Central Hub
               </span>
             </div>
           </div>

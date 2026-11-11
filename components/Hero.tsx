@@ -173,16 +173,23 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Client Logos Strip: Honest Placeholder (Prompt item 3) */}
+          {/* Real Client Trust Strip: Verified Ongoing Contracts */}
           <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
-              <span className="text-xs font-semibold text-slate-500 block">
-                Serving Residential Properties &amp; Workspaces Across Colombo
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B5351] block">
+                Trusted by National Institutions &amp; State Enterprises
               </span>
+              <p className="text-xs text-slate-600 mt-0.5">
+                550+ staff deployed across Airport &amp; Aviation Services, Ministry of Public Administration, state hospitals &amp; universities.
+              </p>
             </div>
-            <div className="px-4 py-2 rounded-xl bg-[#EAF6F2] border border-dashed border-[#0B5351]/30 text-xs font-medium text-[#0B5351]">
-              [Add logos of real clients once available]
-            </div>
+            <Link
+              href="/about#clients"
+              className="shrink-0 px-3.5 py-1.5 rounded-xl bg-[#EAF6F2] hover:bg-[#d8ece6] text-[#0B5351] text-xs font-bold border border-[#0B5351]/20 transition-all btn-pressable flex items-center gap-1.5"
+            >
+              <span>View Client Portfolio</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </div>

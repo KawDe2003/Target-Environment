@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Users, Award, ArrowRight } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
+import ClientContracts from "@/components/ClientContracts";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
@@ -110,7 +111,7 @@ export default function AboutPage() {
               <div className="p-4 rounded-2xl bg-[#EAF6F2] border border-[#0B5351]/20 text-xs text-[#0B5351] flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#0B5351] shrink-0 mt-0.5" />
                 <p>
-                  Centrally based at Kotahena, Colombo 13, with active mobile dispatch units throughout Fort, Maradana, Kollupitiya, Cinnamon Gardens, Dehiwala, and Rajagiriya.
+                  Central Operations &amp; Headquarters at No. 38, Jethawana Road, Colombo 14, with mobile dispatch units active throughout Colombo 1–15 and adjoining suburban zones.
                 </p>
               </div>
             </div>
@@ -160,6 +161,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Verified Client Base & Ongoing Contracts Section */}
+      <ClientContracts />
 
       {/* CTA Section */}
       <CTASection />

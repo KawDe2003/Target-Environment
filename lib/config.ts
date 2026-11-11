@@ -1,3 +1,12 @@
+export interface ClientContractItem {
+  id: string;
+  name: string;
+  category: "Aviation & Transport" | "Higher Education" | "Healthcare & Hospitals" | "Government & Ministries" | "Industrial & Commercial";
+  scope: string;
+  location: string;
+  staffCount: number;
+}
+
 export interface ServiceItem {
   id: string;
   title: string;
@@ -59,10 +68,11 @@ export interface BeforeAfterItem {
 }
 
 export const SITE_CONFIG = {
-  name: "Target Environment Services",
-  tagline: "Eco-Friendly Cleaning Specialists in Colombo",
+  legalName: "Target Environmental Services Company (Pvt) Ltd.",
+  name: "Target Environmental Services",
+  tagline: "Commercial, Industrial & Residential Cleaning Specialists",
   shortName: "Target Services",
-  description: "Target Environment Services provides professional residential, office, and deep cleaning services across Kotahena and Greater Colombo, Sri Lanka. Eco-friendly cleaning, vetted staff, and satisfaction guaranteed.",
+  description: "Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning services headquartered at Colombo 14, Sri Lanka. Vetted staff, eco-safe formulations, and guaranteed standards.",
   url: "https://target-env.vercel.app",
   
   // Leadership & Team details
@@ -70,34 +80,37 @@ export const SITE_CONFIG = {
     name: "Mr. Sidath Rathnayake",
     role: "Founder & Managing Director",
     image: "/images/sidath-rathnayake.jpg",
-    bio: "Under Mr. Sidath Rathnayake's leadership, Target Environment Services provides dependable, eco-conscious residential and commercial cleaning services across Kotahena and Greater Colombo, with a commitment to vetted personnel and non-toxic formulations.",
+    bio: "Under Mr. Sidath Rathnayake's leadership, Target Environmental Services Company (Pvt) Ltd. has grown to manage over 550+ deployed permanent personnel across Sri Lanka's critical national facilities, including Bandaranaike International Airport, government ministries, state hospitals, and national universities.",
   },
 
   // Pricing draft notice
   draftPricingNotice: "DRAFT PRICING — confirm with business owner before launch",
 
-  // Contact details: clean placeholders, no fake phone numbers or non-functional hardcoded dummy links
+  // Verified Official Contact Details (from Company Letterhead)
   contact: {
-    phoneDisplay: "Phone number coming soon",
-    phoneRaw: "", // Empty until owner provides actual phone number
-    hasRealPhone: false,
+    phoneDisplay: "011 436 1614 / 011 436 1615",
+    phoneRaw: "+94114361614",
+    phoneSecondaryRaw: "+94114361615",
+    hasRealPhone: true,
     
-    whatsappDisplay: "WhatsApp coming soon",
-    whatsappNumber: "", // Empty until owner provides actual WhatsApp number
-    hasRealWhatsApp: false,
+    whatsappDisplay: "077 763 8087",
+    whatsappNumber: "+94777638087",
+    hasRealWhatsApp: true,
     
-    email: "Email coming soon",
-    emailRaw: "", // Empty until owner provides real email
-    hasRealEmail: false,
+    email: "target@sltnet.lk",
+    emailRaw: "target@sltnet.lk",
+    hasRealEmail: true,
     
-    address: "Kotahena, Colombo 13, Sri Lanka",
-    addressDisplay: "Kotahena, Colombo 13, Sri Lanka",
+    fax: "011 239 2180",
+
+    address: "No. 38, Jethawana Road, Colombo 14, Sri Lanka",
+    addressDisplay: "No. 38, Jethawana Road, Colombo 14, Sri Lanka",
     city: "Colombo",
     province: "Western Province",
     country: "Sri Lanka",
-    postalCode: "01300",
-    establishedText: "Local cleaning specialists serving Kotahena and Greater Colombo",
-    workingHours: "Monday – Sunday: 7:30 AM – 7:30 PM (Commercial evening shifts available)",
+    postalCode: "01400",
+    establishedText: "Headquartered at No. 38 Jethawana Road, Colombo 14 with over 550+ deployed staff nationwide",
+    workingHours: "Monday – Sunday: 7:30 AM – 7:30 PM (24/7 commercial & hospital shifts active)",
     emergencyAvailable: true,
   },
 
@@ -136,6 +149,90 @@ export const SITE_CONFIG = {
     { name: "Battaramulla & Pelawatte", postal: "Administrative Capital", primary: false },
   ],
 };
+
+// Official Client Portfolio & Ongoing Major Contracts (Verified from Company Records)
+export const VERIFIED_CLIENTS: ClientContractItem[] = [
+  {
+    id: "airport-aviation",
+    name: "Airport & Aviation Services (Sri Lanka)",
+    category: "Aviation & Transport",
+    scope: "Bandaranaike International Airport (BIA) Arrival Terminal",
+    location: "Katunayake, Western Province",
+    staffCount: 190,
+  },
+  {
+    id: "ministry-public-admin",
+    name: "Ministry of Public Administration & Local Government",
+    category: "Government & Ministries",
+    scope: "National Ministry Headquarters & Administrative Complex",
+    location: "Independence Square, Colombo 07",
+    staffCount: 40,
+  },
+  {
+    id: "department-of-pensions",
+    name: "Department of Pensions",
+    category: "Government & Ministries",
+    scope: "Departmental Headquarters & Pension Operations Complex",
+    location: "Maligawatta, Colombo 10",
+    staffCount: 25,
+  },
+  {
+    id: "sri-jayewardenepura-hospital",
+    name: "Sri Jayewardenepura General Hospital",
+    category: "Healthcare & Hospitals",
+    scope: "Specialized Hospital Grounds & Garden Environmental Maintenance",
+    location: "Nugegoda / Sri Jayawardenepura Kotte",
+    staffCount: 20,
+  },
+  {
+    id: "milco-highland",
+    name: "Milco (Pvt) Ltd (Highland)",
+    category: "Industrial & Commercial",
+    scope: "Head Office Complex & Food Processing Factory Premises",
+    location: "Colombo Head Office & Factory",
+    staffCount: 25,
+  },
+  {
+    id: "rajarata-university-main",
+    name: "Rajarata University of Sri Lanka",
+    category: "Higher Education",
+    scope: "Mihintale Main University Campus & Administrative Facilities",
+    location: "Mihintale, North Central Province",
+    staffCount: 105,
+  },
+  {
+    id: "rajarata-medicine",
+    name: "Rajarata University Faculty of Medicine & Allied Sciences",
+    category: "Higher Education",
+    scope: "Medical Faculty Academic Complex, Laboratories & Lecture Halls",
+    location: "Saliyapura, Anuradhapura",
+    staffCount: 70,
+  },
+  {
+    id: "south-eastern-university",
+    name: "South Eastern University of Sri Lanka",
+    category: "Higher Education",
+    scope: "University Campus Academic & Administrative Blocks",
+    location: "Oluvil, Eastern Province",
+    staffCount: 72,
+  },
+  {
+    id: "uva-provincial-council",
+    name: "Uva Provincial Council - Regional Hospitals",
+    category: "Healthcare & Hospitals",
+    scope: "Buttala & Kataragama Regional Hospitals Sanitation & Care",
+    location: "Buttala & Kataragama, Uva Province",
+    staffCount: 9,
+  },
+  {
+    id: "homeopathy-hospital",
+    name: "Homeopathy Hospital",
+    category: "Healthcare & Hospitals",
+    scope: "Hospital Wards & Healthcare Outpatient Premises Cleaning",
+    location: "Welisara, Western Province",
+    staffCount: 8,
+  },
+];
 
 // Exactly 8 genuine services
 export const SERVICES: ServiceItem[] = [

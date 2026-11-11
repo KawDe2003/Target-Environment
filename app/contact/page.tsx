@@ -160,13 +160,13 @@ _Sent via target-env.vercel.app contact form_`;
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Dispatch Base
+                        Registered Office &amp; Operations HQ
                       </span>
                       <p className="font-semibold text-[#1C2B2A] leading-snug">
                         {SITE_CONFIG.contact.address}
                       </p>
                       <span className="text-[11px] text-[#0B5351] font-semibold mt-1 block">
-                        Serving Kotahena, Colombo 1–15 &amp; Suburbs
+                        Fax: {SITE_CONFIG.contact.fax} • Serving Colombo 1–15 &amp; Nationwide
                       </span>
                     </div>
                   </div>
