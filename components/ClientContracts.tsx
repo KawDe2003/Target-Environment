@@ -137,21 +137,21 @@ export default function ClientContracts({
             >
               <div>
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  {/* Real Client Logo or Icon */}
-                  <div className="w-14 h-14 rounded-xl bg-white p-1 border border-slate-200/80 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden group-hover:border-[#0B5351]/40 transition-colors">
+                  {/* Large Prominent Client Logo */}
+                  <div className="w-20 h-20 rounded-2xl bg-white p-2 border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden group-hover:border-[#0B5351]/40 transition-colors">
                     {client.logo ? (
                       <Image
                         src={client.logo}
                         alt={`${client.name} logo`}
-                        width={52}
-                        height={52}
+                        width={80}
+                        height={80}
                         className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
                       />
                     ) : (
-                      <Building className="w-6 h-6 text-[#0B5351]" />
+                      <Building className="w-8 h-8 text-[#0B5351]" />
                     )}
                   </div>
-                  <span className="text-[10px] font-bold text-[#0B5351] bg-[#EAF6F2] px-2.5 py-1 rounded-full border border-[#0B5351]/15">
+                  <span className="text-[10px] font-extrabold text-[#0B5351] bg-[#EAF6F2] px-2.5 py-1 rounded-full border border-[#0B5351]/15">
                     {client.category}
                   </span>
                 </div>
@@ -171,9 +171,9 @@ export default function ClientContracts({
                   <span className="truncate">{client.location}</span>
                 </div>
 
-                <div className="flex items-center gap-1 text-[#0B5351] font-bold text-xs bg-[#EAF6F2] px-2 py-0.5 rounded-lg shrink-0">
-                  <Users className="w-3.5 h-3.5" />
-                  <span>{client.staffCount} Staff</span>
+                <div className="flex items-center gap-1 text-[#3E8E5A] font-bold text-xs bg-[#EAF6F2] px-2.5 py-1 rounded-lg shrink-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#3E8E5A]" />
+                  <span>Verified Client</span>
                 </div>
               </div>
             </div>

@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 
@@ -10,58 +12,86 @@ interface LogoProps {
 export default function Logo({ variant = "default", className = "", showTagline = false }: LogoProps) {
   const isLight = variant === "light" || variant === "footer";
 
+  // Official Brand Colors from physical company signage
+  const redColor = isLight ? "#EF4444" : "#D9252A";
+  const blueColor = isLight ? "#93C5FD" : "#1B3B8B";
+  const whiteOrDark = isLight ? "#FFFFFF" : "#1C2B2A";
+
   return (
-    <Link href="/" className={`inline-flex items-center gap-3 group focus:outline-none ${className}`}>
-      {/* Leaf + Water Droplet Vector Mark */}
-      <div className="relative w-10 h-10 rounded-xl bg-[#0B5351] flex items-center justify-center shadow-md shadow-[#0B5351]/10 transition-transform duration-200 group-hover:scale-105 shrink-0">
+    <Link
+      href="/"
+      className={`inline-flex items-center gap-2.5 sm:gap-3 group focus:outline-none select-none ${className}`}
+      aria-label="Target Environmental Services Company (Pvt) Ltd."
+    >
+      {/* Official Recreated Target Bullseye Emblem (Concentric Blue & Red Circles) */}
+      <div className="relative shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
         <svg
-          viewBox="0 0 24 24"
-          fill="none"
+          viewBox="0 0 100 100"
+          className="w-10 h-10 sm:w-11 sm:h-11 drop-shadow-xs"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-6 h-6 text-white drop-shadow-sm"
         >
-          <path
-            d="M12 2.5C12 2.5 5.5 10 5.5 15C5.5 18.5899 8.41015 21.5 12 21.5C15.5899 21.5 18.5 18.5899 18.5 15C18.5 10 12 2.5 12 2.5Z"
-            fill="currentColor"
-            fillOpacity="0.25"
+          {/* Background circle for contrast on dark backgrounds if needed */}
+          <circle cx="50" cy="50" r="48" fill={isLight ? "rgba(255,255,255,0.08)" : "#FFFFFF"} />
+
+          {/* Outer Royal Blue Ring */}
+          <circle
+            cx="50"
+            cy="50"
+            r="42"
+            stroke={isLight ? "#60A5FA" : "#1B3B8B"}
+            strokeWidth="11"
+            fill="none"
           />
-          <path
-            d="M12 2.5C12 2.5 18 9.5 18 14.5C18 18.0899 15.3137 21 12 21C8.68629 21 6 18.0899 6 14.5C6 9.5 12 2.5 12 2.5Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+
+          {/* Inner Red Ring */}
+          <circle
+            cx="50"
+            cy="50"
+            r="23"
+            stroke={redColor}
+            strokeWidth="9"
+            fill="none"
           />
-          <path
-            d="M12 8V18M12 11L15 13M12 14L9 16"
-            stroke="#3E8E5A"
-            strokeWidth="2"
-            strokeLinecap="round"
+
+          {/* Center Red Bullseye Dot */}
+          <circle
+            cx="50"
+            cy="50"
+            r="9.5"
+            fill={redColor}
           />
         </svg>
-        <span className="absolute -top-1 -right-1 w-3 h-3 bg-[#3E8E5A] rounded-full border-2 border-white dark:border-slate-900" />
       </div>
 
-      <div className="flex flex-col">
-        <div className="flex items-baseline gap-1.5 leading-tight">
+      {/* Official Typography from Signage: Red 'TARGET' + Blue 'ENVIRONMENTAL COMPANY' */}
+      <div className="flex flex-col text-left">
+        <div className="flex items-baseline gap-1.5 leading-none">
           <span
-            className={`font-extrabold tracking-tight text-lg md:text-xl font-heading ${
-              isLight ? "text-white" : "text-[#1C2B2A]"
-            }`}
+            className="font-black text-2xl sm:text-[26px] tracking-tight font-heading"
+            style={{ color: redColor, transform: "scaleY(1.05)" }}
           >
             TARGET
           </span>
-          <span
-            className={`font-semibold tracking-wide text-xs md:text-sm font-heading ${
-              isLight ? "text-[#3E8E5A]" : "text-[#0B5351]"
-            }`}
-          >
-            ENVIRONMENT
-          </span>
+          <div className="flex flex-col justify-center leading-tight">
+            <span
+              className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider"
+              style={{ color: blueColor }}
+            >
+              ENVIRONMENTAL
+            </span>
+            <span
+              className={`text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-wider ${
+                isLight ? "text-slate-300" : "text-[#1C2B2A]/85"
+              }`}
+            >
+              COMPANY (PVT) LTD
+            </span>
+          </div>
         </div>
+
         {showTagline && (
-          <span className="text-[10px] tracking-wider uppercase text-slate-400 font-medium">
-            Services • Colombo, LK
+          <span className="text-[9.5px] tracking-wider uppercase text-slate-400 font-medium mt-1">
+            Colombo 14 • Quick &amp; Reliable Services
           </span>
         )}
       </div>
