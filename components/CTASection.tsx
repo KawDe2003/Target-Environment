@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/lib/config";
 
 export default function CTASection() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
         "Hello Target Environment Services! I would like to book a cleaning service in Colombo."
@@ -30,7 +30,7 @@ export default function CTASection() {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           {/* Primary CTA */}
           <Link
-            href="/pricing"
+            href="#contact"
             className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl font-extrabold text-base text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-xl shadow-[#F2A341]/20 hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-98 btn-pressable group flex items-center justify-center gap-2"
           >
             <span>Get a Free Instant Quote</span>
@@ -50,7 +50,7 @@ export default function CTASection() {
             </a>
           ) : (
             <Link
-              href="/contact"
+              href="#contact"
               className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-white/10 hover:bg-white/20 border border-white/20 shadow-md transition-all flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-5 h-5 text-white" />

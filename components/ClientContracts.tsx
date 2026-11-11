@@ -34,7 +34,7 @@ export default function ClientContracts({
   const totalPersonnel = VERIFIED_CLIENTS.reduce((acc, c) => acc + c.staffCount, 0);
 
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-slate-200" id="clients">
+    <section className="py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="clients">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">

@@ -31,7 +31,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
   const displayedFaqs = limit ? filteredFaqs.slice(0, limit) : filteredFaqs;
 
   return (
-    <section className="py-16 md:py-24 bg-[#EAF6F2]/30 border-t border-[#EAF6F2]" id="faq">
+    <section className="py-16 md:py-24 bg-[#EAF6F2]/30 border-t border-[#EAF6F2] scroll-mt-20" id="faq">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (No Eyebrow) */}
         <div className="text-center max-w-2xl mx-auto mb-12">

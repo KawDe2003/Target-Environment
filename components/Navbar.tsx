@@ -8,32 +8,64 @@ import { Phone, MessageSquare, Menu, X, ArrowRight, MapPin, Clock } from "@/comp
 import { SITE_CONFIG } from "@/lib/config";
 
 const NAV_LINKS = [
-  { name: "Home", href: "/" },
-  { name: "Services", href: "/services" },
-  { name: "About", href: "/about" },
-  { name: "Gallery", href: "/gallery" },
-  { name: "Reviews", href: "/testimonials" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "FAQ", href: "/faq" },
-  { name: "Contact", href: "/contact" },
+  { name: "Services", href: "/#services", targetId: "services" },
+  { name: "Clients", href: "/#clients", targetId: "clients" },
+  { name: "About", href: "/#about", targetId: "about" },
+  { name: "Why Us", href: "/#why-choose-us", targetId: "why-choose-us" },
+  { name: "Transformations", href: "/#transformations", targetId: "transformations" },
+  { name: "Pricing", href: "/#pricing", targetId: "pricing" },
+  { name: "FAQ", href: "/#faq", targetId: "faq" },
+  { name: "Contact", href: "/#contact", targetId: "contact" },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("services");
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
 
+  // Handle scroll state & active section tracking (ScrollSpy)
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
+      setScrolled(window.scrollY > 20);
+
+      if (!isHomePage) return;
+
+      const sectionIds = NAV_LINKS.map((link) => link.targetId);
+      const scrollPosition = window.scrollY + 140;
+
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const id = sectionIds[i];
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPosition) {
+          setActiveSection(id);
+          break;
+        }
+      }
     };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHomePage]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    if (isHomePage) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        e.preventDefault();
+        setMobileMenuOpen(false);
+        el.scrollIntoView({ behavior: "smooth" });
+        setActiveSection(targetId);
+        window.history.pushState(null, "", `#${targetId}`);
+      }
+    }
+  };
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
@@ -41,7 +73,7 @@ export default function Navbar() {
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
         "Hello Target Environment Services! I would like to inquire about your cleaning services in Colombo."
       )}`
-    : "/contact";
+    : "/#contact";
 
   const hasPhone = Boolean(SITE_CONFIG.contact.phoneRaw && SITE_CONFIG.contact.phoneRaw.length > 5);
 
@@ -53,11 +85,11 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-1.5 text-slate-300">
               <MapPin className="w-3.5 h-3.5 text-[#3E8E5A]" />
-              <span>Kotahena &amp; Colombo 1–15 Coverage</span>
+              <span>Kotahena &amp; Colombo 1–15 Operations • HQ: No. 38, Jethawana Rd</span>
             </div>
             <div className="hidden lg:flex items-center gap-1.5 text-slate-400">
               <Clock className="w-3.5 h-3.5 text-[#0B5351]" />
-              <span>Mon – Sun: 7:30 AM – 7:30 PM</span>
+              <span>Daily Shifts: 7:30 AM – 7:30 PM</span>
             </div>
           </div>
 
@@ -66,13 +98,15 @@ export default function Navbar() {
               <a
                 href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
                 className="flex items-center gap-1.5 hover:text-white transition-colors"
-                title="Call Target Environment Services"
+                title="Call Target Environment Services Hotline"
               >
                 <Phone className="w-3.5 h-3.5 text-[#F2A341]" />
-                <span className="font-semibold text-slate-200">{SITE_CONFIG.contact.phoneDisplay}</span>
+                <span className="font-semibold text-slate-200">
+                  {SITE_CONFIG.contact.phoneDisplay}
+                </span>
               </a>
             ) : (
-              <span className="flex items-center gap-1.5 text-slate-400" title="Contact number not yet added">
+              <span className="flex items-center gap-1.5 text-slate-400">
                 <Phone className="w-3.5 h-3.5 text-slate-500" />
                 <span>{SITE_CONFIG.contact.phoneDisplay}</span>
               </span>
@@ -88,11 +122,11 @@ export default function Navbar() {
                 className="flex items-center gap-1.5 text-[#3E8E5A] hover:text-[#52B69A] font-medium transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>WhatsApp Quick Chat</span>
+                <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
               </a>
             ) : (
               <Link
-                href="/contact"
+                href="/#contact"
                 className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-[#3E8E5A]" />
@@ -114,17 +148,19 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <Logo />
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation Links (Single Page Smooth Scroll) */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Main Navigation">
             {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = isHomePage ? activeSection === link.targetId : false;
+
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all duration-150 ${
+                  onClick={(e) => handleNavClick(e, link.targetId)}
+                  className={`px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all duration-150 cursor-pointer ${
                     isActive
-                      ? "text-[#0B5351] bg-[#EAF6F2] font-semibold shadow-xs"
+                      ? "text-[#0B5351] bg-[#EAF6F2] font-bold shadow-xs scale-102"
                       : "text-[#1C2B2A] hover:text-[#0B5351] hover:bg-[#EAF6F2]/50"
                   }`}
                 >
@@ -137,7 +173,8 @@ export default function Navbar() {
           {/* Header Action CTAs */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
-              href="/pricing"
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, "contact")}
               className="inline-flex items-center justify-center px-4 py-2 rounded-xl font-bold text-xs text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm hover:shadow transition-all duration-150 btn-pressable"
             >
               <span>Get Free Quote</span>
@@ -148,7 +185,8 @@ export default function Navbar() {
           {/* Mobile Hamburger Button */}
           <div className="flex md:hidden items-center gap-2">
             <Link
-              href="/pricing"
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, "contact")}
               className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] btn-pressable active:scale-95 shadow-xs"
             >
               Quote
@@ -169,12 +207,15 @@ export default function Navbar() {
           <div className="md:hidden fixed inset-x-0 top-[57px] bg-white border-b border-slate-200 shadow-2xl animate-fade-in-down max-h-[85vh] overflow-y-auto">
             <div className="px-5 pt-3 pb-8 space-y-1">
               {NAV_LINKS.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive = isHomePage && activeSection === link.targetId;
                 return (
                   <Link
                     key={link.name}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => {
+                      handleNavClick(e, link.targetId);
+                      setMobileMenuOpen(false);
+                    }}
                     className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
                         ? "text-[#0B5351] bg-[#EAF6F2] font-bold"
@@ -188,8 +229,11 @@ export default function Navbar() {
 
               <div className="pt-4 border-t border-slate-100 mt-3 space-y-2.5">
                 <Link
-                  href="/pricing"
-                  onClick={() => setMobileMenuOpen(false)}
+                  href="/#contact"
+                  onClick={(e) => {
+                    handleNavClick(e, "contact");
+                    setMobileMenuOpen(false);
+                  }}
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm text-center text-sm"
                 >
                   <span>Request a Free Quote</span>
@@ -204,11 +248,11 @@ export default function Navbar() {
                     className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-[#0B5351] hover:bg-[#083E3D] text-center text-xs"
                   >
                     <MessageSquare className="w-4 h-4 text-[#3E8E5A]" />
-                    <span>Chat on WhatsApp</span>
+                    <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
                   </a>
                 ) : (
                   <Link
-                    href="/contact"
+                    href="/#contact"
                     onClick={() => setMobileMenuOpen(false)}
                     className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-[#0B5351] bg-[#EAF6F2] text-center text-xs"
                   >

@@ -50,7 +50,7 @@ export default function MobileStickyBar() {
         </a>
       ) : (
         <Link
-          href="/contact"
+          href="/#contact"
           className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl bg-[#EAF6F2] hover:bg-[#d5ebe3] text-[#0B5351] text-xs font-bold transition-colors py-2 px-2"
           aria-label="Contact us online"
         >
@@ -61,7 +61,7 @@ export default function MobileStickyBar() {
 
       {/* Primary Conversion Button: Sun-Gold Accent #F2A341 */}
       <Link
-        href="/pricing"
+        href="/#pricing"
         className="flex-[1.4] min-h-[44px] flex items-center justify-center gap-1 rounded-xl bg-[#F2A341] hover:bg-[#D98C2E] text-[#1C2B2A] text-xs font-extrabold shadow-sm py-2 px-2 text-center"
       >
         <span>Get Free Quote</span>

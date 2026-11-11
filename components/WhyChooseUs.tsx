@@ -55,7 +55,7 @@ const USPs = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-16 md:py-24 bg-[#EAF6F2]/50 border-y border-[#EAF6F2]" id="why-choose-us">
+    <section className="py-16 md:py-24 bg-[#EAF6F2]/50 border-y border-[#EAF6F2] scroll-mt-20" id="why-choose-us">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (No Eyebrow) */}
         <div className="text-center max-w-3xl mx-auto mb-14">

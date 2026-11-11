@@ -9,7 +9,7 @@ interface PricingTableProps {
 
 export default function PricingTable({ isFullPage = false }: PricingTableProps) {
   return (
-    <section className="py-16 md:py-24 bg-white" id="pricing-tiers">
+    <section className="py-16 md:py-24 bg-white scroll-mt-20" id="pricing">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (No Eyebrow) */}
         <div className="text-center max-w-3xl mx-auto mb-10">

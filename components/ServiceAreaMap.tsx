@@ -9,7 +9,7 @@ export default function ServiceAreaMap() {
   const [selectedArea, setSelectedArea] = useState<string>("Kotahena");
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
         `Hello Target Environment Services! Are you available to clean my property in ${selectedArea}, Colombo?`

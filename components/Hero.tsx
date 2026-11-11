@@ -14,7 +14,7 @@ export default function Hero() {
     : "/contact";
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#EAF6F2] via-white to-[#EAF6F2]/30 pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-[#EAF6F2]">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#EAF6F2] via-white to-[#EAF6F2]/30 pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-[#EAF6F2] scroll-mt-20" id="hero">
       {/* Decorative ambient background accents */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#0B5351]/5 rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute bottom-10 left-10 w-72 h-72 bg-[#3E8E5A]/5 rounded-full blur-3xl pointer-events-none -z-10" />
@@ -47,7 +47,7 @@ export default function Hero() {
             {/* Dual CTAs - Sun-gold #F2A341 accent used strictly on primary action */}
             <div className="animate-fade-in-up delay-150 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
               <Link
-                href="/pricing"
+                href="#pricing"
                 className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl font-bold text-base text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-lg shadow-[#F2A341]/20 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center justify-center gap-2"
               >
                 <span>Get a Free Quote</span>
@@ -66,7 +66,7 @@ export default function Hero() {
                 </a>
               ) : (
                 <Link
-                  href="/contact"
+                  href="#contact"
                   className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl font-semibold text-base text-[#0B5351] bg-[#EAF6F2] hover:bg-[#d8ece6] border border-[#0B5351]/20 transition-all duration-200 active:scale-98 flex items-center justify-center gap-2"
                 >
                   <MessageSquare className="w-5 h-5 text-[#3E8E5A]" />
@@ -184,7 +184,7 @@ export default function Hero() {
               </p>
             </div>
             <Link
-              href="/about#clients"
+              href="#clients"
               className="shrink-0 px-3.5 py-1.5 rounded-xl bg-[#EAF6F2] hover:bg-[#d8ece6] text-[#0B5351] text-xs font-bold border border-[#0B5351]/20 transition-all btn-pressable flex items-center gap-1.5"
             >
               <span>View Client Portfolio</span>

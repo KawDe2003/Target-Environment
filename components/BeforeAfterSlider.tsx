@@ -18,7 +18,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
   const current = items[activeItemIndex] || items[0];
 
   return (
-    <section className="py-16 md:py-24 bg-[#EAF6F2]/40 border-t border-[#EAF6F2]" id="before-after">
+    <section className="py-16 md:py-24 bg-[#EAF6F2]/40 border-t border-[#EAF6F2] scroll-mt-20" id="transformations">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">

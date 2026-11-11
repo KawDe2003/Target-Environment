@@ -3,48 +3,60 @@ import Hero from "@/components/Hero";
 import ServicesGrid from "@/components/ServicesGrid";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import ClientContracts from "@/components/ClientContracts";
+import AboutSection from "@/components/AboutSection";
 import ProcessSteps from "@/components/ProcessSteps";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
-import TestimonialCarousel from "@/components/TestimonialCarousel";
-import ServiceAreaMap from "@/components/ServiceAreaMap";
 import PricingTable from "@/components/PricingTable";
+import PricingCalculator from "@/components/PricingCalculator";
+import ServiceAreaMap from "@/components/ServiceAreaMap";
+import TestimonialCarousel from "@/components/TestimonialCarousel";
 import FaqAccordion from "@/components/FaqAccordion";
+import ContactSection from "@/components/ContactSection";
 import CTASection from "@/components/CTASection";
 
 export default function Home() {
   return (
     <main className="min-h-screen">
-      {/* 1. Hero Section + Trust Badges */}
+      {/* 1. Hero Section + Trust Matrix + Quick CTAs */}
       <Hero />
 
-      {/* 2. Services Overview (All 8 services) */}
+      {/* 2. All 8 Services Grid (Interactive Filter + Inline Checklist + Direct Booking) */}
       <ServicesGrid />
 
-      {/* 3. Why Choose Us (6 USPs) */}
+      {/* 3. Why Choose Us (6 Concrete USPs) */}
       <WhyChooseUs />
 
-      {/* 4. Verified Client Base & Major Contracts */}
+      {/* 4. Verified Institutional Client Base & Major Contracts (BIA Airport, Universities, Ministries) */}
       <ClientContracts />
 
-      {/* 5. How It Works (4 Steps) */}
+      {/* 5. Company Background & Executive Leadership (Mr. Sidath Rathnayake, Colombo 14 HQ) */}
+      <AboutSection />
+
+      {/* 6. How It Works (Earned 01-04 Sequence) */}
       <ProcessSteps />
 
-      {/* 5. Before & After Gallery Teaser */}
-      <BeforeAfterSlider showTeaserOnly />
+      {/* 7. Before & After Visual Restoration Slider */}
+      <BeforeAfterSlider showTeaserOnly={false} />
 
-      {/* 6. Testimonials Carousel */}
-      <TestimonialCarousel showTeaserOnly />
-
-      {/* 7. Service Area Map (Kotahena + Colombo 1-15) */}
-      <ServiceAreaMap />
-
-      {/* 8. Pricing Teaser (3 Tiers in LKR) */}
+      {/* 8. Pricing Packages (3 Distinct Tiers in LKR) */}
       <PricingTable />
 
-      {/* 9. FAQ Accordion (Common Colombo inquiries) */}
-      <FaqAccordion limit={6} />
+      {/* 9. Interactive Colombo Cleaning Cost Calculator */}
+      <PricingCalculator />
 
-      {/* 10. Final CTA Banner */}
+      {/* 10. Service Area Coverage Map (Kotahena HQ & Colombo 01-15 Zones) */}
+      <ServiceAreaMap />
+
+      {/* 11. Client Reviews & Feedback */}
+      <TestimonialCarousel showTeaserOnly />
+
+      {/* 12. Frequently Asked Questions (Categorized Accordion) */}
+      <FaqAccordion limit={8} showCategoryFilter />
+
+      {/* 13. Direct Colombo Contact, Hotlines & Interactive Booking Form */}
+      <ContactSection />
+
+      {/* 14. Final High-Impact CTA Banner */}
       <CTASection />
     </main>
   );

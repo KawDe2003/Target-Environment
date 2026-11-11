@@ -98,28 +98,28 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">Home Page</Link>
+                <Link href="/#hero" className="hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">All 8 Services</Link>
+                <Link href="/#services" className="hover:text-white transition-colors">All 8 Services</Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">About Our Team</Link>
+                <Link href="/#clients" className="hover:text-white transition-colors">Major Institutional Clients</Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-white transition-colors">Before &amp; After Gallery</Link>
+                <Link href="/#about" className="hover:text-white transition-colors">About Leadership &amp; HQ</Link>
               </li>
               <li>
-                <Link href="/testimonials" className="hover:text-white transition-colors">Client Testimonials</Link>
+                <Link href="/#transformations" className="hover:text-white transition-colors">Before &amp; After Gallery</Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Instant Quote</Link>
+                <Link href="/#pricing" className="hover:text-white transition-colors">Pricing &amp; Calculator</Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-white transition-colors">Frequently Asked Questions</Link>
+                <Link href="/#faq" className="hover:text-white transition-colors">Frequently Asked Questions</Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">Contact &amp; Location</Link>
+                <Link href="/#contact" className="hover:text-white transition-colors">Contact &amp; Colombo Office</Link>
               </li>
             </ul>
           </div>
@@ -133,7 +133,7 @@ export default function Footer() {
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <Link
-                    href={`/services#${srv.id}`}
+                    href={`/#services`}
                     className="hover:text-[#3E8E5A] transition-colors line-clamp-1"
                   >
                     {srv.title}
@@ -157,7 +157,7 @@ export default function Footer() {
               <div className="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between">
                 <span className="text-[11px] text-[#3E8E5A]">● Operating Daily</span>
                 {/* Prompt Item 16: Plain imperative text without appended arrows */}
-                <Link href="/pricing" className="text-[#F2A341] hover:underline font-semibold text-[11px]">
+                <Link href="/#contact" className="text-[#F2A341] hover:underline font-semibold text-[11px]">
                   Book Shift
                 </Link>
               </div>
@@ -168,7 +168,7 @@ export default function Footer() {
         {/* Bottom Bar & Copyright */}
         <div className="pt-8 mt-4 border-t border-slate-800 text-xs text-slate-400 flex flex-col md:flex-row items-center justify-between gap-4">
           <p>
-            © {new Date().getFullYear()} Target Environment Services. All rights reserved. Cleaning contractor based in Kotahena, Colombo, Sri Lanka.
+            © {new Date().getFullYear()} Target Environmental Services Company (Pvt) Ltd. All rights reserved. Registered contractor based in Colombo 14, Sri Lanka.
           </p>
 
           <div className="flex items-center gap-4 text-xs">
@@ -176,7 +176,7 @@ export default function Footer() {
               Eco-Safety • Integrity • Punctuality
             </span>
             <span className="text-slate-700">|</span>
-            <Link href="/pricing" className="text-[#F2A341] hover:underline font-semibold">
+            <Link href="/#pricing" className="text-[#F2A341] hover:underline font-semibold">
               Get a Free Quote
             </Link>
           </div>
