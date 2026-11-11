@@ -65,8 +65,13 @@ export const SITE_CONFIG = {
   description: "Target Environment Services provides professional residential, office, and deep cleaning services across Kotahena and Greater Colombo, Sri Lanka. Eco-friendly cleaning, vetted staff, and satisfaction guaranteed.",
   url: "https://target-env.vercel.app",
   
-  // Leadership & Team details (truthful placeholder)
-  leadershipPlaceholder: "[Add founder/owner name and a short bio here]",
+  // Leadership & Team details
+  founder: {
+    name: "Mr. Sidath Rathnayake",
+    role: "Founder & Managing Director",
+    image: "/images/sidath-rathnayake.jpg",
+    bio: "Under Mr. Sidath Rathnayake's leadership, Target Environment Services provides dependable, eco-conscious residential and commercial cleaning services across Kotahena and Greater Colombo, with a commitment to vetted personnel and non-toxic formulations.",
+  },
 
   // Pricing draft notice
   draftPricingNotice: "DRAFT PRICING — confirm with business owner before launch",

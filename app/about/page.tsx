@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Users, Award, ArrowRight } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 import CTASection from "@/components/CTASection";
@@ -26,39 +27,60 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Leadership Section: Generic, Honestly-Labeled Placeholder (Prompt Item 1) */}
+      {/* Leadership Section: Verified Founder & Managing Director */}
       <section className="py-16 bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#EAF6F2]/40 rounded-3xl p-8 sm:p-12 border-2 border-dashed border-[#0B5351]/30 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center mx-auto mb-4">
-              <Users className="w-8 h-8" />
-            </div>
-
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B2A] font-heading mb-3">
-              Leadership
-            </h2>
-
-            <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs max-w-2xl mx-auto">
-              <p className="text-base text-[#0B5351] font-semibold leading-relaxed">
-                {SITE_CONFIG.leadershipPlaceholder}
-              </p>
-              <span className="text-xs text-slate-400 block mt-2">
-                Owner profile and verified credentials will be updated once confirmed by the business owner.
-              </span>
-            </div>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs text-[#1C2B2A]/80">
-              <div className="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-[#3E8E5A]" />
-                <span>Permanent Vetted Staff</span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#EAF6F2]/50 rounded-3xl p-6 sm:p-10 border border-[#0B5351]/15 shadow-sm">
+            <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+              {/* Founder Portrait */}
+              <div className="shrink-0 w-full sm:w-72 md:w-80">
+                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white">
+                  <Image
+                    src={SITE_CONFIG.founder.image}
+                    alt={SITE_CONFIG.founder.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 320px"
+                    className="object-cover object-top"
+                    priority
+                  />
+                  <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-2xl pointer-events-none" />
+                </div>
               </div>
-              <div className="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-[#0B5351]" />
-                <span>Kotahena Operations HQ</span>
-              </div>
-              <div className="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-[#3E8E5A]" />
-                <span>Eco-Safe Detergents</span>
+
+              {/* Founder Bio & Details */}
+              <div className="flex-1 text-center md:text-left space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B5351]/10 text-[#0B5351] text-xs font-semibold">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>Leadership &amp; Founder</span>
+                </div>
+
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1C2B2A] font-heading">
+                    {SITE_CONFIG.founder.name}
+                  </h2>
+                  <p className="text-sm font-semibold text-[#0B5351] mt-1">
+                    {SITE_CONFIG.founder.role}
+                  </p>
+                </div>
+
+                <p className="text-sm sm:text-base text-[#1C2B2A]/80 leading-relaxed">
+                  {SITE_CONFIG.founder.bio}
+                </p>
+
+                <div className="pt-2 flex flex-wrap justify-center md:justify-start gap-3 text-xs text-[#1C2B2A]/85">
+                  <div className="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#3E8E5A]" />
+                    <span>Kotahena Operations HQ</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#3E8E5A]" />
+                    <span>Permanent Vetted Staff</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#3E8E5A]" />
+                    <span>Eco-Safe Detergents</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
