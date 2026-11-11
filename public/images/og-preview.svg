@@ -1,0 +1,37 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0F172A"/>
+  <circle cx="950" cy="200" r="300" fill="#0D9488" fill-opacity="0.2"/>
+  <circle cx="200" cy="500" r="250" fill="#22C55E" fill-opacity="0.15"/>
+  
+  <!-- Logo Mark -->
+  <rect x="120" y="120" width="80" height="80" rx="24" fill="url(#grad)"/>
+  <path d="M160 142C160 142 142 160 142 172C142 181.941 150.059 190 160 190C169.941 190 178 181.941 178 172C178 160 160 142 160 142Z" fill="white" fill-opacity="0.3" stroke="white" stroke-width="4"/>
+  <path d="M160 155V180M160 162L168 167M160 170L152 175" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Texts -->
+  <text x="220" y="165" font-family="system-ui, sans-serif" font-size="36" font-weight="900" fill="#FFFFFF" letter-spacing="2">TARGET</text>
+  <text x="390" y="165" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#22C55E">ENVIRONMENT</text>
+  <text x="220" y="195" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#94A3B8" letter-spacing="3">CLEANING SERVICES • KOTAHENA, COLOMBO</text>
+
+  <text x="120" y="320" font-family="system-ui, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF">Pristine Clean Spaces.</text>
+  <text x="120" y="390" font-family="system-ui, sans-serif" font-size="64" font-weight="800" fill="#0D9488">Zero Harsh Chemicals.</text>
+  
+  <text x="120" y="460" font-family="system-ui, sans-serif" font-size="24" font-weight="400" fill="#CBD5E1">Residential • Commercial • Deep Cleans • Move-In/Out • Colombo 1–15</text>
+
+  <!-- Badges -->
+  <rect x="120" y="510" width="220" height="46" rx="23" fill="#0D9488" fill-opacity="0.3" stroke="#0D9488"/>
+  <text x="145" y="539" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#2DD4BF">✓ 100% Eco-Safe</text>
+
+  <rect x="360" y="510" width="260" height="46" rx="23" fill="#22C55E" fill-opacity="0.2" stroke="#22C55E"/>
+  <text x="385" y="539" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#4ADE80">✓ Vetted &amp; Insured Crew</text>
+
+  <rect x="640" y="510" width="260" height="46" rx="23" fill="#F59E0B" fill-opacity="0.2" stroke="#F59E0B"/>
+  <text x="665" y="539" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#FBBF24">✓ 24h Re-Clean Guarantee</text>
+
+  <defs>
+    <linearGradient id="grad" x1="120" y1="120" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+</svg>
