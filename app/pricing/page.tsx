@@ -6,9 +6,24 @@ import QuoteForm from "@/components/QuoteForm";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Cleaning Prices in LKR | Annual Contracts & Residential Rates — Colombo",
   description:
-    "Transparent cleaning rates in Sri Lankan Rupees (LKR). Review our tiered packages or calculate an estimate for house, office, and deep cleaning in Kotahena and Colombo.",
+    "Transparent cleaning rates in Sri Lankan Rupees (LKR). Basic Refresh from LKR 8,500. Standard Deep Care from LKR 14,500. Elite Deep & Sanitization from LKR 24,000. Essential Annual Contract from LKR 240,000/year for offices and commercial premises in Colombo.",
+  keywords: [
+    "cleaning prices Sri Lanka",
+    "cleaning rates Colombo LKR",
+    "annual cleaning contract Colombo",
+    "office cleaning price Sri Lanka",
+    "deep cleaning cost Colombo",
+    "commercial cleaning annual contract",
+    "residential cleaning prices Colombo",
+  ],
+  alternates: { canonical: "https://target-env.vercel.app/pricing" },
+  openGraph: {
+    title: "Cleaning Prices & Annual Contracts in LKR | Target Environmental Services",
+    description: "From LKR 8,500 for home cleans to LKR 240,000/year annual commercial contracts. Transparent rates with no hidden fees.",
+    url: "https://target-env.vercel.app/pricing",
+  },
 };
 
 export default function PricingPage() {

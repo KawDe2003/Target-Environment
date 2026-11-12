@@ -6,9 +6,27 @@ import { ServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/componen
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Cleaning Services in Colombo | Residential, Office, Hospital & Deep Cleaning",
   description:
-    "Explore our 8 eco-friendly cleaning services: Residential House Cleaning, Office Cleaning, Deep Cleaning, Move-In/Out Handover, Carpet Cleaning, Post-Construction, Disinfection, and Window Washing across Colombo.",
+    "Target Environmental Services offers 8 professional cleaning services across Colombo, Sri Lanka: residential house cleaning, office & commercial cleaning, deep cleaning, move-in/out, carpet & upholstery, post-construction cleanup, disinfection fogging, and window washing. Eco-friendly, vetted staff.",
+  keywords: [
+    "cleaning services Colombo Sri Lanka",
+    "residential cleaning Colombo",
+    "office cleaning Sri Lanka",
+    "hospital cleaning Colombo",
+    "deep cleaning Colombo",
+    "move out cleaning Sri Lanka",
+    "carpet cleaning Colombo",
+    "post construction cleaning Sri Lanka",
+    "disinfection fogging Colombo",
+    "eco cleaning services Sri Lanka",
+  ],
+  alternates: { canonical: "https://target-env.vercel.app/services" },
+  openGraph: {
+    title: "Professional Cleaning Services in Colombo | Target Environmental Services",
+    description: "8 eco-friendly cleaning services — homes, offices, hospitals, and universities across Greater Colombo. Vetted staff, satisfaction guaranteed.",
+    url: "https://target-env.vercel.app/services",
+  },
 };
 
 export default function ServicesPage() {

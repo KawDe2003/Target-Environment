@@ -6,9 +6,25 @@ import CTASection from "@/components/CTASection";
 import { ArrowLeft } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Clients & Ongoing Contracts",
+  title: "Client Portfolio | BIA Airport, Ministry & Hospital Contracts",
   description:
-    "Explore the verified corporate and institutional client portfolio of Target Environmental Services Company (Pvt) Ltd. Serving Bandaranaike International Airport (BIA), government ministries, state hospitals, and universities.",
+    "Target Environmental Services Company (Pvt) Ltd. serves 11+ verified national clients including Bandaranaike International Airport (BIA), Ministry of Public Administration, Sri Jayewardenepura General Hospital, Rajarata University, South Eastern University, and Welisara Hospital. 550+ deployed staff.",
+  keywords: [
+    "Target Environmental Services clients",
+    "cleaning contracts Sri Lanka",
+    "BIA airport cleaning service",
+    "government ministry cleaning Colombo",
+    "hospital environmental services Sri Lanka",
+    "university cleaning contractor Sri Lanka",
+    "institutional cleaning Colombo",
+    "facility management Sri Lanka",
+  ],
+  alternates: { canonical: "https://target-env.vercel.app/clients" },
+  openGraph: {
+    title: "Client Portfolio — BIA Airport, Ministries & Hospitals | Target Environmental Services",
+    description: "550+ permanent staff deployed across BIA Airport, government ministries, state hospitals, and national universities. Verified ongoing contracts.",
+    url: "https://target-env.vercel.app/clients",
+  },
 };
 
 export default function ClientsPage() {

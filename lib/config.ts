@@ -587,6 +587,32 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
     ctaText: "Book Elite Deep Clean",
   },
+  {
+    id: "essential-annual",
+    name: "Essential Annual Contract",
+    tagline: "Dedicated ongoing facility maintenance — offices, clinics & commercial premises",
+    startingPrice: "LKR 240,000", // DRAFT PRICING — per year (12 monthly visits)
+    frequency: "12 scheduled monthly visits per year",
+    idealFor: "Small-to-medium offices, clinics, retail shops, and commercial premises in Colombo",
+    highlights: [
+      "12 scheduled monthly cleaning visits (1 per month)",
+      "Dedicated vetted cleaning team assigned to your facility",
+      "Floor sweeping, vacuuming and wet mopping of all areas",
+      "Surface dusting and workstation sanitization",
+      "Washroom cleaning, disinfection and restocking",
+      "Kitchen / pantry area maintenance",
+      "Trash removal and bin lining replacement",
+      "Priority scheduling and on-site supervisor oversight",
+      "Eco-friendly biodegradable formulations throughout",
+      "Single point of contact — no call-centre runaround",
+    ],
+    excluded: [
+      "Intensive deep cleaning (available as a paid add-on)",
+      "Carpet hot-water extraction",
+      "Post-construction or renovation cleanup",
+    ],
+    ctaText: "Inquire About Annual Contract",
+  },
 ];
 
 // No fabricated reviews. Real client testimonials will appear here once connected.

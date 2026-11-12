@@ -4,22 +4,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://target-env.vercel.app";
   const now = new Date();
 
-  const routes = [
-    "",
-    "/services",
-    "/clients",
-    "/about",
-    "/gallery",
-    "/testimonials",
-    "/pricing",
-    "/faq",
-    "/contact",
+  const mainRoutes = [
+    { path: "", priority: 1.0, changeFrequency: "daily" as const },
+    { path: "/services", priority: 0.95, changeFrequency: "weekly" as const },
+    { path: "/pricing", priority: 0.95, changeFrequency: "weekly" as const },
+    { path: "/clients", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/about", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/contact", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/gallery", priority: 0.75, changeFrequency: "monthly" as const },
+    { path: "/testimonials", priority: 0.75, changeFrequency: "monthly" as const },
+    { path: "/faq", priority: 0.8, changeFrequency: "monthly" as const },
   ];
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+  const areaRoutes = [
+    { path: "/areas/kotahena", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/areas/dehiwala-mount-lavinia", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/areas/nugegoda", priority: 0.8, changeFrequency: "monthly" as const },
+  ];
+
+  return [...mainRoutes, ...areaRoutes].map(({ path, priority, changeFrequency }) => ({
+    url: `${baseUrl}${path}`,
     lastModified: now,
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : route === "/services" || route === "/pricing" ? 0.9 : 0.8,
+    changeFrequency,
+    priority,
   }));
 }

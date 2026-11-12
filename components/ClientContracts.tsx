@@ -130,52 +130,56 @@ export default function ClientContracts({
           </div>
         )}
 
-        {/* Client Cards Grid with Large Logos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Client Cards Grid — large logos, prominent names */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredClients.map((client) => (
             <div
               key={client.id}
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#1B3B8B]/40 card-hover-lift flex flex-col justify-between group animate-fade-in"
+              className="rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#1B3B8B]/40 hover:shadow-md card-hover-lift flex flex-col animate-fade-in overflow-hidden group"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  {/* Large Prominent Client Logo */}
-                  <div className="w-32 sm:w-36 h-20 sm:h-22 rounded-2xl bg-white p-2 border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden group-hover:border-[#1B3B8B]/40 transition-colors">
-                    {client.logo ? (
-                      <Image
-                        src={client.logo}
-                        alt={`${client.name} logo`}
-                        width={144}
-                        height={88}
-                        className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
-                      />
-                    ) : (
-                      <Building className="w-9 h-9 text-[#1B3B8B]" />
-                    )}
-                  </div>
-                  <span className="text-[10px] font-extrabold text-[#1B3B8B] bg-[#F0F4FA] px-2.5 py-1 rounded-full border border-[#1B3B8B]/15">
-                    {client.category}
-                  </span>
-                </div>
-
-                <h3 className="text-base font-bold text-[#0F1E36] mb-1.5 font-heading group-hover:text-[#1B3B8B] transition-colors">
-                  {client.name}
-                </h3>
-
-                <p className="text-xs text-slate-600 mb-3 leading-relaxed">
-                  {client.scope}
-                </p>
+              {/* Large Logo Area — full-width banner */}
+              <div className="w-full h-36 sm:h-40 bg-slate-50 border-b border-slate-100 flex items-center justify-center p-5 group-hover:bg-[#F0F4FA] transition-colors">
+                {client.logo ? (
+                  <Image
+                    src={client.logo}
+                    alt={`${client.name} official logo`}
+                    width={280}
+                    height={130}
+                    className="max-w-full max-h-full object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <Building className="w-14 h-14 text-[#1B3B8B]/40" />
+                )}
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
-                  <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
-                  <span className="truncate">{client.location}</span>
+              {/* Client Info */}
+              <div className="p-5 flex flex-col flex-1 justify-between">
+                <div>
+                  {/* Category Badge */}
+                  <span className="inline-block text-[10px] font-extrabold text-[#1B3B8B] bg-[#F0F4FA] px-2.5 py-1 rounded-full border border-[#1B3B8B]/15 mb-2">
+                    {client.category}
+                  </span>
+
+                  {/* Client Name — prominent */}
+                  <h3 className="text-base font-black text-[#0F1E36] mb-1 font-heading leading-snug group-hover:text-[#1B3B8B] transition-colors">
+                    {client.name}
+                  </h3>
+
+                  <p className="text-xs text-slate-500 mb-3 leading-relaxed">
+                    {client.scope}
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-1 text-[#22C55E] font-bold text-xs bg-[#F0F4FA] px-2.5 py-1 rounded-lg shrink-0 border border-[#1B3B8B]/10">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
-                  <span className="text-[#0F1E36]">Verified Client</span>
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
+                    <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
+                    <span className="truncate">{client.location}</span>
+                  </div>
+
+                  <div className="flex items-center gap-1 font-bold text-xs bg-[#F0F4FA] px-2.5 py-1 rounded-lg shrink-0 border border-[#1B3B8B]/10">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
+                    <span className="text-[#0F1E36]">Active Contract</span>
+                  </div>
                 </div>
               </div>
             </div>
