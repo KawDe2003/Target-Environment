@@ -96,55 +96,47 @@ export default function Hero() {
           {/* Right Visual Column */}
           <div className="lg:col-span-5 relative animate-scale-in delay-150">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Hero Photography Frame with Royal Blue / Red Glow */}
+              {/* Hero Photography Frame with Royal Blue / Red Accent Border */}
               <div className="rounded-3xl bg-gradient-to-tr from-[#1B3B8B] via-[#1B3B8B] to-[#D9252A] p-1.5 shadow-2xl shadow-[#1B3B8B]/20">
-                <div className="rounded-[22px] bg-slate-900 overflow-hidden relative aspect-[4/3] flex flex-col justify-end text-white">
+                <div className="rounded-[22px] bg-slate-900 overflow-hidden relative aspect-[4/3]">
                   <Image
                     src="/images/hero-cleaning-team.jpg"
                     alt="Target Environment Services cleaning team in Colombo"
                     fill
                     className="object-cover"
                     priority
+                    sizes="(max-width: 768px) 100vw, 520px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent flex flex-col justify-end p-5 relative z-10">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#D9252A]" />
-                      <span className="text-xs font-black uppercase tracking-wider text-[#93C5FD]">
-                        Kotahena Central Operations
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-lg text-white font-heading leading-snug">
-                      Eco-Friendly Care for Colombo Homes &amp; Offices
-                    </h3>
-                  </div>
                 </div>
               </div>
 
-              {/* Floating Badge 1 - Bottom Left (Enlarged Icon) */}
-              <div className="absolute -bottom-6 -left-4 sm:-left-6 bg-white rounded-2xl p-4 shadow-xl border border-slate-200 flex items-center gap-3.5 animate-float">
-                <div className="w-14 h-14 rounded-2xl bg-[#F0F4FA] flex items-center justify-center text-[#D9252A] shrink-0 border border-[#1B3B8B]/10">
-                  <ShieldCheck className="w-8 h-8" />
+              {/* Floating Badge 1 - Bottom Left (Security & Safety) */}
+              <div className="absolute -bottom-5 -left-2 sm:-left-5 z-30 bg-white rounded-2xl p-3 sm:p-4 shadow-xl border border-slate-200/90 flex items-center gap-3 sm:gap-3.5 animate-float delay-150 select-none">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F0F4FA] flex items-center justify-center text-[#D9252A] shrink-0 border border-[#1B3B8B]/10">
+                  <ShieldCheck className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
-                <div>
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+                <div className="text-left pr-1">
+                  <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-slate-400 block leading-tight">
                     Security &amp; Safety
                   </span>
-                  <span className="text-xs sm:text-sm font-black text-[#0F1E36] block">
+                  <span className="text-xs sm:text-sm font-black text-[#0F1E36] block leading-tight mt-0.5">
                     Vetted Permanent Crew
                   </span>
                 </div>
               </div>
 
-              {/* Floating Badge 2 - Top Right (Enlarged Icon) */}
-              <div className="absolute -top-4 -right-2 sm:-right-4 bg-white rounded-2xl p-3.5 shadow-lg border border-slate-200 flex items-center gap-3 animate-float delay-150">
-                <div className="w-12 h-12 rounded-xl bg-[#F0F4FA] flex items-center justify-center text-[#22C55E] border border-[#1B3B8B]/10">
+              {/* Floating Badge 2 - Top Right (Starting Rate) */}
+              <div className="absolute -top-4 -right-2 sm:-right-4 z-30 bg-white rounded-2xl p-3 sm:p-3.5 shadow-xl border border-slate-200/90 flex items-center gap-3 animate-float select-none">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#F0F4FA] flex items-center justify-center text-[#22C55E] shrink-0 border border-[#1B3B8B]/10">
                   <Leaf className="w-6 h-6" />
                 </div>
-                <div className="text-left">
-                  <span className="text-xs font-black text-[#0F1E36] block leading-tight">
+                <div className="text-left pr-1">
+                  <span className="text-xs sm:text-sm font-black text-[#0F1E36] block leading-tight">
                     From LKR 8,500
                   </span>
-                  <span className="text-[10px] text-slate-500 block">Draft starting rate</span>
+                  <span className="text-[10px] sm:text-[11px] text-slate-500 font-medium block">
+                    Basic Refresh Clean
+                  </span>
                 </div>
               </div>
             </div>
