@@ -92,7 +92,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                     </div>
                     <span
                       className={`text-xs mt-1 block font-bold ${
-                        isAnnual ? "text-[#D9252A]" : isPopular ? "text-[#93C5FD]" : "text-[#1B3B8B]"
+                        isAnnual ? "text-[#93C5FD]" : isPopular ? "text-[#93C5FD]" : "text-[#1B3B8B]"
                       }`}
                     >
                       {tier.frequency}
@@ -123,7 +123,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                     <ul className="space-y-3 text-xs sm:text-sm">
                       {tier.highlights.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <Check className={`w-5 h-5 shrink-0 mt-0.5 ${isAnnual ? "text-[#D9252A]" : isPopular ? "text-[#93C5FD]" : "text-[#22C55E]"}`} />
+                          <Check className={`w-5 h-5 shrink-0 mt-0.5 ${isAnnual ? "text-[#4ADE80]" : isPopular ? "text-[#93C5FD]" : "text-[#22C55E]"}`} />
                           <span
                             className={isPopular || isAnnual ? "text-white/95" : "text-[#0F1E36]"}
                           >

@@ -31,14 +31,14 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
   const displayedFaqs = limit ? filteredFaqs.slice(0, limit) : filteredFaqs;
 
   return (
-    <section className="py-16 md:py-24 bg-[#EAF6F2]/30 border-t border-[#EAF6F2] scroll-mt-20" id="faq">
+    <section className="py-16 md:py-24 bg-[#F0F4FA]/30 border-t border-[#F0F4FA] scroll-mt-20" id="faq">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (No Eyebrow) */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
+          <h2 className="fluid-h2 font-extrabold text-[#0F1E36] tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#1C2B2A]/80 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#0F1E36]/80 leading-relaxed">
             Everything you need to know about our cleaning methods, eco-friendly supplies, and Colombo service coverage.
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   selectedCategory === cat
-                    ? "bg-[#0B5351] text-white shadow-xs"
+                    ? "bg-[#1B3B8B] text-white shadow-xs"
                     : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
@@ -70,19 +70,19 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
             return (
               <div
                 key={faq.id}
-                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:border-[#0B5351]/30 transition-all duration-200 card-hover-lift"
+                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:border-[#1B3B8B]/30 transition-all duration-200 card-hover-lift"
               >
                 <button
                   onClick={() => toggle(faq.id)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:bg-[#EAF6F2] btn-pressable"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:bg-[#F0F4FA] btn-pressable"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-bold text-sm sm:text-base text-[#1C2B2A] font-heading pr-2">
+                  <span className="font-bold text-sm sm:text-base text-[#0F1E36] font-heading pr-2">
                     {faq.question}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
-                      isOpen ? "bg-[#0B5351] text-white rotate-180 scale-105" : "bg-[#EAF6F2] text-[#0B5351]"
+                      isOpen ? "bg-[#1B3B8B] text-white rotate-180 scale-105" : "bg-[#F0F4FA] text-[#1B3B8B]"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -92,7 +92,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                 {isOpen && (
                   <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-fade-in">
                     <p>{faq.answer}</p>
-                    <div className="mt-3 flex items-center gap-2 text-[11px] text-[#0B5351] font-semibold">
+                    <div className="mt-3 flex items-center gap-2 text-[11px] text-[#1B3B8B] font-semibold">
                       <span>Category: {faq.category}</span>
                     </div>
                   </div>
@@ -109,7 +109,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B5351] hover:underline"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1B3B8B] hover:underline"
           >
             <span>Speak directly with our team</span>
             <ArrowRight className="w-4 h-4" />

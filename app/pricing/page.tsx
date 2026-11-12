@@ -30,12 +30,12 @@ export default function PricingPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Header (No Eyebrow) */}
-      <section className="bg-gradient-to-b from-[#EAF6F2] to-white py-16 md:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-16 md:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="fluid-h1 font-extrabold text-[#1C2B2A] tracking-tight max-w-4xl mx-auto">
+          <h1 className="fluid-h1 font-extrabold text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
             Transparent Rates &amp; Estimate Calculator
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#1C2B2A]/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#0F1E36]/80 max-w-2xl mx-auto leading-relaxed">
             Clear upfront estimates in Sri Lankan Rupees (LKR). Review our tiered packages below or customize your property requirements.
           </p>
         </div>

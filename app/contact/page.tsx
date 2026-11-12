@@ -54,12 +54,12 @@ _Sent via target-env.vercel.app contact form_`;
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Header (No Eyebrow) */}
-      <section className="bg-gradient-to-b from-[#EAF6F2] to-white py-16 md:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-16 md:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="fluid-h1 font-extrabold text-[#1C2B2A] tracking-tight max-w-4xl mx-auto">
+          <h1 className="fluid-h1 font-extrabold text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
             Contact Target Environment Services
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#1C2B2A]/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#0F1E36]/80 max-w-2xl mx-auto leading-relaxed">
             Reach out for cleaning quotes, recurring office schedules, or questions across Colombo.
           </p>
         </div>
@@ -72,15 +72,15 @@ _Sent via target-env.vercel.app contact form_`;
             {/* Contact Details & Info (Left) */}
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                <h2 className="text-xl font-bold text-[#1C2B2A] font-heading mb-6">
+                <h2 className="text-xl font-bold text-[#0F1E36] font-heading mb-6">
                   Contact Information &amp; Hours
                 </h2>
 
                 <div className="space-y-6 text-sm">
                   {/* Phone */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5 text-[#F2A341]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
+                      <Phone className="w-5 h-5 text-[#D9252A]" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
@@ -89,7 +89,7 @@ _Sent via target-env.vercel.app contact form_`;
                       {hasPhone ? (
                         <a
                           href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                          className="font-bold text-[#1C2B2A] hover:text-[#0B5351] transition-colors"
+                          className="font-bold text-[#0F1E36] hover:text-[#1B3B8B] transition-colors"
                         >
                           {SITE_CONFIG.contact.phoneDisplay}
                         </a>
@@ -104,7 +104,7 @@ _Sent via target-env.vercel.app contact form_`;
 
                   {/* WhatsApp */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#3E8E5A] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#22C55E] flex items-center justify-center shrink-0">
                       <MessageSquare className="w-5 h-5" />
                     </div>
                     <div>
@@ -116,7 +116,7 @@ _Sent via target-env.vercel.app contact form_`;
                           href={`https://wa.me/${cleanWaNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-[#0B5351] hover:underline"
+                          className="font-bold text-[#1B3B8B] hover:underline"
                         >
                           {SITE_CONFIG.contact.whatsappDisplay}
                         </a>
@@ -131,7 +131,7 @@ _Sent via target-env.vercel.app contact form_`;
 
                   {/* Email */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
@@ -141,7 +141,7 @@ _Sent via target-env.vercel.app contact form_`;
                       {hasEmail ? (
                         <a
                           href={`mailto:${SITE_CONFIG.contact.emailRaw}`}
-                          className="font-semibold text-[#1C2B2A] hover:text-[#0B5351] transition-colors"
+                          className="font-semibold text-[#0F1E36] hover:text-[#1B3B8B] transition-colors"
                         >
                           {SITE_CONFIG.contact.email}
                         </a>
@@ -155,17 +155,17 @@ _Sent via target-env.vercel.app contact form_`;
 
                   {/* Address */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-[#3E8E5A]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-[#22C55E]" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
                         Registered Office &amp; Operations HQ
                       </span>
-                      <p className="font-semibold text-[#1C2B2A] leading-snug">
+                      <p className="font-semibold text-[#0F1E36] leading-snug">
                         {SITE_CONFIG.contact.address}
                       </p>
-                      <span className="text-[11px] text-[#0B5351] font-semibold mt-1 block">
+                      <span className="text-[11px] text-[#1B3B8B] font-semibold mt-1 block">
                         Fax: {SITE_CONFIG.contact.fax} • Serving Colombo 1–15 &amp; Nationwide
                       </span>
                     </div>
@@ -173,7 +173,7 @@ _Sent via target-env.vercel.app contact form_`;
 
                   {/* Operating Hours */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
@@ -208,7 +208,7 @@ _Sent via target-env.vercel.app contact form_`;
             {/* Direct Message Form (Right) */}
             <div className="lg:col-span-7">
               <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B2A] font-heading mb-2">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F1E36] font-heading mb-2">
                   Send a Direct Message
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mb-6">
@@ -228,7 +228,7 @@ _Sent via target-env.vercel.app contact form_`;
                         placeholder="e.g. A. Perera"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
                       />
                     </div>
                     <div>
@@ -242,7 +242,7 @@ _Sent via target-env.vercel.app contact form_`;
                         placeholder="e.g. 077 123 4567"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
                       />
                     </div>
                   </div>
@@ -258,7 +258,7 @@ _Sent via target-env.vercel.app contact form_`;
                         placeholder="yourname@gmail.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
                       />
                     </div>
                     <div>
@@ -269,7 +269,7 @@ _Sent via target-env.vercel.app contact form_`;
                         id="c-subject"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] bg-white"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white"
                       >
                         <option value="General Inquiry">General Cleaning Inquiry</option>
                         <option value="Residential House Cleaning">Residential House Cleaning</option>
@@ -292,16 +292,16 @@ _Sent via target-env.vercel.app contact form_`;
                       placeholder="Describe your property layout, location in Colombo, preferred schedule, and cleaning needs..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0B5351] focus:ring-2 focus:ring-[#EAF6F2]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
                     />
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <button
                       type="submit"
-                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-lg shadow-[#F2A341]/20 transition-all flex items-center justify-center gap-2"
+                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-[#0F1E36] bg-[#D9252A] hover:bg-[#D98C2E] shadow-lg shadow-[#D9252A]/20 transition-all flex items-center justify-center gap-2"
                     >
-                      <MessageSquare className="w-4 h-4 text-[#1C2B2A]" />
+                      <MessageSquare className="w-4 h-4 text-[#0F1E36]" />
                       <span>{hasWa ? "Send via WhatsApp" : "Submit Message"}</span>
                     </button>
                     <button
@@ -316,7 +316,7 @@ _Sent via target-env.vercel.app contact form_`;
 
                   {submitted && (
                     <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#3E8E5A]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
                       <span>Your message has been initiated. Our team will respond shortly.</span>
                     </div>
                   )}

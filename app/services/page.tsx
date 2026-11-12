@@ -36,12 +36,12 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Page Header (No Eyebrow) */}
-      <section className="bg-gradient-to-b from-[#EAF6F2] to-white py-16 md:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-16 md:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="fluid-h1 font-extrabold text-[#1C2B2A] tracking-tight max-w-4xl mx-auto">
+          <h1 className="fluid-h1 font-extrabold text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
             Our 8 Cleaning Services in Colombo
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#1C2B2A]/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#0F1E36]/80 max-w-2xl mx-auto leading-relaxed">
             Every service is executed with eco-friendly non-toxic supplies, commercial HEPA vacuums, and full liability coverage. Select any service below to explore the detailed checklist.
           </p>
 
@@ -51,7 +51,7 @@ export default function ServicesPage() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#0B5351] hover:text-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs transition-colors"
+                className="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#1B3B8B] hover:text-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs transition-colors"
               >
                 {s.title}
               </a>
@@ -80,12 +80,12 @@ export default function ServicesPage() {
                 <div className="lg:col-span-8 space-y-6">
                   {/* Title & Icon Header */}
                   <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-[#EAF6F2] text-[#0B5351] flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="w-14 h-14 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0 shadow-xs">
                       <ServiceIcon iconName={service.iconName} className="w-8 h-8" />
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="text-xs font-extrabold text-[#0B5351] bg-[#EAF6F2] px-2.5 py-0.5 rounded-full border border-[#0B5351]/20">
+                        <span className="text-xs font-extrabold text-[#1B3B8B] bg-[#F0F4FA] px-2.5 py-0.5 rounded-full border border-[#1B3B8B]/20">
                           From {service.startingPrice}
                         </span>
                         <span className="text-xs text-slate-500 flex items-center gap-1">
@@ -93,7 +93,7 @@ export default function ServicesPage() {
                           <span>Est. {service.turnaroundTime}</span>
                         </span>
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1C2B2A] font-heading">
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F1E36] font-heading">
                         {service.title}
                       </h2>
                     </div>
@@ -112,7 +112,7 @@ export default function ServicesPage() {
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
                       {service.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-2 text-slate-700">
-                          <Check className="w-4 h-4 text-[#3E8E5A] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -128,15 +128,15 @@ export default function ServicesPage() {
                       {service.whatsIncluded.map((group, gIdx) => (
                         <div
                           key={gIdx}
-                          className="p-4 rounded-2xl bg-[#EAF6F2]/30 border border-slate-100"
+                          className="p-4 rounded-2xl bg-[#F0F4FA]/30 border border-slate-100"
                         >
-                          <h4 className="text-xs font-bold text-[#1C2B2A] mb-2 font-heading">
+                          <h4 className="text-xs font-bold text-[#0F1E36] mb-2 font-heading">
                             {group.title}
                           </h4>
                           <ul className="space-y-1.5 text-xs text-slate-600">
                             {group.items.map((item, iIdx) => (
                               <li key={iIdx} className="flex items-start gap-2">
-                                <span className="text-[#0B5351] font-bold">•</span>
+                                <span className="text-[#1B3B8B] font-bold">•</span>
                                 <span>{item}</span>
                               </li>
                             ))}
@@ -148,7 +148,7 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Right Summary & Booking Box */}
-                <div className="lg:col-span-4 bg-[#EAF6F2]/40 rounded-2xl p-6 border border-slate-200 space-y-5 lg:sticky lg:top-24">
+                <div className="lg:col-span-4 bg-[#F0F4FA]/40 rounded-2xl p-6 border border-slate-200 space-y-5 lg:sticky lg:top-24">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                       Ideal Target Property
@@ -162,7 +162,7 @@ export default function ServicesPage() {
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                       Draft Starting Rate
                     </span>
-                    <span className="text-2xl font-black text-[#1C2B2A] font-heading block">
+                    <span className="text-2xl font-black text-[#0F1E36] font-heading block">
                       {service.startingPrice}
                     </span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -173,7 +173,7 @@ export default function ServicesPage() {
                   <div className="space-y-2.5 pt-2">
                     <Link
                       href={`/pricing?service=${service.id}`}
-                      className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-[#1C2B2A] bg-[#F2A341] hover:bg-[#D98C2E] shadow-sm flex items-center justify-center gap-2 text-center transition-all"
+                      className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-[#0F1E36] bg-[#D9252A] hover:bg-[#D98C2E] shadow-sm flex items-center justify-center gap-2 text-center transition-all"
                     >
                       <span>Get Instant Quote</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -184,17 +184,17 @@ export default function ServicesPage() {
                         href={serviceWaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-semibold text-xs text-[#0B5351] bg-white hover:bg-[#EAF6F2] border border-[#0B5351]/30 flex items-center justify-center gap-2 text-center transition-colors"
+                        className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-semibold text-xs text-[#1B3B8B] bg-white hover:bg-[#F0F4FA] border border-[#1B3B8B]/30 flex items-center justify-center gap-2 text-center transition-colors"
                       >
-                        <MessageSquare className="w-3.5 h-3.5 text-[#3E8E5A]" />
+                        <MessageSquare className="w-3.5 h-3.5 text-[#22C55E]" />
                         <span>Chat via WhatsApp</span>
                       </a>
                     ) : (
                       <Link
                         href="/contact"
-                        className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-semibold text-xs text-[#0B5351] bg-white hover:bg-[#EAF6F2] border border-[#0B5351]/30 flex items-center justify-center gap-2 text-center transition-colors"
+                        className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-semibold text-xs text-[#1B3B8B] bg-white hover:bg-[#F0F4FA] border border-[#1B3B8B]/30 flex items-center justify-center gap-2 text-center transition-colors"
                       >
-                        <MessageSquare className="w-3.5 h-3.5 text-[#0B5351]" />
+                        <MessageSquare className="w-3.5 h-3.5 text-[#1B3B8B]" />
                         <span>Contact Our Office</span>
                       </Link>
                     )}
