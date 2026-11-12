@@ -18,15 +18,19 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
   const current = items[activeItemIndex] || items[0];
 
   return (
-    <section className="py-16 md:py-24 bg-[#EAF6F2]/40 border-t border-[#EAF6F2] scroll-mt-20" id="transformations">
+    <section className="py-16 md:py-24 bg-[#F0F4FA]/50 border-t border-slate-200 scroll-mt-20" id="transformations">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="fluid-h2 font-extrabold text-[#1C2B2A] tracking-tight">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+            <span>Proven On-Site Work</span>
+          </div>
+          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
             Before &amp; After Restoration
           </h2>
-          <p className="mt-3 text-base text-[#1C2B2A]/80 leading-relaxed">
-            Drag the interactive slider below or click the quick presets to inspect how our eco-friendly techniques dissolve grease, limescale, and grime.
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            Drag the interactive slider below to inspect how our deep restoration techniques clear stubborn grease, limescale, and grime across Colombo properties.
           </p>
         </div>
 
@@ -41,8 +45,8 @@ export default function BeforeAfterSlider({ showTeaserOnly = true }: BeforeAfter
               }}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 activeItemIndex === idx
-                  ? "bg-[#0B5351] text-white shadow-sm"
-                  : "bg-white text-slate-700 hover:bg-[#EAF6F2] border border-slate-200"
+                  ? "bg-[#1B3B8B] text-white shadow-xs"
+                  : "bg-white text-slate-700 hover:bg-[#F0F4FA] border border-slate-200"
               }`}
             >
               {item.category}: {item.title.split(" ")[0]}

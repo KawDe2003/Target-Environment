@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import BackToTop from "@/components/BackToTop";
-import PlaceholderNotice from "@/components/PlaceholderNotice";
 import { SITE_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -145,10 +144,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-white text-[#1C2B2A] selection:bg-[#EAF6F2] selection:text-[#0B5351]">
-        {/* Gate setup notice behind non-production so live visitors never see it */}
-        {isDevMode && <PlaceholderNotice />}
-
+      <body className="antialiased bg-white text-[#0F1E36] selection:bg-[#F0F4FA] selection:text-[#1B3B8B]">
         {/* Sticky Header */}
         <Navbar />
 

@@ -10,46 +10,46 @@ import {
 
 const USPs = [
   {
-    icon: Leaf,
-    title: "100% Eco-Friendly Formulations",
-    desc: "We use botanical, non-toxic, and biodegradable agents that clean effectively without chlorine, caustic aerosols, or heavy fumes. Safe for children, asthma sufferers, and household pets.",
-    badge: "Eco-Safe Detergents",
-    distinction: "Plant-derived & non-toxic ingredients",
+    icon: ShieldCheck,
+    title: "550+ Permanent Staff (No Casual Daily Hires)",
+    desc: "Every cleaner deployed to your home or facility is a permanent, full-time company employee. All staff hold verified police background reports, wear official company uniforms, and are covered by liability insurance.",
+    badge: "Police Vetted",
+    distinction: "Permanent personnel with clean police reports",
   },
   {
-    icon: ShieldCheck,
-    title: "Insured & Background-Checked Crew",
-    desc: "Every cleaner on your premises is a permanent employee, vetted with clean police background checks, uniformed, and covered under company liability insurance.",
-    badge: "Vetted Professionals",
-    distinction: "Full background clearance & liability cover",
+    icon: Leaf,
+    title: "Eco-Friendly & Non-Toxic Solutions",
+    desc: "We use certified biodegradable, plant-derived detergents without caustic aerosols, harsh chlorine, or toxic fumes. Completely safe for infants, asthma sufferers, elderly relatives, and family pets.",
+    badge: "Eco-Safe Detergents",
+    distinction: "Gentle on surfaces, tough on grease & dirt",
   },
   {
     icon: DollarSign,
-    title: "Transparent Upfront LKR Pricing",
-    desc: "No hidden charges, travel fees, or surprise surcharges upon completion. What you get quoted in Sri Lankan Rupees is what you pay after you inspect and approve.",
-    badge: "Clear Quotes",
-    distinction: "Fixed quotes in LKR before work starts",
+    title: "Upfront Fixed Rates in LKR",
+    desc: "Clear estimates in Sri Lankan Rupees before any work begins. What is agreed upon is what you pay. Zero surprise travel surcharges or hidden consumables fees across Colombo.",
+    badge: "Upfront Quotes",
+    distinction: "Fixed prices in LKR with zero surprise extras",
   },
   {
     icon: Clock,
-    title: "Flexible Shifts & Urgent Cleans",
-    desc: "Early morning office cleans before 8:00 AM, weekend residential deep cleans, and responsive move-out turnarounds available throughout Colombo.",
-    badge: "7 Days a Week",
-    distinction: "Morning, evening & weekend scheduling",
+    title: "Flexible Shifts: 7:30 AM – 7:30 PM",
+    desc: "Early morning office cleans before business hours, weekend residential deep cleans, and urgent move-in/move-out cleans scheduled at your convenience 7 days a week.",
+    badge: "Daily Scheduling",
+    distinction: "Before-hours, daytime & weekend slots",
   },
   {
     icon: MapPin,
-    title: "Local Colombo Dispatch",
-    desc: "Stationed in Kotahena (Colombo 13), our mobile teams arrive on schedule across Fort, Maradana, Kollupitiya, Cinnamon Gardens, Dehiwala, and surrounding suburbs.",
-    badge: "Kotahena HQ",
-    distinction: "Fast mobile dispatch across Colombo 1–15",
+    title: "Headquarters & Dispatch at Colombo 14",
+    desc: "Centrally based at No. 38, Jethawana Road (near Kotahena). Our mobile crews deploy rapidly across Colombo 1–15, Dehiwala, Mount Lavinia, Rajagiriya, and Nugegoda.",
+    badge: "Colombo 14 HQ",
+    distinction: "Fast mobile dispatch from central Colombo base",
   },
   {
     icon: CheckCircle2,
-    title: "24-Hour Satisfaction Guarantee",
-    desc: "We stand behind our work. If any specified area does not meet your expectations, our supervisor returns to re-clean it within 24 hours at zero extra charge.",
-    badge: "Re-Clean Promise",
-    distinction: "Free 24-hour supervisor follow-up",
+    title: "Free 24-Hour Supervisor Re-Clean Guarantee",
+    desc: "We stand behind every square foot. If any area included in your agreed cleaning scope does not meet your complete satisfaction, our supervisor inspects and re-cleans within 24 hours at zero charge.",
+    badge: "Satisfaction Promise",
+    distinction: "Prompt supervisor inspection & free re-clean",
   },
 ];
 
@@ -61,13 +61,13 @@ export default function WhyChooseUs() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
-            <span>The Target Standard</span>
+            <span>Why Work With Target</span>
           </div>
           <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
             Why Colombo Residents &amp; Businesses Choose Us
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Consistent cleaning standards, eco-conscious formulations, and reliable local service from Kotahena.
+            Reliable permanent personnel, commercial-grade equipment, and straightforward service from our Colombo 14 headquarters.
           </p>
         </div>
 
