@@ -315,10 +315,10 @@ Hello Target Services team, I would like to confirm schedule availability for th
               </p>
             </div>
             <Link
-              href="#clients"
-              className="shrink-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#1B3B8B] text-xs font-bold border border-slate-300 transition-all flex items-center gap-1.5"
+              href="/clients"
+              className="shrink-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#1B3B8B] text-xs font-bold border border-slate-300 transition-all flex items-center gap-1.5 shadow-2xs hover:shadow-xs"
             >
-              <span>View Full Contracts List</span>
+              <span>View All Clients (11)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

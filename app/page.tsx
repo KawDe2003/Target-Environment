@@ -27,7 +27,7 @@ export default function Home() {
       <WhyChooseUs />
 
       {/* 4. Verified Institutional Client Base & Major Contracts (BIA Airport, Universities, Ministries) */}
-      <ClientContracts />
+      <ClientContracts isHomeView={true} />
 
       {/* 5. Company Background & Executive Leadership (Mr. Sidath Rathnayake, Colombo 14 HQ) */}
       <AboutSection />

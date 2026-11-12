@@ -104,7 +104,7 @@ export default function Footer() {
                 <Link href="/#services" className="hover:text-white transition-colors">All 8 Services</Link>
               </li>
               <li>
-                <Link href="/#clients" className="hover:text-white transition-colors">Major Institutional Clients</Link>
+                <Link href="/clients" className="hover:text-white transition-colors">Client Portfolio (All 11)</Link>
               </li>
               <li>
                 <Link href="/#about" className="hover:text-white transition-colors">About Leadership &amp; HQ</Link>

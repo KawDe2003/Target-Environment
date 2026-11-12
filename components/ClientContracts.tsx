@@ -10,12 +10,13 @@ import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 interface ClientContractsProps {
   title?: string;
   subtitle?: string;
-  showAll?: boolean;
+  isHomeView?: boolean;
 }
 
 export default function ClientContracts({
   title = "Our Trusted Client Base & Major Ongoing Contracts",
   subtitle = "Target Environmental Services Company (Pvt) Ltd. deploys over 550+ vetted personnel across major national aviation hubs, state ministries, universities, hospitals, and industrial facilities in Sri Lanka.",
+  isHomeView = false,
 }: ClientContractsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
@@ -28,12 +29,11 @@ export default function ClientContracts({
     { id: "Industrial & Commercial", label: "Industrial & Manufacturing" },
   ];
 
-  const filteredClients = VERIFIED_CLIENTS.filter((client) => {
-    if (selectedCategory === "All") return true;
-    return client.category === selectedCategory;
-  });
-
-  const totalPersonnel = VERIFIED_CLIENTS.reduce((acc, c) => acc + c.staffCount, 0);
+  const filteredClients = isHomeView
+    ? VERIFIED_CLIENTS.slice(0, 6)
+    : selectedCategory === "All"
+    ? VERIFIED_CLIENTS
+    : VERIFIED_CLIENTS.filter((client) => client.category === selectedCategory);
 
   return (
     <section className="py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="clients">
@@ -110,23 +110,25 @@ export default function ClientContracts({
           <ClientLogoMarquee initialDirection="left" showControls={true} />
         </div>
 
-        {/* Category Filter Chips */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold btn-pressable transition-all duration-200 ${
-                selectedCategory === cat.id
-                  ? "bg-[#1B3B8B] text-white shadow-xs scale-102"
-                  : "bg-[#F0F4FA] text-[#1B3B8B] hover:bg-[#E2EAF8] border border-[#1B3B8B]/15"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        {/* Category Filter Chips (Only shown on full /clients page) */}
+        {!isHomeView && (
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-4 py-2 rounded-full text-xs font-semibold btn-pressable transition-all duration-200 ${
+                  selectedCategory === cat.id
+                    ? "bg-[#1B3B8B] text-white shadow-xs scale-102"
+                    : "bg-[#F0F4FA] text-[#1B3B8B] hover:bg-[#E2EAF8] border border-[#1B3B8B]/15"
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Client Cards Grid with Large Logos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -180,41 +182,59 @@ export default function ClientContracts({
           ))}
         </div>
 
-        {/* Corporate Tenders & Institutional Facility Consultation Callout */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#1B3B8B] text-white flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="text-center lg:text-left space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs text-[#93C5FD] font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4 text-[#D9252A]" />
-              <span>Government Tenders &amp; Enterprise Facility Maintenance</span>
-            </div>
-            <h3 className="text-lg sm:text-xl font-bold font-heading">
-              Need Reliable Environmental &amp; Sanitation Staff for Your Facility?
-            </h3>
-            <p className="text-xs sm:text-sm text-[#E2EAF8] max-w-2xl">
-              We provide fully-supervised, permanent cleaning crew deployments for corporate headquarters, factories, universities, and commercial complexes nationwide.
+        {/* View All Clients CTA Button (On Home Screen) */}
+        {isHomeView && (
+          <div className="mt-12 text-center">
+            <Link
+              href="/clients"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98"
+            >
+              <span>View All Clients &amp; Ongoing Contracts (11)</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <p className="text-xs text-slate-500 mt-2.5">
+              Browse our complete national portfolio across state ministries, airports, universities, and hospitals.
             </p>
           </div>
+        )}
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-            <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw || "+94114361614"}`}
-              className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
-            >
-              <Phone className="w-4 h-4 text-white" />
-              <span>Call Operations: 011 436 1614</span>
-            </a>
+        {/* Corporate Tenders & Institutional Facility Consultation Callout (On full page or when needed) */}
+        {!isHomeView && (
+          <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#1B3B8B] text-white flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="text-center lg:text-left space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs text-[#93C5FD] font-bold uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4 text-[#D9252A]" />
+                <span>Government Tenders &amp; Enterprise Facility Maintenance</span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold font-heading">
+                Need Reliable Environmental &amp; Sanitation Staff for Your Facility?
+              </h3>
+              <p className="text-xs sm:text-sm text-[#E2EAF8] max-w-2xl">
+                We provide fully-supervised, permanent cleaning crew deployments for corporate headquarters, factories, universities, and commercial complexes nationwide.
+              </p>
+            </div>
 
-            <a
-              href={`https://wa.me/${(SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
-            >
-              <MessageSquare className="w-4 h-4 text-white" />
-              <span>WhatsApp Tender Inquiry</span>
-            </a>
+            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+              <a
+                href={`tel:${SITE_CONFIG.contact.phoneRaw || "+94114361614"}`}
+                className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
+              >
+                <Phone className="w-4 h-4 text-white" />
+                <span>Call Operations: 011 436 1614</span>
+              </a>
+
+              <a
+                href={`https://wa.me/${(SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
+              >
+                <MessageSquare className="w-4 h-4 text-white" />
+                <span>WhatsApp Tender Inquiry</span>
+              </a>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
