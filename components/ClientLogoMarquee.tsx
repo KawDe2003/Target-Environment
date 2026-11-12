@@ -40,7 +40,7 @@ export default function ClientLogoMarquee({
             <span className="text-[11px] text-slate-500 hidden sm:inline">
               Scroll Direction:
             </span>
-            <div className="inline-flex rounded-xl p-1 bg-[#EAF6F2] border border-[#0B5351]/15">
+            <div className="inline-flex rounded-xl p-1 bg-[#F0F4FA] border border-[#1B3B8B]/15">
               <button
                 type="button"
                 onClick={() => setDirection("left")}
@@ -91,29 +91,29 @@ export default function ClientLogoMarquee({
           {marqueeItems.map((client, idx) => (
             <div
               key={`${client.id}-${idx}`}
-              className="shrink-0 group flex items-center gap-4 px-5 py-3.5 bg-white rounded-2xl border border-slate-200 hover:border-[#1B3B8B]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[320px] sm:min-w-[380px] max-w-[420px]"
+              className="shrink-0 group flex items-center gap-4 px-5 py-4 bg-white rounded-2xl border border-slate-200/90 hover:border-[#1B3B8B]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[340px] sm:min-w-[420px] max-w-[460px]"
             >
-              {/* Prominent Large Logo Box */}
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-white rounded-2xl p-2 border border-slate-200/90 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#1B3B8B]/40 transition-colors">
+              {/* Prominent Large Logo Box (Expanded for Maximum Visibility) */}
+              <div className="relative w-32 sm:w-40 h-22 sm:h-24 shrink-0 bg-white rounded-xl p-2 border border-slate-200/90 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#1B3B8B]/40 transition-colors">
                 {client.logo ? (
                   <Image
                     src={client.logo}
                     alt={`${client.name} logo`}
-                    width={96}
+                    width={160}
                     height={96}
                     className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
                   />
                 ) : (
-                  <Building2 className="w-8 h-8 text-[#1B3B8B]" />
+                  <Building2 className="w-10 h-10 text-[#1B3B8B]" />
                 )}
               </div>
 
-              {/* Client Name & Details (Staff count removed per user request) */}
+              {/* Client Name & Details */}
               <div className="flex-1 min-w-0 text-left space-y-1">
                 <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#D9252A] block leading-tight">
                   {client.category.split("&")[0].trim()}
                 </span>
-                <h4 className="text-sm sm:text-base font-bold text-[#1C2B2A] font-heading leading-snug line-clamp-1 group-hover:text-[#1B3B8B] transition-colors">
+                <h4 className="text-sm sm:text-base font-bold text-[#0F1E36] font-heading leading-snug line-clamp-2 group-hover:text-[#1B3B8B] transition-colors">
                   {client.shortName || client.name}
                 </h4>
                 <div className="flex items-center gap-1.5 text-xs text-slate-500">
