@@ -21,10 +21,9 @@ import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 export default function Hero() {
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
 
-  const getWaLink = (serviceText: string) => {
-    const msg = `Hello Target Environmental Services! I would like to inquire about ${serviceText} for my property in Colombo.`;
-    return `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(msg)}`;
-  };
+  const whatsappUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
+    "Hello Target Environmental Services! I would like to inquire about cleaning services in Colombo."
+  )}`;
 
   return (
     <section className="bg-gradient-to-b from-slate-100/80 via-white to-slate-50 border-b border-slate-200 pt-8 pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
@@ -66,7 +65,7 @@ export default function Hero() {
               </a>
 
               <a
-                href={getWaLink("cleaning services")}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 active:scale-98"
@@ -97,114 +96,61 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Clean Photographic Showcase & Operations Card */}
+          {/* Right Column: Sri Lankan Cleaning Staff with Branded Logo T-Shirts */}
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
+            <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200/90 bg-white group">
               
-              {/* Clean Team Photo — framed naturally without awkward overlapping badge blobs */}
-              <div className="relative w-full h-64 sm:h-72 bg-slate-100 overflow-hidden">
+              {/* Full Photographic Showcase of Sri Lankan Staff with Branded Logo T-Shirt */}
+              <div className="relative w-full h-[460px] sm:h-[540px] lg:h-[580px] bg-slate-100 overflow-hidden">
                 <Image
-                  src="/images/hero-cleaning-team.jpg"
-                  alt="Target Environmental Services trained cleaning personnel on site"
+                  src="/images/hero-cleaning-staff-sri-lanka.jpg"
+                  alt="Target Environmental Services Sri Lankan cleaning staff wearing branded company uniform t-shirts"
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-102"
                   priority
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 42vw"
                 />
-                
-                {/* Subtle top-to-bottom natural overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E36]/80 via-transparent to-black/20" />
 
-                {/* Clean Bottom Label */}
-                <div className="absolute bottom-3 left-4 right-4 text-white flex items-center justify-between">
-                  <div className="flex items-center gap-2 bg-[#0F1E36]/90 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/20 text-xs font-bold">
-                    <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
-                    <span>Permanent Uniformed Personnel</span>
+                {/* Subtle top & bottom natural gradients for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E36]/90 via-[#0F1E36]/20 to-transparent pointer-events-none" />
+
+                {/* Top Corner Pill: Official Operations Badge */}
+                <div className="absolute top-4 left-4 z-10">
+                  <div className="inline-flex items-center gap-2 bg-[#0F1E36]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg">
+                    <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+                    <span>Permanent Uniformed Crew</span>
                   </div>
-                  <span className="text-[11px] font-semibold text-white/90 bg-black/40 px-2.5 py-1 rounded-lg">
-                    Colombo 14 Base
-                  </span>
-                </div>
-              </div>
-
-              {/* Operations & Quick Inquiry Panel */}
-              <div className="p-6 sm:p-7 space-y-5">
-                <div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#1B3B8B] block mb-1">
-                    Direct Operations Desk
-                  </span>
-                  <h3 className="text-xl font-black text-[#0F1E36] font-heading leading-tight">
-                    Request Free Site Inspection &amp; Quote
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Select a service below for instant WhatsApp consultation with our Colombo operations team:
-                  </p>
                 </div>
 
-                {/* 1-Click Fast WhatsApp Service Selection Buttons */}
-                <div className="grid grid-cols-2 gap-2 text-xs font-bold">
-                  <a
-                    href={getWaLink("Office / Commercial Cleaning")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-slate-50 hover:bg-[#F0F4FA] text-[#0F1E36] hover:text-[#1B3B8B] border border-slate-200 hover:border-[#1B3B8B]/40 transition-all text-left flex flex-col justify-between group"
-                  >
-                    <span className="text-[11px] text-slate-500 group-hover:text-[#1B3B8B]">Commercial</span>
-                    <span className="text-xs font-extrabold mt-0.5">Office &amp; Workspaces</span>
-                  </a>
-
-                  <a
-                    href={getWaLink("Residential House / Apartment Cleaning")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-slate-50 hover:bg-[#F0F4FA] text-[#0F1E36] hover:text-[#1B3B8B] border border-slate-200 hover:border-[#1B3B8B]/40 transition-all text-left flex flex-col justify-between group"
-                  >
-                    <span className="text-[11px] text-slate-500 group-hover:text-[#1B3B8B]">Residential</span>
-                    <span className="text-xs font-extrabold mt-0.5">Apartment / House Clean</span>
-                  </a>
-
-                  <a
-                    href={getWaLink("Essential Annual Facility Contract (LKR 240,000/yr)")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-[#F0F4FA] hover:bg-[#E2EAF8] text-[#1B3B8B] border border-[#1B3B8B]/30 transition-all text-left flex flex-col justify-between"
-                  >
-                    <span className="text-[10px] uppercase font-black text-[#D9252A]">Annual Contract</span>
-                    <span className="text-xs font-extrabold mt-0.5">LKR 240k / Year Plan</span>
-                  </a>
-
-                  <a
-                    href={getWaLink("Deep Intensive Sanitization / Move-In Move-Out Clean")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-slate-50 hover:bg-[#F0F4FA] text-[#0F1E36] hover:text-[#1B3B8B] border border-slate-200 hover:border-[#1B3B8B]/40 transition-all text-left flex flex-col justify-between group"
-                  >
-                    <span className="text-[11px] text-slate-500 group-hover:text-[#1B3B8B]">Move-In / Handover</span>
-                    <span className="text-xs font-extrabold mt-0.5">Deep Restoration</span>
-                  </a>
-                </div>
-
-                {/* Direct Action Hotlines */}
-                <div className="pt-2 flex flex-col gap-2.5">
-                  <a
-                    href={getWaLink("a free cleaning inspection and quote")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all flex items-center justify-center gap-2 active:scale-98"
-                  >
-                    <MessageSquare className="w-4 h-4 text-white" />
-                    <span>Inquire via WhatsApp (077 763 8087)</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 px-1 pt-1 border-t border-slate-100">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#1B3B8B]" />
-                      <span>7:30 AM – 7:30 PM Daily</span>
+                {/* Bottom Overlay: Direct Trust & Contact Strip */}
+                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 text-white space-y-3">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
+                    <span className="flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+                      <span>Police Vetted &amp; Fully Insured</span>
                     </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#D9252A]" />
-                      <span>Kotahena &amp; Colombo 1–15</span>
+                    <span className="bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded-lg text-[11px] font-bold text-white">
+                      Colombo 14 Central Base
                     </span>
+                  </div>
+
+                  <div className="pt-2 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs text-slate-300">Fast Scheduling &amp; Site Inspections:</p>
+                      <p className="text-sm font-black text-white font-heading">
+                        Hotline: 011 436 1614 / 077 763 8087
+                      </p>
+                    </div>
+
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-98 shrink-0"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>WhatsApp Us</span>
+                    </a>
                   </div>
                 </div>
               </div>
