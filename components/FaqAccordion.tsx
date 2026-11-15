@@ -11,16 +11,14 @@ interface FaqAccordionProps {
 }
 
 export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqAccordionProps) {
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({ "faq-1": true });
+  // Only one answer expanded at a time
+  const [openId, setOpenId] = useState<string | null>("faq-1");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
   const categories = ["All", "Pricing", "Booking & Scheduling", "Eco-Friendly Products", "Service Coverage", "Guarantee"];
 
   const toggle = (id: string) => {
-    setOpenIds((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+    setOpenId((prev) => (prev === id ? null : id));
   };
 
   const filteredFaqs = FAQS.filter((faq) => {
@@ -31,90 +29,105 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
   const displayedFaqs = limit ? filteredFaqs.slice(0, limit) : filteredFaqs;
 
   return (
-    <section className="py-16 md:py-24 bg-[#F0F4FA]/30 border-t border-[#F0F4FA] scroll-mt-20" id="faq">
+    <section className="py-16 md:py-24 bg-[#FAFAF8] border-t border-slate-200 scroll-mt-20" id="faq">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header (No Eyebrow) */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="fluid-h2 font-extrabold text-[#0F1E36] tracking-tight">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+            <span>Got Questions?</span>
+          </div>
+          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#0F1E36]/80 leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
             Everything you need to know about our cleaning methods, eco-friendly supplies, and Colombo service coverage.
           </p>
         </div>
 
-        {/* Optional Category Pills */}
+        {/* Category Filter Chips with Visibly Distinct Active State */}
         {showCategoryFilter && (
           <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                  selectedCategory === cat
-                    ? "bg-[#1B3B8B] text-white shadow-xs"
-                    : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 btn-pressable ${
+                    isActive
+                      ? "bg-[#1B3B8B] text-white shadow-md scale-102 ring-2 ring-[#1B3B8B]/30"
+                      : "bg-white text-slate-700 hover:bg-[#F0F4FA] hover:text-[#1B3B8B] border border-slate-200 shadow-2xs"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         )}
 
-        {/* FAQ Accordion List */}
+        {/* FAQ Accordion List: Single open, auto-height animation */}
         <div className="space-y-3.5">
           {displayedFaqs.map((faq) => {
-            const isOpen = Boolean(openIds[faq.id]);
+            const isOpen = openId === faq.id;
 
             return (
               <div
                 key={faq.id}
-                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:border-[#1B3B8B]/30 transition-all duration-200 card-hover-lift"
+                className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden shadow-2xs ${
+                  isOpen ? "border-[#1B3B8B] shadow-md ring-1 ring-[#1B3B8B]/20" : "border-slate-200/90 hover:border-slate-300"
+                }`}
               >
                 <button
                   onClick={() => toggle(faq.id)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:bg-[#F0F4FA] btn-pressable"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none select-none btn-pressable"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-bold text-sm sm:text-base text-[#0F1E36] font-heading pr-2">
+                  <span className={`font-bold text-sm sm:text-base pr-2 transition-colors ${isOpen ? "text-[#1B3B8B]" : "text-[#0F1E36]"}`}>
                     {faq.question}
                   </span>
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
-                      isOpen ? "bg-[#1B3B8B] text-white rotate-180 scale-105" : "bg-[#F0F4FA] text-[#1B3B8B]"
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-250 ease-out ${
+                      isOpen ? "bg-[#1B3B8B] text-white rotate-180" : "bg-[#F0F4FA] text-[#1B3B8B]"
                     }`}
                   >
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown className="w-4 h-4 stroke-[2.5]" />
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-fade-in">
-                    <p>{faq.answer}</p>
-                    <div className="mt-3 flex items-center gap-2 text-[11px] text-[#1B3B8B] font-semibold">
-                      <span>Category: {faq.category}</span>
+                {/* Animated content expansion via grid rows */}
+                <div
+                  className={`grid transition-[grid-template-rows] duration-250 ease-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                      <p>{faq.answer}</p>
+                      <div className="mt-3 flex items-center gap-2 text-[11px] text-[#1B3B8B] font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D9252A]" />
+                        <span>Category: {faq.category}</span>
+                      </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
         </div>
 
-        {/* Still have questions */}
-        <div className="mt-12 text-center">
-          <p className="text-xs sm:text-sm text-slate-600 mb-3">
-            Have a question specific to your Colombo home or office?
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1B3B8B] hover:underline"
-          >
-            <span>Speak directly with our team</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+        {limit && limit < FAQS.length && (
+          <div className="mt-8 text-center">
+            <Link
+              href="/faq"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B3B8B] hover:text-[#0F1E36] hover:underline"
+            >
+              <span>View all {FAQS.length} frequently asked questions</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

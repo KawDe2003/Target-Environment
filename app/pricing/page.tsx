@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import PricingTable from "@/components/PricingTable";
 import PricingCalculator from "@/components/PricingCalculator";
 import QuoteForm from "@/components/QuoteForm";
@@ -29,10 +30,19 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* Header (No Eyebrow) */}
-      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-16 md:py-20 border-b border-slate-200">
+      {/* Header with Back to Home Link */}
+      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-14 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="fluid-h1 font-extrabold text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
+          <div className="flex items-center justify-center mb-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#1B3B8B] hover:text-[#0F1E36] transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs"
+            >
+              <span>&larr; Back to Home</span>
+            </Link>
+          </div>
+
+          <h1 className="fluid-h1 font-black text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
             Transparent Rates &amp; Estimate Calculator
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#0F1E36]/80 max-w-2xl mx-auto leading-relaxed">

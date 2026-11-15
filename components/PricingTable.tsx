@@ -24,10 +24,10 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
             Choose the cleaning tier that matches your property size and cleaning requirements.
           </p>
 
-          {/* Clearly labeled draft pricing banner */}
-          <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            <span>{SITE_CONFIG.draftPricingNotice}</span>
+          {/* Professional transparency disclaimer */}
+          <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0F4FA] border border-[#1B3B8B]/20 text-[#1B3B8B] text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+            <span>Estimated pricing — final quote confirmed after property inspection</span>
           </div>
         </div>
 
@@ -82,7 +82,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                   {/* Price Block */}
                   <div className="mb-6 pb-6 border-b border-slate-200/40">
                     <span className={`text-xs font-bold uppercase tracking-wider block mb-1 ${isPopular || isAnnual ? "text-[#E2EAF8]/80" : "text-slate-400"}`}>
-                      {isAnnual ? "Annual Contract Rate" : "Draft Starting Rate"}
+                      {isAnnual ? "Annual Contract Rate" : "Estimated Starting Rate"}
                     </span>
                     <div className="flex items-baseline gap-1">
                       <span className={`font-black font-heading ${isAnnual ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"}`}>

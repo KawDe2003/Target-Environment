@@ -62,24 +62,24 @@ export default function Logo({ variant = "default", className = "", showTagline 
         </svg>
       </div>
 
-      {/* Official Typography: Non-collapsing, fixed horizontal structure */}
+      {/* Official Typography: Non-collapsing, fixed horizontal structure with clear line gap */}
       <div className="flex flex-col text-left shrink-0 whitespace-nowrap">
-        <div className="flex items-center gap-1.5 sm:gap-2 leading-none whitespace-nowrap">
+        <div className="flex items-center gap-2 sm:gap-2.5 leading-none whitespace-nowrap">
           <span
-            className="font-black text-xl sm:text-2xl lg:text-[26px] tracking-tight font-heading whitespace-nowrap"
+            className="font-black text-xl sm:text-2xl lg:text-[27px] tracking-tight font-heading whitespace-nowrap"
             style={{ color: redColor, letterSpacing: "-0.03em" }}
           >
             TARGET
           </span>
-          <div className="flex flex-col justify-center leading-tight shrink-0 whitespace-nowrap border-l-2 border-slate-300/70 pl-1.5 sm:pl-2">
+          <div className="flex flex-col justify-center shrink-0 whitespace-nowrap border-l-2 border-slate-300/80 pl-2 sm:pl-2.5 py-0.5 space-y-1">
             <span
-              className="text-[9px] sm:text-[11px] lg:text-[11.5px] font-black uppercase tracking-wider whitespace-nowrap"
+              className="text-[9.5px] sm:text-[11px] lg:text-[12px] font-black uppercase tracking-wider whitespace-nowrap block leading-tight"
               style={{ color: blueColor }}
             >
               ENVIRONMENTAL
             </span>
             <span
-              className={`text-[7.5px] sm:text-[8.5px] lg:text-[9.5px] font-extrabold uppercase tracking-wider whitespace-nowrap ${
+              className={`text-[8px] sm:text-[9px] lg:text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap block leading-tight ${
                 isLight ? "text-slate-300" : "text-[#0F1E36]/90"
               }`}
             >
@@ -89,7 +89,7 @@ export default function Logo({ variant = "default", className = "", showTagline 
         </div>
 
         {showTagline && (
-          <span className="text-[8.5px] sm:text-[9.5px] tracking-wider uppercase text-slate-400 font-semibold mt-1 whitespace-nowrap">
+          <span className="text-[8.5px] sm:text-[9.5px] tracking-wider uppercase text-slate-400 font-semibold mt-1.5 whitespace-nowrap">
             Colombo 14 • Quick &amp; Reliable Services
           </span>
         )}

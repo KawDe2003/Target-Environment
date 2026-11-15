@@ -6,7 +6,78 @@ import Link from "next/link";
 import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Award, Users, ArrowRight } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 
-export default function AboutSection() {
+interface AboutSectionProps {
+  isHomeTeaser?: boolean;
+}
+
+export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps) {
+  // HOME TEASER VIEW: Short, impactful 2-3 sentence teaser with link to /about
+  if (isHomeTeaser) {
+    return (
+      <section className="py-16 md:py-20 bg-gradient-to-b from-white via-[#F0F4FA]/40 to-white border-b border-slate-200 scroll-mt-20" id="about">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#FAFAF8] rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Founder Thumbnail */}
+              <div className="lg:col-span-4 flex justify-center">
+                <div className="relative w-48 sm:w-56 aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white">
+                  <Image
+                    src={SITE_CONFIG.founder.image}
+                    alt={SITE_CONFIG.founder.name}
+                    fill
+                    sizes="240px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute bottom-2 inset-x-2 bg-[#0F1E36]/90 backdrop-blur-xs text-white text-[11px] font-bold p-2 rounded-xl text-center">
+                    {SITE_CONFIG.founder.name} • Founder
+                  </div>
+                </div>
+              </div>
+
+              {/* Teaser Copy */}
+              <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold border border-[#1B3B8B]/15">
+                  <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+                  <span>Company Background &amp; Leadership</span>
+                </div>
+
+                <h2 className="text-2xl sm:text-3xl font-black text-[#0F1E36] font-heading tracking-tight">
+                  Over 550+ Personnel Serving Sri Lanka&apos;s Critical National Facilities
+                </h2>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                  Headquartered at No. 38, Jethawana Road, Colombo 14, Target Environmental Services Company (Pvt) Ltd. was founded by Mr. Sidath Rathnayake to deliver hospital-grade, eco-conscious cleaning standards across Colombo residencies and nationwide facilities.
+                </p>
+
+                <div className="pt-2 flex flex-wrap justify-center lg:justify-start gap-4 text-xs font-semibold text-slate-700">
+                  <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
+                    Bandaranaike International Airport Contractor
+                  </span>
+                  <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
+                    State Ministries &amp; Universities
+                  </span>
+                </div>
+
+                <div className="pt-3">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-sm transition-all duration-150 active:scale-98"
+                  >
+                    <span>Read Our Full Story &amp; Leadership</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // FULL VIEW (on /about)
   return (
     <section className="py-16 md:py-24 bg-gradient-to-b from-white via-[#F0F4FA]/50 to-white border-b border-slate-200 scroll-mt-20" id="about">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -71,78 +142,47 @@ export default function AboutSection() {
                 </div>
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
-                  <span>Central Operations Colombo 14</span>
+                  <span>Kotahena Dispatch HQ</span>
                 </div>
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
-                  <span>100% Eco-Safe Formulations</span>
+                  <span>BIA Airport Terminal Contractor</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Story, Operations & Values 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <h3 className="text-xl sm:text-2xl font-black text-[#0F1E36] font-heading">
-              A Trusted Cleaning Partner for Homes, Offices &amp; National Facilities
-            </h3>
-
-            <div className="text-sm text-slate-600 space-y-4 leading-relaxed">
-              <p>
-                <strong>Target Environmental Services Company (Pvt) Ltd.</strong> was established to provide residential properties, corporate workspaces, and national state institutions with reliable, eco-conscious cleaning solutions.
-              </p>
-              <p>
-                From private residences and high-rise condominiums in Colombo 01–15 to high-security public infrastructure such as Bandaranaike International Airport and ministerial headquarters, our operations combine strict supervision with non-toxic chemical standards.
-              </p>
-              <p>
-                Every cleaner deployed on your premises is a permanent company employee, fully vetted with verified police background checks and insured under comprehensive liability coverage.
-              </p>
+        {/* Company History & Core Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
+              <ShieldCheck className="w-5 h-5 text-[#1B3B8B]" />
             </div>
+            <h4 className="font-bold text-[#0F1E36] text-sm mb-1.5">100% Police Vetted Personnel</h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Every cleaner is a direct full-time employee with verified identity, police clearance, and liability insurance coverage.
+            </p>
           </div>
 
-          {/* 4 Core Pillars with Large Icons */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-lift">
-              <div className="w-14 h-14 rounded-2xl bg-[#F0F4FA] text-[#22C55E] flex items-center justify-center mb-3 border border-[#1B3B8B]/10">
-                <Leaf className="w-7 h-7 text-[#22C55E]" />
-              </div>
-              <h4 className="font-bold text-[#0F1E36] text-sm mb-1">Eco-Conscious Formulations</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Biodegradable botanical detergents free from harsh chlorine or toxic fumes. Safe for children and pets.
-              </p>
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
+              <Leaf className="w-5 h-5 text-[#22C55E]" />
             </div>
+            <h4 className="font-bold text-[#0F1E36] text-sm mb-1.5">Child &amp; Pet-Safe Botanical Formulations</h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              We exclusively deploy biodegradable, non-toxic detergents without corrosive bleaches or respiratory irritants.
+            </p>
+          </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-lift">
-              <div className="w-14 h-14 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3 border border-[#1B3B8B]/10">
-                <ShieldCheck className="w-7 h-7 text-[#1B3B8B]" />
-              </div>
-              <h4 className="font-bold text-[#0F1E36] text-sm mb-1">Police Background-Checked</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Permanent vetted employees with clean police clearances and full liability insurance coverage.
-              </p>
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
+              <HeartHandshake className="w-5 h-5 text-[#D9252A]" />
             </div>
-
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-lift">
-              <div className="w-14 h-14 rounded-2xl bg-[#F0F4FA] text-[#D9252A] flex items-center justify-center mb-3 border border-[#1B3B8B]/10">
-                <HeartHandshake className="w-7 h-7 text-[#D9252A]" />
-              </div>
-              <h4 className="font-bold text-[#0F1E36] text-sm mb-1">24-Hour Guarantee</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Free supervisor re-clean within 24 hours if any agreed scope area does not meet your complete satisfaction.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-lift">
-              <div className="w-14 h-14 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3 border border-[#1B3B8B]/10">
-                <Award className="w-7 h-7 text-[#1B3B8B]" />
-              </div>
-              <h4 className="font-bold text-[#0F1E36] text-sm mb-1">Upfront Transparent LKR</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Clear fixed rates in Sri Lankan Rupees before work commences. Zero surprise travel surcharges.
-              </p>
-            </div>
+            <h4 className="font-bold text-[#0F1E36] text-sm mb-1.5">24-Hour Supervisor Guarantee</h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              If any agreed area in your scope falls short, our supervisor dispatches a re-clean team within 24 hours at zero extra charge.
+            </p>
           </div>
         </div>
       </div>

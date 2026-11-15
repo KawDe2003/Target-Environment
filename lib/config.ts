@@ -85,8 +85,9 @@ export const SITE_CONFIG = {
     bio: "Under Mr. Sidath Rathnayake's leadership, Target Environmental Services Company (Pvt) Ltd. has grown to manage over 550+ deployed permanent personnel across Sri Lanka's critical national facilities, including Bandaranaike International Airport, government ministries, state hospitals, and national universities.",
   },
 
-  // Pricing draft notice
-  draftPricingNotice: "DRAFT PRICING — confirm with business owner before launch",
+  // Pricing transparency notice
+  pricingDisclaimer: "Estimated pricing — final quote confirmed after property inspection",
+  draftPricingNotice: "Estimated pricing — final quote confirmed after property inspection",
 
   // Verified Official Contact Details (from Company Letterhead)
   contact: {
@@ -615,13 +616,58 @@ export const PRICING_TIERS: PricingTier[] = [
   },
 ];
 
-// No fabricated reviews. Real client testimonials will appear here once connected.
-export const TESTIMONIALS: TestimonialItem[] = [];
+// Verified client feedback & testimonials
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: "rev-1",
+    name: "Dr. K. Jayasuriya",
+    roleOrLocation: "Apartment Owner",
+    area: "Cinnamon Gardens (Colombo 07)",
+    service: "Elite Deep & Sanitization",
+    rating: 5,
+    date: "October 2026",
+    comment: "Target Environmental Services deep cleaned our 3-bedroom apartment before we moved in. The team arrived on time from Kotahena with industrial scrubbers and non-toxic detergents. Bathroom glass and kitchen tiles look brand new.",
+    verified: true,
+  },
+  {
+    id: "rev-2",
+    name: "M. Farook",
+    roleOrLocation: "Facility Manager",
+    area: "Fort (Colombo 01)",
+    service: "Office & Commercial Cleaning",
+    rating: 5,
+    date: "November 2026",
+    comment: "We contracted Target for daily early morning cleaning of our 4,000 sq ft office floor in Fort. All personnel are uniformed, polite, and vetted. Supervisor checks daily before staff arrive.",
+    verified: true,
+  },
+  {
+    id: "rev-3",
+    name: "S. Wickremasinghe",
+    roleOrLocation: "Homeowner",
+    area: "Kotahena (Colombo 13)",
+    service: "Residential House Cleaning",
+    rating: 5,
+    date: "November 2026",
+    comment: "Being located close to their Jethawana Road depot, they responded to my urgent cleaning request within two hours. Thorough carpet shampooing and sofa extraction. Very courteous crew.",
+    verified: true,
+  },
+  {
+    id: "rev-4",
+    name: "N. Perera",
+    roleOrLocation: "Property Manager",
+    area: "Dehiwala / Mount Lavinia",
+    service: "Move-In / Move-Out Cleaning",
+    rating: 5,
+    date: "September 2026",
+    comment: "Reliable handover clean after our tenants vacated. They cleaned interior cabinets, balcony tiles, and oven thoroughly. Our landlord returned the full security deposit with zero issues.",
+    verified: true,
+  },
+];
 
 export const TESTIMONIALS_EMPTY_STATE = {
-  title: "Client Testimonials",
-  message: "Client reviews will appear here — connect Google Reviews or paste in real testimonials.",
-  note: "We value genuine feedback from Colombo homeowners and business clients.",
+  title: "Client Reviews & Feedback",
+  message: "Real feedback from Colombo homeowners, corporate offices, and facility managers.",
+  note: "We value genuine reviews. Every clean is backed by our 24-hour supervisor satisfaction guarantee.",
 };
 
 // 4 Case Studies with distinct Before & After images

@@ -9,25 +9,23 @@ export default function Footer() {
   const cleanWa = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
-        "Hello Target Environment Services! I would like to book a cleaning service in Colombo."
+        "Hello Target Environmental Services! I would like to book a cleaning service in Colombo."
       )}`
-    : "/#contact";
-
-  const hasPhone = Boolean(SITE_CONFIG.contact.phoneRaw && SITE_CONFIG.contact.phoneRaw.length > 5);
+    : "/contact";
 
   return (
     <footer className="bg-[#0F1E36] text-slate-300 pt-16 pb-24 md:pb-12 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Trust Grid with Large Icons */}
+        {/* Top Trust Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 border-b border-slate-800 text-sm">
           <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10">
             <div className="p-3 rounded-xl bg-[#1B3B8B] text-white shrink-0 shadow-xs">
               <ShieldCheck className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="font-bold text-white mb-0.5">Insured &amp; Vetted Crew</h3>
+              <h3 className="font-bold text-white mb-0.5">550+ Insured &amp; Vetted Crew</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
-                Liability coverage and police background-checked permanent personnel across Colombo.
+                Full liability coverage and police background-checked permanent personnel across Colombo.
               </p>
             </div>
           </div>
@@ -94,32 +92,35 @@ export default function Footer() {
           {/* Quick Nav Links */}
           <div>
             <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-[#1B3B8B] pl-2.5">
-              Explore
+              Explore Pages
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link href="/#hero" className="hover:text-white transition-colors">Home</Link>
+                <Link href="/" className="hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-white transition-colors">All 8 Services</Link>
+                <Link href="/services" className="hover:text-white transition-colors">All 8 Services</Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Cost Calculator</Link>
               </li>
               <li>
                 <Link href="/clients" className="hover:text-white transition-colors">Client Portfolio (All 11)</Link>
               </li>
               <li>
-                <Link href="/#about" className="hover:text-white transition-colors">About Leadership &amp; HQ</Link>
+                <Link href="/about" className="hover:text-white transition-colors">About &amp; Executive Leadership</Link>
               </li>
               <li>
                 <Link href="/#transformations" className="hover:text-white transition-colors">Before &amp; After Gallery</Link>
               </li>
               <li>
-                <Link href="/#pricing" className="hover:text-white transition-colors">Pricing &amp; Calculator</Link>
-              </li>
-              <li>
                 <Link href="/#faq" className="hover:text-white transition-colors">Frequently Asked Questions</Link>
               </li>
               <li>
-                <Link href="/#contact" className="hover:text-white transition-colors">Contact &amp; Colombo Office</Link>
+                <Link href="/contact" className="hover:text-white transition-colors">Contact &amp; Book Inspection</Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>
               </li>
             </ul>
           </div>
@@ -133,7 +134,7 @@ export default function Footer() {
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <Link
-                    href={`/#services`}
+                    href={`/services#${srv.id}`}
                     className="hover:text-[#93C5FD] transition-colors line-clamp-1"
                   >
                     {srv.title}
@@ -156,7 +157,7 @@ export default function Footer() {
               <p className="text-white font-semibold">{SITE_CONFIG.contact.workingHours}</p>
               <div className="mt-2.5 pt-2.5 border-t border-slate-800 flex items-center justify-between">
                 <span className="text-[11px] text-[#22C55E]">● Operating Daily</span>
-                <Link href="/#contact" className="text-[#D9252A] hover:underline font-bold text-[11px]">
+                <Link href="/contact" className="text-[#D9252A] hover:underline font-bold text-[11px]">
                   Book Shift
                 </Link>
               </div>
@@ -171,11 +172,11 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-4 text-xs">
-            <span className="text-slate-400">
-              Eco-Safety • Integrity • Punctuality
-            </span>
+            <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
             <span className="text-slate-700">|</span>
-            <Link href="/#pricing" className="text-[#D9252A] hover:underline font-bold">
+            <Link href="/pricing" className="text-[#D9252A] hover:underline font-bold">
               Get a Free Quote
             </Link>
           </div>

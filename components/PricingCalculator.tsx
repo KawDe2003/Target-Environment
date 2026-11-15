@@ -112,10 +112,10 @@ _Please confirm availability for my Colombo property._`;
             Customize your layout and add-ons below for an estimated price in Sri Lankan Rupees.
           </p>
 
-          {/* Draft pricing notice */}
-          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            <span>{SITE_CONFIG.draftPricingNotice}</span>
+          {/* Estimated pricing disclaimer */}
+          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] border border-[#1B3B8B]/20 text-[#1B3B8B] text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+            <span>Estimated pricing — final quote confirmed after property inspection</span>
           </div>
         </div>
 

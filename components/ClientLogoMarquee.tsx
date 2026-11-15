@@ -88,41 +88,45 @@ export default function ClientLogoMarquee({
               : "animate-marquee-right flex items-center gap-6 sm:gap-7"
           }
         >
-          {marqueeItems.map((client, idx) => (
-            <div
-              key={`${client.id}-${idx}`}
-              className="shrink-0 group flex items-center gap-4 px-5 py-4 bg-white rounded-2xl border border-slate-200/90 hover:border-[#1B3B8B]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[340px] sm:min-w-[420px] max-w-[460px]"
-            >
-              {/* Prominent Large Logo Box (Expanded for Maximum Visibility) */}
-              <div className="relative w-32 sm:w-40 h-22 sm:h-24 shrink-0 bg-white rounded-xl p-2 border border-slate-200/90 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#1B3B8B]/40 transition-colors">
-                {client.logo ? (
-                  <Image
-                    src={client.logo}
-                    alt={`${client.name} logo`}
-                    width={160}
-                    height={96}
-                    className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
-                  />
-                ) : (
-                  <Building2 className="w-10 h-10 text-[#1B3B8B]" />
-                )}
-              </div>
+          {marqueeItems.map((client, idx) => {
+            const isDuplicate = idx >= clientsWithLogos.length;
+            return (
+              <div
+                key={`${client.id}-${idx}`}
+                aria-hidden={isDuplicate ? true : undefined}
+                className="shrink-0 group flex items-center gap-4 px-5 py-4 bg-white rounded-2xl border border-slate-200/90 hover:border-[#1B3B8B]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[340px] sm:min-w-[420px] max-w-[460px]"
+              >
+                {/* Prominent Large Logo Box (Expanded for Maximum Visibility) */}
+                <div className="relative w-32 sm:w-40 h-22 sm:h-24 shrink-0 bg-white rounded-xl p-2 border border-slate-200/90 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#1B3B8B]/40 transition-colors">
+                  {client.logo ? (
+                    <Image
+                      src={client.logo}
+                      alt={isDuplicate ? "" : `${client.name} logo`}
+                      width={160}
+                      height={96}
+                      className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
+                    />
+                  ) : (
+                    <Building2 className="w-10 h-10 text-[#1B3B8B]" />
+                  )}
+                </div>
 
-              {/* Client Name & Details */}
-              <div className="flex-1 min-w-0 text-left space-y-1">
-                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#D9252A] block leading-tight">
-                  {client.category.split("&")[0].trim()}
-                </span>
-                <h4 className="text-sm sm:text-base font-bold text-[#0F1E36] font-heading leading-snug line-clamp-2 group-hover:text-[#1B3B8B] transition-colors">
-                  {client.shortName || client.name}
-                </h4>
-                <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                  <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
-                  <span className="truncate">{client.location.split(",")[0]}</span>
+                {/* Client Name & Details */}
+                <div className="flex-1 min-w-0 text-left space-y-1">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#D9252A] block leading-tight">
+                    {client.category.split("&")[0].trim()}
+                  </span>
+                  <h4 className="text-sm sm:text-base font-bold text-[#0F1E36] font-heading leading-snug line-clamp-2 group-hover:text-[#1B3B8B] transition-colors">
+                    {client.shortName || client.name}
+                  </h4>
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                    <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
+                    <span className="truncate">{client.location.split(",")[0]}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

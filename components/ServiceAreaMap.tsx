@@ -2,42 +2,84 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { MapPin, Check, Clock, Sparkles } from "@/components/icons";
+import { MapPin, Check, Clock, MessageSquare, ArrowRight } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 
 export default function ServiceAreaMap() {
   const [selectedArea, setSelectedArea] = useState<string>("Kotahena");
+  const [selectedZone, setSelectedZone] = useState<"all" | "colombo-central" | "colombo-north" | "suburbs">("all");
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-        `Hello Target Environment Services! Are you available to clean my property in ${selectedArea}, Colombo?`
+        `Hello Target Environmental Services! Are you available to clean my property in ${selectedArea}, Colombo?`
       )}`
     : "/contact";
 
-  const currentAreaObj = SITE_CONFIG.serviceAreas.find((a) => a.name === selectedArea) || SITE_CONFIG.serviceAreas[0];
+  // Grouped areas by geographic zones
+  const ZONES = [
+    {
+      id: "colombo-north",
+      name: "Colombo 9–15 (HQ Zone)",
+      description: "Direct dispatch from Kotahena / Colombo 14 depot",
+      areas: [
+        { name: "Kotahena", postal: "Colombo 13", tag: "HQ Base" },
+        { name: "Hultsdorf & Grandpass", postal: "Colombo 12 & 14", tag: "HQ Area" },
+        { name: "Maradana & Panchikawatte", postal: "Colombo 10", tag: "Fast Dispatch" },
+        { name: "Borella & Dematagoda", postal: "Colombo 8 & 9", tag: "Fast Dispatch" },
+        { name: "Mutwal & Mattakkuliya", postal: "Colombo 15", tag: "Fast Dispatch" },
+      ],
+    },
+    {
+      id: "colombo-central",
+      name: "Colombo 1–7 (Commercial Core)",
+      description: "High-density corporate & residential coverage",
+      areas: [
+        { name: "Pettah & Fort", postal: "Colombo 1 & 11", tag: "Commercial" },
+        { name: "Slave Island & Union Place", postal: "Colombo 2", tag: "Offices" },
+        { name: "Kollupitiya & Bambalapitiya", postal: "Colombo 3 & 4", tag: "Condos" },
+        { name: "Cinnamon Gardens", postal: "Colombo 7", tag: "Residencies" },
+        { name: "Havelock Town & Kirulapone", postal: "Colombo 5 & 6", tag: "Apartments" },
+        { name: "Wellawatte", postal: "Colombo 6", tag: "Residencies" },
+      ],
+    },
+    {
+      id: "suburbs",
+      name: "Greater Colombo Suburbs",
+      description: "Western Province dedicated service routes",
+      areas: [
+        { name: "Dehiwala & Mount Lavinia", postal: "Suburbs South", tag: "Daily Routes" },
+        { name: "Nugegoda & Kohuwala", postal: "Suburbs Southeast", tag: "Daily Routes" },
+        { name: "Rajagiriya & Nawala", postal: "Suburbs East", tag: "Daily Routes" },
+        { name: "Battaramulla & Pelawatte", postal: "Admin Capital", tag: "Daily Routes" },
+      ],
+    },
+  ];
+
+  const currentAreaObj =
+    SITE_CONFIG.serviceAreas.find((a) => a.name === selectedArea) || SITE_CONFIG.serviceAreas[0];
 
   return (
-    <section className="py-16 md:py-24 bg-[#F0F4FA]/40 border-t border-slate-200" id="service-areas">
+    <section className="py-16 md:py-24 bg-[#FAFAF8] border-t border-slate-200 scroll-mt-20" id="service-areas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
-            <span>Operational Reach</span>
+            <span>Service Coverage Matrix</span>
           </div>
           <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
-            Serving Kotahena &amp; Greater Colombo
+            Serving Kotahena, Colombo 1–15 &amp; Suburbs
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Headquartered at No. 38, Jethawana Road, Colombo 14 (near Kotahena), our mobile cleaning teams provide prompt on-site service across all Colombo postal districts and adjoining suburban hubs.
+            Headquartered at No. 38, Jethawana Road, Colombo 14, our mobile cleaning teams provide daily on-site service across all Colombo postal districts and Western Province suburban hubs.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Map Embed Card */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-4 shadow-md border border-slate-200 overflow-hidden card-hover-lift">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 overflow-hidden card-hover-lift">
             <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-100">
               <iframe
                 title="Target Environmental Services Company Headquarters Colombo Location"
@@ -51,89 +93,123 @@ export default function ServiceAreaMap() {
               />
             </div>
 
-            <div className="mt-4 p-3 bg-[#F0F4FA] rounded-xl flex items-center justify-between text-xs text-[#0F1E36]">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D9252A]" />
-                <span className="font-bold text-[#0F1E36]">Headquarters &amp; Dispatch Base:</span>
-                <span>No. 38, Jethawana Road, Colombo 14</span>
+            <div className="mt-4 p-3.5 bg-[#F0F4FA] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#0F1E36]">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#D9252A] shrink-0" />
+                <span className="font-bold text-[#0F1E36]">Central Depot &amp; Dispatch:</span>
+                <span className="text-slate-600">No. 38, Jethawana Road, Colombo 14</span>
               </div>
-              <span className="text-[11px] font-bold text-[#1B3B8B] bg-white px-2.5 py-1 rounded-lg border border-[#1B3B8B]/20">
-                Colombo 14 HQ
+              <span className="text-[11px] font-bold text-[#1B3B8B] bg-white px-3 py-1 rounded-lg border border-[#1B3B8B]/20 shrink-0">
+                Kotahena Dispatch Hub
               </span>
             </div>
           </div>
 
-          {/* Interactive Suburbs Selector (Enhanced UX) */}
+          {/* Grouped Zone Neighborhood Selector */}
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-              <h3 className="text-base sm:text-lg font-bold text-[#0F1E36] mb-2 font-heading flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-[#1B3B8B]" />
-                <span>Select Your Neighborhood</span>
-              </h3>
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-base sm:text-lg font-bold text-[#0F1E36] font-heading flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-[#1B3B8B]" />
+                  <span>Select Neighborhood Zone</span>
+                </h3>
+              </div>
               <p className="text-xs text-slate-500 mb-4 leading-relaxed">
-                Click your area to check dispatch status and schedule arrival:
+                Grouped by operational zones for fast dispatch across Colombo:
               </p>
 
-              {/* Suburb Pills Grid */}
-              <div className="grid grid-cols-2 gap-2 text-xs max-h-56 overflow-y-auto pr-1">
-                {SITE_CONFIG.serviceAreas.map((area, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSelectedArea(area.name)}
-                    className={`p-2 rounded-xl text-left flex items-center justify-between btn-pressable transition-all duration-150 ${
-                      selectedArea === area.name
-                        ? "bg-[#1B3B8B] text-white shadow-xs font-semibold scale-101"
-                        : "bg-[#F0F4FA]/70 text-[#0F1E36] hover:bg-[#F0F4FA] border border-slate-200"
-                    }`}
-                  >
-                    <span className="truncate pr-1">{area.name}</span>
-                    <span className={`text-[10px] ${selectedArea === area.name ? "text-white/80" : "text-slate-400"}`}>
-                      {area.postal}
-                    </span>
-                  </button>
+              {/* Zone Filter Buttons */}
+              <div className="grid grid-cols-3 gap-1.5 mb-4 p-1 bg-[#F0F4FA] rounded-xl text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setSelectedZone("all")}
+                  className={`py-1.5 px-2 rounded-lg transition-all ${
+                    selectedZone === "all" ? "bg-white text-[#1B3B8B] shadow-xs" : "text-slate-600 hover:text-[#0F1E36]"
+                  }`}
+                >
+                  All Zones
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedZone("colombo-north")}
+                  className={`py-1.5 px-2 rounded-lg transition-all ${
+                    selectedZone === "colombo-north" ? "bg-white text-[#1B3B8B] shadow-xs" : "text-slate-600 hover:text-[#0F1E36]"
+                  }`}
+                >
+                  Col 9–15 (HQ)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedZone("colombo-central")}
+                  className={`py-1.5 px-2 rounded-lg transition-all ${
+                    selectedZone === "colombo-central" ? "bg-white text-[#1B3B8B] shadow-xs" : "text-slate-600 hover:text-[#0F1E36]"
+                  }`}
+                >
+                  Col 1–8
+                </button>
+              </div>
+
+              {/* Grouped Area Pills Container */}
+              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-1">
+                {ZONES.filter((z) => selectedZone === "all" || z.id === selectedZone).map((zone) => (
+                  <div key={zone.id}>
+                    <div className="flex items-center justify-between pb-1 mb-2 border-b border-slate-100">
+                      <span className="text-[11px] font-bold text-[#0F1E36] uppercase tracking-wider">
+                        {zone.name}
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        {zone.areas.length} locations
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {zone.areas.map((area, idx) => {
+                        const isSelected = selectedArea === area.name;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setSelectedArea(area.name)}
+                            className={`p-2 rounded-xl text-left flex items-center justify-between btn-pressable transition-all duration-150 ${
+                              isSelected
+                                ? "bg-[#1B3B8B] text-white shadow-xs font-semibold scale-101"
+                                : "bg-[#F0F4FA]/70 text-[#0F1E36] hover:bg-[#F0F4FA] border border-slate-200"
+                            }`}
+                          >
+                            <span className="truncate pr-1 text-xs">{area.name}</span>
+                            <span className={`text-[9.5px] ${isSelected ? "text-white/80" : "text-slate-400"}`}>
+                              {area.postal}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 ))}
               </div>
 
               {/* Real-time Suburb Confirmation Card */}
-              <div key={currentAreaObj.name} className="mt-4 p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/20 text-xs text-[#0F1E36] space-y-2 animate-fade-in">
+              <div className="mt-4 p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/20 text-xs text-[#0F1E36] space-y-2">
                 <div className="flex items-center justify-between font-bold text-sm text-[#1B3B8B]">
-                  <span>{currentAreaObj.name} ({currentAreaObj.postal})</span>
-                  <span className="text-[10px] bg-white px-2 py-0.5 rounded-full text-[#22C55E] border border-[#22C55E]/30 font-bold">
-                    Active Daily Route
+                  <span>Selected: {selectedArea}</span>
+                  <span className="text-[11px] font-bold text-[#22C55E] flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" />
+                    Active Coverage
                   </span>
                 </div>
-                <div className="space-y-1 text-slate-600 text-[11px]">
-                  <p className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#22C55E] shrink-0" />
-                    <span>Direct mobile dispatch from Colombo 14 HQ</span>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#22C55E] shrink-0" />
-                    <span>Zero travel surcharge across Colombo 1–15</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-500">Need service in {selectedArea}?</span>
-                {hasWa ? (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[#1B3B8B] hover:underline"
-                  >
-                    Confirm slot on WhatsApp →
-                  </a>
-                ) : (
-                  <Link
-                    href={`/pricing?area=${encodeURIComponent(selectedArea)}`}
-                    className="font-bold text-[#1B3B8B] hover:underline"
-                  >
-                    Get instant quote →
-                  </Link>
-                )}
+                <p className="text-slate-600 text-[11px]">
+                  Daily scheduled cleaning crews and emergency shift deployments available across {selectedArea}.
+                </p>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full mt-2 py-2.5 px-3 rounded-xl font-bold text-xs text-white bg-[#22C55E] hover:bg-[#16A34A] transition-all flex items-center justify-center gap-2 shadow-2xs active:scale-98"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-white" />
+                  <span>Check Availability in {selectedArea}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </a>
               </div>
             </div>
           </div>

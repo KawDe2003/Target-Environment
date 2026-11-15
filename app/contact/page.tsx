@@ -1,16 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, MessageSquare, Mail, MapPin, Clock, Send, CheckCircle2 } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import Link from "next/link";
+import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowLeft, CheckCircle2, ShieldCheck } from "@/components/icons";
+import { SITE_CONFIG, SERVICES } from "@/lib/config";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    subject: "General Inquiry",
-    message: "",
+    service: SERVICES[0]?.title || "Residential / House Cleaning",
+    propertyType: "Apartment / High-Rise Condo",
+    size: "2 Bedrooms",
+    suburb: "Kotahena (Colombo 13)",
+    preferredDate: "",
+    notes: "",
+    // Honeypot field for bot spam protection
+    company_website: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -21,19 +28,35 @@ export default function ContactPage() {
   const hasPhone = Boolean(SITE_CONFIG.contact.phoneRaw && SITE_CONFIG.contact.phoneRaw.length > 5);
   const hasEmail = Boolean(SITE_CONFIG.contact.emailRaw && SITE_CONFIG.contact.emailRaw.length > 3);
 
+  // Sanitize input strings to prevent CRLF injection
+  const sanitize = (val: string) => val.replace(/[\r\n\t]/g, " ").trim();
+
+  const buildMessageString = () => {
+    return `*CLEANING INQUIRY - TARGET ENVIRONMENTAL SERVICES*
+----------------------------------------
+*Client Name:* ${sanitize(formData.name) || "[Not provided]"}
+*Phone Number:* ${sanitize(formData.phone) || "[Not provided]"}
+*Email:* ${sanitize(formData.email) || "[Not provided]"}
+*Service Required:* ${sanitize(formData.service)}
+*Property Type:* ${sanitize(formData.propertyType)}
+*Property Size:* ${sanitize(formData.size)}
+*Location in Colombo:* ${sanitize(formData.suburb)}
+*Preferred Date:* ${sanitize(formData.preferredDate) || "Earliest Available"}
+*Special Notes:* ${sanitize(formData.notes) || "None"}
+----------------------------------------
+_Inquiry submitted via target-env.vercel.app_`;
+  };
+
   const handleWhatsAppSend = (e: React.FormEvent) => {
     e.preventDefault();
-    if (hasWa) {
-      const msg = `*NEW CONTACT MESSAGE - TARGET ENVIRONMENT SERVICES*
-----------------------------------------
-*Name:* ${formData.name || "[Not provided]"}
-*Phone:* ${formData.phone || "[Not provided]"}
-*Email:* ${formData.email || "[Not provided]"}
-*Subject:* ${formData.subject}
-*Message:* ${formData.message || "[No message content]"}
-----------------------------------------
-_Sent via target-env.vercel.app contact form_`;
+    // Honeypot check: if bot filled this invisible field, silent reject
+    if (formData.company_website) {
+      setSubmitted(true);
+      return;
+    }
 
+    if (hasWa) {
+      const msg = buildMessageString();
       const encoded = encodeURIComponent(msg);
       const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -42,25 +65,40 @@ _Sent via target-env.vercel.app contact form_`;
   };
 
   const handleEmailSend = () => {
-    const subject = encodeURIComponent(`Inquiry from ${formData.name || "Client"}: ${formData.subject}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
+    if (formData.company_website) {
+      setSubmitted(true);
+      return;
+    }
+
+    const subject = encodeURIComponent(
+      `Cleaning Inquiry: ${sanitize(formData.service)} - ${sanitize(formData.name) || "Client"}`
     );
-    const targetEmail = SITE_CONFIG.contact.emailRaw || "info@target-env.vercel.app";
+    const body = encodeURIComponent(buildMessageString());
+    const targetEmail = SITE_CONFIG.contact.emailRaw || "target@sltnet.lk";
     window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* Header (No Eyebrow) */}
-      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-16 md:py-20 border-b border-slate-200">
+      {/* Header with Back to Home Breadcrumb */}
+      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-14 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="fluid-h1 font-extrabold text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
-            Contact Target Environment Services
+          <div className="flex items-center justify-center mb-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#1B3B8B] hover:text-[#0F1E36] transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Home</span>
+            </Link>
+          </div>
+
+          <h1 className="fluid-h1 font-black text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
+            Contact Operations &amp; Book an Inspection
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#0F1E36]/80 max-w-2xl mx-auto leading-relaxed">
-            Reach out for cleaning quotes, recurring office schedules, or questions across Colombo.
+          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Reach out for fast quotes, on-site inspections, or ongoing facility contracts across Kotahena and Greater Colombo.
           </p>
         </div>
       </section>
@@ -68,28 +106,29 @@ _Sent via target-env.vercel.app contact form_`;
       {/* Main Content Grid */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Contact Details & Info (Left) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            {/* Contact Details & Headquarters Info (Left) */}
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
                 <h2 className="text-xl font-bold text-[#0F1E36] font-heading mb-6">
-                  Contact Information &amp; Hours
+                  Headquarters &amp; Direct Lines
                 </h2>
 
                 <div className="space-y-6 text-sm">
                   {/* Phone */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5 text-[#D9252A]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#D9252A] flex items-center justify-center shrink-0">
+                      <Phone className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Direct Phone Call
+                        Direct Landlines
                       </span>
                       {hasPhone ? (
                         <a
                           href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                          className="font-bold text-[#0F1E36] hover:text-[#1B3B8B] transition-colors"
+                          className="font-bold text-[#0F1E36] hover:text-[#1B3B8B] transition-colors text-base"
                         >
                           {SITE_CONFIG.contact.phoneDisplay}
                         </a>
@@ -98,7 +137,7 @@ _Sent via target-env.vercel.app contact form_`;
                           {SITE_CONFIG.contact.phoneDisplay}
                         </span>
                       )}
-                      <span className="text-[11px] text-slate-500 block">7:30 AM – 7:30 PM (7 Days)</span>
+                      <span className="text-[11px] text-slate-500 block mt-0.5">7:30 AM – 7:30 PM (7 Days a Week)</span>
                     </div>
                   </div>
 
@@ -109,14 +148,14 @@ _Sent via target-env.vercel.app contact form_`;
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        WhatsApp Channel
+                        WhatsApp Hotline
                       </span>
                       {hasWa ? (
                         <a
                           href={`https://wa.me/${cleanWaNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-[#1B3B8B] hover:underline"
+                          className="font-bold text-[#1B3B8B] hover:text-[#22C55E] text-base"
                         >
                           {SITE_CONFIG.contact.whatsappDisplay}
                         </a>
@@ -125,7 +164,7 @@ _Sent via target-env.vercel.app contact form_`;
                           {SITE_CONFIG.contact.whatsappDisplay}
                         </span>
                       )}
-                      <span className="text-[11px] text-slate-500 block">Instant photo sharing for quick pricing</span>
+                      <span className="text-[11px] text-slate-500 block mt-0.5">Send property photos for instant pricing</span>
                     </div>
                   </div>
 
@@ -136,7 +175,7 @@ _Sent via target-env.vercel.app contact form_`;
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Email Inquiry
+                        Official Email
                       </span>
                       {hasEmail ? (
                         <a
@@ -150,17 +189,18 @@ _Sent via target-env.vercel.app contact form_`;
                           {SITE_CONFIG.contact.email}
                         </span>
                       )}
+                      <span className="text-[11px] text-slate-500 block mt-0.5">For corporate tenders &amp; official correspondence</span>
                     </div>
                   </div>
 
                   {/* Address */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-[#22C55E]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#D9252A] flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Registered Office &amp; Operations HQ
+                        Central Depot &amp; HQ
                       </span>
                       <p className="font-semibold text-[#0F1E36] leading-snug">
                         {SITE_CONFIG.contact.address}
@@ -178,7 +218,7 @@ _Sent via target-env.vercel.app contact form_`;
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Operating Hours
+                        Service Availability
                       </span>
                       <p className="text-slate-700 font-medium leading-snug">
                         {SITE_CONFIG.contact.workingHours}
@@ -193,7 +233,7 @@ _Sent via target-env.vercel.app contact form_`;
                 <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-100">
                   <iframe
                     title="Target Environment Services Location"
-                    src="https://maps.google.com/maps?q=Kotahena,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -205,35 +245,55 @@ _Sent via target-env.vercel.app contact form_`;
               </div>
             </div>
 
-            {/* Direct Message Form (Right) */}
+            {/* Comprehensive Booking & Quote Form (Right) */}
             <div className="lg:col-span-7">
               <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F1E36] font-heading mb-2">
-                  Send a Direct Message
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mb-6">
-                  Fill in your details below and choose whether to send via WhatsApp or Email.
-                </p>
+                <div className="mb-6">
+                  <span className="text-xs font-bold text-[#1B3B8B] bg-[#F0F4FA] px-3 py-1 rounded-full border border-[#1B3B8B]/15 inline-block mb-2">
+                    Official Quotation Form
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-black text-[#0F1E36] font-heading">
+                    Request an Inspection &amp; Estimate
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                    Fill in your property specifications. We will prepare an upfront quote with no hidden charges.
+                  </p>
+                </div>
 
                 <form onSubmit={handleWhatsAppSend} className="space-y-4">
+                  {/* Invisible Honeypot field for bot spam detection */}
+                  <div style={{ display: "none" }} aria-hidden="true">
+                    <label htmlFor="company_website">Do not fill this</label>
+                    <input
+                      id="company_website"
+                      type="text"
+                      name="company_website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.company_website}
+                      onChange={(e) => setFormData({ ...formData, company_website: e.target.value })}
+                    />
+                  </div>
+
+                  {/* Name and Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-name">
-                        Your Full Name <span className="text-rose-500">*</span>
+                        Your Full Name <span className="text-[#D9252A]">*</span>
                       </label>
                       <input
                         id="c-name"
                         type="text"
                         required
-                        placeholder="e.g. A. Perera"
+                        placeholder="e.g. A. Perera / Company Name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-phone">
-                        Phone / WhatsApp <span className="text-rose-500">*</span>
+                        Phone / WhatsApp <span className="text-[#D9252A]">*</span>
                       </label>
                       <input
                         id="c-phone"
@@ -242,82 +302,164 @@ _Sent via target-env.vercel.app contact form_`;
                         placeholder="e.g. 077 123 4567"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
                       />
                     </div>
                   </div>
 
+                  {/* Email & Suburb */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-email">
-                        Email Address
+                        Email Address (Optional)
                       </label>
                       <input
                         id="c-email"
                         type="email"
-                        placeholder="yourname@gmail.com"
+                        placeholder="yourname@domain.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-subject">
-                        Subject
+                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-suburb">
+                        Area in Colombo <span className="text-[#D9252A]">*</span>
                       </label>
                       <select
-                        id="c-subject"
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white"
+                        id="c-suburb"
+                        value={formData.suburb}
+                        onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
                       >
-                        <option value="General Inquiry">General Cleaning Inquiry</option>
-                        <option value="Residential House Cleaning">Residential House Cleaning</option>
-                        <option value="Office / Commercial Cleaning">Office / Commercial Cleaning</option>
-                        <option value="Move-In / Move-Out Clean">Move-In / Move-Out Clean</option>
-                        <option value="Carpet & Sofa Shampoo">Carpet &amp; Sofa Shampoo</option>
-                        <option value="Post-Construction Clean">Post-Construction Clean</option>
+                        {SITE_CONFIG.serviceAreas.map((area, idx) => (
+                          <option key={idx} value={`${area.name} (${area.postal})`}>
+                            {area.name} ({area.postal})
+                          </option>
+                        ))}
+                        <option value="Other Colombo Suburb">Other Western Province Suburb</option>
                       </select>
                     </div>
                   </div>
 
+                  {/* Service Needed & Property Type */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-service">
+                        Service Required <span className="text-[#D9252A]">*</span>
+                      </label>
+                      <select
+                        id="c-service"
+                        value={formData.service}
+                        onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
+                      >
+                        {SERVICES.map((s) => (
+                          <option key={s.id} value={s.title}>
+                            {s.title} ({s.startingPrice})
+                          </option>
+                        ))}
+                        <option value="Essential Annual Contract (LKR 240,000/yr)">
+                          Essential Annual Facility Contract (LKR 240,000/yr)
+                        </option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-type">
+                        Property Type
+                      </label>
+                      <select
+                        id="c-type"
+                        value={formData.propertyType}
+                        onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
+                      >
+                        <option value="Apartment / High-Rise Condo">Apartment / High-Rise Condo</option>
+                        <option value="Independent House / Villa">Independent House / Villa</option>
+                        <option value="Corporate Office / Commercial Floor">Corporate Office / Commercial Floor</option>
+                        <option value="Hospital / Healthcare Clinic">Hospital / Healthcare Clinic</option>
+                        <option value="University / Educational Campus">University / Educational Campus</option>
+                        <option value="Industrial / Food Processing Facility">Industrial / Food Processing Facility</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Size and Preferred Date */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-size">
+                        Property Size / Layout
+                      </label>
+                      <select
+                        id="c-size"
+                        value={formData.size}
+                        onChange={(e) => setFormData({ ...formData, size: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
+                      >
+                        <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
+                        <option value="2 Bedrooms">2 Bedrooms</option>
+                        <option value="3 Bedrooms">3 Bedrooms</option>
+                        <option value="4+ Bedrooms / Large House">4+ Bedrooms / Large House</option>
+                        <option value="Office Under 1,500 sq ft">Office Under 1,500 sq ft</option>
+                        <option value="Office 1,500 – 4,000 sq ft">Office 1,500 – 4,000 sq ft</option>
+                        <option value="Commercial 4,000+ sq ft">Commercial 4,000+ sq ft</option>
+                        <option value="Large Campus / Multi-Story Building">Large Campus / Multi-Story Building</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-date">
+                        Preferred Cleaning Date
+                      </label>
+                      <input
+                        id="c-date"
+                        type="date"
+                        value={formData.preferredDate}
+                        onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Additional Notes */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-message">
-                      Your Message <span className="text-rose-500">*</span>
+                    <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-notes">
+                      Special Requirements or Access Notes (Optional)
                     </label>
                     <textarea
-                      id="c-message"
-                      rows={4}
-                      required
-                      placeholder="Describe your property layout, location in Colombo, preferred schedule, and cleaning needs..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#F0F4FA]"
+                      id="c-notes"
+                      rows={3}
+                      placeholder="Specify stubborn stains, grease accumulation, balcony requirements, after-hours commercial timing, or specific questions..."
+                      value={formData.notes}
+                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
                     />
                   </div>
 
+                  {/* Submission buttons */}
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <button
                       type="submit"
-                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-[#0F1E36] bg-[#D9252A] hover:bg-[#D98C2E] shadow-lg shadow-[#D9252A]/20 transition-all flex items-center justify-center gap-2"
+                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all flex items-center justify-center gap-2 active:scale-98"
                     >
-                      <MessageSquare className="w-4 h-4 text-[#0F1E36]" />
-                      <span>{hasWa ? "Send via WhatsApp" : "Submit Message"}</span>
+                      <MessageSquare className="w-4 h-4 text-white" />
+                      <span>{hasWa ? "Send via WhatsApp (Fastest Response)" : "Submit Quote Request"}</span>
                     </button>
                     <button
                       type="button"
                       onClick={handleEmailSend}
-                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2 text-sm"
+                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98"
                     >
-                      <Mail className="w-4 h-4 text-slate-600" />
-                      <span>Send via Email</span>
+                      <Mail className="w-4 h-4 text-[#1B3B8B]" />
+                      <span>Send as Email</span>
                     </button>
                   </div>
 
                   {submitted && (
-                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
-                      <span>Your message has been initiated. Our team will respond shortly.</span>
+                    <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
+                      <span>Your quote request has been compiled. Our operations supervisor will follow up promptly.</span>
                     </div>
                   )}
                 </form>
