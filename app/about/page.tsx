@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Award, Users, ArrowRight, ArrowLeft } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
+import FaqAccordion from "@/components/FaqAccordion";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
@@ -202,6 +203,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Frequently Asked Questions */}
+      <FaqAccordion showCategoryFilter />
 
       {/* CTA Section */}
       <CTASection />

@@ -99,28 +99,22 @@ export default function Footer() {
                 <Link href="/" className="hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">All 8 Services</Link>
+                <Link href="/services" className="hover:text-white transition-colors">Services Catalog</Link>
               </li>
               <li>
                 <Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Cost Calculator</Link>
               </li>
               <li>
-                <Link href="/clients" className="hover:text-white transition-colors">Client Portfolio (All 11)</Link>
+                <Link href="/clients" className="hover:text-white transition-colors">Clients &amp; Results</Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">About &amp; Executive Leadership</Link>
+                <Link href="/about" className="hover:text-white transition-colors">About &amp; Leadership</Link>
               </li>
               <li>
-                <Link href="/#transformations" className="hover:text-white transition-colors">Before &amp; After Gallery</Link>
+                <Link href="/contact" className="hover:text-white transition-colors">Contact &amp; Dispatch Desk</Link>
               </li>
               <li>
-                <Link href="/#faq" className="hover:text-white transition-colors">Frequently Asked Questions</Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">Contact &amp; Book Inspection</Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="text-slate-300 hover:text-white transition-colors">Privacy Policy</Link>
+                <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>
               </li>
             </ul>
           </div>

@@ -11,11 +11,8 @@ import { SITE_CONFIG } from "@/lib/config";
 const NAV_LINKS = [
   { name: "Services", href: "/services" },
   { name: "Pricing", href: "/pricing" },
-  { name: "Clients", href: "/clients" },
+  { name: "Clients & Results", href: "/clients" },
   { name: "About", href: "/about" },
-  { name: "Why Us", href: "/#why-choose-us" },
-  { name: "Transformations", href: "/#transformations" },
-  { name: "FAQ", href: "/#faq" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -110,20 +107,20 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
             {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
 
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 group ${
+                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 group ${
                     isActive
-                      ? "text-[#D9252A] font-extrabold"
-                      : "text-[#0F1E36] hover:text-[#D9252A]"
+                      ? "text-[#D9252A] font-extrabold bg-[#F0F4FA]/80"
+                      : "text-[#0F1E36] hover:text-[#D9252A] hover:bg-slate-50"
                   }`}
                 >
                   <span>{link.name}</span>
-                  {/* Underline sliding in on hover */}
+                  {/* Active indicator bar */}
                   <span
                     className={`absolute bottom-0 left-3 right-3 h-0.5 bg-[#D9252A] transition-all duration-200 ${
                       isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
@@ -169,7 +166,7 @@ export default function Navbar() {
           <div className="lg:hidden fixed inset-x-0 top-full bg-white border-b border-slate-200 shadow-2xl animate-fade-in-down max-h-[85vh] overflow-y-auto">
             <div className="px-5 pt-3 pb-8 space-y-1">
               {NAV_LINKS.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
                 return (
                   <Link
                     key={link.name}
@@ -177,7 +174,7 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                       isActive
-                        ? "text-[#D9252A] bg-[#F0F4FA] font-bold"
+                        ? "text-[#D9252A] bg-[#F0F4FA] font-bold border-l-4 border-[#D9252A]"
                         : "text-[#0F1E36] hover:text-[#D9252A] hover:bg-slate-50"
                     }`}
                   >
@@ -196,17 +193,29 @@ export default function Navbar() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
-                {hasWa && (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-[#22C55E] hover:bg-[#16A34A] text-center text-xs"
-                  >
-                    <MessageSquare className="w-4 h-4 text-white" />
-                    <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
-                  </a>
-                )}
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  {hasPhone && (
+                    <a
+                      href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                      className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-xs text-[#0F1E36] bg-slate-100 hover:bg-slate-200 text-center"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#D9252A]" />
+                      <span>Call Office</span>
+                    </a>
+                  )}
+
+                  {hasWa && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-xs text-white bg-[#22C55E] hover:bg-[#16A34A] text-center"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 text-white" />
+                      <span>WhatsApp</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>

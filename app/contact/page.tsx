@@ -1,24 +1,55 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowLeft, CheckCircle2, ShieldCheck } from "@/components/icons";
 import { SITE_CONFIG, SERVICES } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
+import ServiceAreaMap from "@/components/ServiceAreaMap";
 
-export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    service: SERVICES[0]?.title || "Residential / House Cleaning",
-    propertyType: "Apartment / High-Rise Condo",
-    size: "2 Bedrooms",
-    suburb: "Kotahena (Colombo 13)",
-    preferredDate: "",
-    notes: "",
-    // Honeypot field for bot spam protection
-    company_website: "",
+function ContactPageContent() {
+  const searchParams = useSearchParams();
+  const paramService = searchParams.get("service");
+  const paramProperty = searchParams.get("propertyType");
+  const paramBedrooms = searchParams.get("bedrooms");
+  const paramEstimate = searchParams.get("estimate");
+  const paramTier = searchParams.get("tier");
+  const paramStandard = searchParams.get("standard");
+
+  const [formData, setFormData] = useState(() => {
+    let serviceTitle = SERVICES[0]?.title || "Residential / House Cleaning";
+    if (paramService) {
+      const matched = SERVICES.find(
+        (s) => s.id === paramService || s.title.toLowerCase().includes(paramService.toLowerCase())
+      );
+      if (matched) serviceTitle = matched.title;
+    }
+    let propertyType = "Apartment / High-Rise Condo";
+    if (paramProperty) {
+      if (paramProperty.toLowerCase().includes("house")) propertyType = "Single Family House / Villa";
+      else if (paramProperty.toLowerCase().includes("office")) propertyType = "Commercial Office / Workspace";
+    }
+    let notes = "";
+    if (paramEstimate) {
+      notes = `Calculated Estimate from Calculator: ${paramEstimate}${paramStandard ? ` (${paramStandard} care)` : ""}.`;
+    } else if (paramTier) {
+      notes = `Inquiring about ${paramTier.replace(/-/g, " ")} package.`;
+    }
+
+    return {
+      name: "",
+      phone: "",
+      email: "",
+      service: serviceTitle,
+      propertyType: propertyType,
+      size: paramBedrooms ? `${paramBedrooms} Bedrooms` : "2 Bedrooms",
+      suburb: "Kotahena (Colombo 13)",
+      preferredDate: "",
+      notes: notes,
+      // Honeypot field for bot spam protection
+      company_website: "",
+    };
   });
 
   const [formErrors, setFormErrors] = useState<{ name?: string; phone?: string }>({});
@@ -553,6 +584,9 @@ Notes: ${sanitize(formData.notes) || "None"}`;
         </div>
       </section>
 
+      {/* Colombo 1-15 Coverage Matrix & Dispatch Zones */}
+      <ServiceAreaMap />
+
       {/* Confirmation & Printable Quote Slip Modal */}
       <QuoteConfirmationModal
         isOpen={isModalOpen}
@@ -560,5 +594,19 @@ Notes: ${sanitize(formData.notes) || "None"}`;
         data={modalData}
       />
     </main>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8 text-slate-500 text-sm font-semibold">
+          Loading Contact &amp; Dispatch Desk...
+        </div>
+      }
+    >
+      <ContactPageContent />
+    </Suspense>
   );
 }

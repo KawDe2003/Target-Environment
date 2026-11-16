@@ -417,6 +417,14 @@ _Please confirm availability for my Colombo property._`;
                 <MessageSquare className="w-5 h-5 text-white" />
                 <span>{hasWa ? "Send Estimate via WhatsApp & Get ID" : "Inquire with Cleaning Team"}</span>
               </button>
+
+              <Link
+                href={`/contact?propertyType=${encodeURIComponent(propertyType)}&bedrooms=${encodeURIComponent(bedrooms)}&standard=${encodeURIComponent(cleanType)}&estimate=LKR+${calculatedEstimate.minEstimate.toLocaleString()}+-+${calculatedEstimate.maxEstimate.toLocaleString()}`}
+                className="w-full min-h-[46px] py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-all flex items-center justify-center gap-2 text-center"
+              >
+                <span>Proceed to Official Booking Form &rarr;</span>
+              </Link>
+
               <p className="text-[11px] text-slate-400 text-center">
                 Our supervisor confirms availability upon review.
               </p>

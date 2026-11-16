@@ -2,6 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ClientContracts from "@/components/ClientContracts";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import TestimonialCarousel from "@/components/TestimonialCarousel";
 import CTASection from "@/components/CTASection";
 import { ArrowLeft } from "@/components/icons";
 
@@ -81,6 +83,12 @@ export default function ClientsPage() {
         title="Verified Ongoing Institutional Contracts"
         subtitle="Every facility is serviced by permanent, uniformed, and police background-checked personnel under direct supervisory control."
       />
+
+      {/* Before & After Restoration Gallery */}
+      <BeforeAfterSlider />
+
+      {/* Verified Client Testimonials & Feedback */}
+      <TestimonialCarousel />
 
       {/* Final Action CTA */}
       <CTASection />
