@@ -104,7 +104,7 @@ export default function Hero() {
               <div className="relative w-full h-[460px] sm:h-[540px] lg:h-[580px] bg-slate-100 overflow-hidden">
                 <Image
                   src="/images/hero-cleaning-staff-sri-lanka.jpg"
-                  alt="Target Environmental Services Sri Lankan cleaning staff wearing branded company uniform t-shirts"
+                  alt="Target Environmental Services uniformed cleaning team in Colombo"
                   fill
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-102"
                   priority

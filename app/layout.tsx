@@ -7,9 +7,11 @@ import MobileStickyBar from "@/components/MobileStickyBar";
 import BackToTop from "@/components/BackToTop";
 import { SITE_CONFIG } from "@/lib/config";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
+
 export const metadata: Metadata = {
   title: {
-    default: "Target Environmental Services | Commercial & Hospital Cleaning Colombo",
+    default: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
     template: "%s | Target Environmental Services — Colombo, Sri Lanka",
   },
   description:
@@ -34,16 +36,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Target Environmental Services Company (Pvt) Ltd." }],
   creator: "Target Environmental Services",
-  metadataBase: new URL("https://target-env.vercel.app"),
+  metadataBase: new URL(siteUrl),
   alternates: {
-    canonical: "https://target-env.vercel.app",
+    canonical: siteUrl,
   },
   openGraph: {
     type: "website",
     locale: "en_LK",
-    url: "https://target-env.vercel.app",
+    url: siteUrl,
     siteName: "Target Environmental Services",
-    title: "Target Environmental Services | Commercial & Hospital Cleaning Colombo",
+    title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
     description:
       "550+ vetted permanent staff. Cleaning services for BIA Airport, government ministries, state hospitals, and universities across Sri Lanka. Based in Kotahena, Colombo 14.",
     images: [
@@ -57,8 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Target Environmental Services | Colombo, Sri Lanka",
-    description: "Commercial, hospital & residential cleaning. 550+ staff. Kotahena, Colombo 14.",
+    title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
+    description: "Commercial, hospital & residential cleaning in Sri Lanka. 550+ staff. Kotahena, Colombo 14.",
+    images: ["/images/og-preview.svg"],
   },
   robots: {
     index: true,
@@ -80,20 +83,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Schema.org LocalBusiness JSON-LD markup (truthful, verified details only)
+  // Schema.org LocalBusiness & ProfessionalService JSON-LD markup
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-    "@id": "https://target-env.vercel.app/#organization",
-    "name": SITE_CONFIG.legalName,
-    "alternateName": ["Target Environmental Services", "Target Services Colombo"],
+    "@type": ["LocalBusiness", "ProfessionalService", "HomeAndConstructionBusiness"],
+    "@id": `${siteUrl}/#organization`,
+    "name": "Target Environmental Services Company (Pvt) Ltd.",
+    "alternateName": ["Target Environmental Services", "Target Services Colombo", "Target Cleaning Services"],
     "description": "Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning in Sri Lanka with 550+ vetted permanent staff.",
-    "image": "https://target-env.vercel.app/images/og-preview.svg",
-    "logo": "https://target-env.vercel.app/images/og-preview.svg",
-    "telephone": [SITE_CONFIG.contact.phoneRaw, SITE_CONFIG.contact.phoneSecondaryRaw],
+    "image": `${siteUrl}/images/og-preview.svg`,
+    "logo": `${siteUrl}/images/og-preview.svg`,
+    "telephone": "+94-11-436-1614",
     "email": SITE_CONFIG.contact.emailRaw,
     "faxNumber": SITE_CONFIG.contact.fax,
-    "url": "https://target-env.vercel.app",
+    "url": siteUrl,
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "No. 38, Jethawana Road",
@@ -107,6 +110,7 @@ export default function RootLayout({
       "latitude": 6.9515,
       "longitude": 79.8654,
     },
+    "openingHours": "Mo-Su 07:30-19:30",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -118,14 +122,14 @@ export default function RootLayout({
         "closes": "19:30",
       },
     ],
-    "priceRange": "LKR 8,500 – LKR 240,000",
+    "priceRange": "LKR 6,500 - LKR 240,000",
     "currenciesAccepted": "LKR",
     "paymentAccepted": "Cash, Bank Transfer, LankaQR",
     "areaServed": [
-      "Kotahena", "Colombo 1", "Colombo 2", "Colombo 3", "Colombo 4",
-      "Colombo 5", "Colombo 6", "Colombo 7", "Colombo 8", "Colombo 9",
-      "Colombo 10", "Colombo 11", "Colombo 12", "Colombo 13", "Colombo 14",
-      "Colombo 15", "Dehiwala", "Mount Lavinia", "Nugegoda", "Rajagiriya",
+      "Colombo 1", "Colombo 2", "Colombo 3", "Colombo 4", "Colombo 5",
+      "Colombo 6", "Colombo 7", "Colombo 8", "Colombo 9", "Colombo 10",
+      "Colombo 11", "Colombo 12", "Colombo 13", "Colombo 14", "Colombo 15",
+      "Sri Jayawardenepura Kotte", "Dehiwala", "Mount Lavinia", "Nugegoda", "Rajagiriya", "Sri Lanka",
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",

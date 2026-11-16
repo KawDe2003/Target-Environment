@@ -7,9 +7,9 @@ import QuoteForm from "@/components/QuoteForm";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Cleaning Prices in LKR | Annual Contracts & Residential Rates — Colombo",
+  title: "Cleaning Service Rates in LKR & Instant Cost Calculator | Target Environmental Services",
   description:
-    "Transparent cleaning rates in Sri Lankan Rupees (LKR). Basic Refresh from LKR 8,500. Standard Deep Care from LKR 14,500. Elite Deep & Sanitization from LKR 24,000. Essential Annual Contract from LKR 240,000/year for offices and commercial premises in Colombo.",
+    "Transparent cleaning rates in Sri Lankan Rupees (LKR) with no hidden fees. From Basic Refresh at LKR 8,500 to Annual Commercial Contracts. Use our instant Colombo cost calculator.",
   keywords: [
     "cleaning prices Sri Lanka",
     "cleaning rates Colombo LKR",
@@ -21,9 +21,25 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://target-env.vercel.app/pricing" },
   openGraph: {
-    title: "Cleaning Prices & Annual Contracts in LKR | Target Environmental Services",
+    title: "Cleaning Service Rates in LKR & Instant Cost Calculator | Target Environmental Services",
     description: "From LKR 8,500 for home cleans to LKR 240,000/year annual commercial contracts. Transparent rates with no hidden fees.",
     url: "https://target-env.vercel.app/pricing",
+    locale: "en_LK",
+    type: "website",
+    images: [
+      {
+        url: "/images/og-preview.svg",
+        width: 1200,
+        height: 630,
+        alt: "Cleaning Service Rates in LKR — Target Environmental Services Colombo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cleaning Service Rates in LKR & Instant Cost Calculator | Target Environmental Services",
+    description: "Upfront rates in LKR & interactive cost calculator for Colombo properties.",
+    images: ["/images/og-preview.svg"],
   },
 };
 

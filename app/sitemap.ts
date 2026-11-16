@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://target-env.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
   const now = new Date();
 
   const mainRoutes = [
@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/gallery", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/testimonials", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/faq", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/privacy", priority: 0.5, changeFrequency: "yearly" as const },
   ];
 
   const areaRoutes = [

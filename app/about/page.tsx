@@ -7,14 +7,30 @@ import { SITE_CONFIG } from "@/lib/config";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "About Us | Target Environmental Services Colombo",
+  title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
   description:
-    "Learn about Target Environmental Services Company (Pvt) Ltd. Headquartered in Colombo 14 with 550+ permanent personnel under founder Mr. Sidath Rathnayake. Serving BIA Airport, government ministries, state hospitals, and universities.",
+    "Founded by Mr. Sidath Rathnayake with central dispatch at No. 38, Jethawana Road, Colombo 14. 550+ permanent, police-vetted staff delivering hospital-grade, eco-conscious cleaning across Greater Colombo.",
   alternates: { canonical: "https://target-env.vercel.app/about" },
   openGraph: {
-    title: "About Target Environmental Services | Colombo, Sri Lanka",
+    title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
     description: "550+ permanent personnel managing national aviation hubs, state ministries, hospitals, and residencies across Greater Colombo.",
     url: "https://target-env.vercel.app/about",
+    locale: "en_LK",
+    type: "website",
+    images: [
+      {
+        url: "/images/og-preview.svg",
+        width: 1200,
+        height: 630,
+        alt: "About Target Environmental Services Company (Pvt) Ltd. — Colombo, Sri Lanka",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
+    description: "550+ permanent staff, 20+ years of institutional and commercial facility management in Sri Lanka.",
+    images: ["/images/og-preview.svg"],
   },
 };
 
@@ -53,7 +69,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white transition-transform duration-300 group-hover:scale-101">
                   <Image
                     src={SITE_CONFIG.founder.image}
-                    alt={SITE_CONFIG.founder.name}
+                    alt="Mr. Sidath Rathnayake, Founder & Managing Director of Target Environmental Services Colombo"
                     fill
                     sizes="(max-width: 768px) 100vw, 320px"
                     className="object-cover object-top"

@@ -25,7 +25,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                 <div className="relative w-48 sm:w-56 aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white">
                   <Image
                     src={SITE_CONFIG.founder.image}
-                    alt={SITE_CONFIG.founder.name}
+                    alt="Mr. Sidath Rathnayake, Founder & Managing Director of Target Environmental Services Colombo"
                     fill
                     sizes="240px"
                     className="object-cover object-top"

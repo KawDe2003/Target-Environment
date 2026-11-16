@@ -6,9 +6,9 @@ import CTASection from "@/components/CTASection";
 import { ArrowLeft } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Client Portfolio | BIA Airport, Ministry & Hospital Contracts",
+  title: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka | Target Environmental Services",
   description:
-    "Target Environmental Services Company (Pvt) Ltd. serves 11+ verified national clients including Bandaranaike International Airport (BIA), Ministry of Public Administration, Sri Jayewardenepura General Hospital, Rajarata University, South Eastern University, and Welisara Hospital. 550+ deployed staff.",
+    "Verified cleaning contracts across Sri Lanka: Bandaranaike International Airport (BIA), Ministry of Public Administration, state hospitals, and national universities. 550+ deployed permanent personnel.",
   keywords: [
     "Target Environmental Services clients",
     "cleaning contracts Sri Lanka",
@@ -21,9 +21,25 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://target-env.vercel.app/clients" },
   openGraph: {
-    title: "Client Portfolio — BIA Airport, Ministries & Hospitals | Target Environmental Services",
+    title: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka | Target Environmental Services",
     description: "550+ permanent staff deployed across BIA Airport, government ministries, state hospitals, and national universities. Verified ongoing contracts.",
     url: "https://target-env.vercel.app/clients",
+    locale: "en_LK",
+    type: "website",
+    images: [
+      {
+        url: "/images/og-preview.svg",
+        width: 1200,
+        height: 630,
+        alt: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka — Target Environmental Services",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka | Target Environmental Services",
+    description: "550+ permanent personnel servicing state ministries, airports, and hospitals nationwide.",
+    images: ["/images/og-preview.svg"],
   },
 };
 
