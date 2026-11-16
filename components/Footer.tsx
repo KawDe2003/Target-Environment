@@ -18,37 +18,37 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Trust Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 border-b border-slate-800 text-sm">
-          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10">
+          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
             <div className="p-3 rounded-xl bg-[#1B3B8B] text-white shrink-0 shadow-xs">
               <ShieldCheck className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="font-bold text-white mb-0.5">550+ Insured &amp; Vetted Crew</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <h3 className="font-black text-white text-base mb-1">550+ Insured &amp; Vetted Crew</h3>
+              <p className="text-slate-200 text-xs leading-relaxed">
                 Full liability coverage and police background-checked permanent personnel across Colombo.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10">
+          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
             <div className="p-3 rounded-xl bg-[#D9252A] text-white shrink-0 shadow-xs">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="font-bold text-white mb-0.5">Satisfaction Re-Clean Guarantee</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <h3 className="font-black text-white text-base mb-1">Satisfaction Re-Clean Guarantee</h3>
+              <p className="text-slate-200 text-xs leading-relaxed">
                 Not satisfied with any agreed area? We will re-clean it within 24 hours at zero extra charge.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10">
+          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
             <div className="p-3 rounded-xl bg-[#1B3B8B] text-white shrink-0 shadow-xs">
               <HeartHandshake className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="font-bold text-white mb-0.5">Eco-Friendly &amp; Non-Toxic</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <h3 className="font-black text-white text-base mb-1">Eco-Friendly &amp; Non-Toxic</h3>
+              <p className="text-slate-200 text-xs leading-relaxed">
                 Biodegradable cleaning agents safe for kids, pets, and Colombo's coastal environment.
               </p>
             </div>
@@ -60,30 +60,30 @@ export default function Footer() {
           {/* Brand & Context Column */}
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="footer" showTagline />
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
               Target Environmental Services Company (Pvt) Ltd provides professional residential, corporate office, and institutional facility cleaning across Kotahena and Greater Colombo, Sri Lanka.
             </p>
 
             <div className="pt-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-2">
                 Direct Contact Channels
               </span>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <ul className="space-y-2 text-xs text-slate-200">
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#D9252A]" />
-                  <span>Phone: <strong className="text-white">{SITE_CONFIG.contact.phoneDisplay}</strong></span>
+                  <span>Phone: <strong className="text-white font-bold">{SITE_CONFIG.contact.phoneDisplay}</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
                   <MessageSquare className="w-4 h-4 text-[#22C55E]" />
-                  <span>WhatsApp: <strong className="text-white">{SITE_CONFIG.contact.whatsappDisplay}</strong></span>
+                  <span>WhatsApp: <strong className="text-white font-bold">{SITE_CONFIG.contact.whatsappDisplay}</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-[#60A5FA]" />
-                  <span>Email: <strong className="text-white">{SITE_CONFIG.contact.email}</strong></span>
+                  <span>Email: <strong className="text-white font-bold">{SITE_CONFIG.contact.email}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-[#D9252A] shrink-0 mt-0.5" />
-                  <span>Address: <strong className="text-white">{SITE_CONFIG.contact.address}</strong></span>
+                  <span>Address: <strong className="text-white font-bold">{SITE_CONFIG.contact.address}</strong></span>
                 </li>
               </ul>
             </div>
@@ -91,10 +91,10 @@ export default function Footer() {
 
           {/* Quick Nav Links */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-[#1B3B8B] pl-2.5">
+            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#1B3B8B] pl-2.5">
               Explore Pages
             </h4>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">Home</Link>
               </li>
@@ -120,22 +120,22 @@ export default function Footer() {
                 <Link href="/contact" className="hover:text-white transition-colors">Contact &amp; Book Inspection</Link>
               </li>
               <li>
-                <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>
+                <Link href="/privacy" className="text-slate-300 hover:text-white transition-colors">Privacy Policy</Link>
               </li>
             </ul>
           </div>
 
           {/* All 8 Genuine Services */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-[#D9252A] pl-2.5">
+            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#D9252A] pl-2.5">
               Our 8 Services
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-xs text-slate-300 font-medium">
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <Link
                     href={`/services#${srv.id}`}
-                    className="hover:text-[#93C5FD] transition-colors line-clamp-1"
+                    className="hover:text-white transition-colors line-clamp-1"
                   >
                     {srv.title}
                   </Link>
@@ -146,17 +146,19 @@ export default function Footer() {
 
           {/* Colombo Service Areas & Working Hours */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-[#1B3B8B] pl-2.5">
+            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#1B3B8B] pl-2.5">
               Colombo Coverage
             </h4>
-            <p className="text-xs text-slate-400 mb-3 leading-relaxed">
+            <p className="text-xs text-slate-300 mb-3 leading-relaxed">
               Serving Kotahena (HQ), Pettah, Fort, Maradana, Kollupitiya, Cinnamon Gardens, Havelock Town, Wellawatte, Dehiwala, Mount Lavinia, and Nugegoda.
             </p>
             <div className="bg-white/5 p-3.5 rounded-xl border border-white/10 text-xs">
-              <span className="text-slate-400 block mb-1 font-medium">Business Hours:</span>
-              <p className="text-white font-semibold">{SITE_CONFIG.contact.workingHours}</p>
+              <span className="text-white block mb-1 font-bold uppercase tracking-wider text-[11px]">
+                Business Hours:
+              </span>
+              <p className="text-white font-bold">{SITE_CONFIG.contact.workingHours}</p>
               <div className="mt-2.5 pt-2.5 border-t border-slate-800 flex items-center justify-between">
-                <span className="text-[11px] text-[#22C55E]">● Operating Daily</span>
+                <span className="text-[11px] text-[#22C55E] font-semibold">● Operating Daily</span>
                 <Link href="/contact" className="text-[#D9252A] hover:underline font-bold text-[11px]">
                   Book Shift
                 </Link>

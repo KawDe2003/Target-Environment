@@ -47,6 +47,9 @@ import {
   Calculator,
   Copy,
   Quote,
+  Printer,
+  FileText,
+  Download,
   type LucideIcon,
 } from "lucide-react";
 
@@ -96,6 +99,9 @@ export {
   Calculator,
   Copy,
   Quote,
+  Printer,
+  FileText,
+  Download,
 };
 
 export const serviceIconMap: Record<string, LucideIcon> = {

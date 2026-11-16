@@ -321,7 +321,7 @@ export const SERVICES: ServiceItem[] = [
     id: "office-commercial-cleaning",
     title: "Office & Commercial Cleaning",
     shortDesc: "Reliable cleaning solutions for corporate offices, retail spaces, clinics, and coworking hubs in Colombo's business districts.",
-    fullDesc: "Keep your workspace hygienic, welcoming, and productive. Target Environment Services provides flexible after-hours or early-morning cleaning protocols for corporate facilities in Fort, Maradana, Kollupitiya, and beyond. We supply commercial equipment and eco-safe consumables.",
+    fullDesc: "Keep your workspace hygienic, welcoming, and productive. Target Environmental Services provides flexible after-hours or early-morning cleaning protocols for corporate facilities in Fort, Maradana, Kollupitiya, and beyond. We supply commercial equipment and eco-safe consumables.",
     iconName: "Building",
     startingPrice: "LKR 14,000",
     turnaroundTime: "Tailored shift schedules",
@@ -680,8 +680,8 @@ export const BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
     description: "Removal of baked-on oil splatters, burnt carbon, and grease from extractor hood and stainless steel cooktop using non-toxic bio-enzymes.",
     beforeAlt: "Greasy, stained stove top and range hood with baked carbon before cleaning",
     afterAlt: "Pristine, gleaming stainless steel stove and degreased extractor hood after cleaning",
-    beforeImage: "/images/before-kitchen.svg",
-    afterImage: "/images/after-kitchen.svg",
+    beforeImage: "/images/before-kitchen.jpg",
+    afterImage: "/images/after-kitchen.jpg",
   },
   {
     id: "ba-2",
@@ -691,8 +691,8 @@ export const BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
     description: "Descaling of calcium mineral deposits on glass shower enclosures, tile grout rejuvenation, and chrome fixture polish.",
     beforeAlt: "Cloudy glass shower partition with calcium crust and discolored grout lines",
     afterAlt: "Crystal-clear glass shower door and gleaming white tile grout lines",
-    beforeImage: "/images/before-bathroom.svg",
-    afterImage: "/images/after-bathroom.svg",
+    beforeImage: "/images/before-bathroom.jpg",
+    afterImage: "/images/after-bathroom.jpg",
   },
   {
     id: "ba-3",
@@ -702,8 +702,8 @@ export const BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
     description: "Heated extraction rinse removing coffee stains, foot-traffic soil, and allergens from commercial carpeting.",
     beforeAlt: "Dull, spotted office carpet with noticeable dark traffic lanes and coffee stains",
     afterAlt: "Vibrant, evenly toned, refreshed commercial carpet with zero stain traces",
-    beforeImage: "/images/before-carpet.svg",
-    afterImage: "/images/after-carpet.svg",
+    beforeImage: "/images/before-carpet.jpg",
+    afterImage: "/images/after-carpet.jpg",
   },
   {
     id: "ba-4",
@@ -713,8 +713,8 @@ export const BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
     description: "Stripping of drywall plaster dust, paint drips, and grout residue from imported ceramic floor tiles.",
     beforeAlt: "Dust-caked matte tiles with paint splatter and cement haze",
     afterAlt: "High-gloss, clean ceramic tiles reflecting natural light evenly",
-    beforeImage: "/images/before-construction.svg",
-    afterImage: "/images/after-construction.svg",
+    beforeImage: "/images/before-construction.jpg",
+    afterImage: "/images/after-construction.jpg",
   },
 ];
 
@@ -735,7 +735,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-3",
     category: "Eco-Friendly Products",
     question: "What makes your cleaning products eco-friendly and safe?",
-    answer: "We avoid harsh chlorine bleach, caustic aerosols, and toxic solvents that cause respiratory irritation. Target Environment Services uses certified biodegradable, non-toxic cleaning agents that are safe for homes with infants, elderly relatives, and pets.",
+    answer: "We avoid harsh chlorine bleach, caustic aerosols, and toxic solvents that cause respiratory irritation. Target Environmental Services uses certified biodegradable, non-toxic cleaning agents that are safe for homes with infants, elderly relatives, and pets.",
   },
   {
     id: "faq-4",
@@ -753,7 +753,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-6",
     category: "Booking & Scheduling",
     question: "Do I need to be present during the entire cleaning session?",
-    answer: "You do not need to stay throughout. Many clients welcome our team in the morning, review the checklist, and return towards the end for the final inspection walk-through. All Target Environment Services staff are background-checked employees wearing uniforms.",
+    answer: "You do not need to stay throughout. Many clients welcome our team in the morning, review the checklist, and return towards the end for the final inspection walk-through. All Target Environmental Services staff are background-checked employees wearing uniforms.",
   },
   {
     id: "faq-7",

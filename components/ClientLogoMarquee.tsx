@@ -121,7 +121,7 @@ export default function ClientLogoMarquee({
                   </h4>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500">
                     <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
-                    <span className="truncate">{client.location.split(",")[0]}</span>
+                    <span className="whitespace-normal leading-tight text-[11px]">{client.location.split(",")[0]}</span>
                   </div>
                 </div>
               </div>

@@ -1,16 +1,18 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Award, Users, ArrowRight } from "@/components/icons";
+import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Award, Users, ArrowRight, FileText } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
+import InstitutionalTenderModal from "@/components/InstitutionalTenderModal";
 
 interface AboutSectionProps {
   isHomeTeaser?: boolean;
 }
 
 export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps) {
+  const [isTenderModalOpen, setIsTenderModalOpen] = useState(false);
   // HOME TEASER VIEW: Short, impactful 2-3 sentence teaser with link to /about
   if (isHomeTeaser) {
     return (
@@ -185,7 +187,38 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
             </p>
           </div>
         </div>
+
+        {/* Corporate Tenders & Capability Dossier Callout */}
+        <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-[#0F1E36] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-slate-800">
+          <div className="space-y-1.5 text-center md:text-left">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#93C5FD] uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+              <span>Government &amp; Commercial Facility Bidding</span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold font-heading text-white">
+              Institutional Tender Submissions &amp; Corporate Dossier
+            </h3>
+            <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
+              Need verified compliance documentation, EPF/ETF statements, and corporate credentials for an institutional cleaning tender?
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsTenderModalOpen(true)}
+            className="shrink-0 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98"
+          >
+            <FileText className="w-4 h-4 text-white" />
+            <span>Request Corporate Tender Dossier</span>
+          </button>
+        </div>
       </div>
+
+      {/* Institutional Tender Modal */}
+      <InstitutionalTenderModal
+        isOpen={isTenderModalOpen}
+        onClose={() => setIsTenderModalOpen(false)}
+      />
     </section>
   );
 }

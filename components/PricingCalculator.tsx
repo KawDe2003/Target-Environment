@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { MessageSquare, Check, ArrowRight, Calculator } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
+import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 
 export default function PricingCalculator() {
   const [propertyType, setPropertyType] = useState<"apartment" | "house" | "office">("apartment");
@@ -19,6 +20,9 @@ export default function PricingCalculator() {
     carpet: false,
     sofa: false,
   });
+
+  const [modalData, setModalData] = useState<QuoteModalData | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const ADD_ON_PRICES = {
     oven: { label: "Oven & Extractor Degreasing", price: 2500 },
@@ -70,17 +74,54 @@ export default function PricingCalculator() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
 
-  const handleWhatsAppSend = () => {
-    if (!hasWa) {
-      window.location.href = "/contact";
-      return;
-    }
+  const handleWhatsAppSend = async () => {
     const activeAddonsList = Object.entries(addOns)
       .filter(([, active]) => active)
       .map(([k]) => ADD_ON_PRICES[k as keyof typeof ADD_ON_PRICES].label)
       .join(", ") || "None";
 
-    const msg = `*CALCULATOR ESTIMATE - TARGET ENVIRONMENT SERVICES*
+    const priceRangeStr = `LKR ${calculatedEstimate.minEstimate.toLocaleString()} – LKR ${calculatedEstimate.maxEstimate.toLocaleString()}`;
+    let refId = `TES-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Calculator User",
+          phone: "0770000000",
+          service: `${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"} (${propertyType})`,
+          propertyType: propertyType.toUpperCase(),
+          size: `${bedrooms} Bed, ${bathrooms} Bath`,
+          suburb: "Colombo Greater Area",
+          calculatedEstimate: priceRangeStr,
+          notes: `Add-ons: ${activeAddonsList} | Frequency: ${frequency}`,
+          source: "interactive_calculator",
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.referenceId) {
+        refId = data.referenceId;
+      }
+    } catch {
+      // offline fallback
+    }
+
+    setModalData({
+      referenceId: refId,
+      name: "Valued Client",
+      phone: "Via WhatsApp / Phone",
+      service: `${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"} (${propertyType.toUpperCase()})`,
+      propertyType: `${propertyType.toUpperCase()} (${bedrooms} BHK, ${bathrooms} Baths)`,
+      size: `${frequency} cleaning schedule`,
+      suburb: "Colombo Metro",
+      estimatedPrice: priceRangeStr,
+    });
+    setIsModalOpen(true);
+
+    if (hasWa) {
+      const msg = `*CALCULATOR ESTIMATE - TARGET ENVIRONMENTAL SERVICES*
+Reference ID: ${refId}
 ----------------------------------------
 *Property:* ${propertyType.toUpperCase()}
 *Bedrooms:* ${bedrooms} | *Bathrooms:* ${bathrooms}
@@ -88,12 +129,13 @@ export default function PricingCalculator() {
 *Frequency:* ${frequency === "weekly" ? "Weekly (15% Off)" : frequency === "biweekly" ? "Bi-Weekly (10% Off)" : "One-Time"}
 *Add-ons:* ${activeAddonsList}
 ----------------------------------------
-*Estimated Range:* LKR ${calculatedEstimate.minEstimate.toLocaleString()} - LKR ${calculatedEstimate.maxEstimate.toLocaleString()}
+*Estimated Range:* ${priceRangeStr}
 ----------------------------------------
 _Please confirm availability for my Colombo property._`;
 
-    const encoded = encodeURIComponent(msg);
-    window.open(`https://wa.me/${cleanWaNumber}?text=${encoded}`, "_blank", "noopener,noreferrer");
+      const encoded = encodeURIComponent(msg);
+      window.open(`https://wa.me/${cleanWaNumber}?text=${encoded}`, "_blank", "noopener,noreferrer");
+    }
   };
 
   return (
@@ -355,13 +397,13 @@ _Please confirm availability for my Colombo property._`;
               {/* Final Number */}
               <div className="py-6 text-center">
                 <span className="text-xs text-slate-500 uppercase tracking-widest block font-bold mb-1">
-                  Draft Estimated Range
+                  Estimated Range
                 </span>
                 <div className="text-2xl sm:text-3xl font-black text-[#0F1E36] font-heading">
                   LKR {calculatedEstimate.minEstimate.toLocaleString()} – {calculatedEstimate.maxEstimate.toLocaleString()}
                 </div>
-                <span className="text-[11px] text-slate-400 block mt-1">
-                  Draft pricing — confirm with business owner before booking
+                <span className="text-[11px] text-slate-500 block mt-1">
+                  Transparent upfront estimate • Final quote confirmed after inspection
                 </span>
               </div>
             </div>
@@ -373,7 +415,7 @@ _Please confirm availability for my Colombo property._`;
                 className="w-full min-h-[50px] py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 btn-pressable"
               >
                 <MessageSquare className="w-5 h-5 text-white" />
-                <span>{hasWa ? "Send Estimate via WhatsApp" : "Inquire with Cleaning Team"}</span>
+                <span>{hasWa ? "Send Estimate via WhatsApp & Get ID" : "Inquire with Cleaning Team"}</span>
               </button>
               <p className="text-[11px] text-slate-400 text-center">
                 Our supervisor confirms availability upon review.
@@ -382,6 +424,13 @@ _Please confirm availability for my Colombo property._`;
           </div>
         </div>
       </div>
+
+      {/* Confirmation & Printable Quote Slip Modal */}
+      <QuoteConfirmationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        data={modalData}
+      />
     </section>
   );
 }

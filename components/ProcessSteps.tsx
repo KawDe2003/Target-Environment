@@ -40,7 +40,7 @@ export default function ProcessSteps() {
             <span>Simple &amp; Transparent</span>
           </div>
           <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
-            How Target Environment Services Works
+            How Target Environmental Services Works
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
             From initial consultation to a clean, fresh-smelling home or office in four straightforward steps.

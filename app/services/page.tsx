@@ -74,7 +74,7 @@ export default function ServicesPage() {
         {SERVICES.map((service) => {
           const serviceWaUrl = hasWa
             ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-                `Hello Target Environment Services! I would like to inquire about "${service.title}" in Colombo.`
+                `Hello Target Environmental Services! I would like to inquire about "${service.title}" in Colombo.`
               )}`
             : "/contact";
 
@@ -168,24 +168,24 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="pt-3 border-t border-slate-200/60">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                      Draft Starting Rate
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                      Starting From
                     </span>
                     <span className="text-2xl font-black text-[#0F1E36] font-heading block">
                       {service.startingPrice}
                     </span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
-                      Draft rate in LKR • Equipment and detergents included
+                      Estimated rate in LKR • Equipment and detergents included
                     </span>
                   </div>
 
                   <div className="space-y-2.5 pt-2">
                     <Link
                       href={`/pricing?service=${service.id}`}
-                      className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-[#0F1E36] bg-[#D9252A] hover:bg-[#D98C2E] shadow-sm flex items-center justify-center gap-2 text-center transition-all"
+                      className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-sm flex items-center justify-center gap-2 text-center transition-all"
                     >
                       <span>Get Instant Quote</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-white" />
                     </Link>
 
                     {hasWa ? (

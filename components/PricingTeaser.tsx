@@ -35,44 +35,75 @@ export default function PricingTeaser() {
           {PRICING_TIERS.map((tier) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
+            const isElite = tier.id === "elite-deep";
+
+            const badgeLabel = isAnnual
+              ? "Annual Plan"
+              : isPopular
+              ? "Most Popular"
+              : isElite
+              ? "Elite Tier"
+              : "Basic Tier";
 
             return (
               <div
                 key={tier.id}
-                className={`p-6 rounded-3xl border flex flex-col justify-between transition-all duration-200 ${
+                className={`p-6 rounded-3xl border flex flex-col justify-between transition-all duration-200 card-hover-lift ${
                   isAnnual
-                    ? "bg-[#0F1E36] text-white border-[#D9252A]/50 shadow-md"
+                    ? "bg-[#0F1E36] text-white border-[#D9252A]/50 shadow-md ring-1 ring-[#D9252A]/30"
                     : isPopular
                     ? "bg-[#1B3B8B] text-white border-[#1B3B8B] shadow-md ring-2 ring-[#1B3B8B]/20"
+                    : isElite
+                    ? "bg-white text-[#0F1E36] border-[#1B3B8B]/40 shadow-xs hover:border-[#1B3B8B]"
                     : "bg-[#FAFAF8] text-[#0F1E36] border-slate-200/90 shadow-2xs hover:border-[#1B3B8B]/30"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                      isAnnual
-                        ? "bg-[#D9252A] text-white"
-                        : isPopular
-                        ? "bg-[#D9252A] text-white"
-                        : "bg-[#F0F4FA] text-[#1B3B8B] border border-[#1B3B8B]/15"
-                    }`}>
-                      {isAnnual ? "Annual Plan" : isPopular ? "Most Popular" : "Basic Tier"}
+                    <span
+                      className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                        isAnnual
+                          ? "bg-[#D9252A] text-white"
+                          : isPopular
+                          ? "bg-[#D9252A] text-white animate-pulse-subtle"
+                          : isElite
+                          ? "bg-[#1B3B8B] text-white"
+                          : "bg-[#F0F4FA] text-[#1B3B8B] border border-[#1B3B8B]/15"
+                      }`}
+                    >
+                      {badgeLabel}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold font-heading mb-1 leading-snug">
+                  <h3
+                    className={`text-base font-bold font-heading mb-1 leading-snug ${
+                      isPopular || isAnnual ? "text-white" : "text-[#0F1E36]"
+                    }`}
+                  >
                     {tier.name}
                   </h3>
 
-                  <p className={`text-xs mb-4 line-clamp-2 ${isPopular || isAnnual ? "text-[#E2EAF8]" : "text-slate-500"}`}>
+                  <p
+                    className={`text-xs mb-4 line-clamp-2 ${
+                      isPopular || isAnnual ? "text-[#E2EAF8]" : "text-slate-500"
+                    }`}
+                  >
                     {tier.tagline}
                   </p>
 
                   <div className="mb-4 pb-4 border-b border-white/20">
-                    <span className="text-2xl font-black font-heading block">
+                    <span
+                      className={`text-2xl font-black font-heading block ${
+                        isPopular || isAnnual ? "text-white" : "text-[#0F1E36]"
+                      }`}
+                    >
                       {tier.startingPrice}
                     </span>
-                    <span className={`text-[11px] font-semibold ${isPopular || isAnnual ? "text-[#93C5FD]" : "text-slate-500"}`}>
+                    <span
+                      className={`text-[11px] font-semibold ${
+                        isPopular || isAnnual ? "text-[#93C5FD]" : "text-slate-500"
+                      }`}
+                    >
                       {tier.frequency}
                     </span>
                   </div>
@@ -80,8 +111,18 @@ export default function PricingTeaser() {
                   <ul className="space-y-2 text-xs mb-6">
                     {tier.highlights.slice(0, 3).map((h, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <Check className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${isAnnual ? "text-[#4ADE80]" : isPopular ? "text-[#93C5FD]" : "text-[#22C55E]"}`} />
-                        <span className={isPopular || isAnnual ? "text-white/90" : "text-slate-600"}>{h}</span>
+                        <Check
+                          className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                            isAnnual ? "text-[#4ADE80]" : isPopular ? "text-[#93C5FD]" : "text-[#22C55E]"
+                          }`}
+                        />
+                        <span
+                          className={
+                            isPopular || isAnnual ? "text-white font-medium" : "text-slate-600"
+                          }
+                        >
+                          {h}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -91,11 +132,11 @@ export default function PricingTeaser() {
                   href="/pricing"
                   className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs text-center flex items-center justify-center gap-1.5 transition-all ${
                     isAnnual || isPopular
-                      ? "bg-white text-[#0F1E36] hover:bg-slate-100"
+                      ? "bg-white text-[#0F1E36] hover:bg-slate-100 shadow-sm"
                       : "bg-[#1B3B8B] text-white hover:bg-[#142C69]"
                   }`}
                 >
-                  <span>View Details</span>
+                  <span>View Details &amp; Calculator</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

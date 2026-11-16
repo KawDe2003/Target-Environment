@@ -8,7 +8,7 @@ export default function CTASection() {
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-        "Hello Target Environment Services! I would like to book a cleaning service in Colombo."
+        "Hello Target Environmental Services! I would like to book a cleaning service in Colombo."
       )}`
     : "/contact";
 
@@ -22,7 +22,7 @@ export default function CTASection() {
           Ready for a Spotless, Eco-Clean Home or Office in Colombo?
         </h2>
 
-        <p className="mt-4 text-base sm:text-lg text-[#E2EAF8] max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-white/95 max-w-2xl mx-auto leading-relaxed font-normal">
           Book your trusted cleaning team today. Upfront pricing in LKR, background-checked cleaners, and guaranteed satisfaction from Kotahena.
         </p>
 
@@ -30,8 +30,8 @@ export default function CTASection() {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           {/* Primary CTA in Red */}
           <Link
-            href="#contact"
-            className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl font-bold text-base text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-xl shadow-[#D9252A]/30 hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-98 btn-pressable group flex items-center justify-center gap-2"
+            href="/contact"
+            className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl font-bold text-base text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-xl shadow-[#D9252A]/40 hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-98 btn-pressable group flex items-center justify-center gap-2"
           >
             <span>Get a Free Instant Quote</span>
             <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -50,8 +50,8 @@ export default function CTASection() {
             </a>
           ) : (
             <Link
-              href="#contact"
-              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-white/10 hover:bg-white/20 border border-white/20 shadow-md transition-all flex items-center justify-center gap-2"
+              href="/contact"
+              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-white/15 hover:bg-white/25 border border-white/25 shadow-md transition-all flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-5 h-5 text-white" />
               <span>Contact Our Team</span>
@@ -62,24 +62,24 @@ export default function CTASection() {
           {hasPhone ? (
             <a
               href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-bold text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-bold text-sm text-white hover:text-white bg-white/15 hover:bg-white/25 border border-white/25 transition-all flex items-center justify-center gap-2"
             >
-              <Phone className="w-4 h-4 text-[#D9252A]" />
+              <Phone className="w-4 h-4 text-white" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
             </a>
           ) : (
             <div
-              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-semibold text-sm text-white/70 bg-white/5 border border-white/10 flex items-center justify-center gap-2 cursor-default"
+              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-semibold text-sm text-white/90 bg-white/10 border border-white/20 flex items-center justify-center gap-2 cursor-default"
               title="Contact number not yet added"
             >
-              <Phone className="w-4 h-4 text-white/50" />
+              <Phone className="w-4 h-4 text-white/70" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
             </div>
           )}
         </div>
 
-        {/* Guarantee Strip with Large Icons */}
-        <div className="mt-10 pt-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#E2EAF8] font-medium">
+        {/* Guarantee Strip with High Contrast */}
+        <div className="mt-10 pt-6 border-t border-white/20 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-white font-semibold">
           <span className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#22C55E]" />
             <span>Insured &amp; Police Background-Checked</span>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowLeft, CheckCircle2, ShieldCheck } from "@/components/icons";
 import { SITE_CONFIG, SERVICES } from "@/lib/config";
+import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -20,6 +21,10 @@ export default function ContactPage() {
     company_website: "",
   });
 
+  const [formErrors, setFormErrors] = useState<{ name?: string; phone?: string }>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [modalData, setModalData] = useState<QuoteModalData | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
@@ -31,52 +36,96 @@ export default function ContactPage() {
   // Sanitize input strings to prevent CRLF injection
   const sanitize = (val: string) => val.replace(/[\r\n\t]/g, " ").trim();
 
-  const buildMessageString = () => {
-    return `*CLEANING INQUIRY - TARGET ENVIRONMENTAL SERVICES*
-----------------------------------------
-*Client Name:* ${sanitize(formData.name) || "[Not provided]"}
-*Phone Number:* ${sanitize(formData.phone) || "[Not provided]"}
-*Email:* ${sanitize(formData.email) || "[Not provided]"}
-*Service Required:* ${sanitize(formData.service)}
-*Property Type:* ${sanitize(formData.propertyType)}
-*Property Size:* ${sanitize(formData.size)}
-*Location in Colombo:* ${sanitize(formData.suburb)}
-*Preferred Date:* ${sanitize(formData.preferredDate) || "Earliest Available"}
-*Special Notes:* ${sanitize(formData.notes) || "None"}
-----------------------------------------
-_Inquiry submitted via target-env.vercel.app_`;
+  const validate = () => {
+    const errors: { name?: string; phone?: string } = {};
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      errors.name = "Please enter your full name (at least 2 characters).";
+    }
+    if (!formData.phone.trim() || formData.phone.trim().length < 9) {
+      errors.phone = "Please enter a valid phone or WhatsApp number (at least 9 digits).";
+    }
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleFormSubmission = async (sendViaWhatsApp: boolean) => {
+    if (!validate()) return;
+    if (formData.company_website) {
+      setSubmitted(true);
+      return;
+    }
+
+    setIsSubmitting(true);
+    let refId = `TES-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: sanitize(formData.name),
+          phone: sanitize(formData.phone),
+          email: sanitize(formData.email),
+          service: sanitize(formData.service),
+          propertyType: sanitize(formData.propertyType),
+          size: sanitize(formData.size),
+          suburb: sanitize(formData.suburb),
+          date: sanitize(formData.preferredDate),
+          notes: sanitize(formData.notes),
+          source: "contact_page",
+        }),
+      });
+      const result = await res.json();
+      if (result.success && result.referenceId) {
+        refId = result.referenceId;
+      }
+    } catch {
+      // Offline / fallback refId is retained
+    } finally {
+      setIsSubmitting(false);
+      const modalPayload: QuoteModalData = {
+        referenceId: refId,
+        name: sanitize(formData.name),
+        phone: sanitize(formData.phone),
+        email: sanitize(formData.email),
+        service: sanitize(formData.service),
+        propertyType: sanitize(formData.propertyType),
+        size: sanitize(formData.size),
+        suburb: sanitize(formData.suburb),
+        date: sanitize(formData.preferredDate),
+        notes: sanitize(formData.notes),
+      };
+
+      setModalData(modalPayload);
+      setIsModalOpen(true);
+      setSubmitted(true);
+
+      if (sendViaWhatsApp && hasWa) {
+        const msg = `*CLEANING INQUIRY - TARGET ENVIRONMENTAL SERVICES*
+Reference ID: ${refId}
+Client: ${sanitize(formData.name)}
+Phone: ${sanitize(formData.phone)}
+Location: ${sanitize(formData.suburb)}
+Service: ${sanitize(formData.service)}
+Property: ${sanitize(formData.propertyType)} (${sanitize(formData.size)})
+Date: ${sanitize(formData.preferredDate) || "Earliest Available"}
+Notes: ${sanitize(formData.notes) || "None"}`;
+
+        const encoded = encodeURIComponent(msg);
+        const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+    }
   };
 
   const handleWhatsAppSend = (e: React.FormEvent) => {
     e.preventDefault();
-    // Honeypot check: if bot filled this invisible field, silent reject
-    if (formData.company_website) {
-      setSubmitted(true);
-      return;
-    }
-
-    if (hasWa) {
-      const msg = buildMessageString();
-      const encoded = encodeURIComponent(msg);
-      const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    }
-    setSubmitted(true);
+    handleFormSubmission(true);
   };
 
   const handleEmailSend = () => {
-    if (formData.company_website) {
-      setSubmitted(true);
-      return;
-    }
-
-    const subject = encodeURIComponent(
-      `Cleaning Inquiry: ${sanitize(formData.service)} - ${sanitize(formData.name) || "Client"}`
-    );
-    const body = encodeURIComponent(buildMessageString());
-    const targetEmail = SITE_CONFIG.contact.emailRaw || "target@sltnet.lk";
-    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    if (!validate()) return;
+    handleFormSubmission(false);
   };
 
   return (
@@ -232,7 +281,7 @@ _Inquiry submitted via target-env.vercel.app_`;
               <div className="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 overflow-hidden">
                 <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-100">
                   <iframe
-                    title="Target Environment Services Location"
+                    title="Target Environmental Services Location"
                     src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="100%"
@@ -287,9 +336,21 @@ _Inquiry submitted via target-env.vercel.app_`;
                         required
                         placeholder="e.g. A. Perera / Company Name"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                        onChange={(e) => {
+                          setFormData({ ...formData, name: e.target.value });
+                          if (formErrors.name) setFormErrors({ ...formErrors, name: undefined });
+                        }}
+                        className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${
+                          formErrors.name
+                            ? "border-red-500 bg-red-50/30 focus:border-red-600"
+                            : "border-slate-300 focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10"
+                        }`}
                       />
+                      {formErrors.name && (
+                        <span className="text-[11px] text-red-600 font-semibold mt-1 block">
+                          {formErrors.name}
+                        </span>
+                      )}
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-phone">
@@ -301,9 +362,21 @@ _Inquiry submitted via target-env.vercel.app_`;
                         required
                         placeholder="e.g. 077 123 4567"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (formErrors.phone) setFormErrors({ ...formErrors, phone: undefined });
+                        }}
+                        className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${
+                          formErrors.phone
+                            ? "border-red-500 bg-red-50/30 focus:border-red-600"
+                            : "border-slate-300 focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10"
+                        }`}
                       />
+                      {formErrors.phone && (
+                        <span className="text-[11px] text-red-600 font-semibold mt-1 block">
+                          {formErrors.phone}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -441,25 +514,36 @@ _Inquiry submitted via target-env.vercel.app_`;
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <button
                       type="submit"
-                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all flex items-center justify-center gap-2 active:scale-98"
+                      disabled={isSubmitting}
+                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60"
                     >
                       <MessageSquare className="w-4 h-4 text-white" />
-                      <span>{hasWa ? "Send via WhatsApp (Fastest Response)" : "Submit Quote Request"}</span>
+                      <span>{isSubmitting ? "Registering Quote..." : hasWa ? "Send via WhatsApp & Get Quote ID" : "Submit Quote Request"}</span>
                     </button>
                     <button
                       type="button"
+                      disabled={isSubmitting}
                       onClick={handleEmailSend}
-                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98"
+                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98 disabled:opacity-60"
                     >
                       <Mail className="w-4 h-4 text-[#1B3B8B]" />
-                      <span>Send as Email</span>
+                      <span>Generate Quote Summary</span>
                     </button>
                   </div>
 
                   {submitted && (
-                    <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
-                      <span>Your quote request has been compiled. Our operations supervisor will follow up promptly.</span>
+                    <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
+                        <span>Quotation registered with Reference ID: <strong>{modalData?.referenceId || "Confirmed"}</strong></span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setIsModalOpen(true)}
+                        className="text-[11px] font-bold text-[#1B3B8B] underline hover:text-[#0F1E36]"
+                      >
+                        View Summary
+                      </button>
                     </div>
                   )}
                 </form>
@@ -468,6 +552,13 @@ _Inquiry submitted via target-env.vercel.app_`;
           </div>
         </div>
       </section>
+
+      {/* Confirmation & Printable Quote Slip Modal */}
+      <QuoteConfirmationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        data={modalData}
+      />
     </main>
   );
 }

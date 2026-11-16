@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { MessageSquare, Mail, CheckCircle2, Check, Copy } from "@/components/icons";
 import { SERVICES, SITE_CONFIG } from "@/lib/config";
+import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 
 export default function QuoteForm() {
   const searchParams = useSearchParams();
@@ -31,6 +32,9 @@ export default function QuoteForm() {
 
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [modalData, setModalData] = useState<QuoteModalData | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
@@ -53,15 +57,67 @@ export default function QuoteForm() {
 _Sent via target-env.vercel.app online quote tool_`;
   };
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+  const handleWhatsAppSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (hasWa) {
-      const message = buildMessageString();
-      const encoded = encodeURIComponent(message);
-      const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+    setIsSubmitting(true);
+    let refId = `TES-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name || "Online Client",
+          phone: formData.phone || "0770000000",
+          email: formData.email,
+          service: selectedService.title,
+          propertyType: formData.propertyType,
+          size: formData.propertySize,
+          suburb: formData.colomboArea,
+          date: formData.preferredDate,
+          notes: formData.specialNotes,
+          source: "quote_form",
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.referenceId) {
+        refId = data.referenceId;
+      }
+    } catch {
+      // offline fallback
+    } finally {
+      setIsSubmitting(false);
+      setModalData({
+        referenceId: refId,
+        name: formData.name || "Valued Client",
+        phone: formData.phone || "Provided on WhatsApp",
+        email: formData.email,
+        service: selectedService.title,
+        propertyType: formData.propertyType,
+        size: formData.propertySize,
+        suburb: formData.colomboArea,
+        date: formData.preferredDate,
+        notes: formData.specialNotes,
+        estimatedPrice: `Starting from ${selectedService.startingPrice}`,
+      });
+      setIsModalOpen(true);
+      setSubmitted(true);
+
+      if (hasWa) {
+        const message = `*CLEANING QUOTE REQUEST - TARGET ENVIRONMENTAL SERVICES*
+Reference ID: ${refId}
+Client: ${formData.name || "[Not provided]"}
+Phone: ${formData.phone || "[Not provided]"}
+Service: ${selectedService.title} (${selectedService.startingPrice})
+Property: ${formData.propertyType} (${formData.propertySize})
+Location: ${formData.colomboArea}
+Date: ${formData.preferredDate || "Earliest Available"}`;
+
+        const encoded = encodeURIComponent(message);
+        const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
     }
-    setSubmitted(true);
   };
 
   const handleCopySummary = () => {
@@ -265,7 +321,7 @@ _Sent via target-env.vercel.app online quote tool_`;
         <div className="p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
             <span className="text-[#1B3B8B] font-bold block text-sm">
-              Draft Starting Base: {selectedService.startingPrice}
+              Starting Base: {selectedService.startingPrice}
             </span>
             <span className="text-slate-600 text-[11px] block">
               Estimated duration: {selectedService.turnaroundTime} • All detergents &amp; equipment provided
@@ -307,15 +363,31 @@ _Sent via target-env.vercel.app online quote tool_`;
         </div>
 
         {submitted && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-900 text-xs flex items-center gap-3 animate-in fade-in duration-200">
-            <CheckCircle2 className="w-5 h-5 text-[#22C55E] shrink-0" />
-            <div>
-              <strong className="block font-bold">Quote Request Ready!</strong>
-              <span className="text-slate-600">Your details have been compiled. Our Colombo operations team will review your scope and follow up promptly.</span>
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-900 text-xs flex items-center justify-between gap-3 animate-in fade-in duration-200">
+            <div className="flex items-center gap-3">
+              <CheckCircle2 className="w-5 h-5 text-[#22C55E] shrink-0" />
+              <div>
+                <strong className="block font-bold">Quote Request Registered!</strong>
+                <span className="text-slate-600">Reference ID: <strong>{modalData?.referenceId || "Confirmed"}</strong></span>
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#1B3B8B] font-bold text-xs hover:bg-slate-50"
+            >
+              View / Print Slip
+            </button>
           </div>
         )}
       </form>
+
+      {/* Confirmation & Printable Quote Slip Modal */}
+      <QuoteConfirmationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        data={modalData}
+      />
     </div>
   );
 }

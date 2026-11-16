@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Building, Users, MapPin, CheckCircle2, Award, ArrowRight, ShieldCheck, Phone, MessageSquare } from "@/components/icons";
+import { Building, Users, MapPin, CheckCircle2, Award, ArrowRight, ShieldCheck, Phone, MessageSquare, FileText } from "@/components/icons";
 import { VERIFIED_CLIENTS, SITE_CONFIG } from "@/lib/config";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
+import InstitutionalTenderModal from "@/components/InstitutionalTenderModal";
 
 interface ClientContractsProps {
   title?: string;
@@ -19,6 +20,7 @@ export default function ClientContracts({
   isHomeView = false,
 }: ClientContractsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [isTenderModalOpen, setIsTenderModalOpen] = useState(false);
 
   const categories = [
     { id: "All", label: "All Contracts (11)" },
@@ -170,10 +172,10 @@ export default function ClientContracts({
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-1.5 text-slate-600 text-[11px] min-w-0">
                     <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
-                    <span className="truncate">{client.location}</span>
+                    <span className="break-words leading-tight">{client.location}</span>
                   </div>
 
                   <div className="flex items-center gap-1 font-bold text-xs bg-[#F0F4FA] px-2.5 py-1 rounded-lg shrink-0 border border-[#1B3B8B]/10">
@@ -219,13 +221,14 @@ export default function ClientContracts({
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-              <a
-                href={`tel:${SITE_CONFIG.contact.phoneRaw || "+94114361614"}`}
+              <button
+                type="button"
+                onClick={() => setIsTenderModalOpen(true)}
                 className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-white" />
-                <span>Call Operations: 011 436 1614</span>
-              </a>
+                <FileText className="w-4 h-4 text-white" />
+                <span>Request Tender Proposal (PDF)</span>
+              </button>
 
               <a
                 href={`https://wa.me/${(SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}`}
@@ -234,12 +237,18 @@ export default function ClientContracts({
                 className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4 text-white" />
-                <span>WhatsApp Tender Inquiry</span>
+                <span>WhatsApp Tender Desk</span>
               </a>
             </div>
           </div>
         )}
       </div>
+
+      {/* Institutional Tender & Corporate Dossier Modal */}
+      <InstitutionalTenderModal
+        isOpen={isTenderModalOpen}
+        onClose={() => setIsTenderModalOpen(false)}
+      />
     </section>
   );
 }

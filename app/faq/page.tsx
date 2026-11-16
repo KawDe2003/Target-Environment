@@ -17,7 +17,7 @@ export default function FaqPage() {
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-        "Hello Target Environment Services! I have a question about your cleaning services in Colombo."
+        "Hello Target Environmental Services! I have a question about your cleaning services in Colombo."
       )}`
     : "/contact";
 

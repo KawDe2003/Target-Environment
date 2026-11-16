@@ -80,7 +80,14 @@ export default function ServiceAreaMap() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Map Embed Card */}
           <div className="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 overflow-hidden card-hover-lift">
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-100">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-100 bg-slate-100">
+              {/* Map Loading Fallback & Context Badge */}
+              <div className="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-md text-xs flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E] animate-pulse" />
+                <span className="font-bold text-[#0F1E36]">Active Operations Hub:</span>
+                <span className="text-[#1B3B8B] font-semibold">Colombo 14 HQ</span>
+              </div>
+
               <iframe
                 title="Target Environmental Services Company Headquarters Colombo Location"
                 src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
@@ -89,7 +96,7 @@ export default function ServiceAreaMap() {
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full"
+                className="w-full h-full relative z-0"
               />
             </div>
 
@@ -97,9 +104,9 @@ export default function ServiceAreaMap() {
               <div className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#D9252A] shrink-0" />
                 <span className="font-bold text-[#0F1E36]">Central Depot &amp; Dispatch:</span>
-                <span className="text-slate-600">No. 38, Jethawana Road, Colombo 14</span>
+                <span className="text-slate-600">No. 38, Jethawana Road, Colombo 14 (6.9515° N, 79.8654° E)</span>
               </div>
-              <span className="text-[11px] font-bold text-[#1B3B8B] bg-white px-3 py-1 rounded-lg border border-[#1B3B8B]/20 shrink-0">
+              <span className="text-[11px] font-bold text-[#1B3B8B] bg-white px-3 py-1 rounded-lg border border-[#1B3B8B]/20 shrink-0 shadow-2xs">
                 Kotahena Dispatch Hub
               </span>
             </div>
@@ -162,7 +169,7 @@ export default function ServiceAreaMap() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {zone.areas.map((area, idx) => {
                         const isSelected = selectedArea === area.name;
                         return (
@@ -170,14 +177,20 @@ export default function ServiceAreaMap() {
                             key={idx}
                             type="button"
                             onClick={() => setSelectedArea(area.name)}
-                            className={`p-2 rounded-xl text-left flex items-center justify-between btn-pressable transition-all duration-150 ${
+                            className={`p-2.5 rounded-xl text-left flex items-center justify-between gap-2 btn-pressable transition-all duration-150 ${
                               isSelected
                                 ? "bg-[#1B3B8B] text-white shadow-xs font-semibold scale-101"
-                                : "bg-[#F0F4FA]/70 text-[#0F1E36] hover:bg-[#F0F4FA] border border-slate-200"
+                                : "bg-[#F0F4FA]/80 text-[#0F1E36] hover:bg-[#F0F4FA] border border-slate-200"
                             }`}
                           >
-                            <span className="truncate pr-1 text-xs">{area.name}</span>
-                            <span className={`text-[9.5px] ${isSelected ? "text-white/80" : "text-slate-400"}`}>
+                            <span className="break-words leading-tight text-xs font-medium pr-1">
+                              {area.name}
+                            </span>
+                            <span
+                              className={`text-[10px] shrink-0 font-mono font-semibold ${
+                                isSelected ? "text-white/85" : "text-slate-500"
+                              }`}
+                            >
                               {area.postal}
                             </span>
                           </button>

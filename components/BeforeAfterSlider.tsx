@@ -112,66 +112,78 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
             </div>
           </div>
 
-          {/* Slider Container */}
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none border border-slate-200">
-            {/* After Image View (Underneath full width) */}
+          {/* Slider Container with Touch and Mouse Drag Support */}
+          <div
+            className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none border border-slate-200 shadow-inner group"
+            id="before-after-slider-box"
+          >
+            {/* After Image View (Full Background) */}
             <div className="absolute inset-0 w-full h-full">
               <Image
                 src={current.afterImage}
                 alt={current.afterAlt}
                 fill
-                className="object-cover"
+                className="object-cover object-center"
                 sizes="(max-width: 896px) 100vw, 896px"
+                priority
               />
-              <span className="absolute bottom-4 right-4 bg-[#0F1E36]/90 backdrop-blur-xs text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md border border-white/20">
-                After Clean (Restored)
+              {/* After badge placed safely in the top-right corner to never obstruct captions */}
+              <span className="absolute top-4 right-4 z-10 bg-[#0F1E36]/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">
+                After: Restored
               </span>
             </div>
 
-            {/* Before Image View (Clipped by slider percentage) */}
+            {/* Before Image View (Clipped cleanly via inset so image dimensions match 1:1) */}
             <div
-              className="absolute inset-0 overflow-hidden"
-              style={{ width: `${sliderPosition}%` }}
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              style={{
+                clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
+              }}
             >
-              <div className="relative w-full h-full min-w-[320px] sm:min-w-[640px] md:min-w-[800px]">
-                <Image
-                  src={current.beforeImage}
-                  alt={current.beforeAlt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 896px) 100vw, 896px"
-                />
-                <span className="absolute bottom-4 left-4 bg-[#D9252A]/90 backdrop-blur-xs text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md border border-white/20">
-                  Before Clean (Original)
-                </span>
-              </div>
+              <Image
+                src={current.beforeImage}
+                alt={current.beforeAlt}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 896px) 100vw, 896px"
+                priority
+              />
+              {/* Before badge placed safely in the top-left corner */}
+              <span className="absolute top-4 left-4 z-10 bg-[#D9252A]/95 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">
+                Before: Original
+              </span>
             </div>
 
-            {/* Divider Line & Handle */}
+            {/* Divider Line & Interactive Handle */}
             <div
-              className="absolute top-0 bottom-0 w-1 bg-white shadow-xl cursor-ew-resize z-20"
+              className="absolute top-0 bottom-0 w-1 bg-white shadow-2xl cursor-ew-resize z-20 pointer-events-none transition-transform"
               style={{ left: `${sliderPosition}%` }}
             >
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-[#0F1E36] shadow-xl border-2 border-[#1B3B8B] flex items-center justify-center font-bold text-xs select-none">
-                ⇄
+              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[#0F1E36] shadow-2xl border-2 border-[#1B3B8B] flex items-center justify-center font-bold text-sm select-none pointer-events-none transform group-hover:scale-110 transition-transform">
+                <span>⇄</span>
               </div>
             </div>
 
-            {/* Hidden native range slider for accessibility & touch drag */}
+            {/* Accessible interactive range slider covering entire frame */}
             <input
               type="range"
               min="0"
               max="100"
               value={sliderPosition}
               onChange={(e) => setSliderPosition(Number(e.target.value))}
-              className="absolute inset-0 opacity-0 cursor-ew-resize w-full h-full z-30"
-              aria-label="Comparison slider position"
+              className="absolute inset-0 opacity-0 cursor-ew-resize w-full h-full z-30 touch-none"
+              aria-label={`Interactive split comparison slider for ${current.title}`}
             />
           </div>
 
-          <p className="mt-4 text-xs text-slate-500 leading-relaxed text-center sm:text-left">
-            {current.description}
-          </p>
+          <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <p className="text-slate-600 leading-relaxed text-center sm:text-left flex-1">
+              <strong className="text-[#0F1E36] font-bold">Treatment Scope:</strong> {current.description}
+            </p>
+            <span className="shrink-0 text-[11px] font-semibold text-[#1B3B8B] bg-white px-2.5 py-1 rounded-md border border-slate-200">
+              Drag Slider or Use Preset Buttons
+            </span>
+          </div>
         </div>
       </div>
     </section>
