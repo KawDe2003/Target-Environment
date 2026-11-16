@@ -43,7 +43,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
   };
 
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAF8] border-t border-slate-200 scroll-mt-20" id="faq">
+    <section className="py-16 md:py-24 bg-[#F8FAFC] border-t border-slate-200 scroll-mt-20" id="faq">
       {/* FAQPage Structured Data */}
       <script
         type="application/ld+json"
@@ -52,11 +52,11 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0] shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Got Questions?</span>
           </div>
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Frequently Asked Questions
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -75,8 +75,8 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 btn-pressable ${
                     isActive
-                      ? "bg-[#1B3B8B] text-white shadow-md scale-102 ring-2 ring-[#1B3B8B]/30"
-                      : "bg-white text-slate-700 hover:bg-[#F0F4FA] hover:text-[#1B3B8B] border border-slate-200 shadow-2xs"
+                      ? "bg-[#0F2557] text-white shadow-md scale-102 ring-2 ring-[#0F2557]/30"
+                      : "bg-white text-slate-700 hover:bg-slate-50 hover:text-[#0F2557] border border-[#E2E8F0] shadow-2xs"
                   }`}
                 >
                   {cat}
@@ -95,7 +95,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
               <div
                 key={faq.id}
                 className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden shadow-2xs ${
-                  isOpen ? "border-[#1B3B8B] shadow-md ring-1 ring-[#1B3B8B]/20" : "border-slate-200/90 hover:border-slate-300"
+                  isOpen ? "border-[#0F2557] shadow-md ring-1 ring-[#0F2557]/20" : "border-[#E2E8F0] hover:border-slate-300"
                 }`}
               >
                 <button
@@ -103,12 +103,12 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                   className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none select-none btn-pressable"
                   aria-expanded={isOpen}
                 >
-                  <span className={`font-bold text-sm sm:text-base pr-2 transition-colors ${isOpen ? "text-[#1B3B8B]" : "text-[#0F1E36]"}`}>
+                  <span className={`font-bold text-sm sm:text-base pr-2 transition-colors ${isOpen ? "text-[#0F2557]" : "text-[#0B1B3D]"}`}>
                     {faq.question}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-250 ease-out ${
-                      isOpen ? "bg-[#1B3B8B] text-white rotate-180" : "bg-[#F0F4FA] text-[#1B3B8B]"
+                      isOpen ? "bg-[#0F2557] text-white rotate-180" : "bg-[#F8FAFC] text-[#0F2557]"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4 stroke-[2.5]" />
@@ -124,8 +124,8 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                   <div className="overflow-hidden">
                     <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
                       <p>{faq.answer}</p>
-                      <div className="mt-3 flex items-center gap-2 text-[11px] text-[#1B3B8B] font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#D9252A]" />
+                      <div className="mt-3 flex items-center gap-2 text-[11px] text-[#0F2557] font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
                         <span>Category: {faq.category}</span>
                       </div>
                     </div>
@@ -140,7 +140,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
           <div className="mt-8 text-center">
             <Link
               href="/faq"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B3B8B] hover:text-[#0F1E36] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2557] hover:text-[#0B1B3D] hover:underline"
             >
               <span>View all {FAQS.length} frequently asked questions</span>
               <ArrowRight className="w-3.5 h-3.5" />

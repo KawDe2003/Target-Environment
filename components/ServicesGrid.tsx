@@ -61,12 +61,12 @@ export default function ServicesGrid({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
-              <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
+              <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
               <span>Commercial &amp; Residential Scope</span>
             </div>
 
-            <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+            <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
               {title}
             </h2>
 
@@ -81,14 +81,14 @@ export default function ServicesGrid({
               <Link
                 key={service.id}
                 href={`/services#${service.id}`}
-                className="group p-6 rounded-3xl bg-[#FAFAF8] border border-slate-200/90 hover:border-[#1B3B8B]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200 flex flex-col justify-between"
+                className="group p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-white text-[#1B3B8B] flex items-center justify-center mb-4 border border-slate-200 shadow-2xs group-hover:scale-105 group-hover:border-[#1B3B8B]/30 transition-all">
-                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#1B3B8B]" />
+                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-105 group-hover:border-[#0F2557]/30 transition-all">
+                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#0F2557]" />
                   </div>
 
-                  <h3 className="text-base font-bold text-[#0F1E36] font-heading mb-2 group-hover:text-[#1B3B8B] transition-colors leading-snug">
+                  <h3 className="text-base font-bold text-[#0B1B3D] font-heading mb-2 group-hover:text-[#0F2557] transition-colors leading-snug">
                     {service.title}
                   </h3>
 
@@ -98,10 +98,10 @@ export default function ServicesGrid({
                 </div>
 
                 <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                  <span className="font-extrabold text-[#1B3B8B]">
+                  <span className="font-extrabold text-[#0F2557]">
                     From {service.startingPrice}
                   </span>
-                  <span className="inline-flex items-center text-slate-400 group-hover:text-[#D9252A] font-semibold text-[11px] transition-colors">
+                  <span className="inline-flex items-center text-slate-400 group-hover:text-[#DC2626] font-semibold text-[11px] transition-colors">
                     <span>Details</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -114,7 +114,7 @@ export default function ServicesGrid({
           <div className="text-center">
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98"
             >
               <span>Explore All 8 Services with Full Checklists &amp; Pricing</span>
               <ArrowRight className="w-4 h-4" />
@@ -131,12 +131,12 @@ export default function ServicesGrid({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
-            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Commercial &amp; Residential Scope</span>
           </div>
 
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             {title}
           </h2>
 
@@ -153,8 +153,8 @@ export default function ServicesGrid({
               onClick={() => setFilter(cat.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-150 btn-pressable ${
                 filter === cat.id
-                  ? "bg-[#1B3B8B] text-white shadow-xs scale-102"
-                  : "bg-[#F0F4FA] text-[#1B3B8B] hover:bg-[#E2EAF8] border border-[#1B3B8B]/15"
+                  ? "bg-[#0F2557] text-white shadow-xs scale-102"
+                  : "bg-[#F8FAFC] text-[#0F2557] hover:bg-[#E2EAF8] border border-[#E2E8F0]"
               }`}
             >
               {cat.label}
@@ -174,14 +174,14 @@ export default function ServicesGrid({
             return (
               <div
                 key={service.id}
-                className="rounded-3xl bg-[#FAFAF8] border border-slate-200 p-6 flex flex-col justify-between hover:border-[#1B3B8B]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200"
+                className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 flex flex-col justify-between hover:border-[#0F2557]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-4 border border-[#1B3B8B]/15 shadow-2xs">
-                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#1B3B8B]" />
+                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs">
+                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#0F2557]" />
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#0F1E36] font-heading mb-2 leading-snug">
+                  <h3 className="text-lg font-bold text-[#0B1B3D] font-heading mb-2 leading-snug">
                     {service.title}
                   </h3>
 
@@ -192,7 +192,7 @@ export default function ServicesGrid({
                   <div className="space-y-1.5 mb-4 text-xs">
                     {service.features.slice(0, 3).map((f, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#22C55E] shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
                         <span className="text-slate-600">{f}</span>
                       </div>
                     ))}
@@ -202,14 +202,14 @@ export default function ServicesGrid({
                 <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                   <div>
                     <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Starting Rate</span>
-                    <span className="text-sm font-black text-[#1B3B8B] font-heading">{service.startingPrice}</span>
+                    <span className="text-sm font-black text-[#0F2557] font-heading">{service.startingPrice}</span>
                   </div>
 
                   <a
                     href={serviceWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs"
+                    className="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Inquire</span>

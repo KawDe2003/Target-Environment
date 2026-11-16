@@ -12,9 +12,9 @@ interface LogoProps {
 export default function Logo({ variant = "default", className = "", showTagline = false }: LogoProps) {
   const isLight = variant === "light" || variant === "footer";
 
-  // Official Brand Colors from physical company signage
-  const redColor = isLight ? "#EF4444" : "#D9252A";
-  const blueColor = isLight ? "#93C5FD" : "#1B3B8B";
+  // Official Brand Colors from physical company signage: Brand Navy and Target Red
+  const redColor = isLight ? "#EF4444" : "#DC2626";
+  const blueColor = isLight ? "#93C5FD" : "#0F2557";
 
   return (
     <Link
@@ -32,12 +32,12 @@ export default function Logo({ variant = "default", className = "", showTagline 
           {/* Background circle for high-contrast clarity */}
           <circle cx="50" cy="50" r="48" fill={isLight ? "rgba(255,255,255,0.06)" : "#FFFFFF"} />
 
-          {/* Outer Royal Blue Ring */}
+          {/* Outer Brand Navy Ring */}
           <circle
             cx="50"
             cy="50"
             r="42"
-            stroke={isLight ? "#60A5FA" : "#1B3B8B"}
+            stroke={isLight ? "#60A5FA" : "#0F2557"}
             strokeWidth="11"
             fill="none"
           />
@@ -80,7 +80,7 @@ export default function Logo({ variant = "default", className = "", showTagline 
             </span>
             <span
               className={`text-[8px] sm:text-[9px] lg:text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap block leading-tight ${
-                isLight ? "text-slate-300" : "text-[#0F1E36]/90"
+                isLight ? "text-slate-300" : "text-[#0F2557]/90"
               }`}
             >
               COMPANY (PVT) LTD

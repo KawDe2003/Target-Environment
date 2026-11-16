@@ -143,11 +143,11 @@ _Please confirm availability for my Colombo property._`;
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
-            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Interactive Cost Estimator</span>
           </div>
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Estimate Your Cleaning Cost
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
@@ -155,13 +155,13 @@ _Please confirm availability for my Colombo property._`;
           </p>
 
           {/* Estimated pricing disclaimer */}
-          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] border border-[#1B3B8B]/20 text-[#1B3B8B] text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
             <span>Estimated pricing — final quote confirmed after property inspection</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#F0F4FA]/60 p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#F8FAFC] p-6 sm:p-10 rounded-2xl border border-[#E2E8F0] shadow-sm">
           {/* Left: Inputs */}
           <div className="lg:col-span-7 space-y-6">
             {/* Property Type */}
@@ -181,8 +181,8 @@ _Please confirm availability for my Colombo property._`;
                     onClick={() => setPropertyType(item.id as any)}
                     className={`py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       propertyType === item.id
-                        ? "bg-[#1B3B8B] text-white shadow-xs"
-                        : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                        ? "bg-[#0F2557] text-white shadow-xs"
+                        : "bg-white text-slate-700 hover:bg-slate-100 border border-[#E2E8F0]"
                     }`}
                   >
                     {item.label}
@@ -193,10 +193,10 @@ _Please confirm availability for my Colombo property._`;
 
             {/* Layout Numbers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-white p-4 rounded-2xl border border-slate-200">
+              <div className="bg-white p-4 rounded-2xl border border-[#E2E8F0]">
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-xs font-bold text-slate-700">Bedrooms / Main Rooms</span>
-                  <span className="text-base font-extrabold text-[#1B3B8B]">{bedrooms}</span>
+                  <span className="text-base font-extrabold text-[#0F2557]">{bedrooms}</span>
                 </div>
                 <input
                   type="range"
@@ -205,7 +205,7 @@ _Please confirm availability for my Colombo property._`;
                   value={bedrooms}
                   onChange={(e) => setBedrooms(Number(e.target.value))}
                   aria-label="Bedrooms count"
-                  className="w-full accent-[#1B3B8B] cursor-pointer"
+                  className="w-full accent-[#0F2557] cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] text-slate-400 mt-1">
                   <span>1 Bed</span>
@@ -213,10 +213,10 @@ _Please confirm availability for my Colombo property._`;
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-200">
+              <div className="bg-white p-4 rounded-2xl border border-[#E2E8F0]">
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-xs font-bold text-slate-700">Bathrooms / Washrooms</span>
-                  <span className="text-base font-extrabold text-[#1B3B8B]">{bathrooms}</span>
+                  <span className="text-base font-extrabold text-[#0F2557]">{bathrooms}</span>
                 </div>
                 <input
                   type="range"
@@ -225,7 +225,7 @@ _Please confirm availability for my Colombo property._`;
                   value={bathrooms}
                   onChange={(e) => setBathrooms(Number(e.target.value))}
                   aria-label="Bathrooms count"
-                  className="w-full accent-[#1B3B8B] cursor-pointer"
+                  className="w-full accent-[#0F2557] cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] text-slate-400 mt-1">
                   <span>1 Bath</span>
@@ -245,11 +245,11 @@ _Please confirm availability for my Colombo property._`;
                   onClick={() => setCleanType("standard")}
                   className={`p-4 rounded-2xl text-left border transition-all ${
                     cleanType === "standard"
-                      ? "bg-white border-[#1B3B8B] ring-2 ring-[#1B3B8B]/20 shadow-xs"
-                      : "bg-white/70 border-slate-200 hover:bg-white"
+                      ? "bg-white border-[#0F2557] ring-2 ring-[#0F2557]/20 shadow-xs"
+                      : "bg-white/70 border-[#E2E8F0] hover:bg-white"
                   }`}
                 >
-                  <strong className="block text-xs sm:text-sm font-bold text-[#0F1E36]">
+                  <strong className="block text-xs sm:text-sm font-bold text-[#0B1B3D]">
                     Standard Care Clean
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -262,13 +262,13 @@ _Please confirm availability for my Colombo property._`;
                   onClick={() => setCleanType("deep")}
                   className={`p-4 rounded-2xl text-left border transition-all ${
                     cleanType === "deep"
-                      ? "bg-white border-[#1B3B8B] ring-2 ring-[#1B3B8B]/20 shadow-xs"
-                      : "bg-white/70 border-slate-200 hover:bg-white"
+                      ? "bg-white border-[#0F2557] ring-2 ring-[#0F2557]/20 shadow-xs"
+                      : "bg-white/70 border-[#E2E8F0] hover:bg-white"
                   }`}
                 >
-                  <strong className="block text-xs sm:text-sm font-bold text-[#0F1E36] flex items-center justify-between">
+                  <strong className="block text-xs sm:text-sm font-bold text-[#0B1B3D] flex items-center justify-between">
                     <span>Deep Restoration</span>
-                    <span className="text-[10px] bg-[#D9252A] text-white px-2 py-0.5 rounded-full font-bold">
+                    <span className="text-[10px] bg-[#DC2626] text-white px-2 py-0.5 rounded-full font-bold">
                       Intensive
                     </span>
                   </strong>
@@ -296,14 +296,14 @@ _Please confirm availability for my Colombo property._`;
                     onClick={() => setFrequency(item.id as any)}
                     className={`py-2.5 px-2.5 rounded-xl text-center border transition-all ${
                       frequency === item.id
-                        ? "bg-[#1B3B8B] text-white border-[#1B3B8B] shadow-xs"
-                        : "bg-white text-slate-700 hover:bg-slate-100 border-slate-200"
+                        ? "bg-[#0F2557] text-white border-[#0F2557] shadow-xs"
+                        : "bg-white text-slate-700 hover:bg-slate-100 border-[#E2E8F0]"
                     }`}
                   >
                     <span className="block text-xs font-bold">{item.label}</span>
                     <span
                       className={`text-[10px] ${
-                        frequency === item.id ? "text-[#93C5FD]" : "text-[#22C55E] font-bold"
+                        frequency === item.id ? "text-slate-200" : "text-[#16A34A] font-bold"
                       }`}
                     >
                       {item.discount}
@@ -327,15 +327,15 @@ _Please confirm availability for my Colombo property._`;
                       onClick={() => toggleAddOn(key as keyof typeof addOns)}
                       className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
                         isChecked
-                          ? "bg-white border-[#1B3B8B] shadow-xs text-[#0F1E36] font-semibold"
-                          : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                          ? "bg-white border-[#0F2557] shadow-xs text-[#0B1B3D] font-semibold"
+                          : "bg-white border-[#E2E8F0] text-slate-700 hover:bg-slate-50"
                       }`}
                     >
                       <div className="flex items-center gap-3 text-xs sm:text-sm">
                         <div
                           className={`w-5 h-5 rounded flex items-center justify-center border transition-colors ${
                             isChecked
-                              ? "bg-[#1B3B8B] border-[#1B3B8B] text-white"
+                              ? "bg-[#0F2557] border-[#0F2557] text-white"
                               : "border-slate-300 bg-white"
                           }`}
                         >
@@ -343,7 +343,7 @@ _Please confirm availability for my Colombo property._`;
                         </div>
                         <span>{item.label}</span>
                       </div>
-                      <span className="text-xs font-bold text-[#1B3B8B]">
+                      <span className="text-xs font-bold text-[#0F2557]">
                         +LKR {item.price.toLocaleString()}
                       </span>
                     </label>
@@ -354,13 +354,13 @@ _Please confirm availability for my Colombo property._`;
           </div>
 
           {/* Right: Summary Box */}
-          <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between h-full sticky top-24">
+          <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] shadow-md flex flex-col justify-between h-full sticky top-24">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                   Estimate Breakdown
                 </span>
-                <span className="text-[11px] font-bold text-[#1B3B8B] bg-[#F0F4FA] px-2.5 py-0.5 rounded-full border border-[#1B3B8B]/15">
+                <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
                   Colombo Coverage
                 </span>
               </div>
@@ -381,13 +381,13 @@ _Please confirm availability for my Colombo property._`;
                 {calculatedEstimate.addOnTotal > 0 && (
                   <div className="flex justify-between">
                     <span>Add-ons:</span>
-                    <span className="font-bold text-[#1B3B8B]">
+                    <span className="font-bold text-[#0F2557]">
                       +LKR {calculatedEstimate.addOnTotal.toLocaleString()}
                     </span>
                   </div>
                 )}
                 {calculatedEstimate.discount > 0 && (
-                  <div className="flex justify-between text-[#22C55E] font-bold">
+                  <div className="flex justify-between text-[#16A34A] font-bold">
                     <span>Frequency Discount:</span>
                     <span>-LKR {calculatedEstimate.discount.toLocaleString()}</span>
                   </div>
@@ -399,7 +399,7 @@ _Please confirm availability for my Colombo property._`;
                 <span className="text-xs text-slate-500 uppercase tracking-widest block font-bold mb-1">
                   Estimated Range
                 </span>
-                <div className="text-2xl sm:text-3xl font-black text-[#0F1E36] font-heading">
+                <div className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
                   LKR {calculatedEstimate.minEstimate.toLocaleString()} – {calculatedEstimate.maxEstimate.toLocaleString()}
                 </div>
                 <span className="text-[11px] text-slate-500 block mt-1">
@@ -412,7 +412,7 @@ _Please confirm availability for my Colombo property._`;
               <button
                 type="button"
                 onClick={handleWhatsAppSend}
-                className="w-full min-h-[50px] py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 btn-pressable"
+                className="w-full min-h-[50px] py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 btn-pressable"
               >
                 <MessageSquare className="w-5 h-5 text-white" />
                 <span>{hasWa ? "Send Estimate via WhatsApp & Get ID" : "Inquire with Cleaning Team"}</span>
@@ -420,7 +420,7 @@ _Please confirm availability for my Colombo property._`;
 
               <Link
                 href={`/contact?propertyType=${encodeURIComponent(propertyType)}&bedrooms=${encodeURIComponent(bedrooms)}&standard=${encodeURIComponent(cleanType)}&estimate=LKR+${calculatedEstimate.minEstimate.toLocaleString()}+-+${calculatedEstimate.maxEstimate.toLocaleString()}`}
-                className="w-full min-h-[46px] py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-all flex items-center justify-center gap-2 text-center"
+                className="w-full min-h-[46px] py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#E2E8F0] transition-all flex items-center justify-center gap-2 text-center"
               >
                 <span>Proceed to Official Booking Form &rarr;</span>
               </Link>

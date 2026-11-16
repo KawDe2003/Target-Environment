@@ -25,15 +25,15 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAF8] border-t border-slate-200 scroll-mt-20" id="transformations">
+    <section className="py-16 md:py-24 bg-[#F8FAFC] border-t border-slate-200 scroll-mt-20" id="transformations">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0] shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Proven On-Site Restoration</span>
           </div>
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Before &amp; After Restoration Gallery
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
@@ -56,11 +56,11 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
                 }}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-left flex flex-col btn-pressable ${
                   isActive
-                    ? "bg-[#1B3B8B] text-white shadow-md scale-102"
-                    : "bg-white text-slate-700 hover:bg-[#F0F4FA] border border-slate-200/90 shadow-2xs"
+                    ? "bg-[#0F2557] text-white shadow-md scale-102"
+                    : "bg-white text-slate-700 hover:bg-slate-50 border border-[#E2E8F0] shadow-2xs"
                 }`}
               >
-                <span className={`text-[10px] uppercase font-extrabold ${isActive ? "text-[#93C5FD]" : "text-[#D9252A]"}`}>
+                <span className={`text-[10px] uppercase font-extrabold ${isActive ? "text-slate-200" : "text-[#DC2626]"}`}>
                   {tab.category}
                 </span>
                 <span className="font-bold text-xs sm:text-sm">
@@ -72,40 +72,40 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
         </div>
 
         {/* Interactive Comparison Card */}
-        <div className="max-w-4xl mx-auto bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-slate-200 card-hover-lift">
+        <div className="max-w-4xl mx-auto bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-[#E2E8F0] card-hover-lift">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div>
-              <h3 className="text-lg sm:text-xl font-bold text-[#0F1E36] font-heading">
+              <h3 className="text-lg sm:text-xl font-bold text-[#0B1B3D] font-heading">
                 {current.title}
               </h3>
               <div className="flex items-center gap-2 text-xs text-slate-500 mt-1">
-                <MapPin className="w-3.5 h-3.5 text-[#1B3B8B]" />
+                <MapPin className="w-3.5 h-3.5 text-[#0F2557]" />
                 <span>{current.location}</span>
                 <span className="text-slate-300">•</span>
-                <span className="font-semibold text-[#1B3B8B]">{current.category} Clean</span>
+                <span className="font-semibold text-[#0F2557]">{current.category} Clean</span>
               </div>
             </div>
 
             {/* Quick 1-Click Comparison Presets for Mobile & Desktop */}
-            <div className="flex items-center gap-1.5 bg-[#F0F4FA] p-1 rounded-xl text-xs font-semibold">
+            <div className="flex items-center gap-1.5 bg-[#F8FAFC] p-1 rounded-xl text-xs font-semibold border border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => setSliderPosition(100)}
-                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 100 ? "bg-white text-[#0F1E36] shadow-xs font-bold" : "text-slate-600 hover:text-[#1B3B8B]"}`}
+                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 100 ? "bg-white text-[#0B1B3D] shadow-xs font-bold" : "text-slate-600 hover:text-[#0F2557]"}`}
               >
                 Before
               </button>
               <button
                 type="button"
                 onClick={() => setSliderPosition(50)}
-                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 50 ? "bg-[#1B3B8B] text-white shadow-xs font-bold" : "text-slate-600 hover:text-[#1B3B8B]"}`}
+                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 50 ? "bg-[#0F2557] text-white shadow-xs font-bold" : "text-slate-600 hover:text-[#0F2557]"}`}
               >
                 Split 50/50
               </button>
               <button
                 type="button"
                 onClick={() => setSliderPosition(0)}
-                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 0 ? "bg-white text-[#0F1E36] shadow-xs font-bold" : "text-slate-600 hover:text-[#1B3B8B]"}`}
+                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 0 ? "bg-white text-[#0B1B3D] shadow-xs font-bold" : "text-slate-600 hover:text-[#0F2557]"}`}
               >
                 After
               </button>
@@ -128,7 +128,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
                 priority
               />
               {/* After badge placed safely in the top-right corner to never obstruct captions */}
-              <span className="absolute top-4 right-4 z-10 bg-[#0F1E36]/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">
+              <span className="absolute top-4 right-4 z-10 bg-[#0B1B3D]/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">
                 After: Restored
               </span>
             </div>
@@ -149,7 +149,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
                 priority
               />
               {/* Before badge placed safely in the top-left corner */}
-              <span className="absolute top-4 left-4 z-10 bg-[#D9252A]/95 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">
+              <span className="absolute top-4 left-4 z-10 bg-[#DC2626]/95 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">
                 Before: Original
               </span>
             </div>
@@ -159,7 +159,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
               className="absolute top-0 bottom-0 w-1 bg-white shadow-2xl cursor-ew-resize z-20 pointer-events-none transition-transform"
               style={{ left: `${sliderPosition}%` }}
             >
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[#0F1E36] shadow-2xl border-2 border-[#1B3B8B] flex items-center justify-center font-bold text-sm select-none pointer-events-none transform group-hover:scale-110 transition-transform">
+              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[#0B1B3D] shadow-2xl border-2 border-[#0F2557] flex items-center justify-center font-bold text-sm select-none pointer-events-none transform group-hover:scale-110 transition-transform">
                 <span>⇄</span>
               </div>
             </div>
@@ -178,9 +178,9 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
 
           <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <p className="text-slate-600 leading-relaxed text-center sm:text-left flex-1">
-              <strong className="text-[#0F1E36] font-bold">Treatment Scope:</strong> {current.description}
+              <strong className="text-[#0B1B3D] font-bold">Treatment Scope:</strong> {current.description}
             </p>
-            <span className="shrink-0 text-[11px] font-semibold text-[#1B3B8B] bg-white px-2.5 py-1 rounded-md border border-slate-200">
+            <span className="shrink-0 text-[11px] font-semibold text-[#0F2557] bg-white px-2.5 py-1 rounded-md border border-slate-200">
               Drag Slider or Use Preset Buttons
             </span>
           </div>

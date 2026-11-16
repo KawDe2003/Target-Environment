@@ -26,7 +26,7 @@ export default function FloatingWhatsApp() {
     >
       {/* Subtle hover tooltip only (no auto-popup blocking the page) */}
       {isHovered && (
-        <div className="mr-3 bg-[#0F1E36] text-white px-3.5 py-2 rounded-xl shadow-xl text-xs font-semibold whitespace-nowrap animate-fade-in border border-slate-700">
+        <div className="mr-3 bg-[#0B1B3D] text-white px-3.5 py-2 rounded-xl shadow-xl text-xs font-semibold whitespace-nowrap animate-fade-in border border-slate-700">
           Chat with Operations on WhatsApp
         </div>
       )}
@@ -37,7 +37,7 @@ export default function FloatingWhatsApp() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95 group"
+          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95 group"
           aria-label="Chat with cleaning team on WhatsApp"
         >
           <MessageSquare className="w-7 h-7 text-white fill-current" />
@@ -46,7 +46,7 @@ export default function FloatingWhatsApp() {
       ) : (
         <Link
           href="/contact"
-          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#1B3B8B] hover:bg-[#142C69] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95"
+          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95"
           aria-label="Contact cleaning team online"
         >
           <MessageSquare className="w-7 h-7 text-white fill-current" />

@@ -24,12 +24,12 @@ export default function FaqPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Header (No Eyebrow) */}
-      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-16 md:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-16 md:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="fluid-h1 font-extrabold text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
+          <h1 className="fluid-h1 font-extrabold text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
             Frequently Asked Questions
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#0F1E36]/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
             Have questions about our cleaning procedures, pricing, eco-safe detergents, or scheduling in Colombo? Find quick answers categorized below.
           </p>
         </div>
@@ -41,8 +41,8 @@ export default function FaqPage() {
       {/* Still Have Questions Box */}
       <section className="py-12 bg-white border-t border-slate-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <div className="p-8 rounded-3xl bg-[#F0F4FA] border border-[#1B3B8B]/20">
-            <h3 className="text-xl font-bold text-[#0F1E36] font-heading mb-2">
+          <div className="p-8 rounded-3xl bg-[#F8FAFC] border border-[#0F2557]/20">
+            <h3 className="text-xl font-bold text-[#0B1B3D] font-heading mb-2">
               Have a Specific Question We Haven&apos;t Answered?
             </h3>
             <p className="text-sm text-slate-600 mb-6 max-w-md mx-auto">
@@ -54,7 +54,7 @@ export default function FaqPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#1B3B8B] hover:bg-[#083E3D] flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#0F2557] hover:bg-[#083E3D] flex items-center justify-center gap-2 shadow-sm"
                 >
                   <MessageSquare className="w-4 h-4 text-[#22C55E]" />
                   <span>Ask on WhatsApp</span>
@@ -62,7 +62,7 @@ export default function FaqPage() {
               ) : (
                 <Link
                   href="/contact"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#1B3B8B] hover:bg-[#083E3D] flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#0F2557] hover:bg-[#083E3D] flex items-center justify-center gap-2 shadow-sm"
                 >
                   <MessageSquare className="w-4 h-4 text-[#22C55E]" />
                   <span>Send an Inquiry</span>
@@ -71,7 +71,7 @@ export default function FaqPage() {
 
               <Link
                 href="/pricing"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs text-[#1B3B8B] bg-white hover:bg-slate-50 border border-[#1B3B8B]/20 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs text-[#0F2557] bg-white hover:bg-slate-50 border border-[#0F2557]/20 flex items-center justify-center gap-2"
               >
                 <span>Check Service Pricing</span>
                 <ArrowRight className="w-4 h-4" />

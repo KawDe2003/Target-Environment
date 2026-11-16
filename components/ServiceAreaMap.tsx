@@ -61,15 +61,15 @@ export default function ServiceAreaMap() {
     SITE_CONFIG.serviceAreas.find((a) => a.name === selectedArea) || SITE_CONFIG.serviceAreas[0];
 
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAF8] border-t border-slate-200 scroll-mt-20" id="service-areas">
+    <section className="py-16 md:py-24 bg-[#F8FAFC] border-t border-[#E2E8F0] scroll-mt-20" id="service-areas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0] shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Service Coverage Matrix</span>
           </div>
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Serving Kotahena, Colombo 1–15 &amp; Suburbs
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
@@ -79,13 +79,13 @@ export default function ServiceAreaMap() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Map Embed Card */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 overflow-hidden card-hover-lift">
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-100 bg-slate-100">
+          <div className="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E2E8F0] overflow-hidden card-hover-lift">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-100">
               {/* Map Loading Fallback & Context Badge */}
-              <div className="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-md text-xs flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E] animate-pulse" />
-                <span className="font-bold text-[#0F1E36]">Active Operations Hub:</span>
-                <span className="text-[#1B3B8B] font-semibold">Colombo 14 HQ</span>
+              <div className="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#E2E8F0] shadow-md text-xs flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
+                <span className="font-bold text-[#0B1B3D]">Active Operations Hub:</span>
+                <span className="text-[#0F2557] font-semibold">Colombo 14 HQ</span>
               </div>
 
               <iframe
@@ -100,13 +100,13 @@ export default function ServiceAreaMap() {
               />
             </div>
 
-            <div className="mt-4 p-3.5 bg-[#F0F4FA] rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#0F1E36]">
+            <div className="mt-4 p-3.5 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#0B1B3D]">
               <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D9252A] shrink-0" />
-                <span className="font-bold text-[#0F1E36]">Central Depot &amp; Dispatch:</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0" />
+                <span className="font-bold text-[#0B1B3D]">Central Depot &amp; Dispatch:</span>
                 <span className="text-slate-600">No. 38, Jethawana Road, Colombo 14 (6.9515° N, 79.8654° E)</span>
               </div>
-              <span className="text-[11px] font-bold text-[#1B3B8B] bg-white px-3 py-1 rounded-lg border border-[#1B3B8B]/20 shrink-0 shadow-2xs">
+              <span className="text-[11px] font-bold text-[#0F2557] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0] shrink-0 shadow-2xs">
                 Kotahena Dispatch Hub
               </span>
             </div>
@@ -114,10 +114,10 @@ export default function ServiceAreaMap() {
 
           {/* Grouped Zone Neighborhood Selector */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+            <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-xs">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#0F1E36] font-heading flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-[#1B3B8B]" />
+                <h3 className="text-base sm:text-lg font-bold text-[#0B1B3D] font-heading flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-[#0F2557]" />
                   <span>Select Neighborhood Zone</span>
                 </h3>
               </div>
@@ -126,12 +126,12 @@ export default function ServiceAreaMap() {
               </p>
 
               {/* Zone Filter Buttons */}
-              <div className="grid grid-cols-3 gap-1.5 mb-4 p-1 bg-[#F0F4FA] rounded-xl text-[11px] font-bold">
+              <div className="grid grid-cols-3 gap-1.5 mb-4 p-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-[11px] font-bold">
                 <button
                   type="button"
                   onClick={() => setSelectedZone("all")}
                   className={`py-1.5 px-2 rounded-lg transition-all ${
-                    selectedZone === "all" ? "bg-white text-[#1B3B8B] shadow-xs" : "text-slate-600 hover:text-[#0F1E36]"
+                    selectedZone === "all" ? "bg-white text-[#0F2557] shadow-xs" : "text-slate-600 hover:text-[#0B1B3D]"
                   }`}
                 >
                   All Zones
@@ -140,7 +140,7 @@ export default function ServiceAreaMap() {
                   type="button"
                   onClick={() => setSelectedZone("colombo-north")}
                   className={`py-1.5 px-2 rounded-lg transition-all ${
-                    selectedZone === "colombo-north" ? "bg-white text-[#1B3B8B] shadow-xs" : "text-slate-600 hover:text-[#0F1E36]"
+                    selectedZone === "colombo-north" ? "bg-white text-[#0F2557] shadow-xs" : "text-slate-600 hover:text-[#0B1B3D]"
                   }`}
                 >
                   Col 9–15 (HQ)
@@ -149,7 +149,7 @@ export default function ServiceAreaMap() {
                   type="button"
                   onClick={() => setSelectedZone("colombo-central")}
                   className={`py-1.5 px-2 rounded-lg transition-all ${
-                    selectedZone === "colombo-central" ? "bg-white text-[#1B3B8B] shadow-xs" : "text-slate-600 hover:text-[#0F1E36]"
+                    selectedZone === "colombo-central" ? "bg-white text-[#0F2557] shadow-xs" : "text-slate-600 hover:text-[#0B1B3D]"
                   }`}
                 >
                   Col 1–8
@@ -161,7 +161,7 @@ export default function ServiceAreaMap() {
                 {ZONES.filter((z) => selectedZone === "all" || z.id === selectedZone).map((zone) => (
                   <div key={zone.id}>
                     <div className="flex items-center justify-between pb-1 mb-2 border-b border-slate-100">
-                      <span className="text-[11px] font-bold text-[#0F1E36] uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-[#0B1B3D] uppercase tracking-wider">
                         {zone.name}
                       </span>
                       <span className="text-[10px] text-slate-400">
@@ -179,8 +179,8 @@ export default function ServiceAreaMap() {
                             onClick={() => setSelectedArea(area.name)}
                             className={`p-2.5 rounded-xl text-left flex items-center justify-between gap-2 btn-pressable transition-all duration-150 ${
                               isSelected
-                                ? "bg-[#1B3B8B] text-white shadow-xs font-semibold scale-101"
-                                : "bg-[#F0F4FA]/80 text-[#0F1E36] hover:bg-[#F0F4FA] border border-slate-200"
+                                ? "bg-[#0F2557] text-white shadow-xs font-semibold scale-101"
+                                : "bg-[#F8FAFC] text-[#0B1B3D] hover:bg-slate-200/50 border border-[#E2E8F0]"
                             }`}
                           >
                             <span className="break-words leading-tight text-xs font-medium pr-1">
@@ -202,10 +202,10 @@ export default function ServiceAreaMap() {
               </div>
 
               {/* Real-time Suburb Confirmation Card */}
-              <div className="mt-4 p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/20 text-xs text-[#0F1E36] space-y-2">
-                <div className="flex items-center justify-between font-bold text-sm text-[#1B3B8B]">
+              <div className="mt-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#0B1B3D] space-y-2">
+                <div className="flex items-center justify-between font-bold text-sm text-[#0F2557]">
                   <span>Selected: {selectedArea}</span>
-                  <span className="text-[11px] font-bold text-[#22C55E] flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-[#16A34A] flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" />
                     Active Coverage
                   </span>
@@ -217,7 +217,7 @@ export default function ServiceAreaMap() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full mt-2 py-2.5 px-3 rounded-xl font-bold text-xs text-white bg-[#22C55E] hover:bg-[#16A34A] transition-all flex items-center justify-center gap-2 shadow-2xs active:scale-98"
+                  className="w-full mt-2 py-2.5 px-3 rounded-xl font-bold text-xs text-white bg-[#16A34A] hover:bg-[#15803D] transition-all flex items-center justify-center gap-2 shadow-2xs active:scale-98"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-white" />
                   <span>Check Availability in {selectedArea}</span>

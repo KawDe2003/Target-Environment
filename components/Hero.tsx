@@ -26,7 +26,7 @@ export default function Hero() {
   )}`;
 
   return (
-    <section className="bg-gradient-to-b from-slate-100/80 via-white to-slate-50 border-b border-slate-200 pt-8 pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
+    <section className="bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-slate-200 pt-8 pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Hero Grid */}
@@ -35,21 +35,21 @@ export default function Hero() {
           {/* Left Column: Direct Corporate Information & Authority */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             {/* Real Business Identification */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-300 shadow-2xs text-xs font-semibold text-[#0F1E36]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D9252A] shrink-0" />
-              <span className="font-extrabold text-[#1B3B8B]">Target Environmental Services Company (Pvt) Ltd.</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-2xs text-xs font-semibold text-[#0F2557]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0" />
+              <span className="font-extrabold text-[#0F2557]">Target Environmental Services Company (Pvt) Ltd.</span>
               <span className="text-slate-300 hidden sm:inline">•</span>
               <span className="text-slate-500 font-medium hidden sm:inline">Colombo 14 HQ</span>
             </div>
 
             {/* Clear, Grounded Headline */}
-            <h1 className="fluid-h1 font-black text-[#0F1E36] tracking-tight leading-[1.12]">
+            <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight leading-[1.12]">
               Commercial, Hospital &amp; Residential Cleaning Services in Colombo
             </h1>
 
             {/* Factual, Trustworthy Subheadline */}
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Sri Lanka&apos;s trusted environmental care team with over <strong className="text-[#0F1E36] font-bold">550+ permanent, police-vetted personnel</strong>. 
+              Sri Lanka&apos;s trusted environmental care team with over <strong className="text-[#0B1B3D] font-bold">550+ permanent, police-vetted personnel</strong>. 
               We maintain national facilities including Bandaranaike International Airport, government ministries, state hospitals, universities, and residencies across Greater Colombo.
             </p>
 
@@ -57,7 +57,7 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
               <a
                 href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 active:scale-98"
+                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 active:scale-98"
                 title="Call Target Environmental Services Hotlines"
               >
                 <Phone className="w-4 h-4 text-white" />
@@ -68,7 +68,7 @@ export default function Hero() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 active:scale-98"
+                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 active:scale-98"
               >
                 <MessageSquare className="w-4 h-4 text-white" />
                 <span>WhatsApp: 077 763 8087</span>
@@ -78,19 +78,19 @@ export default function Hero() {
             {/* Grounded Key Facts Checklist */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0">
               <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
-                <CheckCircle className="w-4 h-4 text-[#22C55E] shrink-0" />
+                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>550+ Permanent Staff (Police Cleared)</span>
               </div>
               <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
-                <CheckCircle className="w-4 h-4 text-[#22C55E] shrink-0" />
+                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>BIA Airport Terminal Facility Partner</span>
               </div>
               <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
-                <CheckCircle className="w-4 h-4 text-[#22C55E] shrink-0" />
+                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>Biodegradable Eco-Safe Detergents</span>
               </div>
               <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
-                <CheckCircle className="w-4 h-4 text-[#22C55E] shrink-0" />
+                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>Free On-Site Inspection &amp; Re-Clean Guarantee</span>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function Hero() {
 
           {/* Right Column: Sri Lankan Cleaning Staff with Branded Logo T-Shirts */}
           <div className="lg:col-span-5">
-            <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200/90 bg-white group">
+            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-slate-200/90 bg-white group">
               
               {/* Full Photographic Showcase of Sri Lankan Staff with Branded Logo T-Shirt */}
               <div className="relative w-full h-[460px] sm:h-[540px] lg:h-[580px] bg-slate-100 overflow-hidden">
@@ -112,12 +112,12 @@ export default function Hero() {
                 />
 
                 {/* Subtle top & bottom natural gradients for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E36]/90 via-[#0F1E36]/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/95 via-[#0B1B3D]/25 to-transparent pointer-events-none" />
 
                 {/* Top Corner Pill: Official Operations Badge */}
                 <div className="absolute top-4 left-4 z-10">
-                  <div className="inline-flex items-center gap-2 bg-[#0F1E36]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+                  <div className="inline-flex items-center gap-2 bg-[#0B1B3D]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg">
+                    <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
                     <span>Permanent Uniformed Crew</span>
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export default function Hero() {
                 <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 text-white space-y-3">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
                     <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+                      <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
                       <span>Police Vetted &amp; Fully Insured</span>
                     </span>
                     <span className="bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded-lg text-[11px] font-bold text-white">
@@ -146,7 +146,7 @@ export default function Hero() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-98 shrink-0"
+                      className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-98 shrink-0"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>WhatsApp Us</span>
@@ -162,7 +162,7 @@ export default function Hero() {
         <div className="mt-14 pt-8 border-t border-slate-200">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left mb-4">
             <div>
-              <span className="text-xs font-black uppercase tracking-wider text-[#1B3B8B] block">
+              <span className="text-xs font-black uppercase tracking-wider text-[#0F2557] block">
                 Ongoing National Institutional Contracts
               </span>
               <p className="text-xs text-slate-600 mt-0.5">
@@ -171,7 +171,7 @@ export default function Hero() {
             </div>
             <Link
               href="/clients"
-              className="shrink-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#1B3B8B] text-xs font-bold border border-slate-300 transition-all flex items-center gap-1.5 shadow-2xs hover:shadow-xs"
+              className="shrink-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#0F2557] text-xs font-bold border border-slate-300 transition-all flex items-center gap-1.5 shadow-2xs hover:shadow-xs"
             >
               <span>View All Clients &amp; Ongoing Contracts (11)</span>
               <ArrowRight className="w-3.5 h-3.5" />

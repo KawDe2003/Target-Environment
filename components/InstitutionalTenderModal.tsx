@@ -66,10 +66,10 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
   )}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F1E36]/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1B3D]/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden my-6">
         {/* Header */}
-        <div className="bg-[#0F1E36] text-white p-6 relative border-b border-slate-800">
+        <div className="bg-[#0B1B3D] text-white p-6 relative border-b border-slate-800">
           <button
             type="button"
             onClick={onClose}
@@ -80,8 +80,8 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
           </button>
 
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#D9252A]" />
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#93C5FD]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" />
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-200">
               Institutional &amp; Government Facilities Desk
             </span>
           </div>
@@ -97,7 +97,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
         {/* Form or Success State */}
         {submittedId ? (
           <div className="p-8 text-center space-y-6">
-            <div className="w-16 h-16 rounded-full bg-[#22C55E]/15 text-[#22C55E] mx-auto flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-[#16A34A]/15 text-[#16A34A] mx-auto flex items-center justify-center">
               <CheckCircle2 className="w-10 h-10" />
             </div>
 
@@ -105,7 +105,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                 Tender Request Registered
               </span>
-              <div className="text-2xl font-black font-mono text-[#1B3B8B]">
+              <div className="text-2xl font-black font-mono text-[#0F2557]">
                 {submittedId}
               </div>
               <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -113,8 +113,8 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/20 text-left text-xs space-y-1.5">
-              <div className="font-bold text-[#0F1E36]">Included in Corporate Dossier:</div>
+            <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-left text-xs space-y-1.5">
+              <div className="font-bold text-[#0B1B3D]">Included in Corporate Dossier:</div>
               <ul className="space-y-1 text-slate-600 list-disc list-inside">
                 <li>Certificate of Incorporation (PVT LTD) &amp; Business Registration</li>
                 <li>EPF/ETF compliance and police vetting verification statements</li>
@@ -128,7 +128,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                 href={tenderWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[48px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4 text-white" />
                 <span>Connect with Tender Director on WhatsApp</span>
@@ -147,7 +147,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
           <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#0F1E36] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
                   Organization / Ministry Name *
                 </label>
                 <input
@@ -156,12 +156,12 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="e.g. Ministry of Transport / Hospital"
                   value={formData.orgName}
                   onChange={(e) => setFormData({ ...formData, orgName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0F1E36] focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0F1E36] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
                   Officer in Charge *
                 </label>
                 <input
@@ -170,14 +170,14 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="Your full name"
                   value={formData.contactPerson}
                   onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0F1E36] focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#0F1E36] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
                   Official Designation
                 </label>
                 <input
@@ -185,12 +185,12 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="e.g. Director Procurement / Facility Lead"
                   value={formData.designation}
                   onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0F1E36] focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0F1E36] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
                   Phone / WhatsApp *
                 </label>
                 <input
@@ -199,14 +199,14 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="077 XXXXXXX or Landline"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0F1E36] focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#0F1E36] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
                   Official Email Address *
                 </label>
                 <input
@@ -215,18 +215,18 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="procurement@gov.lk / corporate.lk"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0F1E36] focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0F1E36] mb-1">
+                <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
                   Facility Sector
                 </label>
                 <select
                   value={formData.facilityType}
                   onChange={(e) => setFormData({ ...formData, facilityType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0F1E36] focus:border-[#1B3B8B] bg-white transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] bg-white transition-colors"
                 >
                   <option value="Government Ministry / State Department">Government Ministry / State Department</option>
                   <option value="Aviation / Airport Infrastructure">Aviation / Airport Infrastructure</option>
@@ -238,7 +238,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#0F1E36] mb-1">
+              <label className="block text-xs font-bold text-[#0B1B3D] mb-1">
                 Tender Reference / Scope Requirements (Optional)
               </label>
               <textarea
@@ -246,7 +246,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                 placeholder="Include tender notice number, floor area (sq ft), shift timing, or specific compliance criteria..."
                 value={formData.tenderRef}
                 onChange={(e) => setFormData({ ...formData, tenderRef: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-[#0F1E36] focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
               />
             </div>
 
@@ -254,7 +254,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full min-h-[48px] py-3.5 px-6 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full min-h-[48px] py-3.5 px-6 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <FileText className="w-4 h-4 text-white" />
                 <span>{isSubmitting ? "Registering Tender..." : "Submit & Request Official Dossier"}</span>

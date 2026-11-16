@@ -42,12 +42,12 @@ export default function ClientContracts({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
-            <Award className="w-3.5 h-3.5 text-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#0F2557]/15">
+            <Award className="w-3.5 h-3.5 text-[#DC2626]" />
             <span>Verified Corporate &amp; Institutional Customer Base</span>
           </div>
 
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             {title}
           </h2>
 
@@ -58,11 +58,11 @@ export default function ClientContracts({
 
         {/* Real Metrics Strip (Verified from Company Ongoing Contracts) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-          <div className="p-5 rounded-2xl bg-[#F0F4FA]/80 border border-[#1B3B8B]/15 text-center card-hover-lift">
-            <span className="fluid-h2 font-black text-[#1B3B8B] block leading-none mb-1">
+          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+            <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               550+
             </span>
-            <span className="text-xs font-bold text-[#0F1E36] block">
+            <span className="text-xs font-bold text-[#0B1B3D] block">
               Permanent Staff Deployed
             </span>
             <span className="text-[11px] text-slate-500">
@@ -70,11 +70,11 @@ export default function ClientContracts({
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#F0F4FA]/80 border border-[#1B3B8B]/15 text-center card-hover-lift">
-            <span className="fluid-h2 font-black text-[#1B3B8B] block leading-none mb-1">
+          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+            <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               10+
             </span>
-            <span className="text-xs font-bold text-[#0F1E36] block">
+            <span className="text-xs font-bold text-[#0B1B3D] block">
               Major National Facilities
             </span>
             <span className="text-[11px] text-slate-500">
@@ -82,11 +82,11 @@ export default function ClientContracts({
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#F0F4FA]/80 border border-[#1B3B8B]/15 text-center card-hover-lift">
-            <span className="fluid-h2 font-black text-[#1B3B8B] block leading-none mb-1">
+          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+            <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               190
             </span>
-            <span className="text-xs font-bold text-[#0F1E36] block">
+            <span className="text-xs font-bold text-[#0B1B3D] block">
               BIA Arrival Terminal Crew
             </span>
             <span className="text-[11px] text-slate-500">
@@ -94,11 +94,11 @@ export default function ClientContracts({
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#F0F4FA]/80 border border-[#1B3B8B]/15 text-center card-hover-lift">
-            <span className="fluid-h2 font-black text-[#1B3B8B] block leading-none mb-1">
+          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+            <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               100%
             </span>
-            <span className="text-xs font-bold text-[#0F1E36] block">
+            <span className="text-xs font-bold text-[#0B1B3D] block">
               Insured &amp; Police Vetted
             </span>
             <span className="text-[11px] text-slate-500">
@@ -122,8 +122,8 @@ export default function ClientContracts({
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold btn-pressable transition-all duration-200 ${
                   selectedCategory === cat.id
-                    ? "bg-[#1B3B8B] text-white shadow-xs scale-102"
-                    : "bg-[#F0F4FA] text-[#1B3B8B] hover:bg-[#E2EAF8] border border-[#1B3B8B]/15"
+                    ? "bg-[#0F2557] text-white shadow-xs scale-102"
+                    : "bg-[#F8FAFC] text-[#0F2557] hover:bg-[#E2EAF8] border border-[#E2E8F0]"
                 }`}
               >
                 {cat.label}
@@ -137,10 +137,10 @@ export default function ClientContracts({
           {filteredClients.map((client) => (
             <div
               key={client.id}
-              className="rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#1B3B8B]/40 hover:shadow-md card-hover-lift flex flex-col animate-fade-in overflow-hidden group"
+              className="rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col animate-fade-in overflow-hidden group"
             >
               {/* Large Logo Area — full-width banner */}
-              <div className="w-full h-36 sm:h-40 bg-slate-50 border-b border-slate-100 flex items-center justify-center p-5 group-hover:bg-[#F0F4FA] transition-colors">
+              <div className="w-full h-36 sm:h-40 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-center p-5 group-hover:bg-[#F8FAFC] transition-colors">
                 {client.logo ? (
                   <Image
                     src={client.logo}
@@ -150,7 +150,7 @@ export default function ClientContracts({
                     className="max-w-full max-h-full object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
-                  <Building className="w-14 h-14 text-[#1B3B8B]/40" />
+                  <Building className="w-14 h-14 text-[#0F2557]/40" />
                 )}
               </div>
 
@@ -158,12 +158,12 @@ export default function ClientContracts({
               <div className="p-5 flex flex-col flex-1 justify-between">
                 <div>
                   {/* Category Badge */}
-                  <span className="inline-block text-[10px] font-extrabold text-[#1B3B8B] bg-[#F0F4FA] px-2.5 py-1 rounded-full border border-[#1B3B8B]/15 mb-2">
+                  <span className="inline-block text-[10px] font-extrabold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-1 rounded-full border border-[#E2E8F0] mb-2">
                     {client.category}
                   </span>
 
                   {/* Client Name — prominent */}
-                  <h3 className="text-base font-black text-[#0F1E36] mb-1 font-heading leading-snug group-hover:text-[#1B3B8B] transition-colors">
+                  <h3 className="text-base font-black text-[#0B1B3D] mb-1 font-heading leading-snug group-hover:text-[#0F2557] transition-colors">
                     {client.name}
                   </h3>
 
@@ -174,13 +174,13 @@ export default function ClientContracts({
 
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-1.5 text-slate-600 text-[11px] min-w-0">
-                    <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#0F2557] shrink-0" />
                     <span className="break-words leading-tight">{client.location}</span>
                   </div>
 
-                  <div className="flex items-center gap-1 font-bold text-xs bg-[#F0F4FA] px-2.5 py-1 rounded-lg shrink-0 border border-[#1B3B8B]/10">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
-                    <span className="text-[#0F1E36]">Active Contract</span>
+                  <div className="flex items-center gap-1 font-bold text-xs bg-[#F8FAFC] px-2.5 py-1 rounded-lg shrink-0 border border-[#E2E8F0]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
+                    <span className="text-[#0B1B3D]">Active Contract</span>
                   </div>
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default function ClientContracts({
           <div className="mt-12 text-center">
             <Link
               href="/clients"
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98"
             >
               <span>View All Clients &amp; Ongoing Contracts (11)</span>
               <ArrowRight className="w-5 h-5" />
@@ -204,18 +204,18 @@ export default function ClientContracts({
           </div>
         )}
 
-        {/* Corporate Tenders & Institutional Facility Consultation Callout (On full page or when needed) */}
+        {/* Corporate Tenders & Institutional Facility Consultation Callout */}
         {!isHomeView && (
-          <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#1B3B8B] text-white flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[#0B1B3D] text-white flex flex-col lg:flex-row items-center justify-between gap-6 border border-slate-800 shadow-xl">
             <div className="text-center lg:text-left space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs text-[#93C5FD] font-bold uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4 text-[#D9252A]" />
+              <div className="inline-flex items-center gap-1.5 text-xs text-slate-200 font-bold uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
                 <span>Government Tenders &amp; Enterprise Facility Maintenance</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold font-heading">
+              <h3 className="text-lg sm:text-xl font-bold font-heading text-white">
                 Need Reliable Environmental &amp; Sanitation Staff for Your Facility?
               </h3>
-              <p className="text-xs sm:text-sm text-[#E2EAF8] max-w-2xl">
+              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
                 We provide fully-supervised, permanent cleaning crew deployments for corporate headquarters, factories, universities, and commercial complexes nationwide.
               </p>
             </div>
@@ -224,7 +224,7 @@ export default function ClientContracts({
               <button
                 type="button"
                 onClick={() => setIsTenderModalOpen(true)}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
               >
                 <FileText className="w-4 h-4 text-white" />
                 <span>Request Tender Proposal (PDF)</span>
@@ -234,7 +234,7 @@ export default function ClientContracts({
                 href={`https://wa.me/${(SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all btn-pressable flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4 text-white" />
                 <span>WhatsApp Tender Desk</span>

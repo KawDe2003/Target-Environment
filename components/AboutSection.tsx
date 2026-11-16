@@ -16,9 +16,9 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
   // HOME TEASER VIEW: Short, impactful 2-3 sentence teaser with link to /about
   if (isHomeTeaser) {
     return (
-      <section className="py-16 md:py-20 bg-gradient-to-b from-white via-[#F0F4FA]/40 to-white border-b border-slate-200 scroll-mt-20" id="about">
+      <section className="py-16 md:py-20 bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200 scroll-mt-20" id="about">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#FAFAF8] rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm">
+          <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Founder Thumbnail */}
               <div className="lg:col-span-4 flex justify-center">
@@ -30,7 +30,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                     sizes="240px"
                     className="object-cover object-top"
                   />
-                  <div className="absolute bottom-2 inset-x-2 bg-[#0F1E36]/90 backdrop-blur-xs text-white text-[11px] font-bold p-2 rounded-xl text-center">
+                  <div className="absolute bottom-2 inset-x-2 bg-[#0B1B3D]/90 backdrop-blur-xs text-white text-[11px] font-bold p-2 rounded-xl text-center">
                     {SITE_CONFIG.founder.name} • Founder
                   </div>
                 </div>
@@ -38,12 +38,12 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
               {/* Teaser Copy */}
               <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold border border-[#1B3B8B]/15">
-                  <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold border border-[#E2E8F0]">
+                  <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
                   <span>Company Background &amp; Leadership</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-black text-[#0F1E36] font-heading tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading tracking-tight">
                   Over 550+ Personnel Serving Sri Lanka&apos;s Critical National Facilities
                 </h2>
 
@@ -52,12 +52,12 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                 </p>
 
                 <div className="pt-2 flex flex-wrap justify-center lg:justify-start gap-4 text-xs font-semibold text-slate-700">
-                  <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
+                  <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
                     Bandaranaike International Airport Contractor
                   </span>
-                  <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
+                  <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
                     State Ministries &amp; Universities
                   </span>
                 </div>
@@ -65,7 +65,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                 <div className="pt-3">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-sm transition-all duration-150 active:scale-98"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-all duration-150 active:scale-98"
                   >
                     <span>Read Our Full Story &amp; Leadership</span>
                     <ArrowRight className="w-4 h-4" />
@@ -81,16 +81,16 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
   // FULL VIEW (on /about)
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-white via-[#F0F4FA]/50 to-white border-b border-slate-200 scroll-mt-20" id="about">
+    <section className="py-16 md:py-24 bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200 scroll-mt-20" id="about">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
-            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Company Background &amp; Leadership</span>
           </div>
 
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             About Target Environmental Services
           </h2>
 
@@ -100,7 +100,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
         </div>
 
         {/* Leadership Profile: Mr. Sidath Rathnayake */}
-        <div className="bg-[#F0F4FA]/80 rounded-3xl p-6 sm:p-10 border border-[#1B3B8B]/15 shadow-sm card-hover-lift mb-16">
+        <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm card-hover-lift mb-16">
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
             {/* Founder Portrait */}
             <div className="shrink-0 w-full sm:w-72 md:w-80 group">
@@ -119,16 +119,16 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
             {/* Founder Bio & Credentials */}
             <div className="flex-1 text-center md:text-left space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B3B8B]/10 text-[#1B3B8B] text-xs font-bold">
-                <Award className="w-4 h-4 text-[#D9252A]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F2557] border border-[#E2E8F0] text-xs font-bold">
+                <Award className="w-4 h-4 text-[#DC2626]" />
                 <span>Executive Leadership</span>
               </div>
 
               <div>
-                <h3 className="text-2xl sm:text-3xl font-black text-[#0F1E36] font-heading">
+                <h3 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
                   {SITE_CONFIG.founder.name}
                 </h3>
-                <p className="text-sm font-bold text-[#1B3B8B] mt-1">
+                <p className="text-sm font-bold text-[#0F2557] mt-1">
                   {SITE_CONFIG.founder.role} — {SITE_CONFIG.legalName}
                 </p>
               </div>
@@ -139,15 +139,15 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
               <div className="pt-2 flex flex-wrap justify-center md:justify-start gap-3 text-xs text-slate-700 font-medium">
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
                   <span>550+ Permanent Staff</span>
                 </div>
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
                   <span>Kotahena Dispatch HQ</span>
                 </div>
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
                   <span>BIA Airport Terminal Contractor</span>
                 </div>
               </div>
@@ -157,31 +157,31 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
         {/* Company History & Core Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
-              <ShieldCheck className="w-5 h-5 text-[#1B3B8B]" />
+          <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3 border border-[#E2E8F0]">
+              <ShieldCheck className="w-5 h-5 text-[#0F2557]" />
             </div>
-            <h4 className="font-bold text-[#0F1E36] text-sm mb-1.5">100% Police Vetted Personnel</h4>
+            <h4 className="font-bold text-[#0B1B3D] text-sm mb-1.5">100% Police Vetted Personnel</h4>
             <p className="text-xs text-slate-600 leading-relaxed">
               Every cleaner is a direct full-time employee with verified identity, police clearance, and liability insurance coverage.
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
-              <Leaf className="w-5 h-5 text-[#22C55E]" />
+          <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3 border border-[#E2E8F0]">
+              <Leaf className="w-5 h-5 text-[#16A34A]" />
             </div>
-            <h4 className="font-bold text-[#0F1E36] text-sm mb-1.5">Child &amp; Pet-Safe Botanical Formulations</h4>
+            <h4 className="font-bold text-[#0B1B3D] text-sm mb-1.5">Child &amp; Pet-Safe Botanical Formulations</h4>
             <p className="text-xs text-slate-600 leading-relaxed">
               We exclusively deploy biodegradable, non-toxic detergents without corrosive bleaches or respiratory irritants.
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
-              <HeartHandshake className="w-5 h-5 text-[#D9252A]" />
+          <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3 border border-[#E2E8F0]">
+              <HeartHandshake className="w-5 h-5 text-[#DC2626]" />
             </div>
-            <h4 className="font-bold text-[#0F1E36] text-sm mb-1.5">24-Hour Supervisor Guarantee</h4>
+            <h4 className="font-bold text-[#0B1B3D] text-sm mb-1.5">24-Hour Supervisor Guarantee</h4>
             <p className="text-xs text-slate-600 leading-relaxed">
               If any agreed area in your scope falls short, our supervisor dispatches a re-clean team within 24 hours at zero extra charge.
             </p>
@@ -189,10 +189,10 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
         </div>
 
         {/* Corporate Tenders & Capability Dossier Callout */}
-        <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-[#0F1E36] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-slate-800">
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#0B1B3D] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-slate-800">
           <div className="space-y-1.5 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#93C5FD] uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-200 uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
               <span>Government &amp; Commercial Facility Bidding</span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold font-heading text-white">
@@ -206,7 +206,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
           <button
             type="button"
             onClick={() => setIsTenderModalOpen(true)}
-            className="shrink-0 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#D9252A] hover:bg-[#B91C1C] shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98"
+            className="shrink-0 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98"
           >
             <FileText className="w-4 h-4 text-white" />
             <span>Request Corporate Tender Dossier</span>

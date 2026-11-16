@@ -162,19 +162,19 @@ Notes: ${sanitize(formData.notes) || "None"}`;
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Header with Back to Home Breadcrumb */}
-      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-14 sm:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-14 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center mb-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#1B3B8B] hover:text-[#0F1E36] transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#0F2557] hover:text-[#0B1B3D] transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Home</span>
             </Link>
           </div>
 
-          <h1 className="fluid-h1 font-black text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
+          <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
             Contact Operations &amp; Book an Inspection
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -191,14 +191,14 @@ Notes: ${sanitize(formData.notes) || "None"}`;
             {/* Contact Details & Headquarters Info (Left) */}
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                <h2 className="text-xl font-bold text-[#0F1E36] font-heading mb-6">
+                <h2 className="text-xl font-bold text-[#0B1B3D] font-heading mb-6">
                   Headquarters &amp; Direct Lines
                 </h2>
 
                 <div className="space-y-6 text-sm">
                   {/* Phone */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#D9252A] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#DC2626] flex items-center justify-center shrink-0">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
@@ -208,7 +208,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       {hasPhone ? (
                         <a
                           href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                          className="font-bold text-[#0F1E36] hover:text-[#1B3B8B] transition-colors text-base"
+                          className="font-bold text-[#0B1B3D] hover:text-[#0F2557] transition-colors text-base"
                         >
                           {SITE_CONFIG.contact.phoneDisplay}
                         </a>
@@ -223,7 +223,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
 
                   {/* WhatsApp */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#22C55E] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#22C55E] flex items-center justify-center shrink-0">
                       <MessageSquare className="w-5 h-5" />
                     </div>
                     <div>
@@ -235,7 +235,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                           href={`https://wa.me/${cleanWaNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-[#1B3B8B] hover:text-[#22C55E] text-base"
+                          className="font-bold text-[#0F2557] hover:text-[#22C55E] text-base"
                         >
                           {SITE_CONFIG.contact.whatsappDisplay}
                         </a>
@@ -250,7 +250,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
 
                   {/* Email */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
@@ -260,7 +260,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       {hasEmail ? (
                         <a
                           href={`mailto:${SITE_CONFIG.contact.emailRaw}`}
-                          className="font-semibold text-[#0F1E36] hover:text-[#1B3B8B] transition-colors"
+                          className="font-semibold text-[#0B1B3D] hover:text-[#0F2557] transition-colors"
                         >
                           {SITE_CONFIG.contact.email}
                         </a>
@@ -275,17 +275,17 @@ Notes: ${sanitize(formData.notes) || "None"}`;
 
                   {/* Address */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#D9252A] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#DC2626] flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
                         Central Depot &amp; HQ
                       </span>
-                      <p className="font-semibold text-[#0F1E36] leading-snug">
+                      <p className="font-semibold text-[#0B1B3D] leading-snug">
                         {SITE_CONFIG.contact.address}
                       </p>
-                      <span className="text-[11px] text-[#1B3B8B] font-semibold mt-1 block">
+                      <span className="text-[11px] text-[#0F2557] font-semibold mt-1 block">
                         Fax: {SITE_CONFIG.contact.fax} • Serving Colombo 1–15 &amp; Nationwide
                       </span>
                     </div>
@@ -293,7 +293,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
 
                   {/* Operating Hours */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center shrink-0">
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
@@ -329,10 +329,10 @@ Notes: ${sanitize(formData.notes) || "None"}`;
             <div className="lg:col-span-7">
               <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
                 <div className="mb-6">
-                  <span className="text-xs font-bold text-[#1B3B8B] bg-[#F0F4FA] px-3 py-1 rounded-full border border-[#1B3B8B]/15 inline-block mb-2">
+                  <span className="text-xs font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#0F2557]/15 inline-block mb-2">
                     Official Quotation Form
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#0F1E36] font-heading">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#0B1B3D] font-heading">
                     Request an Inspection &amp; Estimate
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -359,7 +359,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-name">
-                        Your Full Name <span className="text-[#D9252A]">*</span>
+                        Your Full Name <span className="text-[#DC2626]">*</span>
                       </label>
                       <input
                         id="c-name"
@@ -374,7 +374,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${
                           formErrors.name
                             ? "border-red-500 bg-red-50/30 focus:border-red-600"
-                            : "border-slate-300 focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10"
+                            : "border-slate-300 focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10"
                         }`}
                       />
                       {formErrors.name && (
@@ -385,7 +385,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-phone">
-                        Phone / WhatsApp <span className="text-[#D9252A]">*</span>
+                        Phone / WhatsApp <span className="text-[#DC2626]">*</span>
                       </label>
                       <input
                         id="c-phone"
@@ -400,7 +400,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${
                           formErrors.phone
                             ? "border-red-500 bg-red-50/30 focus:border-red-600"
-                            : "border-slate-300 focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10"
+                            : "border-slate-300 focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10"
                         }`}
                       />
                       {formErrors.phone && (
@@ -423,18 +423,18 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         placeholder="yourname@domain.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-suburb">
-                        Area in Colombo <span className="text-[#D9252A]">*</span>
+                        Area in Colombo <span className="text-[#DC2626]">*</span>
                       </label>
                       <select
                         id="c-suburb"
                         value={formData.suburb}
                         onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
                       >
                         {SITE_CONFIG.serviceAreas.map((area, idx) => (
                           <option key={idx} value={`${area.name} (${area.postal})`}>
@@ -450,13 +450,13 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-service">
-                        Service Required <span className="text-[#D9252A]">*</span>
+                        Service Required <span className="text-[#DC2626]">*</span>
                       </label>
                       <select
                         id="c-service"
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
                       >
                         {SERVICES.map((s) => (
                           <option key={s.id} value={s.title}>
@@ -477,7 +477,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-type"
                         value={formData.propertyType}
                         onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
                       >
                         <option value="Apartment / High-Rise Condo">Apartment / High-Rise Condo</option>
                         <option value="Independent House / Villa">Independent House / Villa</option>
@@ -499,7 +499,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-size"
                         value={formData.size}
                         onChange={(e) => setFormData({ ...formData, size: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
                       >
                         <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
                         <option value="2 Bedrooms">2 Bedrooms</option>
@@ -521,7 +521,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         type="date"
                         value={formData.preferredDate}
                         onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] transition-colors"
                       />
                     </div>
                   </div>
@@ -537,7 +537,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       placeholder="Specify stubborn stains, grease accumulation, balcony requirements, after-hours commercial timing, or specific questions..."
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                     />
                   </div>
 
@@ -555,9 +555,9 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       type="button"
                       disabled={isSubmitting}
                       onClick={handleEmailSend}
-                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98 disabled:opacity-60"
+                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#0F2557]/20 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98 disabled:opacity-60"
                     >
-                      <Mail className="w-4 h-4 text-[#1B3B8B]" />
+                      <Mail className="w-4 h-4 text-[#0F2557]" />
                       <span>Generate Quote Summary</span>
                     </button>
                   </div>
@@ -571,7 +571,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       <button
                         type="button"
                         onClick={() => setIsModalOpen(true)}
-                        className="text-[11px] font-bold text-[#1B3B8B] underline hover:text-[#0F1E36]"
+                        className="text-[11px] font-bold text-[#0F2557] underline hover:text-[#0B1B3D]"
                       >
                         View Summary
                       </button>

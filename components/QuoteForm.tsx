@@ -137,13 +137,13 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200">
+    <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-md border border-[#E2E8F0]">
       <div className="mb-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15">
-          <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
+          <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
           <span>Quick Inquiry Desk</span>
         </div>
-        <h3 className="text-xl sm:text-2xl font-black text-[#0F1E36] font-heading">
+        <h3 className="text-xl sm:text-2xl font-black text-[#0B1B3D] font-heading">
           Get Your Free Custom Cleaning Quote
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -152,16 +152,16 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
 
         {/* Step Flow Bar */}
         <div className="mt-6 grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="p-2 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] font-bold flex items-center justify-center gap-1.5 border border-[#1B3B8B]/10">
-            <span className="w-5 h-5 rounded-full bg-[#1B3B8B] text-white flex items-center justify-center text-[10px]">1</span>
+          <div className="p-2 rounded-xl bg-[#F8FAFC] text-[#0F2557] font-bold flex items-center justify-center gap-1.5 border border-[#E2E8F0]">
+            <span className="w-5 h-5 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-[10px]">1</span>
             <span>Property &amp; Service</span>
           </div>
-          <div className="p-2 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] font-bold flex items-center justify-center gap-1.5 border border-[#1B3B8B]/10">
-            <span className="w-5 h-5 rounded-full bg-[#1B3B8B] text-white flex items-center justify-center text-[10px]">2</span>
+          <div className="p-2 rounded-xl bg-[#F8FAFC] text-[#0F2557] font-bold flex items-center justify-center gap-1.5 border border-[#E2E8F0]">
+            <span className="w-5 h-5 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-[10px]">2</span>
             <span>Location &amp; Date</span>
           </div>
-          <div className="p-2 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] font-bold flex items-center justify-center gap-1.5 border border-[#1B3B8B]/10">
-            <span className="w-5 h-5 rounded-full bg-[#1B3B8B] text-white flex items-center justify-center text-[10px]">3</span>
+          <div className="p-2 rounded-xl bg-[#F8FAFC] text-[#0F2557] font-bold flex items-center justify-center gap-1.5 border border-[#E2E8F0]">
+            <span className="w-5 h-5 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-[10px]">3</span>
             <span>Confirm &amp; Send</span>
           </div>
         </div>
@@ -178,7 +178,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-service"
               value={formData.serviceId}
               onChange={(e) => setFormData({ ...formData, serviceId: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               {SERVICES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -197,7 +197,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-prop"
               value={formData.propertyType}
               onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               <option value="Apartment / High-Rise Condo">Apartment / High-Rise Condo</option>
               <option value="Independent House / Villa">Independent House / Villa</option>
@@ -219,7 +219,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-size"
               value={formData.propertySize}
               onChange={(e) => setFormData({ ...formData, propertySize: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
               <option value="2 Bedrooms">2 Bedrooms</option>
@@ -242,7 +242,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               type="date"
               value={formData.preferredDate}
               onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
             />
           </div>
 
@@ -255,7 +255,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-area"
               value={formData.colomboArea}
               onChange={(e) => setFormData({ ...formData, colomboArea: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               {SITE_CONFIG.serviceAreas.map((area, idx) => (
                 <option key={idx} value={`${area.name} (${area.postal})`}>
@@ -272,7 +272,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
           {/* Full Name */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-name">
-              Your Full Name <span className="text-[#D9252A]">*</span>
+              Your Full Name <span className="text-[#DC2626]">*</span>
             </label>
             <input
               id="quote-name"
@@ -281,14 +281,14 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               placeholder="e.g. A. Perera"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
             />
           </div>
 
           {/* Contact Phone / WhatsApp */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-phone">
-              Phone / WhatsApp Number <span className="text-[#D9252A]">*</span>
+              Phone / WhatsApp Number <span className="text-[#DC2626]">*</span>
             </label>
             <input
               id="quote-phone"
@@ -297,7 +297,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               placeholder="e.g. 077 123 4567"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
             />
           </div>
         </div>
@@ -313,21 +313,21 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
             placeholder="Tell us about special requirements, stain removal, high-traffic areas, or timing preferences..."
             value={formData.specialNotes}
             onChange={(e) => setFormData({ ...formData, specialNotes: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#1B3B8B] focus:ring-2 focus:ring-[#1B3B8B]/10 transition-colors"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
           />
         </div>
 
         {/* Live Estimation Preview Strip */}
-        <div className="p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
-            <span className="text-[#1B3B8B] font-bold block text-sm">
+            <span className="text-[#0F2557] font-bold block text-sm">
               Starting Base: {selectedService.startingPrice}
             </span>
             <span className="text-slate-600 text-[11px] block">
               Estimated duration: {selectedService.turnaroundTime} • All detergents &amp; equipment provided
             </span>
           </div>
-          <span className="shrink-0 px-3 py-1 rounded-full bg-white text-[#1B3B8B] font-bold text-[11px] border border-[#1B3B8B]/20">
+          <span className="shrink-0 px-3 py-1 rounded-full bg-white text-[#0F2557] font-bold text-[11px] border border-[#E2E8F0]">
             No Advance Deposit Required
           </span>
         </div>
@@ -336,7 +336,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
         <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <button
             type="submit"
-            className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 btn-pressable active:scale-98"
+            className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 btn-pressable active:scale-98"
           >
             <MessageSquare className="w-5 h-5 text-white" />
             <span>{hasWa ? "Send Quote via WhatsApp (Instant)" : "Submit Quote Request"}</span>
@@ -348,24 +348,24 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
             className="sm:w-auto min-h-[48px] px-4 py-3.5 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2 text-xs active:scale-98"
             title="Copy formatted quote text"
           >
-            {copied ? <Check className="w-4 h-4 text-[#22C55E]" /> : <Copy className="w-4 h-4 text-slate-600" />}
+            {copied ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Copy className="w-4 h-4 text-slate-600" />}
             <span>{copied ? "Copied!" : "Copy Details"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleMailtoSubmit}
-            className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#1B3B8B] bg-[#F0F4FA] hover:bg-[#E2EAF8] border border-[#1B3B8B]/20 transition-colors flex items-center justify-center gap-2 text-xs active:scale-98"
+            className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#E2E8F0] transition-colors flex items-center justify-center gap-2 text-xs active:scale-98"
           >
-            <Mail className="w-4 h-4 text-[#1B3B8B]" />
+            <Mail className="w-4 h-4 text-[#0F2557]" />
             <span>Email</span>
           </button>
         </div>
 
         {submitted && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-900 text-xs flex items-center justify-between gap-3 animate-in fade-in duration-200">
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs flex items-center justify-between gap-3 animate-in fade-in duration-200">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-[#22C55E] shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[#16A34A] shrink-0" />
               <div>
                 <strong className="block font-bold">Quote Request Registered!</strong>
                 <span className="text-slate-600">Reference ID: <strong>{modalData?.referenceId || "Confirmed"}</strong></span>
@@ -374,7 +374,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#1B3B8B] font-bold text-xs hover:bg-slate-50"
+              className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-bold text-xs hover:bg-slate-50"
             >
               View / Print Slip
             </button>

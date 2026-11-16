@@ -55,15 +55,15 @@ const USPs = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-16 md:py-24 bg-[#F0F4FA]/60 border-y border-slate-200 scroll-mt-20" id="why-choose-us">
+    <section className="py-16 md:py-24 bg-[#F8FAFC] border-y border-slate-200 scroll-mt-20" id="why-choose-us">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#1B3B8B] text-xs font-bold mb-3 border border-[#1B3B8B]/15 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0] shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Why Work With Target</span>
           </div>
-          <h2 className="fluid-h2 font-black text-[#0F1E36] tracking-tight">
+          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Why Colombo Residents &amp; Businesses Choose Us
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
@@ -77,20 +77,20 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:border-[#1B3B8B]/40 card-hover-lift flex flex-col justify-between group"
+                className="p-7 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 card-hover-lift flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     {/* Large Feature Icon */}
-                    <div className="w-16 h-16 rounded-2xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center icon-bounce group-hover:bg-[#1B3B8B] group-hover:text-white transition-all duration-200 border border-[#1B3B8B]/15 shadow-xs">
+                    <div className="w-16 h-16 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center icon-bounce group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200 border border-[#E2E8F0] shadow-xs">
                       <Icon className="w-8 h-8" />
                     </div>
-                    <span className="text-[11px] font-bold text-[#1B3B8B] bg-[#F0F4FA] px-3 py-1 rounded-full border border-[#1B3B8B]/15">
+                    <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0]">
                       {usp.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#0F1E36] mb-2 font-heading group-hover:text-[#1B3B8B] transition-colors">
+                  <h3 className="text-lg font-bold text-[#0B1B3D] mb-2 font-heading group-hover:text-[#0F2557] transition-colors">
                     {usp.title}
                   </h3>
 
@@ -99,8 +99,8 @@ export default function WhyChooseUs() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-[#1B3B8B]">
-                  <span className="w-2 h-2 rounded-full bg-[#D9252A]" />
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-[#0F2557]">
+                  <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
                   <span>{usp.distinction}</span>
                 </div>
               </div>

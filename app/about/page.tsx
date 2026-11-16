@@ -39,19 +39,19 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Hero Header with Back to Home Link */}
-      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-14 sm:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-14 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center mb-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#1B3B8B] hover:text-[#0F1E36] transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#0F2557] hover:text-[#0B1B3D] transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Home</span>
             </Link>
           </div>
 
-          <h1 className="fluid-h1 font-black text-[#0F1E36] tracking-tight max-w-4xl mx-auto">
+          <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
             About Target Environmental Services
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -63,7 +63,7 @@ export default function AboutPage() {
       {/* Leadership Section: Verified Founder & Managing Director */}
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F0F4FA]/60 rounded-3xl p-6 sm:p-10 border border-[#1B3B8B]/15 shadow-sm card-hover-lift">
+          <div className="bg-[#F8FAFC]/60 rounded-3xl p-6 sm:p-10 border border-[#0F2557]/15 shadow-sm card-hover-lift">
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               {/* Founder Portrait */}
               <div className="shrink-0 w-full sm:w-72 md:w-80 group">
@@ -82,16 +82,16 @@ export default function AboutPage() {
 
               {/* Founder Bio & Details */}
               <div className="flex-1 text-center md:text-left space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B3B8B]/10 text-[#1B3B8B] text-xs font-bold">
-                  <Award className="w-3.5 h-3.5 text-[#D9252A]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F2557]/10 text-[#0F2557] text-xs font-bold">
+                  <Award className="w-3.5 h-3.5 text-[#DC2626]" />
                   <span>Leadership &amp; Founder</span>
                 </div>
 
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#0F1E36] font-heading">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
                     {SITE_CONFIG.founder.name}
                   </h2>
-                  <p className="text-sm font-bold text-[#1B3B8B] mt-1">
+                  <p className="text-sm font-bold text-[#0F2557] mt-1">
                     {SITE_CONFIG.founder.role} — {SITE_CONFIG.legalName}
                   </p>
                 </div>
@@ -125,7 +125,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0F1E36] font-heading">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
                 A Reliable Cleaning Service Born in Kotahena
               </h2>
               <div className="text-sm sm:text-base text-slate-600 space-y-4 leading-relaxed">
@@ -140,8 +140,8 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F0F4FA] border border-[#1B3B8B]/20 text-xs text-[#1B3B8B] flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#D9252A] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#0F2557]/20 text-xs text-[#0F2557] flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" />
                 <p>
                   Central Operations &amp; Depot at No. 38, Jethawana Road, Colombo 14, with mobile dispatch units active throughout Colombo 1–15 and adjoining suburban zones.
                 </p>
@@ -150,7 +150,7 @@ export default function AboutPage() {
               <div className="pt-2">
                 <Link
                   href="/clients"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-all"
                 >
                   <span>View Our Verified Client Portfolio (All 11)</span>
                   <ArrowRight className="w-4 h-4" />
@@ -160,41 +160,41 @@ export default function AboutPage() {
 
             {/* Core Values 4-Grid */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-[#FAFAF8] border border-slate-200 shadow-2xs">
-                <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#22C55E] flex items-center justify-center mb-3">
+              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#22C55E] flex items-center justify-center mb-3">
                   <Leaf className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-[#0F1E36] text-sm mb-1">Eco-Conscious Formulations</h3>
+                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">Eco-Conscious Formulations</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Certified biodegradable botanical detergents without harsh chlorine bleach or toxic fumes.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#FAFAF8] border border-slate-200 shadow-2xs">
-                <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
+              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-[#0F1E36] text-sm mb-1">Police Background-Checked</h3>
+                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">Police Background-Checked</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Every employee undergoes strict identity and police background vetting before entering client premises.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#FAFAF8] border border-slate-200 shadow-2xs">
-                <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#D9252A] flex items-center justify-center mb-3">
+              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#DC2626] flex items-center justify-center mb-3">
                   <HeartHandshake className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-[#0F1E36] text-sm mb-1">24-Hour Guarantee</h3>
+                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">24-Hour Guarantee</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   We stand by our work. Free supervisor re-clean within 24 hours if any included area falls short.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#FAFAF8] border border-slate-200 shadow-2xs">
-                <div className="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#1B3B8B] flex items-center justify-center mb-3">
+              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3">
                   <Award className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-[#0F1E36] text-sm mb-1">Transparent LKR Pricing</h3>
+                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">Transparent LKR Pricing</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Upfront quotes with no hidden charges, unexpected transport surcharges, or surprise fees.
                 </p>

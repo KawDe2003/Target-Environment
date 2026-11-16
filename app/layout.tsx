@@ -164,7 +164,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-white text-[#0F1E36] selection:bg-[#F0F4FA] selection:text-[#1B3B8B]">
+      <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557]">
         {/* Sticky Header */}
         <Navbar />
 

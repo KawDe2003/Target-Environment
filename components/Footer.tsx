@@ -14,12 +14,12 @@ export default function Footer() {
     : "/contact";
 
   return (
-    <footer className="bg-[#0F1E36] text-slate-300 pt-16 pb-24 md:pb-12 border-t border-slate-800">
+    <footer className="bg-[#0B1B3D] text-slate-300 pt-16 pb-24 md:pb-12 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Trust Grid */}
+        {/* Top Feature Strip — 3 Distinct Guarantees with crisp white titles */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 border-b border-slate-800 text-sm">
           <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
-            <div className="p-3 rounded-xl bg-[#1B3B8B] text-white shrink-0 shadow-xs">
+            <div className="p-3 rounded-xl bg-[#0F2557] text-white shrink-0 shadow-xs">
               <ShieldCheck className="w-7 h-7" />
             </div>
             <div>
@@ -31,7 +31,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
-            <div className="p-3 rounded-xl bg-[#D9252A] text-white shrink-0 shadow-xs">
+            <div className="p-3 rounded-xl bg-[#DC2626] text-white shrink-0 shadow-xs">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div>
@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
-            <div className="p-3 rounded-xl bg-[#1B3B8B] text-white shrink-0 shadow-xs">
+            <div className="p-3 rounded-xl bg-[#0F2557] text-white shrink-0 shadow-xs">
               <HeartHandshake className="w-7 h-7" />
             </div>
             <div>
@@ -70,11 +70,11 @@ export default function Footer() {
               </span>
               <ul className="space-y-2 text-xs text-slate-200">
                 <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#D9252A]" />
+                  <Phone className="w-4 h-4 text-[#DC2626]" />
                   <span>Phone: <strong className="text-white font-bold">{SITE_CONFIG.contact.phoneDisplay}</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[#22C55E]" />
+                  <MessageSquare className="w-4 h-4 text-[#16A34A]" />
                   <span>WhatsApp: <strong className="text-white font-bold">{SITE_CONFIG.contact.whatsappDisplay}</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export default function Footer() {
                   <span>Email: <strong className="text-white font-bold">{SITE_CONFIG.contact.email}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#D9252A] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
                   <span>Address: <strong className="text-white font-bold">{SITE_CONFIG.contact.address}</strong></span>
                 </li>
               </ul>
@@ -91,7 +91,7 @@ export default function Footer() {
 
           {/* Quick Nav Links */}
           <div>
-            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#1B3B8B] pl-2.5">
+            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
               Explore Pages
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
@@ -121,7 +121,7 @@ export default function Footer() {
 
           {/* All 8 Genuine Services */}
           <div>
-            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#D9252A] pl-2.5">
+            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#DC2626] pl-2.5">
               Our 8 Services
             </h4>
             <ul className="space-y-2 text-xs text-slate-300 font-medium">
@@ -140,7 +140,7 @@ export default function Footer() {
 
           {/* Colombo Service Areas & Working Hours */}
           <div>
-            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#1B3B8B] pl-2.5">
+            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
               Colombo Coverage
             </h4>
             <p className="text-xs text-slate-300 mb-3 leading-relaxed">
@@ -152,8 +152,8 @@ export default function Footer() {
               </span>
               <p className="text-white font-bold">{SITE_CONFIG.contact.workingHours}</p>
               <div className="mt-2.5 pt-2.5 border-t border-slate-800 flex items-center justify-between">
-                <span className="text-[11px] text-[#22C55E] font-semibold">● Operating Daily</span>
-                <Link href="/contact" className="text-[#D9252A] hover:underline font-bold text-[11px]">
+                <span className="text-[11px] text-[#16A34A] font-semibold">● Operating Daily</span>
+                <Link href="/contact" className="text-[#DC2626] hover:underline font-bold text-[11px]">
                   Book Shift
                 </Link>
               </div>
@@ -172,7 +172,7 @@ export default function Footer() {
               Privacy Policy
             </Link>
             <span className="text-slate-700">|</span>
-            <Link href="/pricing" className="text-[#D9252A] hover:underline font-bold">
+            <Link href="/pricing" className="text-[#DC2626] hover:underline font-bold">
               Get a Free Quote
             </Link>
           </div>

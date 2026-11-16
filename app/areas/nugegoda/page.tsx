@@ -30,13 +30,13 @@ const cleanWa = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[
 export default function NugegodaPage() {
   return (
     <main className="min-h-screen bg-white">
-      <section className="bg-gradient-to-b from-[#F0F4FA] to-white py-16 md:py-24 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-16 md:py-24 border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1B3B8B]/10 text-[#1B3B8B] text-xs font-bold mb-4 border border-[#1B3B8B]/15">
-            <MapPin className="w-3.5 h-3.5 text-[#D9252A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F2557]/10 text-[#0F2557] text-xs font-bold mb-4 border border-[#0F2557]/15">
+            <MapPin className="w-3.5 h-3.5 text-[#DC2626]" />
             <span>Nugegoda & Kohuwala</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F1E36] tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight mb-4">
             Professional Cleaning Services<br className="hidden sm:block" /> in Nugegoda & Kohuwala
           </h1>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
@@ -56,7 +56,7 @@ export default function NugegodaPage() {
             </a>
             <a
               href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-md transition-all flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md transition-all flex items-center gap-2"
             >
               <Phone className="w-4 h-4" />
               {SITE_CONFIG.contact.phoneDisplay}
@@ -67,7 +67,7 @@ export default function NugegodaPage() {
 
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-black text-[#0F1E36] mb-6">Services Available in Nugegoda & Kohuwala</h2>
+          <h2 className="text-2xl font-black text-[#0B1B3D] mb-6">Services Available in Nugegoda & Kohuwala</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               "Apartment & House Cleaning",
@@ -79,14 +79,14 @@ export default function NugegodaPage() {
               "Carpet & Upholstery Cleaning",
               "Window & Glass Cleaning",
             ].map((svc) => (
-              <div key={svc} className="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#F0F4FA] border border-[#1B3B8B]/10">
+              <div key={svc} className="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#0F2557]/10">
                 <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
-                <span className="text-sm font-semibold text-[#0F1E36]">{svc}</span>
+                <span className="text-sm font-semibold text-[#0B1B3D]">{svc}</span>
               </div>
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/services" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-[#1B3B8B] hover:bg-[#142C69] shadow-xs">
+            <Link href="/services" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-xs">
               View All Services &rarr;
             </Link>
           </div>

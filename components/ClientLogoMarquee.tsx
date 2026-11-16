@@ -30,8 +30,8 @@ export default function ClientLogoMarquee({
       {showControls && (
         <div className="flex items-center justify-between gap-4 mb-4 px-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#D9252A] animate-pulse" />
-            <span className="text-xs font-extrabold text-[#1B3B8B] tracking-wide uppercase">
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse" />
+            <span className="text-xs font-extrabold text-[#0F2557] tracking-wide uppercase">
               Ongoing National Client Base
             </span>
           </div>
@@ -40,14 +40,14 @@ export default function ClientLogoMarquee({
             <span className="text-[11px] text-slate-500 hidden sm:inline">
               Scroll Direction:
             </span>
-            <div className="inline-flex rounded-xl p-1 bg-[#F0F4FA] border border-[#1B3B8B]/15">
+            <div className="inline-flex rounded-xl p-1 bg-[#F8FAFC] border border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => setDirection("left")}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
                   direction === "left"
-                    ? "bg-[#1B3B8B] text-white shadow-xs"
-                    : "text-[#1B3B8B] hover:bg-white/60"
+                    ? "bg-[#0F2557] text-white shadow-xs"
+                    : "text-[#0F2557] hover:bg-slate-200/60"
                 }`}
                 title="Move from Right to Left"
               >
@@ -59,8 +59,8 @@ export default function ClientLogoMarquee({
                 onClick={() => setDirection("right")}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
                   direction === "right"
-                    ? "bg-[#1B3B8B] text-white shadow-xs"
-                    : "text-[#1B3B8B] hover:bg-white/60"
+                    ? "bg-[#0F2557] text-white shadow-xs"
+                    : "text-[#0F2557] hover:bg-slate-200/60"
                 }`}
                 title="Move from Left to Right"
               >
@@ -94,10 +94,10 @@ export default function ClientLogoMarquee({
               <div
                 key={`${client.id}-${idx}`}
                 aria-hidden={isDuplicate ? true : undefined}
-                className="shrink-0 group flex items-center gap-4 px-5 py-4 bg-white rounded-2xl border border-slate-200/90 hover:border-[#1B3B8B]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[340px] sm:min-w-[420px] max-w-[460px]"
+                className="shrink-0 group flex items-center gap-4 px-5 py-4 bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#0F2557]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[340px] sm:min-w-[420px] max-w-[460px]"
               >
                 {/* Prominent Large Logo Box (Expanded for Maximum Visibility) */}
-                <div className="relative w-32 sm:w-40 h-22 sm:h-24 shrink-0 bg-white rounded-xl p-2 border border-slate-200/90 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#1B3B8B]/40 transition-colors">
+                <div className="relative w-32 sm:w-40 h-22 sm:h-24 shrink-0 bg-white rounded-xl p-2 border border-[#E2E8F0] shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 transition-colors">
                   {client.logo ? (
                     <Image
                       src={client.logo}
@@ -107,20 +107,20 @@ export default function ClientLogoMarquee({
                       className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
                     />
                   ) : (
-                    <Building2 className="w-10 h-10 text-[#1B3B8B]" />
+                    <Building2 className="w-10 h-10 text-[#0F2557]" />
                   )}
                 </div>
 
                 {/* Client Name & Details */}
                 <div className="flex-1 min-w-0 text-left space-y-1">
-                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#D9252A] block leading-tight">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#DC2626] block leading-tight">
                     {client.category.split("&")[0].trim()}
                   </span>
-                  <h4 className="text-sm sm:text-base font-bold text-[#0F1E36] font-heading leading-snug line-clamp-2 group-hover:text-[#1B3B8B] transition-colors">
+                  <h4 className="text-sm sm:text-base font-bold text-[#0B1B3D] font-heading leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
                     {client.shortName || client.name}
                   </h4>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                    <MapPin className="w-3.5 h-3.5 text-[#1B3B8B] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#0F2557] shrink-0" />
                     <span className="whitespace-normal leading-tight text-[11px]">{client.location.split(",")[0]}</span>
                   </div>
                 </div>
