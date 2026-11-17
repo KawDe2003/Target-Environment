@@ -330,6 +330,22 @@ h1, h2, h3, h4, h5, h6 {
   pointer-events: none;
 }
 
+/* Ticker slide up animation */
+@keyframes tickerSlideUp {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-ticker-slide {
+  animation: tickerSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Moving Client Logos Marquee Animation */
 @keyframes marqueeLeft {
   0% {

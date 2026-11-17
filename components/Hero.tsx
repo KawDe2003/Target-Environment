@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,16 +14,66 @@ import {
   ArrowRight,
   Award,
   Users,
+  Leaf,
 } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 
+const TICKER_ITEMS = [
+  {
+    icon: ShieldCheck,
+    tag: "550+ CREW",
+    tagColor: "bg-[#DC2626] text-white",
+    iconColor: "text-[#DC2626]",
+    title: "550+ Police-Vetted Cleaners",
+    sub: "Zero casual daily hires",
+  },
+  {
+    icon: Award,
+    tag: "NATIONAL SITES",
+    tagColor: "bg-[#0B1B3D] text-white",
+    iconColor: "text-[#0F2557]",
+    title: "Cleaning Partner for BIA Airport & Ministries",
+    sub: "Hospital & state grade",
+  },
+  {
+    icon: Leaf,
+    tag: "100% ECO-SAFE",
+    tagColor: "bg-[#16A34A] text-white",
+    iconColor: "text-[#16A34A]",
+    title: "Certified Non-Toxic Detergents",
+    sub: "Safe for infants & pets",
+  },
+  {
+    icon: MapPin,
+    tag: "COLOMBO 14 HQ",
+    tagColor: "bg-[#0F2557] text-white",
+    iconColor: "text-[#DC2626]",
+    title: "Mobile Dispatch Across Colombo 1–15",
+    sub: "Daily shifts 7:30 AM – 7:30 PM",
+  },
+];
+
 export default function Hero() {
+  const [tickerIndex, setTickerIndex] = useState(0);
+  const [isTickerPaused, setIsTickerPaused] = useState(false);
+
+  useEffect(() => {
+    if (isTickerPaused) return;
+    const interval = setInterval(() => {
+      setTickerIndex((prev) => (prev + 1) % TICKER_ITEMS.length);
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [isTickerPaused]);
+
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
 
   const whatsappUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
     "Hello Target Environmental Services! I would like to inquire about cleaning services in Colombo."
   )}`;
+
+  const currentItem = TICKER_ITEMS[tickerIndex];
+  const CurrentIcon = currentItem.icon;
 
   return (
     <section className="bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-slate-200 pt-8 pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
@@ -34,12 +84,52 @@ export default function Hero() {
           
           {/* Left Column: Direct Corporate Information & Authority */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left animate-fade-in-up">
-            {/* Real Business Identification */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-2xs text-xs font-semibold text-[#0F2557] hover:border-[#0F2557]/40 transition-colors">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0 pulse-ring text-[#DC2626]" />
-              <span className="font-extrabold text-[#0F2557]">Target Environmental Services Company (Pvt) Ltd.</span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="text-slate-500 font-medium hidden sm:inline">Colombo 14 HQ</span>
+            {/* Auto-Rotating Micro Trust Ticker */}
+            <div
+              className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-xs font-semibold text-[#0F2557] hover:border-[#0F2557]/50 transition-all cursor-default select-none max-w-full"
+              onMouseEnter={() => setIsTickerPaused(true)}
+              onMouseLeave={() => setIsTickerPaused(false)}
+              role="region"
+              aria-label="Target Environmental highlights"
+            >
+              {/* Category Pill Tag */}
+              <span
+                className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded-full shrink-0 transition-colors duration-300 ${currentItem.tagColor}`}
+              >
+                {currentItem.tag}
+              </span>
+
+              {/* Smooth Animated Content */}
+              <div className="relative h-5 overflow-hidden flex items-center min-w-0">
+                <div
+                  key={tickerIndex}
+                  className="flex items-center gap-1.5 truncate animate-ticker-slide"
+                >
+                  <CurrentIcon className={`w-3.5 h-3.5 shrink-0 ${currentItem.iconColor}`} />
+                  <span className="font-bold text-[#0B1B3D] truncate">
+                    {currentItem.title}
+                  </span>
+                  <span className="text-slate-300 hidden md:inline shrink-0">•</span>
+                  <span className="text-slate-500 font-medium text-[11px] hidden md:inline truncate">
+                    {currentItem.sub}
+                  </span>
+                </div>
+              </div>
+
+              {/* Progress Dash Indicators */}
+              <div className="hidden sm:flex items-center gap-1 shrink-0 pl-1.5 border-l border-slate-200">
+                {TICKER_ITEMS.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setTickerIndex(i)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      tickerIndex === i ? "w-4 bg-[#DC2626]" : "w-1.5 bg-slate-200 hover:bg-slate-300"
+                    }`}
+                    aria-label={`Highlight ${i + 1} of ${TICKER_ITEMS.length}`}
+                  />
+                ))}
+              </div>
             </div>
 
             {/* Clear, Grounded Headline */}
