@@ -194,9 +194,9 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3">
                   <Award className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">Transparent LKR Pricing</h3>
+                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">Transparent Quotations</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Upfront quotes with no hidden charges, unexpected transport surcharges, or surprise fees.
+                  Upfront, tailored quotations with no hidden charges, unexpected transport surcharges, or surprise fees.
                 </p>
               </div>
             </div>

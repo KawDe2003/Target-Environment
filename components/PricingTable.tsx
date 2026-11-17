@@ -15,19 +15,19 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Honest &amp; Upfront</span>
+            <span>Service Packages &amp; Scope</span>
           </div>
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-            Transparent Rates in Sri Lankan Rupees (LKR)
+            Tailored Service Packages &amp; Quotations
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Choose the cleaning tier that matches your property size and cleaning requirements.
+            Choose the cleaning tier that matches your property size and scope. We provide itemized quotations customized to your layout with zero advance fees.
           </p>
 
           {/* Professional transparency disclaimer */}
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-            <span>Estimated pricing — final quote confirmed after property inspection</span>
+            <span>All packages are custom quoted following assessment • Free on-site inspection</span>
           </div>
         </div>
 
@@ -95,27 +95,26 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                     </p>
                   </div>
 
-                  {/* Price Block */}
+                  {/* Quotation Scope Block */}
                   <div className="mb-6 pb-6 border-b border-slate-200/40">
                     <span
                       className={`text-xs font-bold uppercase tracking-wider block mb-1 ${
                         isPopular || isAnnual ? "text-slate-200" : "text-slate-500"
                       }`}
                     >
-                      {isAnnual ? "Annual Contract Rate" : "Estimated Starting Rate"}
+                      Quotation Type
                     </span>
                     <div className="flex items-baseline gap-1">
                       <span
                         className={`font-black font-heading ${
-                          isAnnual ? "text-2xl sm:text-3xl text-white" : isPopular ? "text-3xl sm:text-4xl text-white" : "text-3xl sm:text-4xl text-[#0B1B3D]"
+                          isAnnual ? "text-2xl sm:text-3xl text-white" : isPopular ? "text-2xl sm:text-3xl text-white" : "text-2xl sm:text-3xl text-[#0B1B3D]"
                         }`}
                       >
                         {tier.startingPrice}
                       </span>
-                      {isAnnual && <span className="text-sm text-slate-300 font-bold">/yr</span>}
                     </div>
                     <span
-                      className={`text-xs mt-1 block font-bold ${
+                      className={`text-xs mt-1.5 block font-bold ${
                         isAnnual ? "text-slate-300" : isPopular ? "text-slate-200" : "text-[#0F2557]"
                       }`}
                     >

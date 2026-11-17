@@ -23,7 +23,7 @@ export default function CTASection() {
         </h2>
 
         <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed font-normal">
-          Book your trusted cleaning team today. Upfront pricing in LKR, background-checked cleaners, and guaranteed satisfaction from Kotahena.
+          Book your trusted cleaning team today. Transparent tailored quotations, background-checked cleaners, and guaranteed satisfaction from Kotahena.
         </p>
 
         {/* Action Buttons in Red Brand CTA */}

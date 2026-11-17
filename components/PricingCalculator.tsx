@@ -24,48 +24,15 @@ export default function PricingCalculator() {
   const [modalData, setModalData] = useState<QuoteModalData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const ADD_ON_PRICES = {
-    oven: { label: "Oven & Extractor Degreasing", price: 2500 },
-    fridge: { label: "Refrigerator Deep Sanitization", price: 2000 },
-    balcony: { label: "Balcony Scrub & Drain Detailing", price: 3000 },
-    carpet: { label: "Carpet Hot-Extraction (1 Room)", price: 3500 },
-    sofa: { label: "Upholstery Sofa Shampooing", price: 4500 },
+  const ADD_ON_ITEMS = {
+    oven: { label: "Oven & Extractor Degreasing", tag: "Heavy Degreasing" },
+    fridge: { label: "Refrigerator Deep Sanitization", tag: "Hygiene Sanitization" },
+    balcony: { label: "Balcony Scrub & Drain Detailing", tag: "Exterior Jet-Wash" },
+    carpet: { label: "Carpet Hot-Extraction (1 Room)", tag: "Heated Extraction" },
+    sofa: { label: "Upholstery Sofa Shampooing", tag: "Deep Shampoo" },
   };
 
-  const calculatedEstimate = useMemo(() => {
-    let base = 7000;
-    if (propertyType === "house") base = 9500;
-    if (propertyType === "office") base = 12000;
-
-    const roomCost = bedrooms * 1800 + bathrooms * 1500;
-    const depthMultiplier = cleanType === "deep" ? 1.45 : 1.0;
-    let subtotal = (base + roomCost) * depthMultiplier;
-
-    let addOnTotal = 0;
-    if (addOns.oven) addOnTotal += ADD_ON_PRICES.oven.price;
-    if (addOns.fridge) addOnTotal += ADD_ON_PRICES.fridge.price;
-    if (addOns.balcony) addOnTotal += ADD_ON_PRICES.balcony.price;
-    if (addOns.carpet) addOnTotal += ADD_ON_PRICES.carpet.price;
-    if (addOns.sofa) addOnTotal += ADD_ON_PRICES.sofa.price;
-
-    let total = subtotal + addOnTotal;
-
-    let discount = 0;
-    if (frequency === "weekly") discount = total * 0.15;
-    if (frequency === "biweekly") discount = total * 0.1;
-
-    const finalTotal = Math.round((total - discount) / 100) * 100;
-    const minEstimate = Math.round((finalTotal * 0.95) / 100) * 100;
-    const maxEstimate = Math.round((finalTotal * 1.05) / 100) * 100;
-
-    return {
-      finalTotal,
-      minEstimate,
-      maxEstimate,
-      discount,
-      addOnTotal,
-    };
-  }, [propertyType, bedrooms, bathrooms, cleanType, frequency, addOns]);
+  const activeAddonsCount = Object.values(addOns).filter(Boolean).length;
 
   const toggleAddOn = (key: keyof typeof addOns) => {
     setAddOns((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -77,10 +44,9 @@ export default function PricingCalculator() {
   const handleWhatsAppSend = async () => {
     const activeAddonsList = Object.entries(addOns)
       .filter(([, active]) => active)
-      .map(([k]) => ADD_ON_PRICES[k as keyof typeof ADD_ON_PRICES].label)
+      .map(([k]) => ADD_ON_ITEMS[k as keyof typeof ADD_ON_ITEMS].label)
       .join(", ") || "None";
 
-    const priceRangeStr = `LKR ${calculatedEstimate.minEstimate.toLocaleString()} – LKR ${calculatedEstimate.maxEstimate.toLocaleString()}`;
     let refId = `TES-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
     try {
@@ -94,7 +60,7 @@ export default function PricingCalculator() {
           propertyType: propertyType.toUpperCase(),
           size: `${bedrooms} Bed, ${bathrooms} Bath`,
           suburb: "Colombo Greater Area",
-          calculatedEstimate: priceRangeStr,
+          calculatedEstimate: "Custom Quotation Requested",
           notes: `Add-ons: ${activeAddonsList} | Frequency: ${frequency}`,
           source: "interactive_calculator",
         }),
@@ -115,23 +81,21 @@ export default function PricingCalculator() {
       propertyType: `${propertyType.toUpperCase()} (${bedrooms} BHK, ${bathrooms} Baths)`,
       size: `${frequency} cleaning schedule`,
       suburb: "Colombo Metro",
-      estimatedPrice: priceRangeStr,
+      estimatedPrice: "Custom Quotation Upon Inspection",
     });
     setIsModalOpen(true);
 
     if (hasWa) {
-      const msg = `*CALCULATOR ESTIMATE - TARGET ENVIRONMENTAL SERVICES*
+      const msg = `*CLEANING SCOPE & QUOTATION REQUEST - TARGET ENVIRONMENTAL SERVICES*
 Reference ID: ${refId}
 ----------------------------------------
 *Property:* ${propertyType.toUpperCase()}
-*Bedrooms:* ${bedrooms} | *Bathrooms:* ${bathrooms}
+*Layout:* ${bedrooms} Bedrooms | ${bathrooms} Bathrooms
 *Clean Depth:* ${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"}
-*Frequency:* ${frequency === "weekly" ? "Weekly (15% Off)" : frequency === "biweekly" ? "Bi-Weekly (10% Off)" : "One-Time"}
+*Frequency:* ${frequency === "weekly" ? "Weekly Scheduled Shifts" : frequency === "biweekly" ? "Bi-Weekly Scheduled Shifts" : "One-Time Clean"}
 *Add-ons:* ${activeAddonsList}
 ----------------------------------------
-*Estimated Range:* ${priceRangeStr}
-----------------------------------------
-_Please confirm availability for my Colombo property._`;
+_Please provide a tailored quotation and confirm crew availability for my Colombo property._`;
 
       const encoded = encodeURIComponent(msg);
       window.open(`https://wa.me/${cleanWaNumber}?text=${encoded}`, "_blank", "noopener,noreferrer");
@@ -145,19 +109,19 @@ _Please confirm availability for my Colombo property._`;
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Interactive Cost Estimator</span>
+            <span>Interactive Scope &amp; Quotation Estimator</span>
           </div>
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-            Estimate Your Cleaning Cost
+            Configure Scope &amp; Request a Quote
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
-            Customize your layout and add-ons below for an estimated price in Sri Lankan Rupees.
+            Select your property type, layout, and specialty add-ons below to request a tailored quotation.
           </p>
 
-          {/* Estimated pricing disclaimer */}
+          {/* Quotation disclaimer */}
           <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-            <span>Estimated pricing — final quote confirmed after property inspection</span>
+            <span>All services are custom quoted • Itemized quote confirmed upon inspection</span>
           </div>
         </div>
 
@@ -355,7 +319,7 @@ _Please confirm availability for my Colombo property._`;
                 4. Optional Add-On Specialties
               </label>
               <div className="space-y-2">
-                {Object.entries(ADD_ON_PRICES).map(([key, item]) => {
+                {Object.entries(ADD_ON_ITEMS).map(([key, item]) => {
                   const isChecked = addOns[key as keyof typeof addOns];
                   return (
                     <label
@@ -379,8 +343,8 @@ _Please confirm availability for my Colombo property._`;
                         </div>
                         <span>{item.label}</span>
                       </div>
-                      <span className="text-xs font-bold text-[#0F2557]">
-                        +LKR {item.price.toLocaleString()}
+                      <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-slate-200">
+                        {item.tag}
                       </span>
                     </label>
                   );
@@ -394,10 +358,10 @@ _Please confirm availability for my Colombo property._`;
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                  Estimate Breakdown
+                  Configured Scope Summary
                 </span>
                 <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
-                  Colombo Coverage
+                  Colombo Operations
                 </span>
               </div>
 
@@ -405,7 +369,7 @@ _Please confirm availability for my Colombo property._`;
                 <div className="flex justify-between">
                   <span>Base &amp; Layout:</span>
                   <span className="font-semibold text-slate-800">
-                    {propertyType.toUpperCase()} ({bedrooms}R, {bathrooms}B)
+                    {propertyType.toUpperCase()} ({bedrooms} Bedrooms, {bathrooms} Baths)
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -414,32 +378,34 @@ _Please confirm availability for my Colombo property._`;
                     {cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"}
                   </span>
                 </div>
-                {calculatedEstimate.addOnTotal > 0 && (
-                  <div className="flex justify-between">
-                    <span>Add-ons:</span>
-                    <span className="font-bold text-[#0F2557]">
-                      +LKR {calculatedEstimate.addOnTotal.toLocaleString()}
-                    </span>
-                  </div>
-                )}
-                {calculatedEstimate.discount > 0 && (
-                  <div className="flex justify-between text-[#16A34A] font-bold">
-                    <span>Frequency Discount:</span>
-                    <span>-LKR {calculatedEstimate.discount.toLocaleString()}</span>
-                  </div>
-                )}
+                <div className="flex justify-between">
+                  <span>Frequency:</span>
+                  <span className="font-semibold text-slate-800">
+                    {frequency === "weekly" ? "Weekly Scheduled Shifts" : frequency === "biweekly" ? "Bi-Weekly Scheduled Shifts" : "One-Time Clean"}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Add-on Specialties:</span>
+                  <span className="font-bold text-[#0F2557]">
+                    {activeAddonsCount > 0 ? `${activeAddonsCount} Selected` : "None"}
+                  </span>
+                </div>
+                <div className="flex justify-between text-[#16A34A] font-semibold">
+                  <span>Satisfaction Promise:</span>
+                  <span>Free 24h Re-Clean Guarantee</span>
+                </div>
               </div>
 
-              {/* Final Number */}
+              {/* Final Number / Quotation Status */}
               <div className="py-6 text-center">
                 <span className="text-xs text-slate-500 uppercase tracking-widest block font-bold mb-1">
-                  Estimated Range
+                  Quotation Status
                 </span>
                 <div className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
-                  LKR {calculatedEstimate.minEstimate.toLocaleString()} – {calculatedEstimate.maxEstimate.toLocaleString()}
+                  Free Custom Quote
                 </div>
                 <span className="text-[11px] text-slate-500 block mt-1">
-                  Transparent upfront estimate • Final quote confirmed after inspection
+                  Itemized quote confirmed upon inspection • Zero advance deposit
                 </span>
               </div>
             </div>
@@ -451,18 +417,18 @@ _Please confirm availability for my Colombo property._`;
                 className="w-full min-h-[50px] py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 btn-pressable btn-shine active:scale-95 group"
               >
                 <MessageSquare className="w-5 h-5 text-white transition-transform duration-200 group-hover:scale-110" />
-                <span>{hasWa ? "Send Estimate via WhatsApp & Get ID" : "Inquire with Cleaning Team"}</span>
+                <span>{hasWa ? "Send Scope via WhatsApp for Quote" : "Inquire with Cleaning Team"}</span>
               </button>
 
               <Link
-                href={`/contact?propertyType=${encodeURIComponent(propertyType)}&bedrooms=${encodeURIComponent(bedrooms)}&standard=${encodeURIComponent(cleanType)}&estimate=LKR+${calculatedEstimate.minEstimate.toLocaleString()}+-+${calculatedEstimate.maxEstimate.toLocaleString()}`}
+                href={`/contact?propertyType=${encodeURIComponent(propertyType)}&bedrooms=${encodeURIComponent(bedrooms)}&standard=${encodeURIComponent(cleanType)}`}
                 className="w-full min-h-[46px] py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#E2E8F0] transition-all flex items-center justify-center gap-2 text-center active:scale-95"
               >
                 <span>Proceed to Official Booking Form &rarr;</span>
               </Link>
 
               <p className="text-[11px] text-slate-400 text-center">
-                Our supervisor confirms availability upon review.
+                Our supervisor confirms availability and dispatch schedule.
               </p>
             </div>
           </div>
@@ -471,9 +437,9 @@ _Please confirm availability for my Colombo property._`;
         {/* Mobile Sticky Estimate Bar (shows for mobile users without scrolling down) */}
         <div className="lg:hidden mt-6 bg-[#0B1B3D] text-white p-4 rounded-2xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 border border-slate-700">
           <div className="text-center sm:text-left w-full sm:w-auto">
-            <span className="text-[10px] text-slate-300 uppercase tracking-widest block font-bold">Estimated Cost</span>
-            <span className="text-xl font-black text-white font-heading">
-              LKR {calculatedEstimate.minEstimate.toLocaleString()} – {calculatedEstimate.maxEstimate.toLocaleString()}
+            <span className="text-[10px] text-slate-300 uppercase tracking-widest block font-bold">Configured Scope</span>
+            <span className="text-lg font-black text-white font-heading">
+              {propertyType.toUpperCase()} ({bedrooms}R, {bathrooms}B) • Free Quote
             </span>
           </div>
           <button

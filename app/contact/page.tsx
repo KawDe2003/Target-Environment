@@ -463,8 +463,8 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                             {s.title} ({s.startingPrice})
                           </option>
                         ))}
-                        <option value="Essential Annual Contract (LKR 240,000/yr)">
-                          Essential Annual Facility Contract (LKR 240,000/yr)
+                        <option value="Essential Annual Facility Contract">
+                          Essential Annual Facility Contract (Custom Scope)
                         </option>
                       </select>
                     </div>

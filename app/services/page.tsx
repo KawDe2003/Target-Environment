@@ -185,13 +185,13 @@ export default function ServicesPage() {
 
                   <div className="pt-3 border-t border-slate-200/60">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                      Starting From
+                      Quotation
                     </span>
                     <span className="text-2xl font-black text-[#0B1B3D] font-heading block">
-                      {service.startingPrice}
+                      Custom Quotation
                     </span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
-                      Estimated rate in LKR • Equipment and detergents included
+                      Tailored to your space • All equipment and detergents included
                     </span>
                   </div>
 

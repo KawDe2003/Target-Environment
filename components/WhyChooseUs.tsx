@@ -25,10 +25,10 @@ const USPs = [
   },
   {
     icon: DollarSign,
-    title: "Upfront Fixed Rates in LKR",
-    desc: "Clear estimates in Sri Lankan Rupees before any work begins. What is agreed upon is what you pay. Zero surprise travel surcharges or hidden consumables fees across Colombo.",
-    badge: "Upfront Quotes",
-    distinction: "Fixed prices in LKR with zero surprise extras",
+    title: "Transparent & Itemized Quotations",
+    desc: "Clear, customized quotations provided before any work begins. Tailored to your exact floor plan with zero hidden travel surcharges or surprise consumables fees across Colombo.",
+    badge: "Free Quotations",
+    distinction: "Itemized quotes with zero surprise extras",
   },
   {
     icon: Clock,

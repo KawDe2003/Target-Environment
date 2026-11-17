@@ -86,8 +86,8 @@ export const SITE_CONFIG = {
   },
 
   // Pricing transparency notice
-  pricingDisclaimer: "Estimated pricing — final quote confirmed after property inspection",
-  draftPricingNotice: "Estimated pricing — final quote confirmed after property inspection",
+  pricingDisclaimer: "All services are custom quoted based on property size, layout, and required scope",
+  draftPricingNotice: "All services are custom quoted based on property size, layout, and required scope",
 
   // Verified Official Contact Details (from Company Letterhead)
   contact: {
@@ -275,7 +275,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Comprehensive home cleaning tailored for Colombo apartments, residencies, and houses. Available as one-off cleans or recurring upkeep.",
     fullDesc: "From high-rise apartments in Colombo to houses in Kotahena, our residential cleaning service keeps your home clean and fresh. We handle dusting, vacuuming, floor scrubbing, kitchen degreasing, bathroom descaling, and linen arrangement with eco-conscious care.",
     iconName: "Home",
-    startingPrice: "LKR 8,500",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "3 – 5 hours",
     idealFor: "Busy professionals, families, elderly residents, and condo owners across Colombo.",
     features: [
@@ -323,7 +323,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Reliable cleaning solutions for corporate offices, retail spaces, clinics, and coworking hubs in Colombo's business districts.",
     fullDesc: "Keep your workspace hygienic, welcoming, and productive. Target Environmental Services provides flexible after-hours or early-morning cleaning protocols for corporate facilities in Fort, Maradana, Kollupitiya, and beyond. We supply commercial equipment and eco-safe consumables.",
     iconName: "Building",
-    startingPrice: "LKR 14,000",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "Tailored shift schedules",
     idealFor: "Corporate offices, law chambers, clinics, retail showrooms, and tech startups.",
     features: [
@@ -366,7 +366,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Intensive top-to-bottom restoration tackling stubborn grease, grime, limescale, and allergens in hard-to-reach areas.",
     fullDesc: "Our signature deep cleaning service is engineered for spaces that need comprehensive renewal. Perfect for annual festive cleans or properties that have not been professionally detailed in months. We clean behind heavy appliances, inside cupboards, and under furniture.",
     iconName: "Sparkles",
-    startingPrice: "LKR 18,500",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "5 – 8 hours",
     idealFor: "Annual deep renewal, festive preparations, neglected properties, and pre-event hosting.",
     features: [
@@ -394,7 +394,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Guaranteed handover standard for tenants, landlords, and real estate managers. Ensure smooth inspection returns.",
     fullDesc: "Moving in Colombo is busy enough without having to scrub ovens or prior tenants' grime. We deliver thorough tenancy changeover cleaning trusted by Colombo renters and property managers. Every closet, cabinet, tile, and appliance is left ready for the next occupant.",
     iconName: "Briefcase",
-    startingPrice: "LKR 16,000",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "4 – 6 hours",
     idealFor: "Tenants securing security deposits, landlords preparing rentals, and new homeowners.",
     features: [
@@ -422,7 +422,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Deep hot-water extraction and shampooing for rugs, office fitted carpets, sofas, dining chairs, and mattresses.",
     fullDesc: "Colombo's humid tropical weather makes carpets and upholstered furniture vulnerable to dust mites, humidity odors, and stains. Our industrial extraction machines and fabric-safe solutions lift embedded soil, restore fabric appearance, and eliminate lingering odors.",
     iconName: "Layers",
-    startingPrice: "LKR 7,500",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "2 – 4 hours (Quick-dry extraction)",
     idealFor: "Homes with pets or children, allergy sufferers, sofas, and corporate carpeted floors.",
     features: [
@@ -450,7 +450,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Heavy-duty clearing of plaster dust, paint splatter, cement grout haze, and fine construction debris after renovations.",
     fullDesc: "Finished a renovation or new build in Colombo? Fine construction dust settles everywhere: inside AC ducts, along window channels, and over brand new flooring. We deploy industrial HEPA vacuums, specialized residue removers, and dust containment to turn a construction site into a move-in ready space.",
     iconName: "Trash2",
-    startingPrice: "LKR 22,000",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "1 – 2 full shifts",
     idealFor: "Architects, interior contractors, building managers, and homeowners concluding refurbishments.",
     features: [
@@ -476,7 +476,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Targeted cold-mist fogging and certified antimicrobial treatments for homes, offices, schools, and medical practices.",
     fullDesc: "Protect your family, guests, and workforce against viruses, bacteria, and seasonal mold. We use non-bleach, eco-friendly biocidal solutions certified for food preparation areas, schools, clinics, and residential spaces across Colombo.",
     iconName: "Shield",
-    startingPrice: "LKR 9,500",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "1 – 2 hours",
     idealFor: "Post-illness sanitization, schools, daycares, clinics, and dense offices.",
     features: [
@@ -502,7 +502,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Streak-free glass cleaning for apartment balconies, showroom facades, skylights, and floor-to-ceiling windows.",
     fullDesc: "Colombo's coastal sea breeze brings airborne salt, humidity grime, and road exhaust that create cloudy films on glass. Our purified-water wash systems and squeegees leave your panes transparent without scratching or chemical residue.",
     iconName: "Droplets",
-    startingPrice: "LKR 6,500",
+    startingPrice: "Custom Quotation",
     turnaroundTime: "2 – 3 hours",
     idealFor: "Condominium sea-facing balconies, showroom storefronts, glass partitions, and villas.",
     features: [
@@ -525,13 +525,13 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-// DRAFT PRICING — confirm with business owner before launch
+// Verified Service Packages & Quotation Tiers
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: "basic-refresh",
     name: "Basic Refresh Clean",
     tagline: "Essential maintenance for maintained spaces",
-    startingPrice: "LKR 8,500", // DRAFT PRICING
+    startingPrice: "Custom Quotation",
     frequency: "Single visit or weekly upkeep",
     idealFor: "Small Colombo apartments (1–2 bedrooms) or regular weekly upkeep",
     highlights: [
@@ -547,13 +547,13 @@ export const PRICING_TIERS: PricingTier[] = [
       "Grout scrubbing and limescale removal",
       "Balcony pressure washing",
     ],
-    ctaText: "Book Basic Refresh",
+    ctaText: "Request Free Quote",
   },
   {
     id: "standard-care",
     name: "Standard Deep Care",
     tagline: "Comprehensive full-property overhaul",
-    startingPrice: "LKR 14,500", // DRAFT PRICING
+    startingPrice: "Custom Quotation",
     popular: true,
     frequency: "Bi-weekly, monthly or seasonal",
     idealFor: "2–4 bedroom homes, family apartments, or busy offices",
@@ -567,13 +567,13 @@ export const PRICING_TIERS: PricingTier[] = [
       "High-touch surface sanitization pass",
       "Dedicated vetted cleaning crew",
     ],
-    ctaText: "Get Standard Quote",
+    ctaText: "Request Standard Quote",
   },
   {
     id: "deep-sanitization",
     name: "Elite Deep & Sanitization",
     tagline: "Total restoration with sanitization fogging",
-    startingPrice: "LKR 24,000", // DRAFT PRICING
+    startingPrice: "Custom Quotation",
     frequency: "Pre/post move, annual festive, or renovation handover",
     idealFor: "Move-in/out, post-construction, large villas, or allergy-conscious homes",
     highlights: [
@@ -586,17 +586,17 @@ export const PRICING_TIERS: PricingTier[] = [
       "Full window frame, track and glass detailing",
       "Satisfaction guaranteed inspection re-clean pass",
     ],
-    ctaText: "Book Elite Deep Clean",
+    ctaText: "Request Elite Quote",
   },
   {
     id: "essential-annual",
     name: "Essential Annual Contract",
     tagline: "Dedicated ongoing facility maintenance — offices, clinics & commercial premises",
-    startingPrice: "LKR 240,000", // DRAFT PRICING — per year (12 monthly visits)
-    frequency: "12 scheduled monthly visits per year",
+    startingPrice: "Contract Quotation",
+    frequency: "Custom commercial shifts & schedules",
     idealFor: "Small-to-medium offices, clinics, retail shops, and commercial premises in Colombo",
     highlights: [
-      "12 scheduled monthly cleaning visits (1 per month)",
+      "Tailored scheduled cleaning visits and routine shifts",
       "Dedicated vetted cleaning team assigned to your facility",
       "Floor sweeping, vacuuming and wet mopping of all areas",
       "Surface dusting and workstation sanitization",
@@ -608,11 +608,11 @@ export const PRICING_TIERS: PricingTier[] = [
       "Single point of contact — no call-centre runaround",
     ],
     excluded: [
-      "Intensive deep cleaning (available as a paid add-on)",
+      "Intensive deep cleaning (available as a custom scope)",
       "Carpet hot-water extraction",
       "Post-construction or renovation cleanup",
     ],
-    ctaText: "Inquire About Annual Contract",
+    ctaText: "Inquire for Annual Contract",
   },
 ];
 
@@ -722,8 +722,8 @@ export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
     category: "Pricing",
-    question: "How are your cleaning prices calculated?",
-    answer: "Our rates are quoted upfront in Sri Lankan Rupees (LKR). Residential pricing is based on property type, number of bedrooms/bathrooms, and whether you require a Basic Refresh or Deep Clean. Commercial projects are priced based on square footage and shift frequency. There are no hidden fees or surprise surcharges.",
+    question: "How do I receive a cleaning quotation?",
+    answer: "We provide free, transparent quotations tailored to your exact property type, square footage, and cleaning requirements. Residential cleans are quoted following an assessment of your bedrooms and layout, while commercial facilities receive an itemized proposal following a site inspection. There are zero hidden fees or advance deposits.",
   },
   {
     id: "faq-2",

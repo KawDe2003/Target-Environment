@@ -136,7 +136,7 @@ export default function RootLayout({
         "closes": "19:30",
       },
     ],
-    "priceRange": "LKR 6,500 - LKR 240,000",
+    "priceRange": "$$",
     "currenciesAccepted": "LKR",
     "paymentAccepted": "Cash, Bank Transfer, LankaQR",
     "areaServed": [

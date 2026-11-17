@@ -6,7 +6,7 @@ const STEPS = [
   {
     step: "01",
     title: "Request a Free Quote",
-    desc: "Share your property size and cleaning needs via our online form or direct inquiry. We provide a tailored, fixed LKR estimate.",
+    desc: "Share your property size and cleaning needs via our online form or direct inquiry. We provide a tailored, itemized quotation.",
     icon: MessageSquare,
   },
   {

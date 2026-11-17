@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             </h2>
             <p className="mb-2">We use collected details solely for:</p>
             <ul className="list-disc pl-5 space-y-1 text-xs">
-              <li>Calculating and delivering your cleaning quotation in Sri Lankan Rupees (LKR).</li>
+              <li>Calculating and delivering your tailored cleaning quotation.</li>
               <li>Coordinating cleaning crew arrivals and dispatch logistics from our Colombo 14 depot.</li>
               <li>Customer service communication regarding service confirmation or follow-up inspections.</li>
             </ul>

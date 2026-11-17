@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/lib/config";
 // Condensed, clean primary routes that work identically on every page
 const NAV_LINKS = [
   { name: "Services", href: "/services" },
-  { name: "Pricing", href: "/pricing" },
+  { name: "Packages & Quote", href: "/pricing" },
   { name: "Clients & Results", href: "/clients" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },

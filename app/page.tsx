@@ -63,7 +63,7 @@ export default function Home() {
       {/* 6. Before & After Visual Restoration Slider */}
       <BeforeAfterSlider />
 
-      {/* 7. Pricing Teaser (Rates from LKR 8,500) -> links to /pricing */}
+      {/* 7. Service Packages & Quotation Teaser -> links to /pricing */}
       <PricingTeaser />
 
       {/* 8. Service Area Coverage Map (Kotahena HQ & Colombo 01-15 Zones) */}

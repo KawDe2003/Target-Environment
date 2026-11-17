@@ -13,20 +13,20 @@ export default function PricingTeaser() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Honest &amp; Transparent Rates</span>
+            <span>Service Packages &amp; Quotations</span>
           </div>
 
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-            Transparent Rates in Sri Lankan Rupees (LKR)
+            Tailored Service Packages &amp; Free Quotations
           </h2>
 
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            From single-visit residential refreshes starting at LKR 8,500 to comprehensive corporate annual contracts. No hidden fees or surprise travel surcharges.
+            From single-visit residential refreshes to comprehensive corporate facility contracts. Every cleaning scope is custom-quoted to your exact floor plan with zero hidden fees.
           </p>
 
           <div className="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-            <span>Estimated pricing — final quote confirmed after property inspection</span>
+            <span>All services are custom quoted • Zero advance deposit required</span>
           </div>
         </div>
 
@@ -137,7 +137,7 @@ export default function PricingTeaser() {
                       : "bg-[#0F2557] text-white hover:bg-[#0B1B3D]"
                   }`}
                 >
-                  <span>View Details &amp; Calculator</span>
+                  <span>View Scope &amp; Get Quote</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -149,10 +149,10 @@ export default function PricingTeaser() {
         <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <h3 className="text-lg font-bold text-[#0B1B3D] font-heading mb-1">
-              Want to customize your layout and get an instant cost calculation?
+              Want to configure your layout and get an immediate customized quotation?
             </h3>
             <p className="text-xs text-slate-600">
-              Use our interactive Colombo Cleaning Cost Calculator to select bedrooms, bathrooms, and add-on specialties.
+              Use our interactive Colombo Scope &amp; Quotation Estimator to select bedrooms, bathrooms, and add-on specialties.
             </p>
           </div>
 
@@ -160,7 +160,7 @@ export default function PricingTeaser() {
             href="/pricing"
             className="shrink-0 px-8 py-4 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 flex items-center gap-2 btn-shine group"
           >
-            <span>See Full Pricing &amp; Get an Estimate</span>
+            <span>Configure Scope &amp; Request Quote</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>

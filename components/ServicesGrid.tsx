@@ -106,7 +106,7 @@ export default function ServicesGrid({
 
                 <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
                   <span className="font-extrabold text-[#0F2557]">
-                    From {service.startingPrice}
+                    Free Custom Quote
                   </span>
                   <span className="inline-flex items-center text-slate-400 group-hover:text-[#DC2626] font-semibold text-[11px] transition-colors">
                     <span>Details</span>

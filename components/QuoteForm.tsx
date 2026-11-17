@@ -321,7 +321,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
         <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
             <span className="text-[#0F2557] font-bold block text-sm">
-              Starting Base: {selectedService.startingPrice}
+              Quotation: {selectedService.startingPrice}
             </span>
             <span className="text-slate-600 text-[11px] block">
               Estimated duration: {selectedService.turnaroundTime} • All detergents &amp; equipment provided

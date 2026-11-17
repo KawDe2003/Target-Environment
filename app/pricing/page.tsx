@@ -7,22 +7,22 @@ import QuoteForm from "@/components/QuoteForm";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Cleaning Service Rates in LKR & Instant Cost Calculator | Target Environmental Services",
+  title: "Cleaning Packages & Free Quotation Request | Target Environmental Services",
   description:
-    "Transparent cleaning rates in Sri Lankan Rupees (LKR) with no hidden fees. From Basic Refresh at LKR 8,500 to Annual Commercial Contracts. Use our instant Colombo cost calculator.",
+    "Tailored cleaning service packages and free quotations in Colombo. Customize your property requirements and receive an itemized quote with zero advance fees.",
   keywords: [
-    "cleaning prices Sri Lanka",
-    "cleaning rates Colombo LKR",
+    "cleaning quotation Colombo",
+    "cleaning packages Colombo",
     "annual cleaning contract Colombo",
-    "office cleaning price Sri Lanka",
-    "deep cleaning cost Colombo",
+    "office cleaning quote Sri Lanka",
+    "deep cleaning quotation Colombo",
     "commercial cleaning annual contract",
-    "residential cleaning prices Colombo",
+    "residential cleaning quote Colombo",
   ],
   alternates: { canonical: "https://target-env.vercel.app/pricing" },
   openGraph: {
-    title: "Cleaning Service Rates in LKR & Instant Cost Calculator | Target Environmental Services",
-    description: "From LKR 8,500 for home cleans to LKR 240,000/year annual commercial contracts. Transparent rates with no hidden fees.",
+    title: "Cleaning Packages & Free Quotation Request | Target Environmental Services",
+    description: "Tailored cleaning packages and free quotations with zero hidden fees across Colombo.",
     url: "https://target-env.vercel.app/pricing",
     locale: "en_LK",
     type: "website",
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
         url: "/images/og-preview.svg",
         width: 1200,
         height: 630,
-        alt: "Cleaning Service Rates in LKR — Target Environmental Services Colombo",
+        alt: "Cleaning Service Packages & Quotation — Target Environmental Services Colombo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cleaning Service Rates in LKR & Instant Cost Calculator | Target Environmental Services",
-    description: "Upfront rates in LKR & interactive cost calculator for Colombo properties.",
+    title: "Cleaning Packages & Free Quotation Request | Target Environmental Services",
+    description: "Tailored cleaning packages and free quotations with zero hidden fees across Colombo.",
     images: ["/images/og-preview.svg"],
   },
 };
@@ -59,10 +59,10 @@ export default function PricingPage() {
           </div>
 
           <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
-            Transparent Rates &amp; Estimate Calculator
+            Tailored Service Packages &amp; Quotation
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
-            Clear upfront estimates in Sri Lankan Rupees (LKR). Review our tiered packages below or customize your property requirements.
+            Transparent, customized service scopes with zero hidden fees. Review our packages below or configure your exact property layout for an instant quotation.
           </p>
         </div>
       </section>
