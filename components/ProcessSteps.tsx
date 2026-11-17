@@ -54,7 +54,8 @@ export default function ProcessSteps() {
             return (
               <div
                 key={idx}
-                className="relative flex flex-col p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 card-hover-lift transition-all duration-300 hover:bg-white hover:shadow-lg group"
+                style={{ animationDelay: `${idx * 75}ms` }}
+                className="relative flex flex-col p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 card-hover-lift transition-all duration-300 hover:bg-white hover:shadow-lg group animate-fade-in-up"
               >
                 {/* Step Number Stamp & Large Icon */}
                 <div className="flex items-center justify-between mb-6">

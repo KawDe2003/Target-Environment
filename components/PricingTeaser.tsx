@@ -32,7 +32,7 @@ export default function PricingTeaser() {
 
         {/* 4 Tier Overview Cards (Teaser format) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {PRICING_TIERS.map((tier) => {
+          {PRICING_TIERS.map((tier, idx) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
             const isElite = tier.id === "elite-deep";
@@ -48,7 +48,8 @@ export default function PricingTeaser() {
             return (
               <div
                 key={tier.id}
-                className={`p-6 rounded-2xl border flex flex-col justify-between transition-all duration-200 card-hover-lift ${
+                style={{ animationDelay: `${idx * 70}ms` }}
+                className={`p-6 rounded-2xl border flex flex-col justify-between transition-all duration-200 card-hover-lift animate-fade-in-up ${
                   isAnnual
                     ? "bg-[#0B1B3D] text-white border-slate-700 shadow-md ring-1 ring-[#DC2626]/30"
                     : isPopular

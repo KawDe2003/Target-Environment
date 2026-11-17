@@ -77,7 +77,8 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="p-7 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 card-hover-lift flex flex-col justify-between group transition-all duration-300 hover:shadow-lg"
+                style={{ animationDelay: `${idx * 60}ms` }}
+                className="p-7 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 card-hover-lift flex flex-col justify-between group transition-all duration-300 hover:shadow-lg animate-fade-in-up"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">

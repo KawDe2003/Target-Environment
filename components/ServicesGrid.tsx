@@ -83,11 +83,12 @@ export default function ServicesGrid({
 
           {/* 8 Services: Horizontal Swipe Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
           <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-12 scrollbar-none">
-            {SERVICES.map((service) => (
+            {SERVICES.map((service, idx) => (
               <Link
                 key={service.id}
                 href={`/services#${service.id}`}
-                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white hover:shadow-lg card-hover-lift transition-all duration-300 flex flex-col justify-between"
+                style={{ animationDelay: `${idx * 50}ms` }}
+                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white hover:shadow-lg card-hover-lift transition-all duration-300 flex flex-col justify-between animate-fade-in-up"
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
