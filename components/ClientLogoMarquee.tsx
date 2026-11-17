@@ -41,34 +41,34 @@ export default function ClientLogoMarquee({
     <div
       key={key}
       aria-hidden={isDuplicate ? true : undefined}
-      className="shrink-0 group flex items-center gap-4 sm:gap-5 px-5 sm:px-6 py-4 sm:py-4.5 bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#0F2557]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[340px] sm:min-w-[430px] max-w-[480px]"
+      className="shrink-0 group flex items-center gap-5 sm:gap-6 px-6 sm:px-7 py-5 sm:py-6 bg-white rounded-3xl border border-[#E2E8F0] hover:border-[#0F2557]/50 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer min-w-[380px] sm:min-w-[500px] md:min-w-[540px] max-w-[580px]"
     >
-      {/* Prominent Large Logo Box */}
-      <div className="relative w-36 sm:w-44 h-24 sm:h-28 shrink-0 bg-white rounded-xl p-2.5 sm:p-3 border border-[#E2E8F0] shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 transition-colors">
+      {/* Prominent Extra Large Logo Stage Box */}
+      <div className="relative w-44 sm:w-56 md:w-60 h-28 sm:h-34 md:h-36 shrink-0 bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 group-hover:shadow-xs transition-all duration-300">
         {client.logo ? (
           <Image
             src={client.logo}
             alt={isDuplicate ? "" : `${client.name} logo`}
-            width={176}
-            height={108}
-            className="max-w-full max-h-full object-contain filter group-hover:scale-108 transition-transform duration-200"
+            width={240}
+            height={144}
+            className="w-full h-full max-h-[100px] sm:max-h-[125px] object-contain filter group-hover:scale-108 transition-transform duration-300"
           />
         ) : (
-          <Building2 className="w-10 h-10 text-[#0F2557]" />
+          <Building2 className="w-12 h-12 text-[#0F2557]" />
         )}
       </div>
 
       {/* Client Name & Details */}
-      <div className="flex-1 min-w-0 text-left space-y-1">
-        <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#DC2626] block leading-tight">
+      <div className="flex-1 min-w-0 text-left space-y-1.5">
+        <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
           {client.category.split("&")[0].trim()}
         </span>
-        <h4 className="text-sm sm:text-base font-bold text-[#0B1B3D] font-heading leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
+        <h4 className="text-base sm:text-lg font-black text-[#0B1B3D] font-heading leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
           {client.shortName || client.name}
         </h4>
-        <div className="flex items-center gap-1.5 text-xs text-slate-500">
-          <MapPin className="w-3.5 h-3.5 text-[#0F2557] shrink-0" />
-          <span className="whitespace-normal leading-tight text-[11px] sm:text-xs">
+        <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 pt-0.5">
+          <MapPin className="w-4 h-4 text-[#0F2557] shrink-0" />
+          <span className="whitespace-normal leading-tight font-medium">
             {client.location.split(",")[0]}
           </span>
         </div>
@@ -96,12 +96,12 @@ export default function ClientLogoMarquee({
       )}
 
       {/* Dual Marquee Track Container: Two Lines Moving in Opposite Directions */}
-      <div className="relative w-full overflow-hidden space-y-3 sm:space-y-4 py-2 pause-on-hover">
+      <div className="relative w-full overflow-hidden space-y-4 sm:space-y-5 py-3 pause-on-hover">
         {/* Left Fade Mask */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
 
         {/* Right Fade Mask */}
-        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
 
         {/* Line 1: Moving Right-to-Left (←) */}
         <div className="animate-marquee-left flex items-center gap-4 sm:gap-6">
