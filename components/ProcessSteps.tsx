@@ -63,7 +63,7 @@ export default function ProcessSteps() {
                     {s.step}
                   </span>
                   <div className="w-16 h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
-                    <Icon className="w-8 h-8" />
+                    <Icon className="w-8 h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300" />
                   </div>
                 </div>
 

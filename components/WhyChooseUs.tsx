@@ -84,7 +84,7 @@ export default function WhyChooseUs() {
                   <div className="flex items-center justify-between mb-5">
                     {/* Large Feature Icon */}
                     <div className="w-16 h-16 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300 border border-[#E2E8F0] shadow-xs">
-                      <Icon className="w-8 h-8" />
+                      <Icon className="w-8 h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300" />
                     </div>
                     <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0] group-hover:border-[#0F2557]/30 transition-colors">
                       {usp.badge}

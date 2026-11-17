@@ -52,15 +52,13 @@ body {
   }
 }
 
-/* Default headings to deep navy only when not explicitly styled */
+/* Default headings to deep navy only when not explicitly styled with a text color */
 :where(h1, h2, h3, h4, h5, h6):not([class*="text-"]) {
   color: #0B1B3D;
 }
 
-/* Enforce high-contrast light typography on dark navy surfaces */
-.surface-dark,
-[class*="bg-[#0B1B3D]"],
-[class*="bg-[#0F2557]"] {
+/* Explicit high-contrast light typography on dark navy surfaces */
+.surface-dark {
   color: #FFFFFF;
 }
 
@@ -69,19 +67,7 @@ body {
 .surface-dark h3,
 .surface-dark h4,
 .surface-dark h5,
-.surface-dark h6,
-[class*="bg-[#0B1B3D]"] h1,
-[class*="bg-[#0B1B3D]"] h2,
-[class*="bg-[#0B1B3D]"] h3,
-[class*="bg-[#0B1B3D]"] h4,
-[class*="bg-[#0B1B3D]"] h5,
-[class*="bg-[#0B1B3D]"] h6,
-[class*="bg-[#0F2557]"] h1,
-[class*="bg-[#0F2557]"] h2,
-[class*="bg-[#0F2557]"] h3,
-[class*="bg-[#0F2557]"] h4,
-[class*="bg-[#0F2557]"] h5,
-[class*="bg-[#0F2557]"] h6 {
+.surface-dark h6 {
   color: #FFFFFF !important;
 }
 
