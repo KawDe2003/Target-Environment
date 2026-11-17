@@ -18,7 +18,7 @@ export default function CTASection() {
     <section className="relative overflow-hidden bg-[#0B1B3D] text-white py-16 md:py-20 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Section Header */}
-        <h2 className="fluid-h2 font-black text-white tracking-tight max-w-3xl mx-auto">
+        <h2 className="fluid-h2 font-black !text-white tracking-tight max-w-3xl mx-auto">
           Ready for a Spotless, Eco-Clean Home or Office in Colombo?
         </h2>
 

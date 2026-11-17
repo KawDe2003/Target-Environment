@@ -182,7 +182,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
             >
               {SERVICES.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.title} ({s.startingPrice})
+                  {s.title}
                 </option>
               ))}
             </select>

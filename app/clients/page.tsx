@@ -68,7 +68,7 @@ export default function ClientsPage() {
           </div>
 
           <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
-            Our Complete Client List &amp; Major Contracts
+            Verified Institutional Portfolio &amp; Major National Contracts
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
@@ -80,8 +80,8 @@ export default function ClientsPage() {
       {/* Full Client Contracts Portfolio with Category Filters and All 11 Verified Clients */}
       <ClientContracts
         isHomeView={false}
-        title="Verified Ongoing Institutional Contracts"
-        subtitle="Every facility is serviced by permanent, uniformed, and police background-checked personnel under direct supervisory control."
+        title="Permanent Crew Deployed Facilities Across Sri Lanka"
+        subtitle="Filter by sector to inspect deployed permanent cleaning personnel across state ministries, airports, hospitals, and universities."
       />
 
       {/* Before & After Restoration Gallery */}

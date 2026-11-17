@@ -21,25 +21,26 @@ export default function ServiceAreaMap() {
   const ZONES = [
     {
       id: "colombo-north",
-      name: "Colombo 9–15 (HQ Zone)",
-      description: "Direct dispatch from Kotahena / Colombo 14 depot",
+      name: "Colombo 9–15 (Depot & North Hub)",
+      description: "Direct dispatch from Kotahena / Colombo 14 central depot",
       areas: [
         { name: "Kotahena", postal: "Colombo 13", tag: "HQ Base" },
         { name: "Hultsdorf & Grandpass", postal: "Colombo 12 & 14", tag: "HQ Area" },
         { name: "Maradana & Panchikawatte", postal: "Colombo 10", tag: "Fast Dispatch" },
-        { name: "Borella & Dematagoda", postal: "Colombo 8 & 9", tag: "Fast Dispatch" },
+        { name: "Dematagoda", postal: "Colombo 9", tag: "Fast Dispatch" },
         { name: "Mutwal & Mattakkuliya", postal: "Colombo 15", tag: "Fast Dispatch" },
       ],
     },
     {
       id: "colombo-central",
-      name: "Colombo 1–7 (Commercial Core)",
-      description: "High-density corporate & residential coverage",
+      name: "Colombo 1–8 (Commercial & South Core)",
+      description: "High-density corporate, diplomatic & residential coverage",
       areas: [
-        { name: "Pettah & Fort", postal: "Colombo 1 & 11", tag: "Commercial" },
+        { name: "Fort & Pettah", postal: "Colombo 1 & 11", tag: "Commercial" },
         { name: "Slave Island & Union Place", postal: "Colombo 2", tag: "Offices" },
         { name: "Kollupitiya & Bambalapitiya", postal: "Colombo 3 & 4", tag: "Condos" },
         { name: "Cinnamon Gardens", postal: "Colombo 7", tag: "Residencies" },
+        { name: "Borella", postal: "Colombo 8", tag: "Central" },
         { name: "Havelock Town & Kirulapone", postal: "Colombo 5 & 6", tag: "Apartments" },
         { name: "Wellawatte", postal: "Colombo 6", tag: "Residencies" },
       ],
@@ -81,8 +82,8 @@ export default function ServiceAreaMap() {
           {/* Map Embed Card */}
           <div className="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E2E8F0] overflow-hidden card-hover-lift">
             <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-100">
-              {/* Map Loading Fallback & Context Badge */}
-              <div className="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#E2E8F0] shadow-md text-xs flex items-center gap-2">
+              {/* Map Loading Fallback & Context Badge (Positioned top-right to avoid Google's native card) */}
+              <div className="absolute top-3 right-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#E2E8F0] shadow-md text-xs flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
                 <span className="font-bold text-[#0B1B3D]">Active Operations Hub:</span>
                 <span className="text-[#0F2557] font-semibold">Colombo 14 HQ</span>

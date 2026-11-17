@@ -15,6 +15,8 @@ import {
   Award,
   Users,
   Leaf,
+  ChevronLeft,
+  ChevronRight,
 } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
@@ -54,6 +56,45 @@ const TICKER_ITEMS = [
   },
 ];
 
+const HERO_SLIDES = [
+  {
+    image: "/images/hero-slide-1.jpg",
+    alt: "Target Environmental Services uniformed cleaning team in Colombo",
+    badge: "Permanent Uniformed Crew",
+    badgeColor: "bg-[#0B1B3D]/85",
+    dotColor: "bg-[#16A34A]",
+    caption: "550+ Police-Vetted Cleaners",
+    subcaption: "Zero casual daily hires • Full public liability insurance",
+  },
+  {
+    image: "/images/hero-slide-2.jpg",
+    alt: "Commercial facility and BIA airport terminal large-scale floor maintenance",
+    badge: "BIA Airport Terminal Partner",
+    badgeColor: "bg-[#0F2557]/85",
+    dotColor: "bg-[#60A5FA]",
+    caption: "Large-Facility & Floor Maintenance",
+    subcaption: "High-traffic terminal scrubbing & national ministries",
+  },
+  {
+    image: "/images/hero-slide-3.jpg",
+    alt: "Deep carpet shampooing and fabric sanitization team",
+    badge: "100% Eco-Safe Sanitization",
+    badgeColor: "bg-[#16A34A]/85",
+    dotColor: "bg-[#4ADE80]",
+    caption: "Deep Carpet & Fabric Sanitization",
+    subcaption: "Industrial extraction rinse & certified non-toxic agents",
+  },
+  {
+    image: "/images/hero-slide-4.jpg",
+    alt: "Post-construction deep cleaning and architectural property handover",
+    badge: "Colombo 14 Central Base",
+    badgeColor: "bg-[#DC2626]/85",
+    dotColor: "bg-[#FCA5A5]",
+    caption: "Post-Construction Handover Detailing",
+    subcaption: "Turn-key detailing for villas, offices & hospitals",
+  },
+];
+
 export default function Hero() {
   const [tickerIndex, setTickerIndex] = useState(0);
   const [isTickerPaused, setIsTickerPaused] = useState(false);
@@ -83,7 +124,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Direct Corporate Information & Authority */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left animate-fade-in-up">
+          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             {/* Auto-Rotating Micro Trust Ticker */}
             <div
               className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-xs font-semibold text-[#0F2557] hover:border-[#0F2557]/50 transition-all cursor-default select-none max-w-full"
@@ -186,43 +227,93 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Sri Lankan Cleaning Staff with Branded Logo T-Shirts */}
-          <div className="lg:col-span-5 animate-fade-in-up delay-150">
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-slate-200/90 bg-white group hover:shadow-2xl transition-shadow duration-300">
-              
-              {/* Full Photographic Showcase of Sri Lankan Staff with Branded Logo T-Shirt */}
-              <div className="relative w-full h-[400px] sm:h-[540px] lg:h-[580px] bg-slate-100 overflow-hidden">
-                <Image
-                  src="/images/hero-cleaning-staff-sri-lanka.jpg"
-                  alt="Target Environmental Services uniformed cleaning team in Colombo"
-                  fill
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                  priority
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 42vw"
-                />
+          {/* Right Column: 4-Slide Operational Showcase Synced to Micro Trust Highlights */}
+          <div className="lg:col-span-5">
+            <div
+              className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-slate-200/90 bg-[#0B1B3D] group hover:shadow-2xl transition-shadow duration-300"
+              onMouseEnter={() => setIsTickerPaused(true)}
+              onMouseLeave={() => setIsTickerPaused(false)}
+            >
+              {/* 4-Slide Crossfade Viewport */}
+              <div className="relative w-full h-[420px] sm:h-[540px] lg:h-[580px] bg-slate-900 overflow-hidden">
+                {HERO_SLIDES.map((slide, sIdx) => {
+                  const isActive = tickerIndex === sIdx;
+                  return (
+                    <div
+                      key={slide.image}
+                      className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                        isActive ? "opacity-100 z-10 pointer-events-auto" : "opacity-0 z-0 pointer-events-none"
+                      }`}
+                    >
+                      <Image
+                        src={slide.image}
+                        alt={slide.alt}
+                        fill
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                        priority={sIdx === 0}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 42vw"
+                      />
+                    </div>
+                  );
+                })}
 
                 {/* Subtle top & bottom natural gradients for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/95 via-[#0B1B3D]/25 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/95 via-[#0B1B3D]/30 to-transparent pointer-events-none z-20" />
 
-                {/* Top Corner Pill: Official Operations Badge */}
-                <div className="absolute top-4 left-4 z-10">
-                  <div className="inline-flex items-center gap-2 bg-[#0B1B3D]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-[#16A34A] pulse-ring text-[#16A34A]" />
-                    <span>Permanent Uniformed Crew</span>
+                {/* Top Corner Pill: Dynamic Active Operations Badge */}
+                <div className="absolute top-4 left-4 z-30">
+                  <div className={`inline-flex items-center gap-2 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg transition-colors duration-300 ${HERO_SLIDES[tickerIndex].badgeColor}`}>
+                    <span className={`w-2 h-2 rounded-full pulse-ring ${HERO_SLIDES[tickerIndex].dotColor}`} />
+                    <span>{HERO_SLIDES[tickerIndex].badge}</span>
                   </div>
                 </div>
 
-                {/* Bottom Overlay: Direct Trust & Contact Strip */}
-                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 text-white space-y-3">
+                {/* Manual Navigation Controls (Previous / Next Buttons on Hover) */}
+                <div className="absolute inset-y-0 inset-x-2 z-30 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <button
+                    type="button"
+                    onClick={() => setTickerIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+                    aria-label="Previous slide"
+                    className="w-9 h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTickerIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
+                    aria-label="Next slide"
+                    className="w-9 h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Bottom Overlay: Direct Trust, Slide Title & Contact Strip */}
+                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-30 text-white space-y-3">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
                     <span className="flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-                      <span>Police Vetted &amp; Fully Insured</span>
+                      <span>{HERO_SLIDES[tickerIndex].caption}</span>
                     </span>
-                    <span className="bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded-lg text-[11px] font-bold text-white">
-                      Colombo 14 Central Base
-                    </span>
+                    {/* Slide Dots Indicator */}
+                    <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                      {HERO_SLIDES.map((_, dotIdx) => (
+                        <button
+                          key={dotIdx}
+                          type="button"
+                          onClick={() => setTickerIndex(dotIdx)}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            tickerIndex === dotIdx ? "w-4 bg-[#DC2626]" : "w-1.5 bg-white/50 hover:bg-white"
+                          }`}
+                          aria-label={`Show slide ${dotIdx + 1} of ${HERO_SLIDES.length}`}
+                        />
+                      ))}
+                    </div>
                   </div>
+
+                  <p className="text-xs text-slate-300 font-medium">
+                    {HERO_SLIDES[tickerIndex].subcaption}
+                  </p>
 
                   <div className="pt-2 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div>

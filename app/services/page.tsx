@@ -153,7 +153,9 @@ export default function ServicesPage() {
                       {service.whatsIncluded.map((group, gIdx) => (
                         <div
                           key={gIdx}
-                          className="p-4 rounded-2xl bg-[#F8FAFC]/30 border border-slate-100"
+                          className={`p-4 rounded-2xl bg-[#F8FAFC]/60 border border-slate-200/80 ${
+                            service.whatsIncluded.length === 1 ? "md:col-span-2" : ""
+                          }`}
                         >
                           <h4 className="text-xs font-bold text-[#0B1B3D] mb-2 font-heading">
                             {group.title}

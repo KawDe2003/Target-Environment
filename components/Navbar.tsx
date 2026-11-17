@@ -51,12 +51,12 @@ export default function Navbar() {
       <div className="bg-[#0B1B3D] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-[#DC2626]" />
+            <div className="flex items-center gap-1.5 text-slate-200">
+              <MapPin className="w-3.5 h-3.5 text-[#FCA5A5]" />
               <span>Kotahena &amp; Colombo 1–15 Operations • HQ: No. 38, Jethawana Rd</span>
             </div>
             <div className="hidden lg:flex items-center gap-1.5 text-slate-300">
-              <Clock className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <Clock className="w-3.5 h-3.5 text-[#93C5FD]" />
               <span>Daily Shifts: 7:30 AM – 7:30 PM</span>
             </div>
           </div>
@@ -68,8 +68,8 @@ export default function Navbar() {
                 className="flex items-center gap-1.5 hover:text-white transition-colors"
                 title="Call Target Environmental Services Hotline"
               >
-                <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
-                <span className="font-bold text-slate-100">
+                <Phone className="w-3.5 h-3.5 text-[#FCA5A5]" />
+                <span className="font-bold text-white">
                   {SITE_CONFIG.contact.phoneDisplay}
                 </span>
               </a>
@@ -82,9 +82,9 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[#16A34A] hover:text-[#4ADE80] font-semibold transition-colors"
+                className="flex items-center gap-1.5 text-[#86EFAC] hover:text-white font-semibold transition-colors"
               >
-                <MessageSquare className="w-3.5 h-3.5" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#86EFAC]" />
                 <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
               </a>
             )}

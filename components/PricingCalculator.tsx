@@ -378,10 +378,22 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                     {cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span>Frequency:</span>
-                  <span className="font-semibold text-slate-800">
-                    {frequency === "weekly" ? "Weekly Scheduled Shifts" : frequency === "biweekly" ? "Bi-Weekly Scheduled Shifts" : "One-Time Clean"}
+                  <span className="font-semibold text-slate-800 flex items-center gap-1.5">
+                    <span>
+                      {frequency === "weekly" ? "Weekly Scheduled Shifts" : frequency === "biweekly" ? "Bi-Weekly Scheduled Shifts" : "One-Time Clean"}
+                    </span>
+                    {frequency === "weekly" && (
+                      <span className="bg-[#16A34A] text-white px-2 py-0.5 rounded-full text-[10px] font-bold">
+                        15% OFF
+                      </span>
+                    )}
+                    {frequency === "biweekly" && (
+                      <span className="bg-[#0F2557] text-white px-2 py-0.5 rounded-full text-[10px] font-bold">
+                        10% OFF
+                      </span>
+                    )}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -402,11 +414,17 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                   Quotation Status
                 </span>
                 <div className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
-                  Free Custom Quote
+                  Custom Quotation
                 </div>
-                <span className="text-[11px] text-slate-500 block mt-1">
-                  Itemized quote confirmed upon inspection • Zero advance deposit
-                </span>
+                {frequency !== "once" ? (
+                  <span className="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold bg-[#F0FDF4] text-[#16A34A] border border-[#DCFCE7]">
+                    {frequency === "weekly" ? "15% Ongoing Discount Included in Scope" : "10% Ongoing Discount Included in Scope"}
+                  </span>
+                ) : (
+                  <span className="text-[11px] text-slate-500 block mt-1">
+                    Itemized quote confirmed upon inspection • Zero advance deposit
+                  </span>
+                )}
               </div>
             </div>
 

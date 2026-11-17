@@ -18,7 +18,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
             <span>Service Packages &amp; Scope</span>
           </div>
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-            Tailored Service Packages &amp; Quotations
+            Compare Cleaning Tiers &amp; Service Inclusions
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Choose the cleaning tier that matches your property size and scope. We provide itemized quotations customized to your layout with zero advance fees.
@@ -36,7 +36,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
           {PRICING_TIERS.map((tier) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
-            const isElite = tier.id === "elite-deep";
+            const isElite = tier.id === "deep-sanitization";
             const isBasic = tier.id === "basic-refresh";
 
             // Determine unique, accurate badge
@@ -53,9 +53,9 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                 key={tier.id}
                 className={`relative flex flex-col justify-between p-7 rounded-2xl transition-all duration-300 card-hover-lift ${
                   isAnnual
-                    ? "bg-[#0B1B3D] text-white shadow-2xl ring-2 ring-[#DC2626]/40 border-2 border-slate-700"
+                    ? "bg-[#0B1B3D] !text-white shadow-2xl ring-2 ring-[#DC2626]/40 border-2 border-slate-700"
                     : isPopular
-                    ? "bg-[#0F2557] text-white shadow-2xl ring-4 ring-[#0F2557]/20 transform lg:-translate-y-2 border-2 border-[#0F2557]"
+                    ? "bg-[#0F2557] !text-white shadow-2xl ring-4 ring-[#0F2557]/20 transform lg:-translate-y-2 border-2 border-[#0F2557]"
                     : isElite
                     ? "bg-white border-2 border-[#E2E8F0] text-[#0B1B3D] shadow-md hover:border-[#0F2557]/40"
                     : "bg-white border-2 border-[#E2E8F0] text-[#0B1B3D] hover:border-[#0F2557]/40 shadow-sm"
@@ -63,7 +63,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
               >
                 {/* Badges for all 4 tiers */}
                 <div
-                  className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-black tracking-wider uppercase shadow-md ${
+                  className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[11px] font-black tracking-wider uppercase shadow-md whitespace-nowrap ${
                     isAnnual
                       ? "bg-[#DC2626] text-white ring-2 ring-white/20"
                       : isPopular
@@ -167,11 +167,11 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                           <li
                             key={`ex-${idx}`}
                             className={`flex items-start gap-2.5 ${
-                              isPopular || isAnnual ? "text-white/40" : "text-slate-400"
+                              isPopular || isAnnual ? "text-slate-300" : "text-slate-500"
                             }`}
                           >
-                            <X className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
-                            <span className="line-through">{item}</span>
+                            <X className={`w-5 h-5 shrink-0 mt-0.5 ${isPopular || isAnnual ? "text-slate-400" : "text-slate-400"}`} />
+                            <span className="line-through opacity-85">{item}</span>
                           </li>
                         ))}
                     </ul>

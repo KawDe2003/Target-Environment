@@ -44,11 +44,45 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  font-weight: 600;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Default headings to deep navy only when not explicitly styled */
+:where(h1, h2, h3, h4, h5, h6):not([class*="text-"]) {
   color: #0B1B3D;
-  letter-spacing: -0.02em;
+}
+
+/* Enforce high-contrast light typography on dark navy surfaces */
+.surface-dark,
+[class*="bg-[#0B1B3D]"],
+[class*="bg-[#0F2557]"] {
+  color: #FFFFFF;
+}
+
+.surface-dark h1,
+.surface-dark h2,
+.surface-dark h3,
+.surface-dark h4,
+.surface-dark h5,
+.surface-dark h6,
+[class*="bg-[#0B1B3D]"] h1,
+[class*="bg-[#0B1B3D]"] h2,
+[class*="bg-[#0B1B3D]"] h3,
+[class*="bg-[#0B1B3D]"] h4,
+[class*="bg-[#0B1B3D]"] h5,
+[class*="bg-[#0B1B3D]"] h6,
+[class*="bg-[#0F2557]"] h1,
+[class*="bg-[#0F2557]"] h2,
+[class*="bg-[#0F2557]"] h3,
+[class*="bg-[#0F2557]"] h4,
+[class*="bg-[#0F2557]"] h5,
+[class*="bg-[#0F2557]"] h6 {
+  color: #FFFFFF !important;
 }
 
 /* Custom scrollbar */
@@ -201,11 +235,11 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Page entrance transition */
+/* Page entrance transition: smooth and instantaneous to preserve LCP */
 @keyframes pageEntrance {
   0% {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 0.92;
+    transform: translateY(3px);
   }
   100% {
     opacity: 1;
@@ -214,7 +248,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .animate-page-entrance {
-  animation: pageEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pageEntrance 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Snappy Animation Utility Classes */

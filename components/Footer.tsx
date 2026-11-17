@@ -23,7 +23,7 @@ export default function Footer() {
               <ShieldCheck className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="font-black text-white text-base mb-1">550+ Insured &amp; Vetted Crew</h3>
+              <h3 className="font-black !text-white text-base mb-1">550+ Insured &amp; Vetted Crew</h3>
               <p className="text-slate-200 text-xs leading-relaxed">
                 Full liability coverage and police background-checked permanent personnel across Colombo.
               </p>
@@ -35,7 +35,7 @@ export default function Footer() {
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="font-black text-white text-base mb-1">Satisfaction Re-Clean Guarantee</h3>
+              <h3 className="font-black !text-white text-base mb-1">Satisfaction Re-Clean Guarantee</h3>
               <p className="text-slate-200 text-xs leading-relaxed">
                 Not satisfied with any agreed area? We will re-clean it within 24 hours at zero extra charge.
               </p>
@@ -47,7 +47,7 @@ export default function Footer() {
               <HeartHandshake className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="font-black text-white text-base mb-1">Eco-Friendly &amp; Non-Toxic</h3>
+              <h3 className="font-black !text-white text-base mb-1">Eco-Friendly &amp; Non-Toxic</h3>
               <p className="text-slate-200 text-xs leading-relaxed">
                 Biodegradable cleaning agents safe for kids, pets, and Colombo's coastal environment.
               </p>
@@ -91,7 +91,7 @@ export default function Footer() {
 
           {/* Quick Nav Links */}
           <div>
-            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
+            <h4 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
               Explore Pages
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
@@ -121,7 +121,7 @@ export default function Footer() {
 
           {/* All 8 Genuine Services */}
           <div>
-            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#DC2626] pl-2.5">
+            <h4 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#DC2626] pl-2.5">
               Our 8 Services
             </h4>
             <ul className="space-y-2 text-xs text-slate-300 font-medium">
@@ -140,7 +140,7 @@ export default function Footer() {
 
           {/* Colombo Service Areas & Working Hours */}
           <div>
-            <h4 className="text-sm font-black text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
+            <h4 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
               Colombo Coverage
             </h4>
             <p className="text-xs text-slate-300 mb-3 leading-relaxed">

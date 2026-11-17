@@ -272,7 +272,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "residential-house-cleaning",
     title: "Residential / House Cleaning",
-    shortDesc: "Comprehensive home cleaning tailored for Colombo apartments, residencies, and houses. Available as one-off cleans or recurring upkeep.",
+    shortDesc: "Tailored housekeeping for Colombo apartments, residencies, and family homes. One-off visits or scheduled upkeep.",
     fullDesc: "From high-rise apartments in Colombo to houses in Kotahena, our residential cleaning service keeps your home clean and fresh. We handle dusting, vacuuming, floor scrubbing, kitchen degreasing, bathroom descaling, and linen arrangement with eco-conscious care.",
     iconName: "Home",
     startingPrice: "Custom Quotation",
@@ -315,12 +315,22 @@ export const SERVICES: ServiceItem[] = [
           "Skirting boards and electrical plate dust removal",
         ],
       },
+      {
+        title: "Balconies, Entryways & Glass",
+        items: [
+          "Balcony tile sweeping and high-pressure mop wash",
+          "Sliding glass door tracks thoroughly cleared and wiped",
+          "Main entrance door, threshold, and shoe rack wipe-down",
+          "Exterior light fixtures dusted and entryway sanitization",
+          "Trash segregation and fresh bin lining replacement",
+        ],
+      },
     ],
   },
   {
     id: "office-commercial-cleaning",
     title: "Office & Commercial Cleaning",
-    shortDesc: "Reliable cleaning solutions for corporate offices, retail spaces, clinics, and coworking hubs in Colombo's business districts.",
+    shortDesc: "Scheduled commercial sanitation for corporate offices, retail spaces, law chambers, and clinics across Colombo.",
     fullDesc: "Keep your workspace hygienic, welcoming, and productive. Target Environmental Services provides flexible after-hours or early-morning cleaning protocols for corporate facilities in Fort, Maradana, Kollupitiya, and beyond. We supply commercial equipment and eco-safe consumables.",
     iconName: "Building",
     startingPrice: "Custom Quotation",
@@ -363,7 +373,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "deep-cleaning",
     title: "Deep Cleaning Services",
-    shortDesc: "Intensive top-to-bottom restoration tackling stubborn grease, grime, limescale, and allergens in hard-to-reach areas.",
+    shortDesc: "Intensive top-to-bottom restoration removing grease, limescale, and grime from all hard-to-reach areas.",
     fullDesc: "Our signature deep cleaning service is engineered for spaces that need comprehensive renewal. Perfect for annual festive cleans or properties that have not been professionally detailed in months. We clean behind heavy appliances, inside cupboards, and under furniture.",
     iconName: "Sparkles",
     startingPrice: "Custom Quotation",
@@ -391,7 +401,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "move-in-move-out-cleaning",
     title: "Move-In / Move-Out Cleaning",
-    shortDesc: "Guaranteed handover standard for tenants, landlords, and real estate managers. Ensure smooth inspection returns.",
+    shortDesc: "Guaranteed deposit-return handover cleans for tenants, landlords, and Colombo property managers.",
     fullDesc: "Moving in Colombo is busy enough without having to scrub ovens or prior tenants' grime. We deliver thorough tenancy changeover cleaning trusted by Colombo renters and property managers. Every closet, cabinet, tile, and appliance is left ready for the next occupant.",
     iconName: "Briefcase",
     startingPrice: "Custom Quotation",
@@ -419,7 +429,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "carpet-upholstery-cleaning",
     title: "Carpet & Upholstery Cleaning",
-    shortDesc: "Deep hot-water extraction and shampooing for rugs, office fitted carpets, sofas, dining chairs, and mattresses.",
+    shortDesc: "Industrial hot-water extraction and eco-shampooing for carpets, sofas, dining chairs, and mattresses.",
     fullDesc: "Colombo's humid tropical weather makes carpets and upholstered furniture vulnerable to dust mites, humidity odors, and stains. Our industrial extraction machines and fabric-safe solutions lift embedded soil, restore fabric appearance, and eliminate lingering odors.",
     iconName: "Layers",
     startingPrice: "Custom Quotation",
@@ -447,7 +457,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "post-construction-cleaning",
     title: "Post-Construction Cleaning",
-    shortDesc: "Heavy-duty clearing of plaster dust, paint splatter, cement grout haze, and fine construction debris after renovations.",
+    shortDesc: "Heavy-duty clearing of plaster dust, paint overspray, and cement film haze following renovations.",
     fullDesc: "Finished a renovation or new build in Colombo? Fine construction dust settles everywhere: inside AC ducts, along window channels, and over brand new flooring. We deploy industrial HEPA vacuums, specialized residue removers, and dust containment to turn a construction site into a move-in ready space.",
     iconName: "Trash2",
     startingPrice: "Custom Quotation",
@@ -473,7 +483,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "disinfection-sanitization",
     title: "Disinfection & Sanitization",
-    shortDesc: "Targeted cold-mist fogging and certified antimicrobial treatments for homes, offices, schools, and medical practices.",
+    shortDesc: "Hospital-grade ULV cold-mist fogging eliminating viruses, bacteria, and mold spores across all rooms.",
     fullDesc: "Protect your family, guests, and workforce against viruses, bacteria, and seasonal mold. We use non-bleach, eco-friendly biocidal solutions certified for food preparation areas, schools, clinics, and residential spaces across Colombo.",
     iconName: "Shield",
     startingPrice: "Custom Quotation",
@@ -499,7 +509,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "window-glass-cleaning",
     title: "Window & Glass Cleaning",
-    shortDesc: "Streak-free glass cleaning for apartment balconies, showroom facades, skylights, and floor-to-ceiling windows.",
+    shortDesc: "Streak-free glass and track detailing for sea-facing balconies, showroom facades, and villas.",
     fullDesc: "Colombo's coastal sea breeze brings airborne salt, humidity grime, and road exhaust that create cloudy films on glass. Our purified-water wash systems and squeegees leave your panes transparent without scratching or chemical residue.",
     iconName: "Droplets",
     startingPrice: "Custom Quotation",

@@ -35,7 +35,7 @@ export default function PricingTeaser() {
           {PRICING_TIERS.map((tier, idx) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
-            const isElite = tier.id === "elite-deep";
+            const isElite = tier.id === "deep-sanitization";
 
             const badgeLabel = isAnnual
               ? "Annual Plan"
@@ -51,9 +51,9 @@ export default function PricingTeaser() {
                 style={{ animationDelay: `${idx * 70}ms` }}
                 className={`p-6 rounded-2xl border flex flex-col justify-between transition-all duration-200 card-hover-lift animate-fade-in-up ${
                   isAnnual
-                    ? "bg-[#0B1B3D] text-white border-slate-700 shadow-md ring-1 ring-[#DC2626]/30"
+                    ? "bg-[#0B1B3D] !text-white border-slate-700 shadow-md ring-1 ring-[#DC2626]/30"
                     : isPopular
-                    ? "bg-[#0F2557] text-white border-[#0F2557] shadow-md ring-2 ring-[#0F2557]/20"
+                    ? "bg-[#0F2557] !text-white border-[#0F2557] shadow-md ring-2 ring-[#0F2557]/20"
                     : isElite
                     ? "bg-white text-[#0B1B3D] border-[#E2E8F0] shadow-xs hover:border-[#0F2557]"
                     : "bg-[#F8FAFC] text-[#0B1B3D] border-[#E2E8F0] shadow-2xs hover:border-[#0F2557]/30"

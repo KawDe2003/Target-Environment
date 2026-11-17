@@ -88,10 +88,10 @@ export default function ServicesGrid({
                 key={service.id}
                 href={`/services#${service.id}`}
                 style={{ animationDelay: `${idx * 50}ms` }}
-                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white hover:shadow-lg card-hover-lift transition-all duration-300 flex flex-col justify-between animate-fade-in-up"
+                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200">
                     <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#0F2557] group-hover:text-white transition-colors" />
                   </div>
 
@@ -99,7 +99,7 @@ export default function ServicesGrid({
                     {service.title}
                   </h3>
 
-                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-3 mb-4">
+                  <p className="text-xs text-slate-500 leading-relaxed min-h-[44px] mb-4">
                     {service.shortDesc}
                   </p>
                 </div>

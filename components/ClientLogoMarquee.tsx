@@ -44,14 +44,14 @@ export default function ClientLogoMarquee({
       className="shrink-0 group flex items-center gap-5 sm:gap-6 px-6 sm:px-7 py-5 sm:py-6 bg-white rounded-3xl border border-[#E2E8F0] hover:border-[#0F2557]/50 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer min-w-[380px] sm:min-w-[500px] md:min-w-[540px] max-w-[580px]"
     >
       {/* Prominent Extra Large Logo Stage Box */}
-      <div className="relative w-44 sm:w-56 md:w-60 h-28 sm:h-34 md:h-36 shrink-0 bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 group-hover:shadow-xs transition-all duration-300">
+      <div className="relative w-44 sm:w-56 md:w-60 h-28 sm:h-34 md:h-36 shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 group-hover:shadow-xs transition-all duration-300">
         {client.logo ? (
           <Image
             src={client.logo}
             alt={isDuplicate ? "" : `${client.name} logo`}
             width={240}
             height={144}
-            className="w-full h-full max-h-[100px] sm:max-h-[125px] object-contain filter group-hover:scale-108 transition-transform duration-300"
+            className="w-full h-full max-h-[85px] sm:max-h-[105px] object-contain filter group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
           <Building2 className="w-12 h-12 text-[#0F2557]" />
