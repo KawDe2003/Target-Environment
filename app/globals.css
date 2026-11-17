@@ -384,13 +384,13 @@ h1, h2, h3, h4, h5, h6 {
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marqueeLeft 38s linear infinite;
+  animation: marqueeLeft 58s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marqueeRight 38s linear infinite;
+  animation: marqueeRight 58s linear infinite;
 }
 
 .pause-on-hover:hover .animate-marquee-left,

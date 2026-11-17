@@ -250,22 +250,13 @@ export default function Hero() {
 
         {/* Real Client Trust Strip: Verified Ongoing Contracts Marquee */}
         <div className="mt-14 pt-8 border-t border-slate-200">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left mb-4">
-            <div>
-              <span className="text-xs font-black uppercase tracking-wider text-[#0F2557] block">
-                Ongoing National Institutional Contracts
-              </span>
-              <p className="text-xs text-slate-600 mt-0.5">
-                550+ deployed permanent cleaners across Sri Lanka’s key state facilities, universities, and commercial complexes.
-              </p>
-            </div>
-            <Link
-              href="/clients"
-              className="shrink-0 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#0F2557] text-xs font-bold border border-slate-300 transition-all flex items-center gap-1.5 shadow-2xs hover:shadow-xs"
-            >
-              <span>View All Clients &amp; Ongoing Contracts (11)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+          <div className="text-center sm:text-left mb-5">
+            <span className="text-xs font-black uppercase tracking-wider text-[#0F2557] block">
+              Ongoing National Institutional Contracts
+            </span>
+            <p className="text-xs text-slate-600 mt-0.5">
+              550+ deployed permanent cleaners across Sri Lanka’s key state facilities, universities, and commercial complexes.
+            </p>
           </div>
 
           {/* Client Logos Ticker */}

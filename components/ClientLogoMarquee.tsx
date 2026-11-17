@@ -41,20 +41,20 @@ export default function ClientLogoMarquee({
     <div
       key={key}
       aria-hidden={isDuplicate ? true : undefined}
-      className="shrink-0 group flex items-center gap-3.5 sm:gap-4 px-4 sm:px-5 py-3 sm:py-3.5 bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#0F2557]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[300px] sm:min-w-[380px] max-w-[420px]"
+      className="shrink-0 group flex items-center gap-4 sm:gap-5 px-5 sm:px-6 py-4 sm:py-4.5 bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#0F2557]/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer min-w-[340px] sm:min-w-[430px] max-w-[480px]"
     >
       {/* Prominent Large Logo Box */}
-      <div className="relative w-28 sm:w-36 h-20 sm:h-22 shrink-0 bg-white rounded-xl p-2 border border-[#E2E8F0] shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 transition-colors">
+      <div className="relative w-36 sm:w-44 h-24 sm:h-28 shrink-0 bg-white rounded-xl p-2.5 sm:p-3 border border-[#E2E8F0] shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 transition-colors">
         {client.logo ? (
           <Image
             src={client.logo}
             alt={isDuplicate ? "" : `${client.name} logo`}
-            width={144}
-            height={88}
-            className="max-w-full max-h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
+            width={176}
+            height={108}
+            className="max-w-full max-h-full object-contain filter group-hover:scale-108 transition-transform duration-200"
           />
         ) : (
-          <Building2 className="w-8 h-8 text-[#0F2557]" />
+          <Building2 className="w-10 h-10 text-[#0F2557]" />
         )}
       </div>
 
@@ -63,12 +63,12 @@ export default function ClientLogoMarquee({
         <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#DC2626] block leading-tight">
           {client.category.split("&")[0].trim()}
         </span>
-        <h4 className="text-xs sm:text-sm font-bold text-[#0B1B3D] font-heading leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
+        <h4 className="text-sm sm:text-base font-bold text-[#0B1B3D] font-heading leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
           {client.shortName || client.name}
         </h4>
         <div className="flex items-center gap-1.5 text-xs text-slate-500">
-          <MapPin className="w-3 h-3 text-[#0F2557] shrink-0" />
-          <span className="whitespace-normal leading-tight text-[11px]">
+          <MapPin className="w-3.5 h-3.5 text-[#0F2557] shrink-0" />
+          <span className="whitespace-normal leading-tight text-[11px] sm:text-xs">
             {client.location.split(",")[0]}
           </span>
         </div>
