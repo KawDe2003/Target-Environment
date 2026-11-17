@@ -67,6 +67,15 @@ const TICKER_ITEMS = [
 const HERO_SLIDES = [
   {
     image: "/images/hero-slide-1.jpg",
+    alt: "Target Environmental Services established in 1999 delivering professional facility cleaning",
+    badge: "Est. 1999 • 27+ Years",
+    badgeColor: "bg-[#0B1B3D]/85",
+    dotColor: "bg-[#DC2626]",
+    caption: "Established 1999 • 27+ Years of Trust",
+    subcaption: "A cleaner, healthier Sri Lanka across 27+ years of service",
+  },
+  {
+    image: "/images/hero-cleaning-staff-sri-lanka.jpg",
     alt: "Target Environmental Services uniformed cleaning team in Colombo",
     badge: "Permanent Uniformed Crew",
     badgeColor: "bg-[#0B1B3D]/85",
@@ -121,8 +130,10 @@ export default function Hero() {
     "Hello Target Environmental Services! I would like to inquire about cleaning services in Colombo."
   )}`;
 
-  const currentItem = TICKER_ITEMS[tickerIndex];
+  const currentItem = TICKER_ITEMS[tickerIndex % TICKER_ITEMS.length] || TICKER_ITEMS[0];
   const CurrentIcon = currentItem.icon;
+  const slideIndex = tickerIndex % HERO_SLIDES.length;
+  const currentSlide = HERO_SLIDES[slideIndex] || HERO_SLIDES[0];
 
   return (
     <section className="bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-slate-200 pt-8 pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
@@ -242,10 +253,10 @@ export default function Hero() {
               onMouseEnter={() => setIsTickerPaused(true)}
               onMouseLeave={() => setIsTickerPaused(false)}
             >
-              {/* 4-Slide Crossfade Viewport */}
+              {/* 5-Slide Crossfade Viewport */}
               <div className="relative w-full h-[420px] sm:h-[540px] lg:h-[580px] bg-slate-900 overflow-hidden">
                 {HERO_SLIDES.map((slide, sIdx) => {
-                  const isActive = tickerIndex === sIdx;
+                  const isActive = slideIndex === sIdx;
                   return (
                     <div
                       key={slide.image}
@@ -270,9 +281,9 @@ export default function Hero() {
 
                 {/* Top Corner Pill: Dynamic Active Operations Badge */}
                 <div className="absolute top-4 left-4 z-30">
-                  <div className={`inline-flex items-center gap-2 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg transition-colors duration-300 ${HERO_SLIDES[tickerIndex].badgeColor}`}>
-                    <span className={`w-2 h-2 rounded-full pulse-ring ${HERO_SLIDES[tickerIndex].dotColor}`} />
-                    <span>{HERO_SLIDES[tickerIndex].badge}</span>
+                  <div className={`inline-flex items-center gap-2 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg transition-colors duration-300 ${currentSlide.badgeColor}`}>
+                    <span className={`w-2 h-2 rounded-full pulse-ring ${currentSlide.dotColor}`} />
+                    <span>{currentSlide.badge}</span>
                   </div>
                 </div>
 
@@ -301,7 +312,7 @@ export default function Hero() {
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
                     <span className="flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-                      <span>{HERO_SLIDES[tickerIndex].caption}</span>
+                      <span>{currentSlide.caption}</span>
                     </span>
                     {/* Slide Dots Indicator */}
                     <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
@@ -311,7 +322,7 @@ export default function Hero() {
                           type="button"
                           onClick={() => setTickerIndex(dotIdx)}
                           className={`h-1.5 rounded-full transition-all duration-300 ${
-                            tickerIndex === dotIdx ? "w-4 bg-[#DC2626]" : "w-1.5 bg-white/50 hover:bg-white"
+                            slideIndex === dotIdx ? "w-4 bg-[#DC2626]" : "w-1.5 bg-white/50 hover:bg-white"
                           }`}
                           aria-label={`Show slide ${dotIdx + 1} of ${HERO_SLIDES.length}`}
                         />
@@ -320,7 +331,7 @@ export default function Hero() {
                   </div>
 
                   <p className="text-xs text-slate-300 font-medium">
-                    {HERO_SLIDES[tickerIndex].subcaption}
+                    {currentSlide.subcaption}
                   </p>
 
                   <div className="pt-2 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3">
