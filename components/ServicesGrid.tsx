@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Clock, Check, ServiceIcon, MessageSquare } from "@/components/icons";
 import { SERVICES, SITE_CONFIG } from "@/lib/config";
 
@@ -88,23 +89,35 @@ export default function ServicesGrid({
                 key={service.id}
                 href={`/services#${service.id}`}
                 style={{ animationDelay: `${idx * 50}ms` }}
-                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200">
-                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#0F2557] group-hover:text-white transition-colors" />
+                  {/* 16:9 Photographic Header Banner */}
+                  <div className="relative w-full h-36 sm:h-40 bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
+                    <Image
+                      src={service.image || "/images/after-kitchen.jpg"}
+                      alt={`${service.title} in Colombo`}
+                      fill
+                      sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-2.5 left-2.5 w-9 h-9 rounded-xl bg-white/95 backdrop-blur-xs text-[#0F2557] flex items-center justify-center shadow-md border border-white/60 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200">
+                      <ServiceIcon iconName={service.iconName} className="w-5 h-5 transition-colors" />
+                    </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#0B1B3D] font-heading mb-2 group-hover:text-[#0F2557] transition-colors leading-snug">
-                    {service.title}
-                  </h3>
+                  <div className="p-5 sm:p-6 pb-2">
+                    <h3 className="text-base font-bold text-[#0B1B3D] font-heading mb-2 group-hover:text-[#0F2557] transition-colors leading-snug">
+                      {service.title}
+                    </h3>
 
-                  <p className="text-xs text-slate-500 leading-relaxed min-h-[44px] mb-4">
-                    {service.shortDesc}
-                  </p>
+                    <p className="text-xs text-slate-500 leading-relaxed min-h-[44px] mb-2">
+                      {service.shortDesc}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
                   <span className="font-extrabold text-[#0F2557]">
                     Free Custom Quote
                   </span>
@@ -181,32 +194,44 @@ export default function ServicesGrid({
             return (
               <div
                 key={service.id}
-                className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 flex flex-col justify-between hover:border-[#0F2557]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200"
+                className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col justify-between hover:border-[#0F2557]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200 overflow-hidden group"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs">
-                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#0F2557]" />
+                  {/* 16:9 Photographic Header Banner */}
+                  <div className="relative w-full h-44 bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
+                    <Image
+                      src={service.image || "/images/after-kitchen.jpg"}
+                      alt={`${service.title} in Colombo`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-xs text-[#0F2557] flex items-center justify-center shadow-md border border-white/60">
+                      <ServiceIcon iconName={service.iconName} className="w-5 h-5 text-[#0F2557]" />
+                    </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#0B1B3D] font-heading mb-2 leading-snug">
-                    {service.title}
-                  </h3>
+                  <div className="p-6">
+                    <h3 className="text-lg font-bold text-[#0B1B3D] font-heading mb-2 leading-snug">
+                      {service.title}
+                    </h3>
 
-                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                    {service.shortDesc}
-                  </p>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                      {service.shortDesc}
+                    </p>
 
-                  <div className="space-y-1.5 mb-4 text-xs">
-                    {service.features.slice(0, 3).map((f, i) => (
-                      <div key={i} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
-                        <span className="text-slate-600">{f}</span>
-                      </div>
-                    ))}
+                    <div className="space-y-1.5 mb-2 text-xs">
+                      {service.features.slice(0, 3).map((f, i) => (
+                        <div key={i} className="flex items-start gap-2">
+                          <Check className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
+                          <span className="text-slate-600">{f}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
+                <div className="p-6 pt-4 border-t border-slate-200 flex items-center justify-between">
                   <div>
                     <span className="text-[10px] text-slate-500 block font-bold uppercase tracking-wider">Quotation</span>
                     <span className="text-sm font-black text-[#0F2557] font-heading">{service.startingPrice}</span>
@@ -216,6 +241,12 @@ export default function ServicesGrid({
                     href={serviceWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (typeof window !== "undefined") {
+                        e.preventDefault();
+                        window.open(serviceWaUrl, "_blank", "noopener,noreferrer");
+                      }
+                    }}
                     className="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />

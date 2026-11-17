@@ -15,6 +15,7 @@ export interface ServiceItem {
   shortDesc: string;
   fullDesc: string;
   iconName: string;
+  image?: string;
   startingPrice: string;
   idealFor: string;
   features: string[];
@@ -106,13 +107,13 @@ export const SITE_CONFIG = {
     
     fax: "011 239 2180",
 
-    address: "No. 38, Jethawana Road, Colombo 14, Sri Lanka",
-    addressDisplay: "No. 38, Jethawana Road, Colombo 14, Sri Lanka",
+    address: "No. 38, Jethawana Road, Grandpass, Colombo 14, Sri Lanka",
+    addressDisplay: "No. 38, Jethawana Road, Grandpass, Colombo 14, Sri Lanka",
     city: "Colombo",
     province: "Western Province",
     country: "Sri Lanka",
     postalCode: "01400",
-    establishedText: "Headquartered at No. 38 Jethawana Road, Colombo 14 with over 550+ deployed staff nationwide",
+    establishedText: "Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 with over 550+ deployed staff nationwide",
     workingHours: "Monday – Sunday: 7:30 AM – 7:30 PM (24/7 commercial & hospital shifts active)",
     emergencyAvailable: true,
   },
@@ -135,6 +136,7 @@ export const SITE_CONFIG = {
 
   // Colombo Local Service Areas
   serviceAreas: [
+    { name: "Grandpass & Jethawana (Depot)", postal: "Colombo 14", primary: true },
     { name: "Kotahena", postal: "Colombo 13", primary: true },
     { name: "Pettah & Fort", postal: "Colombo 1 & 11", primary: true },
     { name: "Maradana & Panchikawatte", postal: "Colombo 10", primary: true },
@@ -144,7 +146,7 @@ export const SITE_CONFIG = {
     { name: "Havelock Town & Kirulapone", postal: "Colombo 5 & 6", primary: true },
     { name: "Wellawatte", postal: "Colombo 6", primary: true },
     { name: "Borella & Dematagoda", postal: "Colombo 8 & 9", primary: true },
-    { name: "Hultsdorf & Grandpass", postal: "Colombo 12 & 14", primary: true },
+    { name: "Hultsdorf & Law Chambers", postal: "Colombo 12", primary: true },
     { name: "Mutwal & Mattakkuliya", postal: "Colombo 15", primary: true },
     { name: "Dehiwala & Mount Lavinia", postal: "Suburbs South", primary: false },
     { name: "Nugegoda & Kohuwala", postal: "Suburbs Southeast", primary: false },
@@ -265,6 +267,16 @@ export const VERIFIED_CLIENTS: ClientContractItem[] = [
     staffCount: 8,
     logo: "/images/clients/welisara-hospital.png",
   },
+  {
+    id: "colombo-municipal-council",
+    name: "Colombo Municipal Council (CMC) Regional Facilities",
+    shortName: "Colombo Municipal Council",
+    category: "Government & Ministries",
+    scope: "Municipal Administrative Chambers, Public Libraries & Community Centers",
+    location: "Town Hall, Colombo 07",
+    staffCount: 30,
+    logo: "/images/clients/ministry-public-admin.png",
+  },
 ];
 
 // Exactly 8 genuine services
@@ -275,6 +287,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Tailored housekeeping for Colombo apartments, residencies, and family homes. One-off visits or scheduled upkeep.",
     fullDesc: "From high-rise apartments in Colombo to houses in Kotahena, our residential cleaning service keeps your home clean and fresh. We handle dusting, vacuuming, floor scrubbing, kitchen degreasing, bathroom descaling, and linen arrangement with eco-conscious care.",
     iconName: "Home",
+    image: "/images/after-kitchen.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "3 – 5 hours",
     idealFor: "Busy professionals, families, elderly residents, and condo owners across Colombo.",
@@ -333,6 +346,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Scheduled commercial sanitation for corporate offices, retail spaces, law chambers, and clinics across Colombo.",
     fullDesc: "Keep your workspace hygienic, welcoming, and productive. Target Environmental Services provides flexible after-hours or early-morning cleaning protocols for corporate facilities in Fort, Maradana, Kollupitiya, and beyond. We supply commercial equipment and eco-safe consumables.",
     iconName: "Building",
+    image: "/images/hero-slide-2.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "Tailored shift schedules",
     idealFor: "Corporate offices, law chambers, clinics, retail showrooms, and tech startups.",
@@ -368,6 +382,15 @@ export const SERVICES: ServiceItem[] = [
           "Continuous toilet cleaning, seat sanitization, and floor disinfection",
         ],
       },
+      {
+        title: "Floor Care & Common Hallways",
+        items: [
+          "Commercial rotary machine floor scrubbing & burnishing",
+          "High-traffic hallway HEPA vacuuming and entryway mat care",
+          "Waste bin segregation, bag replacement, and centralized disposal",
+          "High-touch surface sanitization (door handles, railings, switches)",
+        ],
+      },
     ],
   },
   {
@@ -376,6 +399,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Intensive top-to-bottom restoration removing grease, limescale, and grime from all hard-to-reach areas.",
     fullDesc: "Our signature deep cleaning service is engineered for spaces that need comprehensive renewal. Perfect for annual festive cleans or properties that have not been professionally detailed in months. We clean behind heavy appliances, inside cupboards, and under furniture.",
     iconName: "Sparkles",
+    image: "/images/after-bathroom.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "5 – 8 hours",
     idealFor: "Annual deep renewal, festive preparations, neglected properties, and pre-event hosting.",
@@ -404,6 +428,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Guaranteed deposit-return handover cleans for tenants, landlords, and Colombo property managers.",
     fullDesc: "Moving in Colombo is busy enough without having to scrub ovens or prior tenants' grime. We deliver thorough tenancy changeover cleaning trusted by Colombo renters and property managers. Every closet, cabinet, tile, and appliance is left ready for the next occupant.",
     iconName: "Briefcase",
+    image: "/images/after-construction.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "4 – 6 hours",
     idealFor: "Tenants securing security deposits, landlords preparing rentals, and new homeowners.",
@@ -432,6 +457,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Industrial hot-water extraction and eco-shampooing for carpets, sofas, dining chairs, and mattresses.",
     fullDesc: "Colombo's humid tropical weather makes carpets and upholstered furniture vulnerable to dust mites, humidity odors, and stains. Our industrial extraction machines and fabric-safe solutions lift embedded soil, restore fabric appearance, and eliminate lingering odors.",
     iconName: "Layers",
+    image: "/images/after-carpet.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "2 – 4 hours (Quick-dry extraction)",
     idealFor: "Homes with pets or children, allergy sufferers, sofas, and corporate carpeted floors.",
@@ -460,6 +486,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Heavy-duty clearing of plaster dust, paint overspray, and cement film haze following renovations.",
     fullDesc: "Finished a renovation or new build in Colombo? Fine construction dust settles everywhere: inside AC ducts, along window channels, and over brand new flooring. We deploy industrial HEPA vacuums, specialized residue removers, and dust containment to turn a construction site into a move-in ready space.",
     iconName: "Trash2",
+    image: "/images/before-construction.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "1 – 2 full shifts",
     idealFor: "Architects, interior contractors, building managers, and homeowners concluding refurbishments.",
@@ -486,6 +513,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Hospital-grade ULV cold-mist fogging eliminating viruses, bacteria, and mold spores across all rooms.",
     fullDesc: "Protect your family, guests, and workforce against viruses, bacteria, and seasonal mold. We use non-bleach, eco-friendly biocidal solutions certified for food preparation areas, schools, clinics, and residential spaces across Colombo.",
     iconName: "Shield",
+    image: "/images/hero-slide-3.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "1 – 2 hours",
     idealFor: "Post-illness sanitization, schools, daycares, clinics, and dense offices.",
@@ -512,6 +540,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Streak-free glass and track detailing for sea-facing balconies, showroom facades, and villas.",
     fullDesc: "Colombo's coastal sea breeze brings airborne salt, humidity grime, and road exhaust that create cloudy films on glass. Our purified-water wash systems and squeegees leave your panes transparent without scratching or chemical residue.",
     iconName: "Droplets",
+    image: "/images/hero-slide-4.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "2 – 3 hours",
     idealFor: "Condominium sea-facing balconies, showroom storefronts, glass partitions, and villas.",

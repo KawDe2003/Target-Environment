@@ -22,13 +22,14 @@ export default function ServiceAreaMap() {
     {
       id: "colombo-north",
       name: "Colombo 9–15 (Depot & North Hub)",
-      description: "Direct dispatch from Kotahena / Colombo 14 central depot",
+      description: "Direct dispatch from Grandpass / Colombo 14 central depot & Kotahena base",
       areas: [
-        { name: "Kotahena", postal: "Colombo 13", tag: "HQ Base" },
-        { name: "Hultsdorf & Grandpass", postal: "Colombo 12 & 14", tag: "HQ Area" },
+        { name: "Kotahena", postal: "Colombo 13", tag: "HQ Dispatch" },
+        { name: "Grandpass & Jethawana", postal: "Colombo 14", tag: "Central Depot" },
+        { name: "Hultsdorf & Law Chambers", postal: "Colombo 12", tag: "Corporate Core" },
         { name: "Maradana & Panchikawatte", postal: "Colombo 10", tag: "Fast Dispatch" },
-        { name: "Dematagoda", postal: "Colombo 9", tag: "Fast Dispatch" },
-        { name: "Mutwal & Mattakkuliya", postal: "Colombo 15", tag: "Fast Dispatch" },
+        { name: "Dematagoda & Orugodawatta", postal: "Colombo 9", tag: "Industrial Hub" },
+        { name: "Mutwal & Mattakkuliya", postal: "Colombo 15", tag: "Harbor Route" },
       ],
     },
     {
@@ -38,11 +39,12 @@ export default function ServiceAreaMap() {
       areas: [
         { name: "Fort & Pettah", postal: "Colombo 1 & 11", tag: "Commercial" },
         { name: "Slave Island & Union Place", postal: "Colombo 2", tag: "Offices" },
-        { name: "Kollupitiya & Bambalapitiya", postal: "Colombo 3 & 4", tag: "Condos" },
+        { name: "Kollupitiya", postal: "Colombo 3", tag: "High-Rise" },
+        { name: "Bambalapitiya", postal: "Colombo 4", tag: "Condos" },
         { name: "Cinnamon Gardens", postal: "Colombo 7", tag: "Residencies" },
         { name: "Borella", postal: "Colombo 8", tag: "Central" },
         { name: "Havelock Town & Kirulapone", postal: "Colombo 5 & 6", tag: "Apartments" },
-        { name: "Wellawatte", postal: "Colombo 6", tag: "Residencies" },
+        { name: "Wellawatte", postal: "Colombo 6", tag: "Coastal Residencies" },
       ],
     },
     {
@@ -74,7 +76,7 @@ export default function ServiceAreaMap() {
             Serving Kotahena, Colombo 1–15 &amp; Suburbs
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Headquartered at No. 38, Jethawana Road, Colombo 14, our mobile cleaning teams provide daily on-site service across all Colombo postal districts and Western Province suburban hubs.
+            Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 (Postal Code 01400), our mobile cleaning teams provide daily on-site service across all Colombo postal districts and Western Province suburban hubs.
           </p>
         </div>
 
@@ -86,7 +88,7 @@ export default function ServiceAreaMap() {
               <div className="absolute top-3 right-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#E2E8F0] shadow-md text-xs flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
                 <span className="font-bold text-[#0B1B3D]">Active Operations Hub:</span>
-                <span className="text-[#0F2557] font-semibold">Colombo 14 HQ</span>
+                <span className="text-[#0F2557] font-semibold">Colombo 14 Grandpass</span>
               </div>
 
               <iframe
@@ -105,10 +107,10 @@ export default function ServiceAreaMap() {
               <div className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0" />
                 <span className="font-bold text-[#0B1B3D]">Central Depot &amp; Dispatch:</span>
-                <span className="text-slate-600">No. 38, Jethawana Road, Colombo 14 (6.9515° N, 79.8654° E)</span>
+                <span className="text-slate-600">No. 38, Jethawana Road, Grandpass, Colombo 14 (Postal Code 01400)</span>
               </div>
               <span className="text-[11px] font-bold text-[#0F2557] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0] shrink-0 shadow-2xs">
-                Kotahena Dispatch Hub
+                Grandpass &amp; Kotahena Hub
               </span>
             </div>
           </div>
@@ -203,7 +205,7 @@ export default function ServiceAreaMap() {
               </div>
 
               {/* Real-time Suburb Confirmation Card */}
-              <div className="mt-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#0B1B3D] space-y-2">
+              <div className="mt-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#0B1B3D] space-y-2 mr-0 md:mr-14 lg:mr-0">
                 <div className="flex items-center justify-between font-bold text-sm text-[#0F2557]">
                   <span>Selected: {selectedArea}</span>
                   <span className="text-[11px] font-bold text-[#16A34A] flex items-center gap-1">
@@ -218,6 +220,12 @@ export default function ServiceAreaMap() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => {
+                    if (typeof window !== "undefined") {
+                      e.preventDefault();
+                      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+                    }
+                  }}
                   className="w-full mt-2 py-2.5 px-3 rounded-xl font-bold text-xs text-white bg-[#16A34A] hover:bg-[#15803D] transition-all flex items-center justify-center gap-2 shadow-2xs active:scale-98"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-white" />

@@ -23,7 +23,7 @@ export default function ClientContracts({
   const [isTenderModalOpen, setIsTenderModalOpen] = useState(false);
 
   const categories = [
-    { id: "All", label: "All Contracts (11)" },
+    { id: "All", label: "All Contracts (12)" },
     { id: "Aviation & Transport", label: "Aviation & Transport" },
     { id: "Government & Ministries", label: "Government Ministries" },
     { id: "Higher Education", label: "State Universities" },
@@ -135,7 +135,7 @@ export default function ClientContracts({
         {/* Mobile Swipe Hint */}
         <div className="sm:hidden flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
           <span className="font-semibold">Swipe to inspect verified institutional contracts</span>
-          <span className="text-[#0F2557] font-bold text-[11px]">11 Contracts →</span>
+          <span className="text-[#0F2557] font-bold text-[11px]">12 Contracts →</span>
         </div>
 
         {/* Client Cards: Swipe Carousel on Mobile (<640px), 3-col Grid on Desktop */}
@@ -201,7 +201,7 @@ export default function ClientContracts({
               href="/clients"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98"
             >
-              <span>View All Clients &amp; Ongoing Contracts (11)</span>
+              <span>View All Clients &amp; Ongoing Contracts (12)</span>
               <ArrowRight className="w-5 h-5" />
             </Link>
             <p className="text-xs text-slate-500 mt-2.5">

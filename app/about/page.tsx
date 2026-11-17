@@ -10,7 +10,7 @@ import CTASection from "@/components/CTASection";
 export const metadata: Metadata = {
   title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
   description:
-    "Founded by Mr. Sidath Rathnayake with central dispatch at No. 38, Jethawana Road, Colombo 14. 550+ permanent, police-vetted staff delivering hospital-grade, eco-conscious cleaning across Greater Colombo.",
+    "Founded by Mr. Sidath Rathnayake with central dispatch at No. 38, Jethawana Road, Grandpass, Colombo 14. 550+ permanent, police-vetted staff delivering hospital-grade, eco-conscious cleaning across Greater Colombo.",
   alternates: { canonical: "https://target-env.vercel.app/about" },
   openGraph: {
     title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
@@ -55,7 +55,7 @@ export default function AboutPage() {
             About Target Environmental Services
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Headquartered at No. 38, Jethawana Road, Colombo 14, delivering hospital-grade, eco-conscious cleaning standards across Colombo residencies and nationwide facilities.
+            Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14, delivering hospital-grade, eco-conscious cleaning standards across Colombo residencies and nationwide facilities.
           </p>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
-                A Reliable Cleaning Service Born in Kotahena
+                A Reliable Cleaning Service Born in Grandpass &amp; Kotahena
               </h2>
               <div className="text-sm sm:text-base text-slate-600 space-y-4 leading-relaxed">
                 <p>
@@ -136,14 +136,14 @@ export default function AboutPage() {
                   We prioritize health, human safety, and environmental care by selecting biodegradable botanical detergents and non-toxic sanitizing solutions that protect families, employees, and patients.
                 </p>
                 <p>
-                  Today, from our central dispatch base at No. 38, Jethawana Road, Colombo 14, our teams service residences, corporate offices, and national institutions across all 15 postal districts of Colombo and nationwide.
+                  Today, from our central dispatch base at No. 38, Jethawana Road, Grandpass, Colombo 14 (Postal Code 01400), our teams service residences, corporate offices, and national institutions across all 15 postal districts of Colombo and nationwide.
                 </p>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#0F2557]/20 text-xs text-[#0F2557] flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" />
                 <p>
-                  Central Operations &amp; Depot at No. 38, Jethawana Road, Colombo 14, with mobile dispatch units active throughout Colombo 1–15 and adjoining suburban zones.
+                  Central Operations &amp; Depot at No. 38, Jethawana Road, Grandpass, Colombo 14 (Postal Code 01400), with mobile dispatch units active throughout Kotahena (Colombo 13), Colombo 1–15, and adjoining suburban zones.
                 </p>
               </div>
 
@@ -152,7 +152,7 @@ export default function AboutPage() {
                   href="/clients"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-all"
                 >
-                  <span>View Our Verified Client Portfolio (All 11)</span>
+                  <span>View Our Verified Client Portfolio (All 12)</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

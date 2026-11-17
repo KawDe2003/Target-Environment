@@ -352,9 +352,9 @@ export default function Hero() {
             </div>
             <Link
               href="/clients"
-              className="shrink-0 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F2557] hover:text-[#0B1B3D] text-xs font-bold border border-slate-300 hover:border-[#0F2557]/50 transition-all flex items-center gap-2 shadow-2xs hover:shadow-xs group"
+              className="shrink-0 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F2557] hover:text-[#0B1B3D] text-xs font-bold border border-slate-300 hover:border-[#0F2557]/50 transition-all flex items-center gap-2 shadow-2xs hover:shadow-xs group mr-0 sm:mr-14 md:mr-16 lg:mr-0"
             >
-              <span>View All Clients &amp; Ongoing Contracts (11)</span>
+              <span>View All Clients &amp; Ongoing Contracts (12)</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>

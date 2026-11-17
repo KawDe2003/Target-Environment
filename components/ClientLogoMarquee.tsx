@@ -84,7 +84,7 @@ export default function ClientLogoMarquee({
           <div className="flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
             <span className="text-xs font-extrabold text-[#0F2557] tracking-wide uppercase">
-              Ongoing National Client Portfolio (11 Verified Contracts)
+              Ongoing National Client Portfolio (12 Verified Contracts)
             </span>
           </div>
 

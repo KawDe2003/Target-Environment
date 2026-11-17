@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { SERVICES, SITE_CONFIG } from "@/lib/config";
 import { ServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/components/icons";
 import CTASection from "@/components/CTASection";
@@ -87,7 +88,7 @@ export default function ServicesPage() {
 
       {/* 8 Detailed Service Sections */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-        {SERVICES.map((service) => {
+        {SERVICES.map((service, sIdx) => {
           const serviceWaUrl = hasWa
             ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
                 `Hello Target Environmental Services! I would like to inquire about "${service.title}" in Colombo.`
@@ -103,9 +104,30 @@ export default function ServicesPage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left/Main Column */}
                 <div className="lg:col-span-8 space-y-6">
+                  {/* Service Photographic Showcase */}
+                  <div className="relative w-full h-48 sm:h-64 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-2xs group">
+                    <Image
+                      src={service.image || "/images/after-kitchen.jpg"}
+                      alt={`${service.title} in Colombo`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover group-hover:scale-102 transition-transform duration-500"
+                      priority={sIdx < 2}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/70 via-black/10 to-transparent" />
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs">
+                      <span className="font-bold bg-[#0F2557]/80 backdrop-blur-xs px-3 py-1 rounded-full border border-white/20">
+                        Target Environmental Field Operations
+                      </span>
+                      <span className="hidden sm:inline font-medium text-slate-200">
+                        Hospital-Grade Equipment &amp; Eco Solutions
+                      </span>
+                    </div>
+                  </div>
+
                   {/* Title & Icon Header */}
                   <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="w-14 h-14 rounded-2xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center shrink-0 shadow-xs border border-slate-200">
                       <ServiceIcon iconName={service.iconName} className="w-8 h-8" />
                     </div>
                     <div>

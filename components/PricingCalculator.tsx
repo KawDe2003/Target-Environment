@@ -41,6 +41,50 @@ export default function PricingCalculator() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
 
+  // Dynamic indicative market price calculation (LKR)
+  const calculateIndicativeRange = () => {
+    let base = 12000;
+    if (propertyType === "apartment") {
+      base = 11000 + bedrooms * 2800;
+    } else if (propertyType === "house") {
+      base = 14000 + bedrooms * 3600;
+    } else if (propertyType === "office") {
+      base = 18000 + bedrooms * 4200;
+    }
+
+    base += Math.max(0, bathrooms - 1) * 2200;
+
+    if (cleanType === "deep") {
+      base *= 1.35;
+    }
+
+    const addOnValues = {
+      oven: 3000,
+      fridge: 2500,
+      balcony: 2500,
+      carpet: 4500,
+      sofa: 4000,
+    };
+    Object.entries(addOns).forEach(([k, active]) => {
+      if (active && addOnValues[k as keyof typeof addOnValues]) {
+        base += addOnValues[k as keyof typeof addOnValues];
+      }
+    });
+
+    if (frequency === "weekly") {
+      base *= 0.85;
+    } else if (frequency === "biweekly") {
+      base *= 0.90;
+    }
+
+    const minPrice = Math.max(9500, Math.round((base * 0.9) / 500) * 500);
+    const maxPrice = Math.max(12500, Math.round((base * 1.15) / 500) * 500);
+
+    return { minPrice, maxPrice };
+  };
+
+  const { minPrice, maxPrice } = calculateIndicativeRange();
+
   const handleWhatsAppSend = async () => {
     const activeAddonsList = Object.entries(addOns)
       .filter(([, active]) => active)
@@ -60,7 +104,7 @@ export default function PricingCalculator() {
           propertyType: propertyType.toUpperCase(),
           size: `${bedrooms} Bed, ${bathrooms} Bath`,
           suburb: "Colombo Greater Area",
-          calculatedEstimate: "Custom Quotation Requested",
+          calculatedEstimate: `LKR ${minPrice.toLocaleString()} – ${maxPrice.toLocaleString()}`,
           notes: `Add-ons: ${activeAddonsList} | Frequency: ${frequency}`,
           source: "interactive_calculator",
         }),
@@ -81,7 +125,7 @@ export default function PricingCalculator() {
       propertyType: `${propertyType.toUpperCase()} (${bedrooms} BHK, ${bathrooms} Baths)`,
       size: `${frequency} cleaning schedule`,
       suburb: "Colombo Metro",
-      estimatedPrice: "Custom Quotation Upon Inspection",
+      estimatedPrice: `Indicative LKR ${minPrice.toLocaleString()} – ${maxPrice.toLocaleString()}*`,
     });
     setIsModalOpen(true);
 
@@ -94,6 +138,7 @@ Reference ID: ${refId}
 *Clean Depth:* ${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"}
 *Frequency:* ${frequency === "weekly" ? "Weekly Scheduled Shifts" : frequency === "biweekly" ? "Bi-Weekly Scheduled Shifts" : "One-Time Clean"}
 *Add-ons:* ${activeAddonsList}
+*Indicative Range:* LKR ${minPrice.toLocaleString()} – ${maxPrice.toLocaleString()}
 ----------------------------------------
 _Please provide a tailored quotation and confirm crew availability for my Colombo property._`;
 
@@ -356,11 +401,11 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
           {/* Right: Summary Box */}
           <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] shadow-md flex flex-col justify-between h-full sticky top-24">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                  Configured Scope Summary
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 shrink-0">
+                  Scope Summary
                 </span>
-                <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
+                <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-1 rounded-full border border-[#E2E8F0] whitespace-nowrap shrink-0 leading-none">
                   Colombo Operations
                 </span>
               </div>
@@ -408,21 +453,25 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                 </div>
               </div>
 
-              {/* Final Number / Quotation Status */}
-              <div className="py-6 text-center">
+              {/* Indicative Range & Quotation Status */}
+              <div className="py-5 text-center">
                 <span className="text-xs text-slate-500 uppercase tracking-widest block font-bold mb-1">
-                  Quotation Status
+                  Indicative Price Range
                 </span>
                 <div className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
-                  Custom Quotation
+                  LKR {minPrice.toLocaleString()} – {maxPrice.toLocaleString()}*
+                </div>
+                <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-bold bg-[#F8FAFC] text-[#0F2557] border border-[#E2E8F0]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                  <span>Custom Quote Confirmed on Free Inspection</span>
                 </div>
                 {frequency !== "once" ? (
-                  <span className="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold bg-[#F0FDF4] text-[#16A34A] border border-[#DCFCE7]">
-                    {frequency === "weekly" ? "15% Ongoing Discount Included in Scope" : "10% Ongoing Discount Included in Scope"}
+                  <span className="block mt-2 text-xs font-bold text-[#16A34A]">
+                    {frequency === "weekly" ? "Includes 15% recurring weekly discount" : "Includes 10% recurring bi-weekly discount"}
                   </span>
                 ) : (
-                  <span className="text-[11px] text-slate-500 block mt-1">
-                    Itemized quote confirmed upon inspection • Zero advance deposit
+                  <span className="text-[11px] text-slate-500 block mt-1.5">
+                    *Itemized final quotation confirmed on free on-site survey • Zero advance deposit
                   </span>
                 )}
               </div>

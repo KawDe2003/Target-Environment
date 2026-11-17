@@ -44,7 +44,7 @@ function ContactPageContent() {
       service: serviceTitle,
       propertyType: propertyType,
       size: paramBedrooms ? `${paramBedrooms} Bedrooms` : "2 Bedrooms",
-      suburb: "Kotahena (Colombo 13)",
+      suburb: "Grandpass & Jethawana (Depot) (Colombo 14)",
       preferredDate: "",
       notes: notes,
       // Honeypot field for bot spam protection
@@ -178,7 +178,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
             Contact Operations &amp; Book an Inspection
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Reach out for fast quotes, on-site inspections, or ongoing facility contracts across Kotahena and Greater Colombo.
+            Reach out for fast quotes, on-site inspections, or ongoing facility contracts across Grandpass, Kotahena, Colombo 1–15, and Greater Colombo.
           </p>
         </div>
       </section>
@@ -235,6 +235,12 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                           href={`https://wa.me/${cleanWaNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(e) => {
+                            if (typeof window !== "undefined") {
+                              e.preventDefault();
+                              window.open(`https://wa.me/${cleanWaNumber}`, "_blank", "noopener,noreferrer");
+                            }
+                          }}
                           className="font-bold text-[#0F2557] hover:text-[#16A34A] text-base"
                         >
                           {SITE_CONFIG.contact.whatsappDisplay}
@@ -460,11 +466,11 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       >
                         {SERVICES.map((s) => (
                           <option key={s.id} value={s.title}>
-                            {s.title} ({s.startingPrice})
+                            {s.title}
                           </option>
                         ))}
-                        <option value="Essential Annual Facility Contract">
-                          Essential Annual Facility Contract (Custom Scope)
+                        <option value="Annual Facility Contract">
+                          Annual Facility Contract (Custom Scope)
                         </option>
                       </select>
                     </div>

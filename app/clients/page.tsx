@@ -77,7 +77,7 @@ export default function ClientsPage() {
         </div>
       </section>
 
-      {/* Full Client Contracts Portfolio with Category Filters and All 11 Verified Clients */}
+      {/* Full Client Contracts Portfolio with Category Filters and All 12 Verified Clients */}
       <ClientContracts
         isHomeView={false}
         title="Permanent Crew Deployed Facilities Across Sri Lanka"

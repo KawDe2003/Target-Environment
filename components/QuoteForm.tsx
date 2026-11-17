@@ -25,7 +25,7 @@ export default function QuoteForm() {
       serviceId: defaultService,
       propertySize: "2 Bedrooms",
       preferredDate: "",
-      colomboArea: paramArea ? `${paramArea}` : "Kotahena (Colombo 13)",
+      colomboArea: paramArea ? `${paramArea}` : "Grandpass & Jethawana (Depot) (Colombo 14)",
       specialNotes: paramTier ? `Inquiring about ${paramTier.replace(/-/g, " ")} package.` : "",
     };
   });

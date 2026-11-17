@@ -26,7 +26,7 @@ export default function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-24 md:bottom-26 right-6 md:right-8 z-30 p-2.5 sm:p-3 rounded-full bg-[#0B1B3D]/90 hover:bg-[#0F2557] text-white shadow-xl backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1 hover:scale-110 active:scale-90 focus:outline-none focus:ring-2 focus:ring-[#0F2557] animate-scale-in border border-slate-700/60"
+      className="fixed bottom-20 right-6 md:bottom-22 md:right-7 z-30 p-2.5 rounded-full bg-[#0B1B3D]/90 hover:bg-[#0F2557] text-white shadow-xl backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-90 focus:outline-none focus:ring-2 focus:ring-[#0F2557] animate-scale-in border border-slate-700/60"
       aria-label="Scroll back to top"
     >
       <ChevronUp className="w-4 sm:w-5 h-4 sm:h-5 stroke-[2.5]" />

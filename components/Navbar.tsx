@@ -65,7 +65,7 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-1.5 text-slate-200">
               <MapPin className="w-3.5 h-3.5 text-[#FCA5A5]" />
-              <span>Kotahena &amp; Colombo 1–15 Operations • HQ: No. 38, Jethawana Rd</span>
+              <span>Grandpass &amp; Colombo 1–15 Operations • HQ: No. 38, Jethawana Rd, Colombo 14</span>
             </div>
             <div className="hidden lg:flex items-center gap-1.5 text-slate-300">
               <Clock className="w-3.5 h-3.5 text-[#93C5FD]" />
