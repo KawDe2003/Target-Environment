@@ -108,7 +108,7 @@ export default function ServicesGrid({
                   <span className="font-extrabold text-[#0F2557]">
                     Free Custom Quote
                   </span>
-                  <span className="inline-flex items-center text-slate-400 group-hover:text-[#DC2626] font-semibold text-[11px] transition-colors">
+                  <span className="inline-flex items-center text-slate-500 group-hover:text-[#DC2626] font-semibold text-[11px] transition-colors">
                     <span>Details</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform duration-200 group-hover:translate-x-1.5" />
                   </span>
@@ -123,7 +123,7 @@ export default function ServicesGrid({
               href="/services"
               className="btn-shine inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-xl transition-all duration-300 active:scale-95"
             >
-              <span>Explore All 8 Services with Full Checklists &amp; Pricing</span>
+              <span>Explore All 8 Services with Full Checklists &amp; Scope</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
@@ -208,7 +208,7 @@ export default function ServicesGrid({
 
                 <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Starting Rate</span>
+                    <span className="text-[10px] text-slate-500 block font-bold uppercase tracking-wider">Quotation</span>
                     <span className="text-sm font-black text-[#0F2557] font-heading">{service.startingPrice}</span>
                   </div>
 

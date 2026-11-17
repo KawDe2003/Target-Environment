@@ -202,7 +202,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
                         Direct Landlines
                       </span>
                       {hasPhone ? (
@@ -223,11 +223,11 @@ Notes: ${sanitize(formData.notes) || "None"}`;
 
                   {/* WhatsApp */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#22C55E] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#16A34A] flex items-center justify-center shrink-0">
                       <MessageSquare className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
                         WhatsApp Hotline
                       </span>
                       {hasWa ? (
@@ -235,7 +235,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                           href={`https://wa.me/${cleanWaNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-[#0F2557] hover:text-[#22C55E] text-base"
+                          className="font-bold text-[#0F2557] hover:text-[#16A34A] text-base"
                         >
                           {SITE_CONFIG.contact.whatsappDisplay}
                         </a>
@@ -244,7 +244,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                           {SITE_CONFIG.contact.whatsappDisplay}
                         </span>
                       )}
-                      <span className="text-[11px] text-slate-500 block mt-0.5">Send property photos for instant pricing</span>
+                      <span className="text-[11px] text-slate-500 block mt-0.5">Send property photos for an instant quotation</span>
                     </div>
                   </div>
 
@@ -254,7 +254,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
                         Official Email
                       </span>
                       {hasEmail ? (
@@ -279,7 +279,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
                         Central Depot &amp; HQ
                       </span>
                       <p className="font-semibold text-[#0B1B3D] leading-snug">
@@ -297,7 +297,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
                         Service Availability
                       </span>
                       <p className="text-slate-700 font-medium leading-snug">

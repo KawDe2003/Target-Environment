@@ -164,7 +164,7 @@ export default function ServiceAreaMap() {
                       <span className="text-[11px] font-bold text-[#0B1B3D] uppercase tracking-wider">
                         {zone.name}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[10px] text-slate-500 font-medium">
                         {zone.areas.length} locations
                       </span>
                     </div>

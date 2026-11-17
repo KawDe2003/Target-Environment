@@ -13,7 +13,7 @@ export default function NotFound() {
     <main className="min-h-[75vh] flex items-center justify-center bg-slate-50 px-4 py-20">
       <div className="max-w-md w-full text-center bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-slate-200">
         <div className="w-16 h-16 rounded-2xl bg-[#F8FAFC] text-[#0F2557] mx-auto flex items-center justify-center mb-4 border border-[#0F2557]/15">
-          <Sparkles className="w-8 h-8 text-[#22C55E]" />
+          <Sparkles className="w-8 h-8 text-[#16A34A]" />
         </div>
 
         <span className="text-xs font-black uppercase tracking-widest text-[#DC2626]">
@@ -25,7 +25,7 @@ export default function NotFound() {
         </h1>
 
         <p className="text-sm text-slate-600 mb-8 leading-relaxed">
-          The requested page could not be located or has moved. Explore our Colombo cleaning services, transparent rates, or return to home.
+          The requested page could not be located or has moved. Explore our Colombo cleaning services, tailored quotations, or return to home.
         </p>
 
         <div className="space-y-3">
@@ -49,7 +49,7 @@ export default function NotFound() {
             href="/pricing"
             className="w-full py-2.5 px-4 rounded-xl font-semibold text-xs text-slate-600 hover:text-[#0B1B3D] flex items-center justify-center gap-1.5 transition-colors"
           >
-            <span>View Pricing &amp; Cost Calculator</span>
+            <span>View Packages &amp; Quotations</span>
           </Link>
         </div>
       </div>

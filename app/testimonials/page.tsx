@@ -46,15 +46,15 @@ export default function TestimonialsPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href="/contact"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#083E3D] transition-all"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] transition-all"
               >
                 Send Us Your Feedback
               </Link>
               <Link
                 href="/pricing"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm text-[#0F2557] bg-[#F8FAFC] hover:bg-[#d8ece5] transition-all"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#0F2557]/15 transition-all"
               >
-                View Services &amp; Rates
+                View Services &amp; Packages
               </Link>
             </div>
           </div>

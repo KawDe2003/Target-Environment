@@ -189,7 +189,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                   aria-label="Bedrooms count"
                   className="w-full accent-[#0F2557] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-medium">
                   <span>1 Bed</span>
                   <span>5+ Beds</span>
                 </div>
@@ -227,7 +227,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                   aria-label="Bathrooms count"
                   className="w-full accent-[#0F2557] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-medium">
                   <span>1 Bath</span>
                   <span>4+ Baths</span>
                 </div>
@@ -357,7 +357,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
           <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] shadow-md flex flex-col justify-between h-full sticky top-24">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   Configured Scope Summary
                 </span>
                 <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
@@ -427,7 +427,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                 <span>Proceed to Official Booking Form &rarr;</span>
               </Link>
 
-              <p className="text-[11px] text-slate-400 text-center">
+              <p className="text-[11px] text-slate-500 text-center font-medium">
                 Our supervisor confirms availability and dispatch schedule.
               </p>
             </div>

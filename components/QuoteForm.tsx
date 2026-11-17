@@ -98,7 +98,7 @@ _Sent via target-env.vercel.app online quote tool_`;
         suburb: formData.colomboArea,
         date: formData.preferredDate,
         notes: formData.specialNotes,
-        estimatedPrice: `Starting from ${selectedService.startingPrice}`,
+        estimatedPrice: selectedService.startingPrice || "Custom Quotation",
       });
       setIsModalOpen(true);
       setSubmitted(true);

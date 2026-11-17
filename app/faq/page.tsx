@@ -30,7 +30,7 @@ export default function FaqPage() {
             Frequently Asked Questions
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
-            Have questions about our cleaning procedures, pricing, eco-safe detergents, or scheduling in Colombo? Find quick answers categorized below.
+            Have questions about our cleaning procedures, quotations, eco-safe detergents, or scheduling in Colombo? Find quick answers categorized below.
           </p>
         </div>
       </section>
@@ -54,17 +54,17 @@ export default function FaqPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#0F2557] hover:bg-[#083E3D] flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#0F2557] hover:bg-[#0B1B3D] flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#22C55E]" />
+                  <MessageSquare className="w-4 h-4 text-[#16A34A]" />
                   <span>Ask on WhatsApp</span>
                 </a>
               ) : (
                 <Link
                   href="/contact"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#0F2557] hover:bg-[#083E3D] flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-white bg-[#0F2557] hover:bg-[#0B1B3D] flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#22C55E]" />
+                  <MessageSquare className="w-4 h-4 text-[#16A34A]" />
                   <span>Send an Inquiry</span>
                 </Link>
               )}
@@ -73,7 +73,7 @@ export default function FaqPage() {
                 href="/pricing"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs text-[#0F2557] bg-white hover:bg-slate-50 border border-[#0F2557]/20 flex items-center justify-center gap-2"
               >
-                <span>Check Service Pricing</span>
+                <span>View Packages &amp; Quotations</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

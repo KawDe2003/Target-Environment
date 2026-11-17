@@ -15,7 +15,7 @@ interface TabItem {
 const TABS: TabItem[] = [
   { name: "Home", href: "/", icon: Home },
   { name: "Services", href: "/services", icon: Sparkles },
-  { name: "Estimate", href: "/pricing", icon: Calculator },
+  { name: "Packages", href: "/pricing", icon: Calculator },
   { name: "Clients", href: "/clients", icon: Award },
   { name: "Quote", href: "/contact", icon: FileText, isSpecial: true },
 ];
@@ -70,7 +70,7 @@ export default function MobileStickyBar() {
             >
               <div
                 className={`relative transition-colors ${
-                  isActive ? "text-[#DC2626]" : "text-slate-400 group-hover:text-[#0B1B3D]"
+                  isActive ? "text-[#DC2626]" : "text-slate-500 group-hover:text-[#0B1B3D]"
                 }`}
               >
                 <Icon className={`w-5 h-5 ${isActive ? "stroke-[2.5]" : "stroke-[1.8]"}`} />

@@ -102,7 +102,7 @@ export default function Footer() {
                 <Link href="/services" className="hover:text-white transition-colors">Services Catalog</Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Cost Calculator</Link>
+                <Link href="/pricing" className="hover:text-white transition-colors">Packages &amp; Quotation</Link>
               </li>
               <li>
                 <Link href="/clients" className="hover:text-white transition-colors">Clients &amp; Results</Link>

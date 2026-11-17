@@ -111,10 +111,10 @@ export default function ServicesPage() {
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <span className="text-xs font-extrabold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-[#0F2557]/20">
-                          From {service.startingPrice}
+                          {service.startingPrice}
                         </span>
                         <span className="text-xs text-slate-500 flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          <Clock className="w-3.5 h-3.5 text-slate-500" />
                           <span>Est. {service.turnaroundTime}</span>
                         </span>
                       </div>
@@ -131,7 +131,7 @@ export default function ServicesPage() {
 
                   {/* Key Highlights */}
                   <div>
-                    <h3 className="text-xs uppercase font-extrabold tracking-wider text-slate-400 mb-3">
+                    <h3 className="text-xs uppercase font-extrabold tracking-wider text-slate-500 mb-3">
                       Key Service Highlights
                     </h3>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
@@ -146,7 +146,7 @@ export default function ServicesPage() {
 
                   {/* What's Included Breakdowns */}
                   <div className="space-y-4 pt-2">
-                    <h3 className="text-xs uppercase font-extrabold tracking-wider text-slate-400">
+                    <h3 className="text-xs uppercase font-extrabold tracking-wider text-slate-500">
                       Detailed Task Checklist
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -175,7 +175,7 @@ export default function ServicesPage() {
                 {/* Right Summary & Booking Box */}
                 <div className="lg:col-span-4 bg-[#F8FAFC]/40 rounded-2xl p-6 border border-slate-200 space-y-5 lg:sticky lg:top-24">
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
                       Ideal Target Property
                     </span>
                     <p className="text-xs text-slate-700 font-medium leading-relaxed">

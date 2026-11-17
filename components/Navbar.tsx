@@ -55,7 +55,7 @@ export default function Navbar() {
               <MapPin className="w-3.5 h-3.5 text-[#DC2626]" />
               <span>Kotahena &amp; Colombo 1–15 Operations • HQ: No. 38, Jethawana Rd</span>
             </div>
-            <div className="hidden lg:flex items-center gap-1.5 text-slate-400">
+            <div className="hidden lg:flex items-center gap-1.5 text-slate-300">
               <Clock className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>Daily Shifts: 7:30 AM – 7:30 PM</span>
             </div>

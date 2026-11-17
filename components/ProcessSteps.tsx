@@ -84,7 +84,7 @@ export default function ProcessSteps() {
             href="/pricing"
             className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all btn-pressable btn-shine active:scale-95 group"
           >
-            <span>Calculate Cleaning Cost</span>
+            <span>Configure Scope &amp; Quote</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>

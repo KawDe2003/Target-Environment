@@ -15,7 +15,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
   const [openId, setOpenId] = useState<string | null>("faq-1");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const categories = ["All", "Pricing", "Booking & Scheduling", "Eco-Friendly Products", "Service Coverage", "Guarantee"];
+  const categories = ["All", "Quotations & Scope", "Booking & Scheduling", "Eco-Friendly Products", "Service Coverage", "Guarantee"];
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));

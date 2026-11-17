@@ -51,7 +51,7 @@ export default function ContactSection() {
               <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[#DC2626] mb-3">
                 <Phone className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
                 Direct Hotline
               </span>
               <a
@@ -68,7 +68,7 @@ export default function ContactSection() {
               <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[#16A34A] mb-3">
                 <MessageSquare className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
                 WhatsApp Channel
               </span>
               <a
@@ -87,7 +87,7 @@ export default function ContactSection() {
               <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[#0F2557] mb-3">
                 <Mail className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
                 Official Email
               </span>
               <a
@@ -104,7 +104,7 @@ export default function ContactSection() {
               <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[#DC2626] mb-3">
                 <MapPin className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
                 Headquarters
               </span>
               <span className="font-bold text-xs text-[#0B1B3D] block leading-snug">

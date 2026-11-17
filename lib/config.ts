@@ -39,7 +39,7 @@ export interface TestimonialItem {
 
 export interface FaqItem {
   id: string;
-  category: "Pricing" | "Booking & Scheduling" | "Eco-Friendly Products" | "Service Coverage" | "Guarantee";
+  category: "Quotations & Scope" | "Booking & Scheduling" | "Eco-Friendly Products" | "Service Coverage" | "Guarantee";
   question: string;
   answer: string;
 }
@@ -721,7 +721,7 @@ export const BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
 export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    category: "Pricing",
+    category: "Quotations & Scope",
     question: "How do I receive a cleaning quotation?",
     answer: "We provide free, transparent quotations tailored to your exact property type, square footage, and cleaning requirements. Residential cleans are quoted following an assessment of your bedrooms and layout, while commercial facilities receive an itemized proposal following a site inspection. There are zero hidden fees or advance deposits.",
   },
@@ -757,7 +757,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "faq-7",
-    category: "Pricing",
+    category: "Quotations & Scope",
     question: "What payment methods do you accept in Sri Lanka?",
     answer: "We accept Cash on Completion, direct Sri Lankan Bank Transfers (Commercial Bank, Sampath Bank, HNB, BOC), and LankaQR digital wallet transfers upon job completion and your inspection approval.",
   },
