@@ -16,12 +16,12 @@ import CTASection from "@/components/CTASection";
 export const metadata: Metadata = {
   title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
   description:
-    "Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning in Kotahena, Colombo 14, Sri Lanka. 550+ vetted permanent staff. Clients include BIA Airport, Ministry of Public Administration, SJGH Hospital, and Rajarata University.",
+    "Established in 1999. Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning in Colombo 14, Sri Lanka. Vision: A cleaner, healthier Sri Lanka, built on trust. 550+ vetted permanent staff.",
   alternates: { canonical: "https://target-env.vercel.app" },
   openGraph: {
     title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
     description:
-      "550+ vetted permanent staff. Commercial, hospital, university, and residential cleaning across Greater Colombo. BIA Airport facility partner.",
+      "Established in 1999. 550+ vetted permanent staff. Commercial, hospital, university, and residential cleaning across Greater Colombo. BIA Airport facility partner.",
     url: "https://target-env.vercel.app",
     locale: "en_LK",
     type: "website",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
-    description: "Commercial, hospital & residential cleaning in Sri Lanka. 550+ staff. Kotahena, Colombo 14.",
+    description: "Established in 1999. Commercial, hospital & residential cleaning in Sri Lanka. 550+ staff. Colombo 14.",
     images: ["/images/og-preview.svg"],
   },
 };

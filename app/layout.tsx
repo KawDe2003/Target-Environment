@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Target Environmental Services — Colombo, Sri Lanka",
   },
   description:
-    "Target Environmental Services Company (Pvt) Ltd. — professional commercial, hospital, university, and residential cleaning in Kotahena, Colombo 14, Sri Lanka. 550+ vetted permanent staff. Clients include BIA Airport, Ministry of Public Administration, SJGH Hospital, and Rajarata University.",
+    "Established in 1999. Target Environmental Services Company (Pvt) Ltd. — professional commercial, hospital, university, and residential cleaning in Grandpass, Colombo 14, Sri Lanka. Vision: A cleaner, healthier Sri Lanka, built on trust. 550+ vetted permanent staff. Clients include BIA Airport, Ministry of Public Administration, SJGH Hospital, and Rajarata University.",
   keywords: [
     "cleaning services Colombo Sri Lanka",
     "commercial cleaning Colombo",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: "Target Environmental Services",
     title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
     description:
-      "550+ vetted permanent staff. Cleaning services for BIA Airport, government ministries, state hospitals, and universities across Sri Lanka. Based in Kotahena, Colombo 14.",
+      "Established in 1999. 550+ vetted permanent staff. Cleaning services for BIA Airport, government ministries, state hospitals, and universities across Sri Lanka. Based in Grandpass, Colombo 14.",
     images: [
       {
         url: "/images/og-preview.svg",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
-    description: "Commercial, hospital & residential cleaning in Sri Lanka. 550+ staff. Kotahena, Colombo 14.",
+    description: "Established in 1999. Commercial, hospital & residential cleaning in Sri Lanka. 550+ staff. Colombo 14.",
     images: ["/images/og-preview.svg"],
   },
   robots: {
@@ -105,6 +105,8 @@ export default function RootLayout({
     "name": "Target Environmental Services Company (Pvt) Ltd.",
     "alternateName": ["Target Environmental Services", "Target Services Colombo", "Target Cleaning Services"],
     "description": "Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning in Sri Lanka with 550+ vetted permanent staff.",
+    "foundingDate": "1999",
+    "slogan": "A cleaner, healthier Sri Lanka, built on trust.",
     "image": `${siteUrl}/images/og-preview.svg`,
     "logo": `${siteUrl}/images/og-preview.svg`,
     "telephone": "+94-11-436-1614",
@@ -113,7 +115,7 @@ export default function RootLayout({
     "url": siteUrl,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "No. 38, Jethawana Road",
+      "streetAddress": "No. 38, Jethawana Road, Grandpass",
       "addressLocality": "Colombo 14",
       "addressRegion": "Western Province",
       "postalCode": "01400",
@@ -158,7 +160,6 @@ export default function RootLayout({
       ],
     },
     "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 500, "maxValue": 600 },
-    "foundingDate": "2000",
     "foundingLocation": { "@type": "Place", "name": "Colombo, Sri Lanka" },
   };
 

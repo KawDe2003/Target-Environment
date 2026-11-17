@@ -61,8 +61,19 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="footer" showTagline />
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              Target Environmental Services Company (Pvt) Ltd provides professional residential, corporate office, and institutional facility cleaning across Kotahena and Greater Colombo, Sri Lanka.
+              Established in 1999. Target Environmental Services Company (Pvt) Ltd provides professional residential, corporate office, and institutional facility cleaning across Grandpass, Kotahena, Colombo 1–15, and nationwide.
             </p>
+
+            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 space-y-1.5 max-w-sm">
+              <p className="leading-snug">
+                <span className="text-[#FCA5A5] font-extrabold uppercase tracking-wider text-[10px] block mb-0.5">Vision:</span>
+                <span className="italic text-slate-200 font-medium">&ldquo;A cleaner, healthier Sri Lanka, built on trust.&rdquo;</span>
+              </p>
+              <p className="leading-snug pt-1.5 border-t border-slate-800/80">
+                <span className="text-[#86EFAC] font-extrabold uppercase tracking-wider text-[10px] block mb-0.5">Mission:</span>
+                <span className="italic text-slate-200 font-medium">&ldquo;Reliable, eco-safe cleaning delivered by vetted professionals and guaranteed every time.&rdquo;</span>
+              </p>
+            </div>
 
             <div className="pt-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-2">

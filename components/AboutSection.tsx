@@ -40,7 +40,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
               <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold border border-[#E2E8F0]">
                   <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-                  <span>Company Background &amp; Leadership</span>
+                  <span>Established in 1999 • 27+ Years of Trust</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading tracking-tight">
@@ -48,7 +48,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                 </h2>
 
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                  Headquartered at No. 38, Jethawana Road, Colombo 14, Target Environmental Services Company (Pvt) Ltd. was founded by Mr. Sidath Rathnayake to deliver hospital-grade, eco-conscious cleaning standards across Colombo residencies and nationwide facilities.
+                  Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14, Target Environmental Services Company (Pvt) Ltd. was founded in 1999 by Mr. Sidath Rathnayake. Built on the vision of <strong className="text-[#0B1B3D]">&ldquo;A cleaner, healthier Sri Lanka, built on trust&rdquo;</strong>, our mission delivers reliable, eco-safe cleaning executed by vetted professionals and guaranteed every time.
                 </p>
 
                 <div className="pt-2 flex flex-wrap justify-center lg:justify-start gap-4 text-xs font-semibold text-slate-700">
@@ -59,6 +59,10 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                   <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
                     State Ministries &amp; Universities
+                  </span>
+                  <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
+                    27+ Years Proven Facility Operations
                   </span>
                 </div>
 

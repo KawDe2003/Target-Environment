@@ -23,6 +23,14 @@ import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 
 const TICKER_ITEMS = [
   {
+    icon: Award,
+    tag: "EST. 1999",
+    tagColor: "bg-[#0B1B3D] text-white",
+    iconColor: "text-[#DC2626]",
+    title: "Established 1999 • 27+ Years of Trust",
+    sub: "A cleaner, healthier Sri Lanka",
+  },
+  {
     icon: ShieldCheck,
     tag: "550+ CREW",
     tagColor: "bg-[#DC2626] text-white",
@@ -33,7 +41,7 @@ const TICKER_ITEMS = [
   {
     icon: Award,
     tag: "NATIONAL SITES",
-    tagColor: "bg-[#0B1B3D] text-white",
+    tagColor: "bg-[#0F2557] text-white",
     iconColor: "text-[#0F2557]",
     title: "Cleaning Partner for BIA Airport & Ministries",
     sub: "Hospital & state grade",
@@ -180,7 +188,7 @@ export default function Hero() {
 
             {/* Factual, Trustworthy Subheadline */}
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Sri Lanka&apos;s trusted environmental care team with over <strong className="text-[#0B1B3D] font-bold">550+ permanent, police-vetted personnel</strong>. 
+              Established in 1999, Target Environmental Services is Sri Lanka&apos;s trusted environmental care company with over <strong className="text-[#0B1B3D] font-bold">550+ permanent, police-vetted personnel</strong>. 
               We maintain national facilities including Bandaranaike International Airport, government ministries, state hospitals, universities, and residencies across Greater Colombo.
             </p>
 

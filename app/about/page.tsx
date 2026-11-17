@@ -8,12 +8,12 @@ import FaqAccordion from "@/components/FaqAccordion";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
+  title: "About Target Environmental Services | Est. 1999 • 550+ Staff in Colombo 14",
   description:
-    "Founded by Mr. Sidath Rathnayake with central dispatch at No. 38, Jethawana Road, Grandpass, Colombo 14. 550+ permanent, police-vetted staff delivering hospital-grade, eco-conscious cleaning across Greater Colombo.",
+    "Established in 1999 by Mr. Sidath Rathnayake. Vision: A cleaner, healthier Sri Lanka, built on trust. Mission: Reliable, eco-safe cleaning delivered by vetted professionals and guaranteed every time.",
   alternates: { canonical: "https://target-env.vercel.app/about" },
   openGraph: {
-    title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
+    title: "About Target Environmental Services | Est. 1999 • 550+ Staff in Colombo 14",
     description: "550+ permanent personnel managing national aviation hubs, state ministries, hospitals, and residencies across Greater Colombo.",
     url: "https://target-env.vercel.app/about",
     locale: "en_LK",
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Target Environmental Services | 550+ Police-Vetted Staff in Colombo 14",
-    description: "550+ permanent staff, 20+ years of institutional and commercial facility management in Sri Lanka.",
+    title: "About Target Environmental Services | Est. 1999 • 550+ Staff in Colombo 14",
+    description: "550+ permanent staff, 27+ years of institutional and commercial facility management in Sri Lanka. Established in 1999.",
     images: ["/images/og-preview.svg"],
   },
 };
@@ -55,7 +55,7 @@ export default function AboutPage() {
             About Target Environmental Services
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14, delivering hospital-grade, eco-conscious cleaning standards across Colombo residencies and nationwide facilities.
+            Established in 1999. Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14, delivering hospital-grade, eco-conscious cleaning standards across Colombo residencies and nationwide facilities.
           </p>
         </div>
       </section>
@@ -103,6 +103,10 @@ export default function AboutPage() {
                 <div className="pt-2 flex flex-wrap justify-center md:justify-start gap-3 text-xs text-slate-700 font-semibold">
                   <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                     <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
+                    <span>Est. 1999 (27+ Years of Trust)</span>
+                  </div>
+                  <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
                     <span>550+ Permanent Staff</span>
                   </div>
                   <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
@@ -120,6 +124,51 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Corporate Vision & Mission */}
+      <section className="py-14 bg-gradient-to-b from-[#F8FAFC] to-white border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Vision */}
+            <div className="rounded-3xl p-7 sm:p-8 bg-[#0B1B3D] text-white shadow-md border border-slate-700/70 relative overflow-hidden flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#FCA5A5] border border-white/15 text-xs font-bold uppercase tracking-wider">
+                  <Award className="w-3.5 h-3.5 text-[#FCA5A5]" />
+                  <span>Our Strategic Direction</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-white font-heading">
+                  Corporate Vision
+                </h3>
+                <p className="text-lg sm:text-xl font-bold text-white/95 leading-snug font-heading italic">
+                  &ldquo;A cleaner, healthier Sri Lanka, built on trust.&rdquo;
+                </p>
+              </div>
+              <p className="text-xs text-slate-300 mt-5 pt-4 border-t border-slate-800 leading-relaxed">
+                Founded in 1999, our vision inspires every commercial contract, state airport maintenance protocol, and residential clean we undertake across the island.
+              </p>
+            </div>
+
+            {/* Mission */}
+            <div className="rounded-3xl p-7 sm:p-8 bg-white text-[#0B1B3D] shadow-sm border border-slate-200 relative overflow-hidden flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8FAFC] text-[#16A34A] border border-slate-200 text-xs font-bold uppercase tracking-wider">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
+                  <span>Our Daily Purpose</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-[#0B1B3D] font-heading">
+                  Operational Mission
+                </h3>
+                <p className="text-lg sm:text-xl font-bold text-[#0B1B3D] leading-snug font-heading italic">
+                  &ldquo;Reliable, eco-safe cleaning delivered by vetted professionals and guaranteed every time.&rdquo;
+                </p>
+              </div>
+              <p className="text-xs text-slate-600 mt-5 pt-4 border-t border-slate-100 leading-relaxed">
+                Backed by 550+ police-cleared personnel, biodegradable plant formulations, commercial HEPA extractors, and our free 24-hour supervisor re-clean guarantee.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Story & Philosophy Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -130,7 +179,7 @@ export default function AboutPage() {
               </h2>
               <div className="text-sm sm:text-base text-slate-600 space-y-4 leading-relaxed">
                 <p>
-                  Target Environmental Services Company (Pvt) Ltd. was established to provide Colombo residences, commercial workspaces, and national facilities with dependable, eco-conscious environmental cleaning solutions.
+                  Target Environmental Services Company (Pvt) Ltd. was established in 1999 to provide Colombo residences, commercial workspaces, and national facilities with dependable, eco-conscious environmental cleaning solutions. For over 27 years, our operations have upheld an unwavering commitment to health, human safety, and environmental stewardship.
                 </p>
                 <p>
                   We prioritize health, human safety, and environmental care by selecting biodegradable botanical detergents and non-toxic sanitizing solutions that protect families, employees, and patients.

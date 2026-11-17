@@ -67,7 +67,7 @@ export default function WhyChooseUs() {
             Why Colombo Residents &amp; Businesses Choose Us
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Reliable permanent personnel, commercial-grade equipment, and straightforward service from our Colombo 14 headquarters.
+            Established in 1999: reliable permanent personnel, eco-safe botanical formulations, and 27+ years of proven facility excellence from our Colombo 14 headquarters.
           </p>
         </div>
 
