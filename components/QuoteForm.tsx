@@ -178,7 +178,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-service"
               value={formData.serviceId}
               onChange={(e) => setFormData({ ...formData, serviceId: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               {SERVICES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -197,7 +197,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-prop"
               value={formData.propertyType}
               onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               <option value="Apartment / High-Rise Condo">Apartment / High-Rise Condo</option>
               <option value="Independent House / Villa">Independent House / Villa</option>
@@ -219,7 +219,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-size"
               value={formData.propertySize}
               onChange={(e) => setFormData({ ...formData, propertySize: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
               <option value="2 Bedrooms">2 Bedrooms</option>
@@ -242,7 +242,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               type="date"
               value={formData.preferredDate}
               onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
             />
           </div>
 
@@ -255,7 +255,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-area"
               value={formData.colomboArea}
               onChange={(e) => setFormData({ ...formData, colomboArea: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
             >
               {SITE_CONFIG.serviceAreas.map((area, idx) => (
                 <option key={idx} value={`${area.name} (${area.postal})`}>
@@ -281,7 +281,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               placeholder="e.g. A. Perera"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
             />
           </div>
 
@@ -297,7 +297,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               placeholder="e.g. 077 123 4567"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
             />
           </div>
         </div>
@@ -313,7 +313,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
             placeholder="Tell us about special requirements, stain removal, high-traffic areas, or timing preferences..."
             value={formData.specialNotes}
             onChange={(e) => setFormData({ ...formData, specialNotes: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
           />
         </div>
 

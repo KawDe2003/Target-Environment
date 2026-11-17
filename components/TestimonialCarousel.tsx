@@ -30,12 +30,18 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
           </p>
         </div>
 
-        {/* 3-Column Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        {/* Mobile Swipe Hint */}
+        <div className="sm:hidden flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
+          <span className="font-semibold">Swipe to read verified client feedback</span>
+          <span className="text-[#0F2557] font-bold text-[11px]">Reviews →</span>
+        </div>
+
+        {/* Testimonials: Swipe Carousel on Mobile (<640px), 3-col Grid on Desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-6 mb-10 scrollbar-none">
           {items.map((item, idx) => (
             <div
               key={item.id}
-              className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col justify-between transition-all duration-200"
+              className="shrink-0 w-[84vw] max-w-[340px] sm:w-auto snap-center bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col justify-between transition-all duration-200"
             >
               <div>
                 {/* Star rating & quote icon */}

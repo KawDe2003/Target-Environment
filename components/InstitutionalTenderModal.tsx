@@ -156,7 +156,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="e.g. Ministry of Transport / Hospital"
                   value={formData.orgName}
                   onChange={(e) => setFormData({ ...formData, orgName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
 
@@ -170,7 +170,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="Your full name"
                   value={formData.contactPerson}
                   onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
             </div>
@@ -185,7 +185,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="e.g. Director Procurement / Facility Lead"
                   value={formData.designation}
                   onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
 
@@ -199,7 +199,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="077 XXXXXXX or Landline"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
             </div>
@@ -215,7 +215,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   placeholder="procurement@gov.lk / corporate.lk"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                 />
               </div>
 
@@ -226,7 +226,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                 <select
                   value={formData.facilityType}
                   onChange={(e) => setFormData({ ...formData, facilityType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] bg-white transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] bg-white transition-colors"
                 >
                   <option value="Government Ministry / State Department">Government Ministry / State Department</option>
                   <option value="Aviation / Airport Infrastructure">Aviation / Airport Infrastructure</option>
@@ -246,7 +246,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                 placeholder="Include tender notice number, floor area (sq ft), shift timing, or specific compliance criteria..."
                 value={formData.tenderRef}
                 onChange={(e) => setFormData({ ...formData, tenderRef: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
               />
             </div>
 

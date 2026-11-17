@@ -114,7 +114,8 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
 
           {/* Slider Container with Touch and Mouse Drag Support */}
           <div
-            className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none border border-slate-200 shadow-inner group"
+            className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none border border-slate-200 shadow-inner group touch-none"
+            style={{ touchAction: "none" }}
             id="before-after-slider-box"
           >
             {/* After Image View (Full Background) */}

@@ -179,7 +179,7 @@ _Please confirm availability for my Colombo property._`;
                     key={item.id}
                     type="button"
                     onClick={() => setPropertyType(item.id as any)}
-                    className={`py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                    className={`min-h-[48px] py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 ${
                       propertyType === item.id
                         ? "bg-[#0F2557] text-white shadow-xs"
                         : "bg-white text-slate-700 hover:bg-slate-100 border border-[#E2E8F0]"
@@ -191,12 +191,30 @@ _Please confirm availability for my Colombo property._`;
               </div>
             </div>
 
-            {/* Layout Numbers */}
+            {/* Layout Numbers with Thumb-Friendly Stepper Buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-white p-4 rounded-2xl border border-[#E2E8F0]">
-                <div className="flex justify-between items-center mb-2">
+                <div className="flex justify-between items-center mb-3">
                   <span className="text-xs font-bold text-slate-700">Bedrooms / Main Rooms</span>
-                  <span className="text-base font-extrabold text-[#0F2557]">{bedrooms}</span>
+                  <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-200">
+                    <button
+                      type="button"
+                      onClick={() => setBedrooms(Math.max(1, bedrooms - 1))}
+                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      aria-label="Decrease bedrooms"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm font-black text-[#0F2557] min-w-[24px] text-center">{bedrooms}</span>
+                    <button
+                      type="button"
+                      onClick={() => setBedrooms(Math.min(5, bedrooms + 1))}
+                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      aria-label="Increase bedrooms"
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
                 <input
                   type="range"
@@ -214,9 +232,27 @@ _Please confirm availability for my Colombo property._`;
               </div>
 
               <div className="bg-white p-4 rounded-2xl border border-[#E2E8F0]">
-                <div className="flex justify-between items-center mb-2">
+                <div className="flex justify-between items-center mb-3">
                   <span className="text-xs font-bold text-slate-700">Bathrooms / Washrooms</span>
-                  <span className="text-base font-extrabold text-[#0F2557]">{bathrooms}</span>
+                  <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-200">
+                    <button
+                      type="button"
+                      onClick={() => setBathrooms(Math.max(1, bathrooms - 1))}
+                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      aria-label="Decrease bathrooms"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm font-black text-[#0F2557] min-w-[24px] text-center">{bathrooms}</span>
+                    <button
+                      type="button"
+                      onClick={() => setBathrooms(Math.min(4, bathrooms + 1))}
+                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      aria-label="Increase bathrooms"
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
                 <input
                   type="range"
@@ -243,7 +279,7 @@ _Please confirm availability for my Colombo property._`;
                 <button
                   type="button"
                   onClick={() => setCleanType("standard")}
-                  className={`p-4 rounded-2xl text-left border transition-all ${
+                  className={`min-h-[56px] p-4 rounded-2xl text-left border transition-all active:scale-98 ${
                     cleanType === "standard"
                       ? "bg-white border-[#0F2557] ring-2 ring-[#0F2557]/20 shadow-xs"
                       : "bg-white/70 border-[#E2E8F0] hover:bg-white"
@@ -253,14 +289,14 @@ _Please confirm availability for my Colombo property._`;
                     Standard Care Clean
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
-                    Surfaces, vacuuming, mopping, bathroom &amp; kitchen refresh.
+                    Surfaces, vacuuming, mopping, washroom refresh.
                   </span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setCleanType("deep")}
-                  className={`p-4 rounded-2xl text-left border transition-all ${
+                  className={`min-h-[56px] p-4 rounded-2xl text-left border transition-all active:scale-98 ${
                     cleanType === "deep"
                       ? "bg-white border-[#0F2557] ring-2 ring-[#0F2557]/20 shadow-xs"
                       : "bg-white/70 border-[#E2E8F0] hover:bg-white"
@@ -273,7 +309,7 @@ _Please confirm availability for my Colombo property._`;
                     </span>
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
-                    Limescale removal, inside closets, tracks, grout scrubbing.
+                    Limescale descaling, grout scrubbing &amp; vents.
                   </span>
                 </button>
               </div>
@@ -430,6 +466,24 @@ _Please confirm availability for my Colombo property._`;
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Mobile Sticky Estimate Bar (shows for mobile users without scrolling down) */}
+        <div className="lg:hidden mt-6 bg-[#0B1B3D] text-white p-4 rounded-2xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 border border-slate-700">
+          <div className="text-center sm:text-left w-full sm:w-auto">
+            <span className="text-[10px] text-slate-300 uppercase tracking-widest block font-bold">Estimated Cost</span>
+            <span className="text-xl font-black text-white font-heading">
+              LKR {calculatedEstimate.minEstimate.toLocaleString()} – {calculatedEstimate.maxEstimate.toLocaleString()}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={handleWhatsAppSend}
+            className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md flex items-center justify-center gap-2 active:scale-95"
+          >
+            <MessageSquare className="w-4 h-4 text-white" />
+            <span>{hasWa ? "Send via WhatsApp" : "Inquire Now"}</span>
+          </button>
         </div>
       </div>
 

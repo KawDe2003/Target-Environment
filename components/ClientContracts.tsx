@@ -132,12 +132,18 @@ export default function ClientContracts({
           </div>
         )}
 
-        {/* Client Cards Grid — large logos, prominent names */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Mobile Swipe Hint */}
+        <div className="sm:hidden flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
+          <span className="font-semibold">Swipe to inspect verified institutional contracts</span>
+          <span className="text-[#0F2557] font-bold text-[11px]">11 Contracts →</span>
+        </div>
+
+        {/* Client Cards: Swipe Carousel on Mobile (<640px), 3-col Grid on Desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 scrollbar-none">
           {filteredClients.map((client) => (
             <div
               key={client.id}
-              className="rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col animate-fade-in overflow-hidden group"
+              className="shrink-0 w-[84vw] max-w-[340px] sm:w-auto snap-center rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col animate-fade-in overflow-hidden group"
             >
               {/* Large Logo Area — full-width banner */}
               <div className="w-full h-36 sm:h-40 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-center p-5 group-hover:bg-[#F8FAFC] transition-colors">

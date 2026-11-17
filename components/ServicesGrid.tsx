@@ -75,13 +75,19 @@ export default function ServicesGrid({
             </p>
           </div>
 
-          {/* Condensed 8 Services Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          {/* Mobile Swipe Hint */}
+          <div className="sm:hidden flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
+            <span className="font-semibold">Swipe to explore 8 specialized services</span>
+            <span className="text-[#0F2557] font-bold text-[11px]">8 Services →</span>
+          </div>
+
+          {/* 8 Services: Horizontal Swipe Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-12 scrollbar-none">
             {SERVICES.map((service) => (
               <Link
                 key={service.id}
                 href={`/services#${service.id}`}
-                className="group p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200 flex flex-col justify-between"
+                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-105 group-hover:border-[#0F2557]/30 transition-all">

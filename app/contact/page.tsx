@@ -371,7 +371,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                           setFormData({ ...formData, name: e.target.value });
                           if (formErrors.name) setFormErrors({ ...formErrors, name: undefined });
                         }}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${
+                        className={`w-full px-4 py-2.5 rounded-xl border text-base transition-colors ${
                           formErrors.name
                             ? "border-red-500 bg-red-50/30 focus:border-red-600"
                             : "border-slate-300 focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10"
@@ -397,7 +397,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                           setFormData({ ...formData, phone: e.target.value });
                           if (formErrors.phone) setFormErrors({ ...formErrors, phone: undefined });
                         }}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${
+                        className={`w-full px-4 py-2.5 rounded-xl border text-base transition-colors ${
                           formErrors.phone
                             ? "border-red-500 bg-red-50/30 focus:border-red-600"
                             : "border-slate-300 focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10"
@@ -423,7 +423,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         placeholder="yourname@domain.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                       />
                     </div>
                     <div>
@@ -434,7 +434,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-suburb"
                         value={formData.suburb}
                         onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
                       >
                         {SITE_CONFIG.serviceAreas.map((area, idx) => (
                           <option key={idx} value={`${area.name} (${area.postal})`}>
@@ -456,7 +456,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-service"
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
                       >
                         {SERVICES.map((s) => (
                           <option key={s.id} value={s.title}>
@@ -477,7 +477,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-type"
                         value={formData.propertyType}
                         onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
                       >
                         <option value="Apartment / High-Rise Condo">Apartment / High-Rise Condo</option>
                         <option value="Independent House / Villa">Independent House / Villa</option>
@@ -499,7 +499,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-size"
                         value={formData.size}
                         onChange={(e) => setFormData({ ...formData, size: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] bg-white transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
                       >
                         <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
                         <option value="2 Bedrooms">2 Bedrooms</option>
@@ -521,7 +521,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         type="date"
                         value={formData.preferredDate}
                         onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] transition-colors"
                       />
                     </div>
                   </div>
@@ -537,7 +537,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       placeholder="Specify stubborn stains, grease accumulation, balcony requirements, after-hours commercial timing, or specific questions..."
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                     />
                   </div>
 

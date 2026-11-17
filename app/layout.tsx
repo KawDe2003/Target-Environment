@@ -75,7 +75,21 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Target Cleaning",
+  },
+};
+
+export const viewport = {
+  themeColor: "#0F2557",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({
@@ -164,12 +178,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557]">
+      <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557] overflow-x-hidden min-h-screen flex flex-col">
         {/* Sticky Header */}
         <Navbar />
 
-        {/* Main Content */}
-        {children}
+        {/* Main Content with padding on mobile to never collide with bottom tab bar */}
+        <div className="flex-1 pb-20 md:pb-0 overflow-x-hidden">
+          {children}
+        </div>
 
         {/* Footer */}
         <Footer />

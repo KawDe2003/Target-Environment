@@ -177,7 +177,7 @@ export default function ServiceAreaMap() {
                             key={idx}
                             type="button"
                             onClick={() => setSelectedArea(area.name)}
-                            className={`p-2.5 rounded-xl text-left flex items-center justify-between gap-2 btn-pressable transition-all duration-150 ${
+                            className={`p-2.5 min-h-[44px] rounded-xl text-left flex items-center justify-between gap-2 btn-pressable transition-all duration-150 ${
                               isSelected
                                 ? "bg-[#0F2557] text-white shadow-xs font-semibold scale-101"
                                 : "bg-[#F8FAFC] text-[#0B1B3D] hover:bg-slate-200/50 border border-[#E2E8F0]"

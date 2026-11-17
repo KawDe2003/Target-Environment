@@ -17,10 +17,10 @@ export default function FloatingWhatsApp() {
     : "/contact";
 
   return (
-    // Hidden on small screens to avoid clash with MobileStickyBar; clean on desktop
+    // Strictly hidden on mobile (<768px); on desktop positioned with safe bottom/right margins
     <aside
       aria-label="WhatsApp quick chat"
-      className="hidden md:flex fixed bottom-6 right-6 z-40 items-center"
+      className="hidden md:flex fixed bottom-8 right-8 z-40 items-center pointer-events-auto"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

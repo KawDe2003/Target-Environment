@@ -7,9 +7,15 @@ interface LogoProps {
   variant?: "default" | "light" | "footer";
   className?: string;
   showTagline?: boolean;
+  compactOnMobile?: boolean;
 }
 
-export default function Logo({ variant = "default", className = "", showTagline = false }: LogoProps) {
+export default function Logo({
+  variant = "default",
+  className = "",
+  showTagline = false,
+  compactOnMobile = false,
+}: LogoProps) {
   const isLight = variant === "light" || variant === "footer";
 
   // Official Brand Colors from physical company signage: Brand Navy and Target Red
@@ -71,7 +77,7 @@ export default function Logo({ variant = "default", className = "", showTagline 
           >
             TARGET
           </span>
-          <div className="flex flex-col justify-center shrink-0 whitespace-nowrap border-l-2 border-slate-300/80 pl-2 sm:pl-2.5 py-0.5 space-y-1">
+          <div className={`flex flex-col justify-center shrink-0 whitespace-nowrap border-l-2 border-slate-300/80 pl-2 sm:pl-2.5 py-0.5 space-y-1 ${compactOnMobile ? "hidden min-[480px]:flex" : ""}`}>
             <span
               className="text-[9.5px] sm:text-[11px] lg:text-[12px] font-black uppercase tracking-wider whitespace-nowrap block leading-tight"
               style={{ color: blueColor }}

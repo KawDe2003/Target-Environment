@@ -47,8 +47,8 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Utility Bar in Deep Brand Navy */}
-      <div className="bg-[#0B1B3D] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden sm:block">
+      {/* Top Utility Bar in Deep Brand Navy — hidden on mobile */}
+      <div className="bg-[#0B1B3D] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-1.5 text-slate-300">
@@ -92,17 +92,17 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Navigation with dynamic shrink on scroll */}
+      {/* Main Navigation: 56px sleek mobile header, responsive shrink on scroll */}
       <header
         className={`sticky top-0 z-40 transition-all duration-200 ${
           scrolled
-            ? "bg-white/98 backdrop-blur-md shadow-md py-2.5 border-b border-slate-200"
-            : "bg-white py-3.5 border-b border-slate-200"
+            ? "bg-white/95 backdrop-blur-md shadow-md py-2 md:py-2.5 border-b border-slate-200"
+            : "bg-white/98 backdrop-blur-sm py-2.5 md:py-3.5 border-b border-slate-200"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Logo with non-collapsing lockup */}
-          <Logo className="shrink-0" />
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 h-12 md:h-auto">
+          {/* Logo with compact mobile option */}
+          <Logo className="shrink-0" compactOnMobile={true} />
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
@@ -131,8 +131,8 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Single Primary CTA Button */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Desktop Primary CTA Button */}
+          <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/contact"
               className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm hover:shadow transition-all duration-150 btn-pressable"
@@ -142,83 +142,108 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex lg:hidden items-center gap-2">
-            <Link
-              href="/contact"
-              className="sm:hidden px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-2xs active:scale-95"
-            >
-              Quote
-            </Link>
+          {/* Mobile Right Action Strip: Call + WhatsApp + Menu Toggle (40px x 40px touch targets) */}
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
+            {hasPhone && (
+              <a
+                href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200/90 text-[#0F2557] flex items-center justify-center shadow-2xs active:scale-95 transition-transform"
+                title="Call Target Environmental Services Hotline"
+                aria-label="Call Hotline"
+              >
+                <Phone className="w-4 h-4 text-[#DC2626]" />
+              </a>
+            )}
+
+            {hasWa && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white flex items-center justify-center shadow-xs active:scale-95 transition-transform"
+                title="Chat on WhatsApp"
+                aria-label="Chat on WhatsApp"
+              >
+                <MessageSquare className="w-4 h-4 text-white" />
+              </a>
+            )}
+
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#0F2557] hover:text-[#0B1B3D] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0F2557] btn-pressable active:scale-95 transition-all duration-150"
+              className="w-10 h-10 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#0F2557] flex items-center justify-center active:scale-95 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#0F2557]"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-x-0 top-full bg-white border-b border-slate-200 shadow-2xl animate-fade-in-down max-h-[85vh] overflow-y-auto">
-            <div className="px-5 pt-3 pb-8 space-y-1">
-              {NAV_LINKS.map((link) => {
-                const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-                return (
+          <>
+            <div
+              className="lg:hidden fixed inset-0 top-[56px] bg-[#0B1B3D]/50 backdrop-blur-xs z-30"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div className="lg:hidden fixed inset-x-0 top-full bg-white border-b border-slate-200 shadow-2xl animate-fade-in-down max-h-[85vh] overflow-y-auto z-40">
+              <div className="px-5 pt-3 pb-8 space-y-1">
+                {NAV_LINKS.map((link) => {
+                  const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+                  return (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`block px-3.5 py-3 rounded-xl text-base font-semibold transition-colors active:scale-98 ${
+                        isActive
+                          ? "text-[#DC2626] bg-[#F8FAFC] font-bold border-l-4 border-[#DC2626]"
+                          : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  );
+                })}
+
+                <div className="pt-4 border-t border-slate-100 mt-3 space-y-2.5">
                   <Link
-                    key={link.name}
-                    href={link.href}
+                    href="/contact"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                      isActive
-                        ? "text-[#DC2626] bg-[#F8FAFC] font-bold border-l-4 border-[#DC2626]"
-                        : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
-                    }`}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm text-center text-sm active:scale-98"
                   >
-                    {link.name}
+                    <span>Request a Free Quote</span>
+                    <ArrowRight className="w-4 h-4" />
                   </Link>
-                );
-              })}
 
-              <div className="pt-4 border-t border-slate-100 mt-3 space-y-2.5">
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm text-center text-sm"
-                >
-                  <span>Request a Free Quote</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    {hasPhone && (
+                      <a
+                        href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                        className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl font-bold text-xs text-[#0F2557] bg-slate-100 hover:bg-slate-200 text-center active:scale-95"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
+                        <span>Call Office</span>
+                      </a>
+                    )}
 
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  {hasPhone && (
-                    <a
-                      href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                      className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-xs text-[#0F2557] bg-slate-100 hover:bg-slate-200 text-center"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
-                      <span>Call Office</span>
-                    </a>
-                  )}
-
-                  {hasWa && (
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-xs text-white bg-[#16A34A] hover:bg-[#15803D] text-center"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5 text-white" />
-                      <span>WhatsApp</span>
-                    </a>
-                  )}
+                    {hasWa && (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl font-bold text-xs text-white bg-[#16A34A] hover:bg-[#15803D] text-center active:scale-95"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-white" />
+                        <span>WhatsApp</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </>
         )}
       </header>
     </>
