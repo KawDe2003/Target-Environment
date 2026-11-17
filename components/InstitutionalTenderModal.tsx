@@ -67,7 +67,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1B3D]/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden my-6">
+      <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden my-6 animate-scale-in">
         {/* Header */}
         <div className="bg-[#0B1B3D] text-white p-6 relative border-b border-slate-800">
           <button

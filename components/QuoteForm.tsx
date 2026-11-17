@@ -336,16 +336,16 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
         <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <button
             type="submit"
-            className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 btn-pressable active:scale-98"
+            className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 btn-pressable active:scale-95 group"
           >
-            <MessageSquare className="w-5 h-5 text-white" />
+            <MessageSquare className="w-5 h-5 text-white transition-transform duration-200 group-hover:scale-110" />
             <span>{hasWa ? "Send Quote via WhatsApp (Instant)" : "Submit Quote Request"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopySummary}
-            className="sm:w-auto min-h-[48px] px-4 py-3.5 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2 text-xs active:scale-98"
+            className="sm:w-auto min-h-[48px] px-4 py-3.5 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2 text-xs active:scale-95"
             title="Copy formatted quote text"
           >
             {copied ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Copy className="w-4 h-4 text-slate-600" />}
@@ -355,7 +355,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
           <button
             type="button"
             onClick={handleMailtoSubmit}
-            className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#E2E8F0] transition-colors flex items-center justify-center gap-2 text-xs active:scale-98"
+            className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#E2E8F0] transition-colors flex items-center justify-center gap-2 text-xs active:scale-95"
           >
             <Mail className="w-4 h-4 text-[#0F2557]" />
             <span>Email</span>

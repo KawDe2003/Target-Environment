@@ -87,11 +87,11 @@ export default function ServicesGrid({
               <Link
                 key={service.id}
                 href={`/services#${service.id}`}
-                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 hover:bg-white hover:shadow-md card-hover-lift transition-all duration-200 flex flex-col justify-between"
+                className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center group p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white hover:shadow-lg card-hover-lift transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-105 group-hover:border-[#0F2557]/30 transition-all">
-                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#0F2557]" />
+                  <div className="w-12 h-12 rounded-xl bg-white text-[#0F2557] flex items-center justify-center mb-4 border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
+                    <ServiceIcon iconName={service.iconName} className="w-6 h-6 text-[#0F2557] group-hover:text-white transition-colors" />
                   </div>
 
                   <h3 className="text-base font-bold text-[#0B1B3D] font-heading mb-2 group-hover:text-[#0F2557] transition-colors leading-snug">
@@ -109,7 +109,7 @@ export default function ServicesGrid({
                   </span>
                   <span className="inline-flex items-center text-slate-400 group-hover:text-[#DC2626] font-semibold text-[11px] transition-colors">
                     <span>Details</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform duration-200 group-hover:translate-x-1.5" />
                   </span>
                 </div>
               </Link>
@@ -120,10 +120,10 @@ export default function ServicesGrid({
           <div className="text-center">
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98"
+              className="btn-shine inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-xl transition-all duration-300 active:scale-95"
             >
               <span>Explore All 8 Services with Full Checklists &amp; Pricing</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

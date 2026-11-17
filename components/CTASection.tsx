@@ -31,7 +31,7 @@ export default function CTASection() {
           {/* Primary CTA in Target Red */}
           <Link
             href="/contact"
-            className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl font-bold text-base text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-lg shadow-[#DC2626]/30 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-98 btn-pressable group flex items-center justify-center gap-2"
+            className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl font-bold text-base text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-lg shadow-[#DC2626]/30 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 btn-pressable btn-shine group flex items-center justify-center gap-2"
           >
             <span>Get a Free Instant Quote</span>
             <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -43,7 +43,7 @@ export default function CTASection() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-5 h-5 text-white" />
               <span>Chat on WhatsApp</span>
@@ -51,7 +51,7 @@ export default function CTASection() {
           ) : (
             <Link
               href="/contact"
-              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-white/10 hover:bg-white/20 border border-white/20 shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-white/10 hover:bg-white/20 border border-white/20 shadow-md transition-all duration-200 active:scale-95 flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-5 h-5 text-white" />
               <span>Contact Our Team</span>
@@ -62,7 +62,7 @@ export default function CTASection() {
           {hasPhone ? (
             <a
               href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-bold text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-bold text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4 text-white" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>

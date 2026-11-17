@@ -130,14 +130,14 @@ export default function PricingTeaser() {
 
                 <Link
                   href="/pricing"
-                  className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs text-center flex items-center justify-center gap-1.5 transition-all ${
+                  className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs text-center flex items-center justify-center gap-1.5 transition-all active:scale-95 group ${
                     isAnnual || isPopular
                       ? "bg-white text-[#0B1B3D] hover:bg-slate-100 shadow-sm"
                       : "bg-[#0F2557] text-white hover:bg-[#0B1B3D]"
                   }`}
                 >
                   <span>View Details &amp; Calculator</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
             );
@@ -157,10 +157,10 @@ export default function PricingTeaser() {
 
           <Link
             href="/pricing"
-            className="shrink-0 px-8 py-4 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 active:scale-98 flex items-center gap-2"
+            className="shrink-0 px-8 py-4 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 flex items-center gap-2 btn-shine group"
           >
             <span>See Full Pricing &amp; Get an Estimate</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

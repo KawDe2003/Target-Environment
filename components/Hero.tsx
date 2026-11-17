@@ -33,10 +33,10 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Direct Corporate Information & Authority */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-7 space-y-6 text-center lg:text-left animate-fade-in-up">
             {/* Real Business Identification */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-2xs text-xs font-semibold text-[#0F2557]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-2xs text-xs font-semibold text-[#0F2557] hover:border-[#0F2557]/40 transition-colors">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0 pulse-ring text-[#DC2626]" />
               <span className="font-extrabold text-[#0F2557]">Target Environmental Services Company (Pvt) Ltd.</span>
               <span className="text-slate-300 hidden sm:inline">•</span>
               <span className="text-slate-500 font-medium hidden sm:inline">Colombo 14 HQ</span>
@@ -53,11 +53,11 @@ export default function Hero() {
               We maintain national facilities including Bandaranaike International Airport, government ministries, state hospitals, universities, and residencies across Greater Colombo.
             </p>
 
-            {/* Direct Action Hotlines */}
+            {/* Direct Action Hotlines with Shine & Spring Feedback */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
               <a
                 href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 active:scale-98"
+                className="btn-shine w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2.5 active:scale-95"
                 title="Call Target Environmental Services Hotlines"
               >
                 <Phone className="w-4 h-4 text-white" />
@@ -68,28 +68,28 @@ export default function Hero() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 active:scale-98"
+                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2.5 active:scale-95"
               >
                 <MessageSquare className="w-4 h-4 text-white" />
                 <span>WhatsApp: 077 763 8087</span>
               </a>
             </div>
 
-            {/* Grounded Key Facts Checklist */}
+            {/* Grounded Key Facts Checklist with Hover Micro-Lift */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0">
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
+              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>550+ Permanent Staff (Police Cleared)</span>
               </div>
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
+              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>BIA Airport Terminal Facility Partner</span>
               </div>
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
+              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>Biodegradable Eco-Safe Detergents</span>
               </div>
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
+              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>Free On-Site Inspection &amp; Re-Clean Guarantee</span>
               </div>
@@ -97,8 +97,8 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Sri Lankan Cleaning Staff with Branded Logo T-Shirts */}
-          <div className="lg:col-span-5">
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-slate-200/90 bg-white group">
+          <div className="lg:col-span-5 animate-fade-in-up delay-150">
+            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-slate-200/90 bg-white group hover:shadow-2xl transition-shadow duration-300">
               
               {/* Full Photographic Showcase of Sri Lankan Staff with Branded Logo T-Shirt */}
               <div className="relative w-full h-[400px] sm:h-[540px] lg:h-[580px] bg-slate-100 overflow-hidden">
@@ -106,7 +106,7 @@ export default function Hero() {
                   src="/images/hero-cleaning-staff-sri-lanka.jpg"
                   alt="Target Environmental Services uniformed cleaning team in Colombo"
                   fill
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-102"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   priority
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 42vw"
                 />
@@ -117,7 +117,7 @@ export default function Hero() {
                 {/* Top Corner Pill: Official Operations Badge */}
                 <div className="absolute top-4 left-4 z-10">
                   <div className="inline-flex items-center gap-2 bg-[#0B1B3D]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-[#16A34A] pulse-ring text-[#16A34A]" />
                     <span>Permanent Uniformed Crew</span>
                   </div>
                 </div>

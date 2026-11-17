@@ -37,19 +37,20 @@ export default function FloatingWhatsApp() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95 group"
+          className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95 group"
           aria-label="Chat with cleaning team on WhatsApp"
         >
-          <MessageSquare className="w-7 h-7 text-white fill-current" />
+          <span className="absolute -inset-1 rounded-full bg-[#16A34A]/30 animate-ping -z-10 pointer-events-none" />
+          <MessageSquare className="w-7 h-7 text-white fill-current transition-transform duration-200 group-hover:scale-110" />
           <span className="sr-only">WhatsApp Chat</span>
         </a>
       ) : (
         <Link
           href="/contact"
-          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95"
+          className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-108 active:scale-95 group"
           aria-label="Contact cleaning team online"
         >
-          <MessageSquare className="w-7 h-7 text-white fill-current" />
+          <MessageSquare className="w-7 h-7 text-white fill-current transition-transform duration-200 group-hover:scale-110" />
           <span className="sr-only">Contact Us</span>
         </Link>
       )}

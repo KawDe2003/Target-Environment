@@ -54,14 +54,14 @@ export default function ProcessSteps() {
             return (
               <div
                 key={idx}
-                className="relative flex flex-col p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 transition-all duration-200 hover:bg-white hover:shadow-md group"
+                className="relative flex flex-col p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 card-hover-lift transition-all duration-300 hover:bg-white hover:shadow-lg group"
               >
                 {/* Step Number Stamp & Large Icon */}
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] transition-colors">
+                  <span className="text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
                     {s.step}
                   </span>
-                  <div className="w-16 h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200 icon-bounce">
+                  <div className="w-16 h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
                     <Icon className="w-8 h-8" />
                   </div>
                 </div>
@@ -81,10 +81,10 @@ export default function ProcessSteps() {
         <div className="mt-12 text-center">
           <Link
             href="/pricing"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all btn-pressable"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all btn-pressable btn-shine active:scale-95 group"
           >
             <span>Calculate Cleaning Cost</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

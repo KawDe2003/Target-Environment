@@ -77,15 +77,15 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="p-7 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 card-hover-lift flex flex-col justify-between group"
+                className="p-7 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 card-hover-lift flex flex-col justify-between group transition-all duration-300 hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     {/* Large Feature Icon */}
-                    <div className="w-16 h-16 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center icon-bounce group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200 border border-[#E2E8F0] shadow-xs">
+                    <div className="w-16 h-16 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300 border border-[#E2E8F0] shadow-xs">
                       <Icon className="w-8 h-8" />
                     </div>
-                    <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0]">
+                    <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0] group-hover:border-[#0F2557]/30 transition-colors">
                       {usp.badge}
                     </span>
                   </div>
@@ -100,7 +100,7 @@ export default function WhyChooseUs() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-[#0F2557]">
-                  <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+                  <span className="w-2 h-2 rounded-full bg-[#DC2626] group-hover:scale-125 transition-transform duration-300" />
                   <span>{usp.distinction}</span>
                 </div>
               </div>

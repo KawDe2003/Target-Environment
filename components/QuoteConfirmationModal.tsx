@@ -62,7 +62,7 @@ Hello Operations Desk, I have submitted this quote request on the website. Pleas
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1B3D]/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
       {/* Printable Sheet & Modal Body */}
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden my-8 print:shadow-none print:border-none print:m-0">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden my-8 print:shadow-none print:border-none print:m-0 animate-scale-in">
         {/* Header Ribbon */}
         <div className="bg-[#0B1B3D] text-white p-6 relative">
           <button

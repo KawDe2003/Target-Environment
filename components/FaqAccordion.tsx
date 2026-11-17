@@ -121,7 +121,11 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
                     isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
                 >
-                  <div className="overflow-hidden">
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-out ${
+                      isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
+                    }`}
+                  >
                     <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
                       <p>{faq.answer}</p>
                       <div className="mt-3 flex items-center gap-2 text-[11px] text-[#0F2557] font-bold">

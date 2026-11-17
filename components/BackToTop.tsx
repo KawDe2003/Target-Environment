@@ -26,10 +26,10 @@ export default function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-20 md:bottom-6 left-4 sm:left-6 z-30 p-2.5 rounded-full bg-slate-900/80 hover:bg-[#0D9488] text-white shadow-lg backdrop-blur-sm transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+      className="fixed bottom-22 md:bottom-8 left-4 sm:left-8 z-30 p-3 rounded-full bg-[#0B1B3D]/90 hover:bg-[#0F2557] text-white shadow-xl backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1 hover:scale-110 active:scale-90 focus:outline-none focus:ring-2 focus:ring-[#0F2557] animate-scale-in"
       aria-label="Scroll back to top"
     >
-      <ChevronUp className="w-5 h-5" />
+      <ChevronUp className="w-5 h-5 stroke-[2.5]" />
     </button>
   );
 }

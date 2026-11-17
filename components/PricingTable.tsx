@@ -183,12 +183,12 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                 <div>
                   <Link
                     href={isAnnual ? "/contact" : "/contact"}
-                    className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 btn-pressable group transition-all duration-200 ${
+                    className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 btn-pressable group transition-all duration-200 active:scale-95 ${
                       isAnnual
-                        ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-lg shadow-[#DC2626]/30 active:scale-98"
+                        ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-lg shadow-[#DC2626]/30 btn-shine"
                         : isPopular
-                        ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-lg shadow-[#DC2626]/30 active:scale-98"
-                        : "bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-sm active:scale-98"
+                        ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-lg shadow-[#DC2626]/30 btn-shine"
+                        : "bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-sm"
                     }`}
                   >
                     <span>{tier.ctaText}</span>
