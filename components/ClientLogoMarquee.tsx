@@ -41,34 +41,34 @@ export default function ClientLogoMarquee({
     <div
       key={key}
       aria-hidden={isDuplicate ? true : undefined}
-      className="shrink-0 group flex items-center gap-5 sm:gap-6 px-6 sm:px-7 py-5 sm:py-6 bg-white rounded-3xl border border-[#E2E8F0] hover:border-[#0F2557]/50 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer min-w-[380px] sm:min-w-[500px] md:min-w-[540px] max-w-[580px]"
+      className="shrink-0 group flex items-center gap-3 sm:gap-6 px-3.5 sm:px-7 py-3 sm:py-6 bg-white rounded-2xl sm:rounded-3xl border border-[#E2E8F0] hover:border-[#0F2557]/50 shadow-xs sm:shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer min-w-[250px] sm:min-w-[480px] md:min-w-[540px] max-w-[280px] sm:max-w-[580px]"
     >
-      {/* Prominent Extra Large Logo Stage Box */}
-      <div className="relative w-44 sm:w-56 md:w-60 h-28 sm:h-34 md:h-36 shrink-0 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 group-hover:shadow-xs transition-all duration-300">
+      {/* Prominent Logo Stage Box */}
+      <div className="relative w-24 sm:w-56 md:w-60 h-16 sm:h-34 md:h-36 shrink-0 bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 group-hover:shadow-xs transition-all duration-300">
         {client.logo ? (
           <Image
             src={client.logo}
             alt={isDuplicate ? "" : `${client.name} logo`}
             width={240}
             height={144}
-            className="w-full h-full max-h-[85px] sm:max-h-[105px] object-contain filter group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full max-h-[44px] sm:max-h-[105px] object-contain filter group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
-          <Building2 className="w-12 h-12 text-[#0F2557]" />
+          <Building2 className="w-7 h-7 sm:w-12 sm:h-12 text-[#0F2557]" />
         )}
       </div>
 
       {/* Client Name & Details */}
-      <div className="flex-1 min-w-0 text-left space-y-1.5">
-        <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
+      <div className="flex-1 min-w-0 text-left space-y-1 sm:space-y-1.5">
+        <span className="text-[9.5px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
           {client.category.split("&")[0].trim()}
         </span>
-        <h4 className="text-base sm:text-lg font-black text-[#0B1B3D] font-heading leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
+        <h4 className="text-xs sm:text-lg font-black text-[#0B1B3D] font-heading leading-tight sm:leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
           {client.shortName || client.name}
         </h4>
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 pt-0.5">
-          <MapPin className="w-4 h-4 text-[#0F2557] shrink-0" />
-          <span className="whitespace-normal leading-tight font-medium">
+        <div className="flex items-center gap-1 sm:gap-2 text-[10.5px] sm:text-sm text-slate-500 pt-0.5">
+          <MapPin className="w-3 sm:w-4 h-3 sm:h-4 text-[#0F2557] shrink-0" />
+          <span className="truncate leading-tight font-medium">
             {client.location.split(",")[0]}
           </span>
         </div>
@@ -80,10 +80,10 @@ export default function ClientLogoMarquee({
     <div className={`relative w-full overflow-hidden ${className}`}>
       {/* Optional Top Status Indicator */}
       {showControls && (
-        <div className="flex items-center justify-between gap-4 mb-4 px-2">
+        <div className="flex items-center justify-between gap-4 mb-3 sm:mb-4 px-1 sm:px-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
-            <span className="text-xs font-extrabold text-[#0F2557] tracking-wide uppercase">
+            <span className="inline-block w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
+            <span className="text-[10px] sm:text-xs font-extrabold text-[#0F2557] tracking-wide uppercase">
               Ongoing National Client Portfolio (12 Verified Contracts)
             </span>
           </div>
@@ -96,7 +96,7 @@ export default function ClientLogoMarquee({
       )}
 
       {/* Dual Marquee Track Container: Two Lines Moving in Opposite Directions */}
-      <div className="relative w-full overflow-hidden space-y-4 sm:space-y-5 py-3 pause-on-hover">
+      <div className="relative w-full overflow-hidden space-y-2.5 sm:space-y-5 py-2 sm:py-3 pause-on-hover">
         {/* Left Fade Mask */}
         <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
 

@@ -14,10 +14,10 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
   const items = showTeaserOnly ? TESTIMONIALS.slice(0, 3) : TESTIMONIALS;
 
   return (
-    <section className="py-16 md:py-24 bg-white border-t border-slate-200 scroll-mt-20" id="reviews">
+    <section className="py-10 sm:py-16 md:py-24 bg-white border-t border-slate-200 scroll-mt-20" id="reviews">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0] shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Verified Customer Feedback</span>
@@ -25,7 +25,7 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             What Colombo Clients Say About Our Service
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
+          <p className="mt-2 text-xs sm:text-base text-slate-600">
             Real feedback from residential homeowners, corporate offices, and property managers across Colombo.
           </p>
         </div>
@@ -37,11 +37,11 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
         </div>
 
         {/* Testimonials: Swipe Carousel on Mobile (<640px), 3-col Grid on Desktop */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-6 mb-10 scrollbar-none">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-6 mb-6 sm:mb-10 scrollbar-none">
           {items.map((item, idx) => (
             <div
               key={item.id}
-              className="shrink-0 w-[84vw] max-w-[340px] sm:w-auto snap-center bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col justify-between transition-all duration-200"
+              className="shrink-0 w-[84vw] max-w-[340px] sm:w-auto snap-center bg-[#F8FAFC] rounded-2xl p-4 sm:p-7 border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col justify-between transition-all duration-200"
             >
               <div>
                 {/* Star rating & quote icon */}

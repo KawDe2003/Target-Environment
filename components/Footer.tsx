@@ -14,40 +14,40 @@ export default function Footer() {
     : "/contact";
 
   return (
-    <footer className="bg-[#0B1B3D] text-slate-300 pt-16 pb-24 md:pb-12 border-t border-slate-800">
+    <footer className="bg-[#0B1B3D] text-slate-300 pt-10 sm:pt-16 pb-24 md:pb-12 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Feature Strip — 3 Distinct Guarantees with crisp white titles */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 border-b border-slate-800 text-sm">
-          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
-            <div className="p-3 rounded-xl bg-[#0F2557] text-white shrink-0 shadow-xs">
-              <ShieldCheck className="w-7 h-7" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pb-8 sm:pb-12 border-b border-slate-800 text-sm">
+          <div className="flex items-start gap-3.5 sm:gap-4 bg-white/5 p-4 sm:p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
+            <div className="p-2.5 sm:p-3 rounded-xl bg-[#0F2557] text-white shrink-0 shadow-xs">
+              <ShieldCheck className="w-5 sm:w-7 h-5 sm:h-7" />
             </div>
             <div>
-              <h3 className="font-black !text-white text-base mb-1">550+ Insured &amp; Vetted Crew</h3>
+              <h3 className="font-black !text-white text-sm sm:text-base mb-1">550+ Insured &amp; Vetted Crew</h3>
               <p className="text-slate-200 text-xs leading-relaxed">
                 Full liability coverage and police background-checked permanent personnel across Colombo.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
-            <div className="p-3 rounded-xl bg-[#DC2626] text-white shrink-0 shadow-xs">
-              <CheckCircle2 className="w-7 h-7" />
+          <div className="flex items-start gap-3.5 sm:gap-4 bg-white/5 p-4 sm:p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
+            <div className="p-2.5 sm:p-3 rounded-xl bg-[#DC2626] text-white shrink-0 shadow-xs">
+              <CheckCircle2 className="w-5 sm:w-7 h-5 sm:h-7" />
             </div>
             <div>
-              <h3 className="font-black !text-white text-base mb-1">Satisfaction Re-Clean Guarantee</h3>
+              <h3 className="font-black !text-white text-sm sm:text-base mb-1">Satisfaction Re-Clean Guarantee</h3>
               <p className="text-slate-200 text-xs leading-relaxed">
                 Not satisfied with any agreed area? We will re-clean it within 24 hours at zero extra charge.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
-            <div className="p-3 rounded-xl bg-[#0F2557] text-white shrink-0 shadow-xs">
-              <HeartHandshake className="w-7 h-7" />
+          <div className="flex items-start gap-3.5 sm:gap-4 bg-white/5 p-4 sm:p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
+            <div className="p-2.5 sm:p-3 rounded-xl bg-[#0F2557] text-white shrink-0 shadow-xs">
+              <HeartHandshake className="w-5 sm:w-7 h-5 sm:h-7" />
             </div>
             <div>
-              <h3 className="font-black !text-white text-base mb-1">Eco-Friendly &amp; Non-Toxic</h3>
+              <h3 className="font-black !text-white text-sm sm:text-base mb-1">Eco-Friendly &amp; Non-Toxic</h3>
               <p className="text-slate-200 text-xs leading-relaxed">
                 Biodegradable cleaning agents safe for kids, pets, and Colombo's coastal environment.
               </p>
@@ -56,7 +56,7 @@ export default function Footer() {
         </div>
 
         {/* Main Footer Links Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 py-8 sm:py-12">
           {/* Brand & Context Column */}
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="footer" showTagline />

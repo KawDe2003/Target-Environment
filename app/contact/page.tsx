@@ -162,7 +162,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Header with Back to Home Breadcrumb */}
-      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-14 sm:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center mb-6">
             <Link
@@ -190,7 +190,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
             
             {/* Contact Details & Headquarters Info (Left) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+              <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm border border-slate-200">
                 <h2 className="text-xl font-bold text-[#0B1B3D] font-heading mb-6">
                   Headquarters &amp; Direct Lines
                 </h2>
@@ -333,7 +333,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
 
             {/* Comprehensive Booking & Quote Form (Right) */}
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+              <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 shadow-sm border border-slate-200">
                 <div className="mb-6">
                   <span className="text-xs font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#0F2557]/15 inline-block mb-2">
                     Official Quotation Form

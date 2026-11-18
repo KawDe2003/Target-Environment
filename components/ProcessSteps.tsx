@@ -31,10 +31,10 @@ const STEPS = [
 
 export default function ProcessSteps() {
   return (
-    <section className="py-16 md:py-24 bg-white scroll-mt-20 border-b border-slate-200" id="how-it-works">
+    <section className="py-10 sm:py-16 md:py-24 bg-white scroll-mt-20 border-b border-slate-200" id="how-it-works">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Simple &amp; Transparent</span>
@@ -42,36 +42,36 @@ export default function ProcessSteps() {
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             How Target Environmental Services Works
           </h2>
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
             From initial consultation to a clean, fresh-smelling home or office in four straightforward steps.
           </p>
         </div>
 
-        {/* 01-04 Process Steps with Large Icons */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 relative">
+        {/* 01-04 Process Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7 relative">
           {STEPS.map((s, idx) => {
             const Icon = s.icon;
             return (
               <div
                 key={idx}
                 style={{ animationDelay: `${idx * 75}ms` }}
-                className="relative flex flex-col p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 card-hover-lift transition-all duration-300 hover:bg-white hover:shadow-lg group animate-fade-in-up"
+                className="relative flex flex-col p-4 sm:p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 card-hover-lift transition-all duration-300 hover:bg-white hover:shadow-lg group animate-fade-in-up"
               >
-                {/* Step Number Stamp & Large Icon */}
-                <div className="flex items-center justify-between mb-6">
-                  <span className="text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
+                {/* Step Number Stamp & Icon */}
+                <div className="flex items-center justify-between mb-4 sm:mb-6">
+                  <span className="text-2xl sm:text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
                     {s.step}
                   </span>
-                  <div className="w-16 h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
-                    <Icon className="w-8 h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300" />
+                  <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
+                    <Icon className="w-5 h-5 sm:w-8 sm:h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300" />
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-[#0B1B3D] mb-2 font-heading group-hover:text-[#0F2557] transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-[#0B1B3D] mb-1.5 sm:mb-2 font-heading group-hover:text-[#0F2557] transition-colors">
                   {s.title}
                 </h3>
 
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {s.desc}
                 </p>
               </div>
@@ -79,7 +79,7 @@ export default function ProcessSteps() {
           })}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 sm:mt-12 text-center">
           <Link
             href="/pricing"
             className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all btn-pressable btn-shine active:scale-95 group"

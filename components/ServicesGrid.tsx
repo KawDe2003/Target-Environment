@@ -58,10 +58,10 @@ export default function ServicesGrid({
   // HOME TEASER VIEW: Condensed, fast-scannable 8-grid with link to /services
   if (isHomeTeaser) {
     return (
-      <section className="py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="services">
+      <section className="py-10 sm:py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="services">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
               <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
               <span>Commercial &amp; Residential Scope</span>
@@ -147,10 +147,10 @@ export default function ServicesGrid({
 
   // FULL VIEW (on /services or when isHomeTeaser is false)
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="services">
+    <section className="py-10 sm:py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="services">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Commercial &amp; Residential Scope</span>

@@ -25,10 +25,10 @@ export default function ContactSection() {
   )}`;
 
   return (
-    <section className="py-16 md:py-20 bg-white border-t border-slate-200 scroll-mt-20" id="contact">
+    <section className="py-10 sm:py-16 md:py-20 bg-white border-t border-slate-200 scroll-mt-20" id="contact">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Fast Booking &amp; Dispatch Desk</span>
@@ -38,16 +38,16 @@ export default function ContactSection() {
             Ready to Schedule Your Cleaning?
           </h2>
 
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
             Contact our central operations desk at Jethawana Road, Colombo 14 for prompt quotations, site inspections, and recurring commercial contracts.
           </p>
         </div>
 
         {/* Short High-Converting CTA Band */}
-        <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="bg-[#F8FAFC] rounded-2xl p-4 sm:p-10 border border-[#E2E8F0] shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {/* Phone Hotlines */}
-            <div className="p-5 bg-white rounded-2xl border border-[#E2E8F0] shadow-2xs">
+            <div className="p-4 sm:p-5 bg-white rounded-2xl border border-[#E2E8F0] shadow-2xs">
               <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[#DC2626] mb-3">
                 <Phone className="w-5 h-5" />
               </div>

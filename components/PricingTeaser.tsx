@@ -7,10 +7,10 @@ import { PRICING_TIERS } from "@/lib/config";
 
 export default function PricingTeaser() {
   return (
-    <section className="py-16 md:py-20 bg-white border-b border-slate-200 scroll-mt-20" id="pricing">
+    <section className="py-10 sm:py-16 md:py-20 bg-white border-b border-slate-200 scroll-mt-20" id="pricing">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Service Packages &amp; Quotations</span>
@@ -20,18 +20,18 @@ export default function PricingTeaser() {
             Tailored Service Packages &amp; Free Quotations
           </h2>
 
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
             From single-visit residential refreshes to comprehensive corporate facility contracts. Every cleaning scope is custom-quoted to your exact floor plan with zero hidden fees.
           </p>
 
-          <div className="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-xs font-semibold">
+          <div className="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-[11px] sm:text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
             <span>All services are custom quoted • Zero advance deposit required</span>
           </div>
         </div>
 
         {/* 4 Tier Overview Cards (Teaser format) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12">
           {PRICING_TIERS.map((tier, idx) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
@@ -49,7 +49,7 @@ export default function PricingTeaser() {
               <div
                 key={tier.id}
                 style={{ animationDelay: `${idx * 70}ms` }}
-                className={`p-6 rounded-2xl border flex flex-col justify-between transition-all duration-200 card-hover-lift animate-fade-in-up ${
+                className={`p-4 sm:p-6 rounded-2xl border flex flex-col justify-between transition-all duration-200 card-hover-lift animate-fade-in-up ${
                   isAnnual
                     ? "bg-[#0B1B3D] !text-white border-slate-700 shadow-md ring-1 ring-[#DC2626]/30"
                     : isPopular

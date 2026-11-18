@@ -15,26 +15,26 @@ export default function CTASection() {
   const hasPhone = Boolean(SITE_CONFIG.contact.phoneRaw && SITE_CONFIG.contact.phoneRaw.length > 5);
 
   return (
-    <section className="relative overflow-hidden bg-[#0B1B3D] text-white py-16 md:py-20 border-t border-slate-800">
+    <section className="relative overflow-hidden bg-[#0B1B3D] text-white py-10 sm:py-16 md:py-20 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Section Header */}
         <h2 className="fluid-h2 font-black !text-white tracking-tight max-w-3xl mx-auto">
           Ready for a Spotless, Eco-Clean Home or Office in Colombo?
         </h2>
 
-        <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed font-normal">
+        <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed font-normal">
           Book your trusted cleaning team today. Transparent tailored quotations, background-checked cleaners, and guaranteed satisfaction from Kotahena.
         </p>
 
         {/* Action Buttons in Red Brand CTA */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           {/* Primary CTA in Target Red */}
           <Link
             href="/contact"
-            className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl font-bold text-base text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-lg shadow-[#DC2626]/30 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 btn-pressable btn-shine group flex items-center justify-center gap-2"
+            className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-lg shadow-[#DC2626]/30 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 btn-pressable btn-shine group flex items-center justify-center gap-2"
           >
             <span>Get a Free Instant Quote</span>
-            <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
 
           {/* WhatsApp Secondary Button */}
@@ -43,7 +43,7 @@ export default function CTASection() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-5 h-5 text-white" />
               <span>Chat on WhatsApp</span>

@@ -64,10 +64,10 @@ export default function ServiceAreaMap() {
     SITE_CONFIG.serviceAreas.find((a) => a.name === selectedArea) || SITE_CONFIG.serviceAreas[0];
 
   return (
-    <section className="py-16 md:py-24 bg-[#F8FAFC] border-t border-[#E2E8F0] scroll-mt-20" id="service-areas">
+    <section className="py-10 sm:py-16 md:py-24 bg-[#F8FAFC] border-t border-[#E2E8F0] scroll-mt-20" id="service-areas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0] shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Service Coverage Matrix</span>
@@ -75,12 +75,12 @@ export default function ServiceAreaMap() {
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Serving Kotahena, Colombo 1–15 &amp; Suburbs
           </h2>
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
             Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 (Postal Code 01400), our mobile cleaning teams provide daily on-site service across all Colombo postal districts and Western Province suburban hubs.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Map Embed Card */}
           <div className="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E2E8F0] overflow-hidden card-hover-lift">
             <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-100">

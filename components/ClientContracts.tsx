@@ -38,10 +38,10 @@ export default function ClientContracts({
     : VERIFIED_CLIENTS.filter((client) => client.category === selectedCategory);
 
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="clients">
+    <section className="py-10 sm:py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="clients">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#0F2557]/15">
             <Award className="w-3.5 h-3.5 text-[#DC2626]" />
             <span>Verified Corporate &amp; Institutional Customer Base</span>
@@ -57,58 +57,58 @@ export default function ClientContracts({
         </div>
 
         {/* Real Metrics Strip (Verified from Company Ongoing Contracts) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-10">
+          <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
             <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               550+
             </span>
-            <span className="text-xs font-bold text-[#0B1B3D] block">
+            <span className="text-[11px] sm:text-xs font-bold text-[#0B1B3D] block">
               Permanent Staff Deployed
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[10px] sm:text-[11px] text-slate-500">
               Active across ongoing contracts
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+          <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
             <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               10+
             </span>
-            <span className="text-xs font-bold text-[#0B1B3D] block">
+            <span className="text-[11px] sm:text-xs font-bold text-[#0B1B3D] block">
               Major National Facilities
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[10px] sm:text-[11px] text-slate-500">
               Ministries, airports, hospitals
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+          <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
             <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               190
             </span>
-            <span className="text-xs font-bold text-[#0B1B3D] block">
+            <span className="text-[11px] sm:text-xs font-bold text-[#0B1B3D] block">
               BIA Arrival Terminal Crew
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[10px] sm:text-[11px] text-slate-500">
               24/7 high-traffic airport sanitation
             </span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
+          <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#F8FAFC]/80 border border-[#0F2557]/15 text-center card-hover-lift">
             <span className="fluid-h2 font-black text-[#0F2557] block leading-none mb-1">
               100%
             </span>
-            <span className="text-xs font-bold text-[#0B1B3D] block">
+            <span className="text-[11px] sm:text-xs font-bold text-[#0B1B3D] block">
               Insured &amp; Police Vetted
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[10px] sm:text-[11px] text-slate-500">
               Complete liability &amp; compliance
             </span>
           </div>
         </div>
 
         {/* Moving Client Logos Marquee Strip (Left-to-Right / Right-to-Left Ticker) */}
-        <div className="mb-14 p-4 sm:p-6 bg-slate-50/70 rounded-3xl border border-slate-200/80 shadow-2xs">
+        <div className="mb-8 sm:mb-14 p-2 sm:p-6 bg-slate-50/70 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-2xs">
           <ClientLogoMarquee initialDirection="left" showControls={true} />
         </div>
 

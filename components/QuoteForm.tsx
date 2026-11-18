@@ -137,13 +137,13 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
   };
 
   return (
-    <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-md border border-[#E2E8F0]">
-      <div className="mb-8">
+    <div className="bg-white rounded-2xl p-4 sm:p-10 shadow-md border border-[#E2E8F0]">
+      <div className="mb-6 sm:mb-8">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
           <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
           <span>Quick Inquiry Desk</span>
         </div>
-        <h3 className="text-xl sm:text-2xl font-black text-[#0B1B3D] font-heading">
+        <h3 className="text-lg sm:text-2xl font-black text-[#0B1B3D] font-heading">
           Get Your Free Custom Cleaning Quote
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -151,7 +151,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
         </p>
 
         {/* Step Flow Bar */}
-        <div className="mt-6 grid grid-cols-3 gap-2 text-center text-xs">
+        <div className="mt-4 sm:mt-6 grid grid-cols-3 gap-1.5 sm:gap-2 text-center text-[10px] sm:text-xs">
           <div className="p-2 rounded-xl bg-[#F8FAFC] text-[#0F2557] font-bold flex items-center justify-center gap-1.5 border border-[#E2E8F0]">
             <span className="w-5 h-5 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-[10px]">1</span>
             <span>Property &amp; Service</span>

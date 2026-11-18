@@ -47,7 +47,7 @@ export default function PricingPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Header with Back to Home Link */}
-      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-14 sm:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center mb-6">
             <Link

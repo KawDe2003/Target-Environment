@@ -136,14 +136,14 @@ export default function Hero() {
   const currentSlide = HERO_SLIDES[slideIndex] || HERO_SLIDES[0];
 
   return (
-    <section className="bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-slate-200 pt-8 pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
+    <section className="bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-slate-200 pt-5 pb-8 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Direct Corporate Information & Authority */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
             {/* Auto-Rotating Micro Trust Ticker */}
             <div
               className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-xs font-semibold text-[#0F2557] hover:border-[#0F2557]/50 transition-all cursor-default select-none max-w-full"
@@ -198,16 +198,16 @@ export default function Hero() {
             </h1>
 
             {/* Factual, Trustworthy Subheadline */}
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
               Established in 1999, Target Environmental Services is Sri Lanka&apos;s trusted environmental care company with over <strong className="text-[#0B1B3D] font-bold">550+ permanent, police-vetted personnel</strong>. 
               We maintain national facilities including Bandaranaike International Airport, government ministries, state hospitals, universities, and residencies across Greater Colombo.
             </p>
 
             {/* Direct Action Hotlines with Shine & Spring Feedback */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1 sm:pt-2">
               <a
                 href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="btn-shine w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2.5 active:scale-95"
+                className="btn-shine w-full sm:w-auto min-h-[46px] sm:min-h-[52px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95"
                 title="Call Target Environmental Services Hotlines"
               >
                 <Phone className="w-4 h-4 text-white" />
@@ -218,7 +218,7 @@ export default function Hero() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2.5 active:scale-95"
+                className="w-full sm:w-auto min-h-[46px] sm:min-h-[52px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95"
               >
                 <MessageSquare className="w-4 h-4 text-white" />
                 <span>WhatsApp: 077 763 8087</span>
@@ -226,22 +226,22 @@ export default function Hero() {
             </div>
 
             {/* Grounded Key Facts Checklist with Hover Micro-Lift */}
-            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0">
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <span>550+ Permanent Staff (Police Cleared)</span>
+            <div className="pt-1 sm:pt-2 grid grid-cols-2 gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0 text-left">
+              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
+                <span className="leading-tight">550+ Permanent Staff (Police Cleared)</span>
               </div>
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <span>BIA Airport Terminal Facility Partner</span>
+              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
+                <span className="leading-tight">BIA Airport Facility Partner</span>
               </div>
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <span>Biodegradable Eco-Safe Detergents</span>
+              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
+                <span className="leading-tight">Biodegradable Eco-Safe Detergents</span>
               </div>
-              <div className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <span>Free On-Site Inspection &amp; Re-Clean Guarantee</span>
+              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
+                <span className="leading-tight">Free On-Site Inspection &amp; Re-Clean</span>
               </div>
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function Hero() {
               onMouseLeave={() => setIsTickerPaused(false)}
             >
               {/* 5-Slide Crossfade Viewport */}
-              <div className="relative w-full h-[420px] sm:h-[540px] lg:h-[580px] bg-slate-900 overflow-hidden">
+              <div className="relative w-full h-[250px] sm:h-[440px] lg:h-[580px] bg-slate-900 overflow-hidden">
                 {HERO_SLIDES.map((slide, sIdx) => {
                   const isActive = slideIndex === sIdx;
                   return (
@@ -280,8 +280,8 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/95 via-[#0B1B3D]/30 to-transparent pointer-events-none z-20" />
 
                 {/* Top Corner Pill: Dynamic Active Operations Badge */}
-                <div className="absolute top-4 left-4 z-30">
-                  <div className={`inline-flex items-center gap-2 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold shadow-lg transition-colors duration-300 ${currentSlide.badgeColor}`}>
+                <div className="absolute top-3 sm:top-4 left-3 sm:left-4 z-30">
+                  <div className={`inline-flex items-center gap-1.5 sm:gap-2 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/20 text-white text-[11px] sm:text-xs font-bold shadow-lg transition-colors duration-300 ${currentSlide.badgeColor}`}>
                     <span className={`w-2 h-2 rounded-full pulse-ring ${currentSlide.dotColor}`} />
                     <span>{currentSlide.badge}</span>
                   </div>
@@ -293,36 +293,36 @@ export default function Hero() {
                     type="button"
                     onClick={() => setTickerIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
                     aria-label="Previous slide"
-                    className="w-9 h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
+                    className="w-8 sm:w-9 h-8 sm:h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <ChevronLeft className="w-4 sm:w-5 h-4 sm:h-5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setTickerIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
                     aria-label="Next slide"
-                    className="w-9 h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
+                    className="w-8 sm:w-9 h-8 sm:h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
                   >
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-4 sm:w-5 h-4 sm:h-5" />
                   </button>
                 </div>
 
                 {/* Bottom Overlay: Direct Trust, Slide Title & Contact Strip */}
-                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-30 text-white space-y-3">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
-                    <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-                      <span>{currentSlide.caption}</span>
+                <div className="absolute bottom-0 inset-x-0 p-3 sm:p-5 lg:p-6 z-30 text-white space-y-1.5 sm:space-y-3">
+                  <div className="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-slate-200">
+                    <span className="flex items-center gap-1.5 truncate">
+                      <ShieldCheck className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
+                      <span className="truncate">{currentSlide.caption}</span>
                     </span>
                     {/* Slide Dots Indicator */}
-                    <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                    <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-white/20 shrink-0">
                       {HERO_SLIDES.map((_, dotIdx) => (
                         <button
                           key={dotIdx}
                           type="button"
                           onClick={() => setTickerIndex(dotIdx)}
                           className={`h-1.5 rounded-full transition-all duration-300 ${
-                            slideIndex === dotIdx ? "w-4 bg-[#DC2626]" : "w-1.5 bg-white/50 hover:bg-white"
+                            slideIndex === dotIdx ? "w-3 sm:w-4 bg-[#DC2626]" : "w-1.5 bg-white/50 hover:bg-white"
                           }`}
                           aria-label={`Show slide ${dotIdx + 1} of ${HERO_SLIDES.length}`}
                         />
@@ -330,14 +330,14 @@ export default function Hero() {
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-300 font-medium">
+                  <p className="text-[11px] sm:text-xs text-slate-300 font-medium line-clamp-1 sm:line-clamp-none">
                     {currentSlide.subcaption}
                   </p>
 
-                  <div className="pt-2 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs text-slate-300">Fast Scheduling &amp; Site Inspections:</p>
-                      <p className="text-sm font-black text-white font-heading">
+                  <div className="pt-1.5 sm:pt-2 border-t border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3">
+                    <div className="leading-tight">
+                      <p className="text-[10px] sm:text-xs text-slate-300">Fast Scheduling &amp; Inspections:</p>
+                      <p className="text-xs sm:text-sm font-black text-white font-heading">
                         Hotline: 011 436 1614 / 077 763 8087
                       </p>
                     </div>
@@ -346,9 +346,9 @@ export default function Hero() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-98 shrink-0"
+                      className="w-full sm:w-auto px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md active:scale-98 shrink-0"
                     >
-                      <MessageSquare className="w-3.5 h-3.5" />
+                      <MessageSquare className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
                       <span>WhatsApp Us</span>
                     </a>
                   </div>
@@ -359,7 +359,7 @@ export default function Hero() {
         </div>
 
         {/* Real Client Trust Strip: Verified Ongoing Contracts Marquee */}
-        <div className="mt-14 pt-8 border-t border-slate-200">
+        <div className="mt-8 sm:mt-14 pt-6 sm:pt-8 border-t border-slate-200">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left mb-5">
             <div>
               <span className="text-xs font-black uppercase tracking-wider text-[#0F2557] block">

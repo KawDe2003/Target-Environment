@@ -53,7 +53,7 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Page Header with Back to Home Link */}
-      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-14 sm:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center mb-6">
             <Link
@@ -87,7 +87,7 @@ export default function ServicesPage() {
       </section>
 
       {/* 8 Detailed Service Sections */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-8 sm:space-y-16">
         {SERVICES.map((service, sIdx) => {
           const serviceWaUrl = hasWa
             ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
@@ -99,13 +99,13 @@ export default function ServicesPage() {
             <section
               key={service.id}
               id={service.id}
-              className="scroll-mt-28 bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm transition-shadow hover:shadow-md"
+              className="scroll-mt-28 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-slate-200 shadow-sm transition-shadow hover:shadow-md"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
                 {/* Left/Main Column */}
-                <div className="lg:col-span-8 space-y-6">
+                <div className="lg:col-span-8 space-y-4 sm:space-y-6">
                   {/* Service Photographic Showcase */}
-                  <div className="relative w-full h-48 sm:h-64 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-2xs group">
+                  <div className="relative w-full h-40 sm:h-64 rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-2xs group">
                     <Image
                       src={service.image || "/images/after-kitchen.jpg"}
                       alt={`${service.title} in Colombo`}

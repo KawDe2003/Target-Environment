@@ -39,7 +39,7 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Hero Header with Back to Home Link */}
-      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-14 sm:py-20 border-b border-slate-200">
+      <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center mb-6">
             <Link
@@ -61,9 +61,9 @@ export default function AboutPage() {
       </section>
 
       {/* Leadership Section: Verified Founder & Managing Director */}
-      <section className="py-16 bg-white border-b border-slate-200">
+      <section className="py-10 sm:py-16 bg-white border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F8FAFC]/60 rounded-3xl p-6 sm:p-10 border border-[#0F2557]/15 shadow-sm card-hover-lift">
+          <div className="bg-[#F8FAFC]/60 rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-[#0F2557]/15 shadow-sm card-hover-lift">
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               {/* Founder Portrait */}
               <div className="shrink-0 w-full sm:w-72 md:w-80 group">

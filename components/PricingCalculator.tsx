@@ -148,10 +148,10 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
   };
 
   return (
-    <section className="py-16 bg-white border-t border-slate-200 scroll-mt-20" id="pricing-calculator">
+    <section className="py-10 sm:py-16 bg-white border-t border-slate-200 scroll-mt-20" id="pricing-calculator">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Interactive Scope &amp; Quotation Estimator</span>
@@ -159,18 +159,18 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Configure Scope &amp; Request a Quote
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
+          <p className="mt-2 text-xs sm:text-base text-slate-600">
             Select your property type, layout, and specialty add-ons below to request a tailored quotation.
           </p>
 
           {/* Quotation disclaimer */}
-          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-xs font-semibold">
+          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-[11px] sm:text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
             <span>All services are custom quoted • Itemized quote confirmed upon inspection</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#F8FAFC] p-6 sm:p-10 rounded-2xl border border-[#E2E8F0] shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start bg-[#F8FAFC] p-4 sm:p-10 rounded-2xl border border-[#E2E8F0] shadow-sm">
           {/* Left: Inputs */}
           <div className="lg:col-span-7 space-y-6">
             {/* Property Type */}
@@ -399,7 +399,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
           </div>
 
           {/* Right: Summary Box */}
-          <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] shadow-md flex flex-col justify-between h-full sticky top-24">
+          <div className="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-8 border border-[#E2E8F0] shadow-md flex flex-col justify-between h-full sticky top-24">
             <div>
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 shrink-0">

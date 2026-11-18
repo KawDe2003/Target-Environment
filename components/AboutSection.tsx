@@ -16,13 +16,13 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
   // HOME TEASER VIEW: Short, impactful 2-3 sentence teaser with link to /about
   if (isHomeTeaser) {
     return (
-      <section className="py-16 md:py-20 bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200 scroll-mt-20" id="about">
+      <section className="py-10 sm:py-16 md:py-20 bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200 scroll-mt-20" id="about">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="bg-[#F8FAFC] rounded-2xl p-4 sm:p-10 border border-[#E2E8F0] shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               {/* Founder Thumbnail */}
               <div className="lg:col-span-4 flex justify-center">
-                <div className="relative w-48 sm:w-56 aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white">
+                <div className="relative w-40 sm:w-56 aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white">
                   <Image
                     src={SITE_CONFIG.founder.image}
                     alt="Mr. Sidath Rathnayake, Founder & Managing Director of Target Environmental Services Colombo"
@@ -85,10 +85,10 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
   // FULL VIEW (on /about)
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200 scroll-mt-20" id="about">
+    <section className="py-10 sm:py-16 md:py-24 bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200 scroll-mt-20" id="about">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
             <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
             <span>Company Background &amp; Leadership</span>
@@ -104,7 +104,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
         </div>
 
         {/* Leadership Profile: Mr. Sidath Rathnayake */}
-        <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-10 border border-[#E2E8F0] shadow-sm card-hover-lift mb-16">
+        <div className="bg-[#F8FAFC] rounded-2xl p-4 sm:p-10 border border-[#E2E8F0] shadow-sm card-hover-lift mb-10 sm:mb-16">
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
             {/* Founder Portrait */}
             <div className="shrink-0 w-full sm:w-72 md:w-80 group">
