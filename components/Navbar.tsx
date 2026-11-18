@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
-import { Phone, MessageSquare, Menu, X, ArrowRight, MapPin, Clock } from "@/components/icons";
+import { Phone, MessageSquare, Menu, X, ArrowRight, MapPin, Clock, ChevronRight } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 
 // Condensed, clean primary routes that work identically on every page
@@ -166,12 +166,30 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Navigation Drawer: Solid Full-Viewport Overlay (Zero Bleed-Through) */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-x-0 top-[56px] bottom-0 bg-white z-50 overflow-y-auto animate-fade-in-down flex flex-col justify-between px-6 pt-5 pb-24 shadow-2xl">
-            <div className="space-y-1">
-              <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block px-4 mb-2">
+      {/* Mobile Navigation Drawer: Solid Full-Viewport Modal (Rendered outside <header> to prevent backdrop-filter containing block trap) */}
+      {mobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-white flex flex-col justify-between animate-fade-in"
+          style={{ height: "100dvh", minHeight: "-webkit-fill-available" }}
+        >
+          {/* Top Bar inside Drawer: Logo + Close Button */}
+          <div className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-slate-200 bg-white shrink-0 shadow-2xs">
+            <Logo className="shrink-0" compactOnMobile={true} />
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2557] flex items-center justify-center active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#0F2557]"
+              aria-label="Close navigation menu"
+            >
+              <X className="w-5 h-5 text-[#0F2557]" />
+            </button>
+          </div>
+
+          {/* Navigation Links and Actions Body */}
+          <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col justify-between">
+            <nav className="space-y-1.5" aria-label="Mobile Drawer Navigation">
+              <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block px-3 mb-2">
                 Navigation Menu
               </span>
               {NAV_LINKS.map((link) => {
@@ -181,34 +199,36 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-4 py-3.5 rounded-xl text-base font-semibold transition-colors active:scale-98 ${
+                    className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-bold transition-colors active:scale-98 ${
                       isActive
-                        ? "text-[#DC2626] bg-[#F8FAFC] font-bold border-l-4 border-[#DC2626]"
+                        ? "text-[#DC2626] bg-[#F8FAFC] font-black border-l-4 border-[#DC2626]"
                         : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
                     }`}
                   >
-                    {link.name}
+                    <span>{link.name}</span>
+                    <ChevronRight className={`w-4 h-4 ${isActive ? "text-[#DC2626]" : "text-slate-400"}`} />
                   </Link>
                 );
               })}
-            </div>
+            </nav>
 
-            <div className="pt-6 border-t border-slate-100 mt-6 space-y-3">
+            {/* Bottom Actions: High-Impact Quote CTA & Direct Call/WhatsApp Buttons */}
+            <div className="pt-5 border-t border-slate-100 mt-6 space-y-3 pb-8">
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm text-center text-sm active:scale-98"
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md text-center text-sm active:scale-95 btn-pressable btn-shine"
               >
                 <span>Request a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              {/* Clean Single Contact Information Row */}
-              <div className="pt-2 flex items-center justify-between text-xs text-slate-600 px-1">
+              {/* Direct Hotlines Strip */}
+              <div className="grid grid-cols-2 gap-2 pt-1">
                 {hasPhone && (
                   <a
                     href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                    className="flex items-center gap-1.5 font-bold text-[#0F2557] hover:text-[#DC2626] transition-colors py-1"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#0F2557] hover:bg-slate-100 active:scale-95 transition-all"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
                     <span>011 436 1614</span>
@@ -220,7 +240,7 @@ export default function Navbar() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 font-bold text-[#16A34A] hover:text-[#15803D] transition-colors py-1"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#16A34A] hover:bg-emerald-100 active:scale-95 transition-all"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
@@ -229,8 +249,8 @@ export default function Navbar() {
               </div>
             </div>
           </div>
-        )}
-      </header>
+        </div>
+      )}
     </>
   );
 }
