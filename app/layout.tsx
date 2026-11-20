@@ -8,6 +8,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import BackToTop from "@/components/BackToTop";
 import RouteProgressBar from "@/components/RouteProgressBar";
+import FullScreenLoader from "@/components/FullScreenLoader";
 import { SITE_CONFIG } from "@/lib/config";
 
 const sora = Sora({
@@ -191,6 +192,9 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557] overflow-x-hidden min-h-screen flex flex-col font-sans">
+        {/* Full-Screen Branded Initial Loading Animation */}
+        <FullScreenLoader />
+
         {/* Top-Level Slim Route Transition Progress Bar */}
         <Suspense fallback={null}>
           <RouteProgressBar />

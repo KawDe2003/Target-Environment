@@ -41,33 +41,33 @@ export default function ClientLogoMarquee({
     <div
       key={key}
       aria-hidden={isDuplicate ? true : undefined}
-      className="shrink-0 group flex items-center gap-3 sm:gap-6 px-3.5 sm:px-7 py-3 sm:py-6 bg-white rounded-2xl sm:rounded-3xl border border-[#E2E8F0] hover:border-[#0F2557]/50 shadow-xs sm:shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer min-w-[250px] sm:min-w-[480px] md:min-w-[540px] max-w-[280px] sm:max-w-[580px]"
+      className="shrink-0 group flex items-center gap-2.5 sm:gap-6 px-3 sm:px-7 py-2.5 sm:py-6 bg-white rounded-xl sm:rounded-3xl border border-[#E2E8F0] hover:border-[#0F2557]/50 shadow-xs sm:shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer min-w-[200px] sm:min-w-[480px] md:min-w-[540px] max-w-[230px] sm:max-w-[580px]"
     >
       {/* Prominent Logo Stage Box */}
-      <div className="relative w-24 sm:w-56 md:w-60 h-16 sm:h-34 md:h-36 shrink-0 bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 group-hover:shadow-xs transition-all duration-300">
+      <div className="relative w-18 sm:w-56 md:w-60 h-13 sm:h-34 md:h-36 shrink-0 bg-white rounded-lg sm:rounded-2xl p-1.5 sm:p-5 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden group-hover:border-[#0F2557]/40 group-hover:shadow-xs transition-all duration-300">
         {client.logo ? (
           <Image
             src={client.logo}
             alt={isDuplicate ? "" : `${client.name} logo`}
             width={240}
             height={144}
-            className="w-full h-full max-h-[44px] sm:max-h-[105px] object-contain filter group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full max-h-[38px] sm:max-h-[105px] object-contain filter group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
-          <Building2 className="w-7 h-7 sm:w-12 sm:h-12 text-[#0F2557]" />
+          <Building2 className="w-6 h-6 sm:w-12 sm:h-12 text-[#0F2557]" />
         )}
       </div>
 
       {/* Client Name & Details */}
-      <div className="flex-1 min-w-0 text-left space-y-1 sm:space-y-1.5">
-        <span className="text-[9.5px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
+      <div className="flex-1 min-w-0 text-left space-y-0.5 sm:space-y-1.5">
+        <span className="text-[9px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
           {client.category.split("&")[0].trim()}
         </span>
-        <h4 className="text-xs sm:text-lg font-black text-[#0B1B3D] font-heading leading-tight sm:leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
+        <h4 className="text-[11px] sm:text-lg font-black text-[#0B1B3D] font-heading leading-tight sm:leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
           {client.shortName || client.name}
         </h4>
-        <div className="flex items-center gap-1 sm:gap-2 text-[10.5px] sm:text-sm text-slate-500 pt-0.5">
-          <MapPin className="w-3 sm:w-4 h-3 sm:h-4 text-[#0F2557] shrink-0" />
+        <div className="flex items-center gap-1 sm:gap-2 text-[9.5px] sm:text-sm text-slate-500 pt-0.5">
+          <MapPin className="w-2.5 sm:w-4 h-2.5 sm:h-4 text-[#0F2557] shrink-0" />
           <span className="truncate leading-tight font-medium">
             {client.location.split(",")[0]}
           </span>

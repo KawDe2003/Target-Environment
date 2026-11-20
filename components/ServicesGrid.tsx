@@ -84,9 +84,9 @@ export default function ServicesGrid({
           </div>
 
           {/* 8 Services: Horizontal Swipe Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-12 scrollbar-none">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-6 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 mb-8 sm:mb-12 scrollbar-none">
             {SERVICES.map((service, idx) => (
-              <Reveal key={service.id} delayMs={idx * 50} className="shrink-0 w-[82vw] max-w-[310px] sm:w-auto snap-center h-full">
+              <Reveal key={service.id} delayMs={idx * 50} className="shrink-0 w-[72vw] max-w-[275px] sm:w-auto snap-center h-full">
                 <Link
                   href={`/services/${service.id}`}
                   prefetch={true}
@@ -94,32 +94,32 @@ export default function ServicesGrid({
                 >
                   <div>
                     {/* 16:9 Photographic Header Banner */}
-                    <div className="relative w-full h-36 sm:h-40 bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
+                    <div className="relative w-full h-32 sm:h-40 bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
                       <Image
                         src={service.image || "/images/after-kitchen.jpg"}
                         alt={`${service.title} in Colombo`}
                         fill
-                        sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute top-2.5 left-2.5 w-9 h-9 rounded-xl bg-white/95 backdrop-blur-xs text-[#0F2557] flex items-center justify-center shadow-md border border-white/60 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200">
-                        <ServiceIcon iconName={service.iconName} className="w-5 h-5 transition-colors" />
+                      <div className="absolute top-2.5 left-2.5 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/95 backdrop-blur-xs text-[#0F2557] flex items-center justify-center shadow-md border border-white/60 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200">
+                        <ServiceIcon iconName={service.iconName} className="w-4 h-4 sm:w-5 sm:h-5 transition-colors" />
                       </div>
                     </div>
 
-                    <div className="p-5 sm:p-6 pb-2">
-                      <h3 className="text-base font-bold text-[#0B1B3D] font-heading mb-2 group-hover:text-[#0F2557] transition-colors leading-snug">
+                    <div className="p-4 sm:p-6 pb-2">
+                      <h3 className="text-sm sm:text-base font-bold text-[#0B1B3D] font-heading mb-1.5 sm:mb-2 group-hover:text-[#0F2557] transition-colors leading-snug">
                         {service.title}
                       </h3>
 
-                      <p className="text-xs text-slate-500 leading-relaxed min-h-[44px] mb-2">
+                      <p className="text-xs text-slate-500 leading-relaxed min-h-[38px] sm:min-h-[44px] mb-2 line-clamp-2">
                         {service.shortDesc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                    <span className="font-extrabold text-[#0F2557]">
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-2.5 sm:pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+                    <span className="font-extrabold text-[#0F2557] text-[11px] sm:text-xs">
                       Free Custom Quote
                     </span>
                     <span className="inline-flex items-center text-slate-500 group-hover:text-[#DC2626] font-semibold text-[11px] transition-colors">

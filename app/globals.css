@@ -256,6 +256,19 @@ body {
   }
 }
 
+/* Loader progress animation */
+@keyframes progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 /* Dropdown and Drawer Animation Utilities */
 @keyframes dropdownFade {
   0% {

@@ -192,56 +192,57 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Clear, Grounded Headline */}
-            <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight leading-[1.12]">
+            {/* Clear, Grounded Headline - Compact & Proportional on Mobile */}
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[48px] font-black text-[#0B1B3D] tracking-tight leading-[1.18] sm:leading-[1.12]">
               Commercial, Hospital &amp; Residential Cleaning Services in Colombo
             </h1>
 
             {/* Factual, Trustworthy Subheadline */}
-            <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+            <p className="text-xs sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
               Established in 1999, Target Environmental Services is Sri Lanka&apos;s trusted environmental care company with over <strong className="text-[#0B1B3D] font-bold">550+ permanent, police-vetted personnel</strong>. 
               We maintain national facilities including Bandaranaike International Airport, government ministries, state hospitals, universities, and residencies across Greater Colombo.
             </p>
 
-            {/* Direct Action Hotlines with Shine & Spring Feedback */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+            {/* Direct Action Hotlines with Shine & Spring Feedback - Side-by-side on Mobile */}
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row items-center justify-center lg:justify-start pt-1 sm:pt-2">
               <a
                 href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="btn-shine w-full sm:w-auto min-h-[46px] sm:min-h-[52px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95"
+                className="btn-shine w-full sm:w-auto py-2.5 sm:py-3.5 px-3 sm:px-7 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-center truncate"
                 title="Call Target Environmental Services Hotlines"
               >
-                <Phone className="w-4 h-4 text-white" />
-                <span>Call Hotline: 011 436 1614</span>
+                <Phone className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white shrink-0" />
+                <span className="truncate">Call 011 436 1614</span>
               </a>
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[46px] sm:min-h-[52px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95"
+                className="btn-shine w-full sm:w-auto py-2.5 sm:py-3.5 px-3 sm:px-7 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-center truncate"
+                title="Instant WhatsApp Consultation"
               >
-                <MessageSquare className="w-4 h-4 text-white" />
-                <span>WhatsApp: 077 763 8087</span>
+                <MessageSquare className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white shrink-0" />
+                <span className="truncate">WhatsApp Chat</span>
               </a>
             </div>
 
             {/* Grounded Key Facts Checklist with Hover Micro-Lift */}
-            <div className="pt-1 sm:pt-2 grid grid-cols-2 gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0 text-left">
-              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+            <div className="pt-1 sm:pt-2 grid grid-cols-2 gap-1.5 sm:gap-3 text-[10.5px] sm:text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0 text-left">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight">550+ Permanent Staff (Police Cleared)</span>
+                <span className="leading-tight truncate sm:whitespace-normal">550+ Permanent Staff</span>
               </div>
-              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight">BIA Airport Facility Partner</span>
+                <span className="leading-tight truncate sm:whitespace-normal">BIA Airport Partner</span>
               </div>
-              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight">Biodegradable Eco-Safe Detergents</span>
+                <span className="leading-tight truncate sm:whitespace-normal">Eco-Safe Detergents</span>
               </div>
-              <div className="flex items-center gap-2 sm:gap-2.5 bg-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
                 <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight">Free On-Site Inspection &amp; Re-Clean</span>
+                <span className="leading-tight truncate sm:whitespace-normal">Free Inspection &amp; Quote</span>
               </div>
             </div>
           </div>
@@ -254,7 +255,7 @@ export default function Hero() {
               onMouseLeave={() => setIsTickerPaused(false)}
             >
               {/* 5-Slide Crossfade Viewport */}
-              <div className="relative w-full h-[250px] sm:h-[440px] lg:h-[580px] bg-slate-900 overflow-hidden">
+              <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:h-[440px] lg:h-[580px] bg-slate-900 overflow-hidden">
                 {HERO_SLIDES.map((slide, sIdx) => {
                   const isActive = slideIndex === sIdx;
                   return (
