@@ -13,6 +13,10 @@ export default function ServiceAreaMap() {
 
   useEffect(() => {
     if (!mapContainerRef.current) return;
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
+      setIsMapLoaded(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -160,13 +164,13 @@ export default function ServiceAreaMap() {
                 Grouped by operational zones for fast dispatch across Colombo:
               </p>
 
-              {/* Zone Filter Buttons */}
+              {/* Zone Filter Buttons with >=44px Mobile Tap Targets */}
               <div className="grid grid-cols-3 gap-1.5 mb-4 p-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-[11px] font-bold">
                 <button
                   type="button"
                   onClick={() => setSelectedZone("all")}
-                  className={`py-1.5 px-2 rounded-lg transition-all ${
-                    selectedZone === "all" ? "bg-white text-[#0F2557] shadow-xs" : "text-slate-600 hover:text-[#0B1B3D]"
+                  className={`min-h-[44px] py-2 px-2.5 rounded-lg transition-all flex items-center justify-center text-center ${
+                    selectedZone === "all" ? "bg-white text-[#0F2557] shadow-xs font-black" : "text-slate-600 hover:text-[#0B1B3D]"
                   }`}
                 >
                   All Zones
@@ -174,8 +178,8 @@ export default function ServiceAreaMap() {
                 <button
                   type="button"
                   onClick={() => setSelectedZone("colombo-north")}
-                  className={`py-1.5 px-2 rounded-lg transition-all ${
-                    selectedZone === "colombo-north" ? "bg-white text-[#0F2557] shadow-xs" : "text-slate-600 hover:text-[#0B1B3D]"
+                  className={`min-h-[44px] py-2 px-2.5 rounded-lg transition-all flex items-center justify-center text-center ${
+                    selectedZone === "colombo-north" ? "bg-white text-[#0F2557] shadow-xs font-black" : "text-slate-600 hover:text-[#0B1B3D]"
                   }`}
                 >
                   Col 9–15 (HQ)
@@ -183,8 +187,8 @@ export default function ServiceAreaMap() {
                 <button
                   type="button"
                   onClick={() => setSelectedZone("colombo-central")}
-                  className={`py-1.5 px-2 rounded-lg transition-all ${
-                    selectedZone === "colombo-central" ? "bg-white text-[#0F2557] shadow-xs" : "text-slate-600 hover:text-[#0B1B3D]"
+                  className={`min-h-[44px] py-2 px-2.5 rounded-lg transition-all flex items-center justify-center text-center ${
+                    selectedZone === "colombo-central" ? "bg-white text-[#0F2557] shadow-xs font-black" : "text-slate-600 hover:text-[#0B1B3D]"
                   }`}
                 >
                   Col 1–8

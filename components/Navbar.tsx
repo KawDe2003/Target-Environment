@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
@@ -18,6 +19,10 @@ import {
   Building,
   Home as HomeIcon,
   CheckCircle2,
+  Tag,
+  Building2,
+  Users,
+  ShieldCheck,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 
@@ -91,6 +96,7 @@ const COVERAGE_AREAS = [
 ];
 
 export default function Navbar() {
+  const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [areasDropdownOpen, setAreasDropdownOpen] = useState(false);
@@ -102,12 +108,31 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const servicesDropdownRef = useRef<HTMLDivElement>(null);
   const areasDropdownRef = useRef<HTMLDivElement>(null);
 
   // Hover-intent timeout references (180ms delay prevents accidental mouse drop)
   const servicesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const areasTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Swipe to close mobile drawer on touch devices
+  const touchStartXRef = useRef<number | null>(null);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartXRef.current !== null) {
+      const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+      if (deltaX > 60) {
+        setMobileMenuOpen(false);
+      }
+      touchStartXRef.current = null;
+    }
+  };
 
   // Close menus on route change
   useEffect(() => {
@@ -260,7 +285,7 @@ export default function Navbar() {
             : "bg-white/95 backdrop-blur-sm py-2.5 md:py-3.5 border-b border-slate-200"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 h-12 md:h-auto">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 h-16 md:h-auto">
           {/* Logo with compact mobile option */}
           <Logo className="shrink-0" compactOnMobile={true} />
 
@@ -573,11 +598,21 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Right Action: Clean Menu Toggle Button */}
+          {/* Mobile Right Action: WhatsApp Quick Action + 44x44px Hamburger Button */}
           <div className="flex lg:hidden items-center gap-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center active:scale-95 transition-all shadow-2xs"
+              aria-label="Direct WhatsApp Consultation"
+              title="Chat on WhatsApp: 077 763 8087"
+            >
+              <MessageSquare className="w-5 h-5 text-emerald-600" />
+            </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="w-10 h-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#0F2557] flex items-center justify-center active:scale-95 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#0F2557]"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#0F2557] flex items-center justify-center active:scale-95 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#0F2557]"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -591,10 +626,10 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Slide-Over Drawer Modal with Backdrop */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-[100] flex justify-end">
-          {/* Backdrop Fade */}
+      {/* Attractive Mobile Sidebar mounted directly onto document.body to guarantee zero layout trapping (md:hidden, w-[85vw] max-w-[340px], z-[100]) */}
+      {mounted && mobileMenuOpen && createPortal(
+        <div className="md:hidden fixed inset-0 z-[100] flex justify-end">
+          {/* Backdrop Fade with Blur (z-[95]) */}
           <div
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300 animate-fade-in"
             onClick={() => setMobileMenuOpen(false)}
@@ -603,35 +638,46 @@ export default function Navbar() {
 
           {/* Slide-Over Drawer Body */}
           <div
-            className="relative w-full max-w-[390px] h-full bg-white shadow-2xl flex flex-col justify-between z-10 animate-slide-left"
+            className="relative w-[85vw] max-w-[340px] h-full min-h-screen bg-white shadow-2xl flex flex-col justify-between z-10 animate-slide-left"
             style={{ height: "100dvh" }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
-            {/* Top Bar inside Drawer: Logo + Single Clean Close Button */}
-            <div className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-slate-200 bg-white shrink-0 shadow-2xs">
-              <Logo className="shrink-0" compactOnMobile={true} />
+            {/* Sidebar Header: Dark navy branded header (#0B1E3D) with company name, subtitle, and 44x44px close button */}
+            <div className="flex items-center justify-between px-4 py-3 bg-[#0B1E3D] text-white shrink-0 border-b border-slate-800 shadow-md">
+              <div>
+                <div className="flex items-center gap-1.5 leading-none">
+                  <span className="font-black text-lg tracking-tight font-heading text-[#DC2626]">TARGET</span>
+                  <span className="text-[11px] font-black uppercase tracking-wider text-white">ENVIRONMENTAL</span>
+                </div>
+                <p className="text-[10px] text-slate-300 font-medium mt-1">Est. 1999 • Colombo 14 HQ</p>
+              </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2557] flex items-center justify-center active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#0F2557]"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center active:scale-95 transition-all focus:outline-none"
                 aria-label="Close navigation menu"
               >
-                <X className="w-5 h-5 text-[#0F2557]" />
+                <X className="w-5 h-5 text-white" />
               </button>
             </div>
 
-            {/* Navigation Links and Accordions Body */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2">
+            {/* Navigation Links and Accordions Body with Clean Icons & Active Route Pills */}
+            <div className="flex-1 overflow-y-auto min-h-0 px-3.5 py-3 space-y-1.5">
               {/* 1. Home Link */}
               <Link
                 href="/"
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                   pathname === "/"
-                    ? "text-[#DC2626] bg-[#F8FAFC] border-l-4 border-[#DC2626]"
+                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
                     : "text-[#0F2557] hover:bg-slate-50"
                 }`}
               >
-                <span>Home</span>
+                <div className="flex items-center gap-2.5">
+                  <HomeIcon className="w-4 h-4 text-slate-500" />
+                  <span>Home</span>
+                </div>
                 <ChevronRight className="w-4 h-4 text-slate-300" />
               </Link>
 
@@ -640,12 +686,12 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                  className="w-full flex items-center justify-between px-4 py-3 text-sm font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
                   aria-expanded={mobileServicesOpen}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <Sparkles className="w-4 h-4 text-[#DC2626]" />
-                    <span>Services (All 8 Specializations)</span>
+                    <span>Services (8 Types)</span>
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
@@ -660,8 +706,8 @@ export default function Navbar() {
                   }`}
                 >
                   <div className="overflow-hidden min-h-0 bg-white">
-                    <div className="p-2 space-y-1 border-t border-slate-100">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block px-3 py-1">
+                    <div className="p-1.5 space-y-0.5 border-t border-slate-100">
+                      <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-400 block px-2.5 py-1">
                         Residential Care
                       </span>
                       {RESIDENTIAL_SERVICES.map((s) => (
@@ -670,14 +716,14 @@ export default function Navbar() {
                           href={s.href}
                           prefetch={true}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
                         >
                           <span>{s.name}</span>
-                          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+                          <ChevronRight className="w-3 h-3 text-slate-300" />
                         </Link>
                       ))}
 
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block px-3 pt-2 pb-1 border-t border-slate-100 mt-1">
+                      <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-400 block px-2.5 pt-2 pb-0.5 border-t border-slate-100 mt-1">
                         Commercial &amp; Institutional
                       </span>
                       {COMMERCIAL_SERVICES.map((s) => (
@@ -686,22 +732,22 @@ export default function Navbar() {
                           href={s.href}
                           prefetch={true}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
                         >
                           <span>{s.name}</span>
-                          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+                          <ChevronRight className="w-3 h-3 text-slate-300" />
                         </Link>
                       ))}
 
-                      <div className="pt-2 border-t border-slate-100 px-1">
+                      <div className="pt-1.5 border-t border-slate-100 px-1">
                         <Link
                           href="/services"
                           prefetch={true}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold text-[#DC2626] bg-red-50 hover:bg-red-100 transition-colors"
+                          className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-[11px] font-bold text-[#DC2626] bg-red-50 hover:bg-red-100 transition-colors"
                         >
                           <span>View All Services Directory</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className="w-3 h-3" />
                         </Link>
                       </div>
                     </div>
@@ -714,12 +760,12 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMobileAreasOpen(!mobileAreasOpen)}
-                  className="w-full flex items-center justify-between px-4 py-3 text-sm font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
                   aria-expanded={mobileAreasOpen}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <MapPin className="w-4 h-4 text-[#0F2557]" />
-                    <span>Coverage Areas (Colombo 1–15)</span>
+                    <span>Service Areas</span>
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
@@ -734,32 +780,32 @@ export default function Navbar() {
                   }`}
                 >
                   <div className="overflow-hidden min-h-0 bg-white">
-                    <div className="p-2 space-y-1 border-t border-slate-100">
+                    <div className="p-1.5 space-y-0.5 border-t border-slate-100">
                       {COVERAGE_AREAS.map((area) => (
                         <Link
                           key={area.href}
                           href={area.href}
                           prefetch={true}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
                         >
                           <div>
-                            <div className="font-bold text-[#0B1B3D]">{area.name}</div>
-                            <div className="text-[10px] text-slate-500">{area.tag}</div>
+                            <div className="font-bold text-[#0B1B3D] text-[11px]">{area.name}</div>
+                            <div className="text-[9.5px] text-slate-500">{area.tag}</div>
                           </div>
-                          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+                          <ChevronRight className="w-3 h-3 text-slate-300" />
                         </Link>
                       ))}
 
-                      <div className="pt-2 border-t border-slate-100 px-1">
+                      <div className="pt-1.5 border-t border-slate-100 px-1">
                         <Link
                           href="/areas"
                           prefetch={true}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold text-[#0F2557] bg-slate-100 hover:bg-slate-200 transition-colors"
+                          className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-[11px] font-bold text-[#0F2557] bg-slate-100 hover:bg-slate-200 transition-colors"
                         >
                           <span>All Service Areas Hub &amp; Map</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className="w-3 h-3" />
                         </Link>
                       </div>
                     </div>
@@ -772,13 +818,16 @@ export default function Navbar() {
                 href="/pricing"
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                   pathname === "/pricing"
-                    ? "text-[#DC2626] bg-[#F8FAFC] border-l-4 border-[#DC2626]"
+                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
                     : "text-[#0F2557] hover:bg-slate-50"
                 }`}
               >
-                <span>Packages &amp; Quote</span>
+                <div className="flex items-center gap-2.5">
+                  <Tag className="w-4 h-4 text-slate-500" />
+                  <span>Packages &amp; Quote</span>
+                </div>
                 <ChevronRight className="w-4 h-4 text-slate-300" />
               </Link>
 
@@ -787,13 +836,16 @@ export default function Navbar() {
                 href="/clients"
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                   pathname === "/clients"
-                    ? "text-[#DC2626] bg-[#F8FAFC] border-l-4 border-[#DC2626]"
+                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
                     : "text-[#0F2557] hover:bg-slate-50"
                 }`}
               >
-                <span>Clients &amp; Results</span>
+                <div className="flex items-center gap-2.5">
+                  <Building2 className="w-4 h-4 text-slate-500" />
+                  <span>Clients &amp; Results</span>
+                </div>
                 <ChevronRight className="w-4 h-4 text-slate-300" />
               </Link>
 
@@ -802,13 +854,16 @@ export default function Navbar() {
                 href="/about"
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                   pathname === "/about"
-                    ? "text-[#DC2626] bg-[#F8FAFC] border-l-4 border-[#DC2626]"
+                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
                     : "text-[#0F2557] hover:bg-slate-50"
                 }`}
               >
-                <span>About Target Environmental</span>
+                <div className="flex items-center gap-2.5">
+                  <Users className="w-4 h-4 text-slate-500" />
+                  <span>About Target Environmental</span>
+                </div>
                 <ChevronRight className="w-4 h-4 text-slate-300" />
               </Link>
 
@@ -817,52 +872,48 @@ export default function Navbar() {
                 href="/contact"
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                   pathname === "/contact"
-                    ? "text-[#DC2626] bg-[#F8FAFC] border-l-4 border-[#DC2626]"
+                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
                     : "text-[#0F2557] hover:bg-slate-50"
                 }`}
               >
-                <span>Contact Headquarters</span>
+                <div className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-slate-500" />
+                  <span>Contact Headquarters</span>
+                </div>
                 <ChevronRight className="w-4 h-4 text-slate-300" />
               </Link>
             </div>
 
-            {/* Bottom Actions: High-Impact Quote CTA & Direct Call/WhatsApp Buttons */}
-            <div className="p-4 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2.5 pb-[max(env(safe-area-inset-bottom),16px)]">
+            {/* Sidebar Footer (Pinned Bottom): 550+ Police-Vetted Staff • 24-Hr Guarantee + full-width Call 011 436 1614 and Get Free Quote */}
+            <div className="p-3.5 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2 pb-[max(env(safe-area-inset-bottom),14px)]">
+              <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>550+ Police-Vetted Staff • 24-Hr Guarantee</span>
+              </div>
+
               <Link
                 href="/contact#quote"
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md text-center text-sm active:scale-95 btn-shine transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md text-center text-xs active:scale-95 btn-shine transition-all"
               >
-                <span>Request a Free Quote</span>
+                <span>Get Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              {/* Direct Hotlines Strip */}
-              <div className="grid grid-cols-2 gap-2">
-                <a
-                  href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#0F2557] hover:bg-slate-100 active:scale-95 transition-all shadow-2xs"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
-                  <span>011 436 1614</span>
-                </a>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition-all shadow-2xs"
-                >
-                  <MessageSquare className="w-3.5 h-3.5 text-white" />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
+              <a
+                href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#0F2557] hover:bg-[#0B1B3D] text-white text-xs font-bold active:scale-95 transition-all shadow-xs"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#FCA5A5]" />
+                <span>Call 011 436 1614</span>
+              </a>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

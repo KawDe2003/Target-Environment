@@ -41,8 +41,8 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
           </p>
         </div>
 
-        {/* Clear Tab Selectors with Category + Specific Label */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+        {/* Clear Tab Selectors: Horizontal scroll on mobile (<640px), centered flex-wrap on tablet/desktop */}
+        <div className="flex overflow-x-auto sm:flex-wrap items-center justify-start sm:justify-center gap-2.5 mb-6 sm:mb-8 pb-2 sm:pb-0 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {items.map((item, idx) => {
             const tab = tabLabels[idx] || { category: item.category, label: item.title };
             const isActive = activeItemIndex === idx;
@@ -54,7 +54,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
                   setActiveItemIndex(idx);
                   setSliderPosition(50);
                 }}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-left flex flex-col btn-pressable ${
+                className={`shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-left flex flex-col justify-center btn-pressable ${
                   isActive
                     ? "bg-[#0F2557] text-white shadow-md scale-102"
                     : "bg-white text-slate-700 hover:bg-slate-50 border border-[#E2E8F0] shadow-2xs"
@@ -63,7 +63,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
                 <span className={`text-[10px] uppercase font-extrabold ${isActive ? "text-slate-200" : "text-[#DC2626]"}`}>
                   {tab.category}
                 </span>
-                <span className="font-bold text-xs sm:text-sm">
+                <span className="font-bold text-xs sm:text-sm whitespace-nowrap">
                   {tab.label}
                 </span>
               </button>
@@ -155,13 +155,13 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
               </span>
             </div>
 
-            {/* Divider Line & Interactive Handle */}
+            {/* Divider Line & Interactive Handle with 44x44px touch target */}
             <div
               className="absolute top-0 bottom-0 w-1 bg-white shadow-2xl cursor-ew-resize z-20 pointer-events-none transition-transform"
               style={{ left: `${sliderPosition}%` }}
             >
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[#0B1B3D] shadow-2xl border-2 border-[#0F2557] flex items-center justify-center font-bold text-sm select-none pointer-events-none transform group-hover:scale-110 transition-transform">
-                <span>⇄</span>
+              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white text-[#0B1B3D] shadow-2xl border-2 border-[#0F2557] flex items-center justify-center font-bold text-xs select-none pointer-events-none transform group-hover:scale-110 transition-transform">
+                <span>◀ ▶</span>
               </div>
             </div>
 

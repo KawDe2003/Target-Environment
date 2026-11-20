@@ -31,8 +31,8 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
           </div>
         </div>
 
-        {/* Pricing Tier Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch pt-4">
+        {/* Pricing Tier Cards - Horizontal Snap Scroll on Mobile (<768px), Grid on Tablet & Desktop */}
+        <div className="flex md:grid md:grid-cols-2 xl:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 pb-4 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar items-stretch pt-4">
           {PRICING_TIERS.map((tier) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
@@ -51,7 +51,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
             return (
               <div
                 key={tier.id}
-                className={`relative flex flex-col justify-between p-7 rounded-2xl transition-all duration-300 card-hover-lift ${
+                className={`relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl transition-all duration-300 card-hover-lift w-[84vw] sm:w-[70vw] md:w-auto shrink-0 snap-center ${
                   isAnnual
                     ? "bg-[#0B1B3D] !text-white shadow-2xl ring-2 ring-[#DC2626]/40 border-2 border-slate-700"
                     : isPopular
@@ -213,11 +213,16 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
             </p>
           </div>
 
+          {/* Mobile Swipe Hint */}
+          <div className="flex items-center justify-end md:hidden text-[11px] font-bold text-slate-400 mb-2 gap-1">
+            <span>Swipe table →</span>
+          </div>
+
           <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
             <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[640px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[#0F2557]">
-                  <th className="p-4 font-black uppercase tracking-wider text-xs">Cleaning Feature &amp; Scope</th>
+                  <th className="sticky left-0 bg-slate-50 z-20 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-black uppercase tracking-wider text-xs">Cleaning Feature &amp; Scope</th>
                   <th className="p-4 font-bold text-center">Basic Refresh</th>
                   <th className="p-4 font-bold text-center bg-blue-50/50 text-[#0F2557]">Comprehensive Deep</th>
                   <th className="p-4 font-bold text-center">Elite Sanitization</th>
@@ -226,63 +231,63 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
               </thead>
               <tbody className="divide-y divide-slate-100 text-[#0B1B3D]">
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">High-power HEPA vacuuming &amp; dusting</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">High-power HEPA vacuuming &amp; dusting</td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Biodegradable wet floor mopping</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Biodegradable wet floor mopping</td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Kitchen stove &amp; exhaust hood degreasing</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Kitchen stove &amp; exhaust hood degreasing</td>
                   <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Bathroom tile descaling &amp; limescale scrub</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Bathroom tile descaling &amp; limescale scrub</td>
                   <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Interior window &amp; glass panel detailing</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Interior window &amp; glass panel detailing</td>
                   <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Hospital-grade ULV fogging / disinfection</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Hospital-grade ULV fogging / disinfection</td>
                   <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
                   <td className="p-4 text-center text-slate-300 font-bold bg-blue-50/20"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Dedicated on-site supervisor inspection</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Dedicated on-site supervisor inspection</td>
                   <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Free 24-hour supervisor re-clean promise</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Free 24-hour supervisor re-clean promise</td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-slate-800">Police-cleared permanent uniformed crew</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-4 font-semibold text-slate-800">Police-cleared permanent uniformed crew</td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>

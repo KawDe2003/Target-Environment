@@ -26,51 +26,55 @@ export default function RouteProgressBar() {
   useEffect(() => {
     // Intercept internal link clicks to start progress bar instantly
     const handleLinkClick = (e: MouseEvent) => {
-      // Respect prefers-reduced-motion
-      if (
-        window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        return;
-      }
-
-      // Check if click is a normal left click without modifier keys
-      if (
-        e.defaultPrevented ||
-        e.button !== 0 ||
-        e.metaKey ||
-        e.ctrlKey ||
-        e.shiftKey ||
-        e.altKey
-      ) {
-        return;
-      }
-
-      const target = (e.target as HTMLElement).closest("a");
-      if (!target) return;
-
-      const href = target.getAttribute("href");
-      if (!href) return;
-
-      // Only track internal route navigations that are not hash jumps or downloads
-      if (
-        href.startsWith("/") &&
-        !href.startsWith("/#") &&
-        !href.startsWith("//") &&
-        !target.getAttribute("download") &&
-        target.getAttribute("target") !== "_blank"
-      ) {
-        const url = new URL(target.href, window.location.href);
-        // If navigating to a different pathname
-        if (url.pathname !== window.location.pathname) {
-          setVisible(true);
-          setLoading(true);
-          setProgress(15);
-
-          // Animate smoothly to ~80% while route loads
-          setTimeout(() => setProgress(45), 60);
-          setTimeout(() => setProgress(78), 160);
+      try {
+        // Respect prefers-reduced-motion safely
+        if (
+          typeof window !== "undefined" &&
+          Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)
+        ) {
+          return;
         }
+
+        // Check if click is a normal left click without modifier keys
+        if (
+          e.defaultPrevented ||
+          e.button !== 0 ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.altKey
+        ) {
+          return;
+        }
+
+        const target = (e.target as HTMLElement)?.closest?.("a");
+        if (!target) return;
+
+        const href = target.getAttribute?.("href");
+        if (!href) return;
+
+        // Only track internal route navigations that are not hash jumps or downloads
+        if (
+          href.startsWith("/") &&
+          !href.startsWith("/#") &&
+          !href.startsWith("//") &&
+          !target.getAttribute("download") &&
+          target.getAttribute("target") !== "_blank"
+        ) {
+          const url = new URL(href, window.location.origin);
+          // If navigating to a different pathname
+          if (url.pathname !== window.location.pathname) {
+            setVisible(true);
+            setLoading(true);
+            setProgress(15);
+
+            // Animate smoothly to ~80% while route loads
+            setTimeout(() => setProgress(45), 60);
+            setTimeout(() => setProgress(78), 160);
+          }
+        }
+      } catch {
+        // Ignore any URL parsing edge cases
       }
     };
 

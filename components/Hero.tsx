@@ -192,8 +192,8 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Clear, Grounded Headline - Compact & Proportional on Mobile */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[48px] font-black text-[#0B1B3D] tracking-tight leading-[1.18] sm:leading-[1.12]">
+            {/* Clear, Grounded Headline - Perfectly Scaled for Mobile */}
+            <h1 className="text-[clamp(1.75rem,6vw,2.5rem)] md:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight leading-[1.15]">
               Commercial, Hospital &amp; Residential Cleaning Services in Colombo
             </h1>
 
@@ -203,46 +203,46 @@ export default function Hero() {
               We maintain national facilities including Bandaranaike International Airport, government ministries, state hospitals, universities, and residencies across Greater Colombo.
             </p>
 
-            {/* Direct Action Hotlines with Shine & Spring Feedback - Side-by-side on Mobile */}
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row items-center justify-center lg:justify-start pt-1 sm:pt-2">
+            {/* Direct Action Hotlines with Shine & Spring Feedback - Full-width on Mobile (min-h-[48px]) */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1 sm:pt-2 w-full">
               <a
                 href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="btn-shine w-full sm:w-auto py-2.5 sm:py-3.5 px-3 sm:px-7 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-center truncate"
+                className="btn-shine w-full sm:w-auto min-h-[48px] px-5 sm:px-7 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95 text-center"
                 title="Call Target Environmental Services Hotlines"
               >
-                <Phone className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white shrink-0" />
-                <span className="truncate">Call 011 436 1614</span>
+                <Phone className="w-4 h-4 text-white shrink-0" />
+                <span>Call Hotline: 011 436 1614</span>
               </a>
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shine w-full sm:w-auto py-2.5 sm:py-3.5 px-3 sm:px-7 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-center truncate"
+                className="btn-shine w-full sm:w-auto min-h-[48px] px-5 sm:px-7 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95 text-center"
                 title="Instant WhatsApp Consultation"
               >
-                <MessageSquare className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white shrink-0" />
-                <span className="truncate">WhatsApp Chat</span>
+                <MessageSquare className="w-4 h-4 text-white shrink-0" />
+                <span>WhatsApp: 077 763 8087</span>
               </a>
             </div>
 
-            {/* Grounded Key Facts Checklist with Hover Micro-Lift */}
-            <div className="pt-1 sm:pt-2 grid grid-cols-2 gap-1.5 sm:gap-3 text-[10.5px] sm:text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0 text-left">
-              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight truncate sm:whitespace-normal">550+ Permanent Staff</span>
+            {/* Trust Badges: Horizontal swipeable pill strip on mobile, 2x2 grid on desktop */}
+            <div className="pt-1 sm:pt-2 flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-3 text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0">
+              <div className="shrink-0 snap-center flex items-center gap-2 bg-white px-3 py-2 sm:p-2.5 rounded-full sm:rounded-xl border border-slate-200 shadow-2xs whitespace-nowrap">
+                <CheckCircle className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                <span>550+ Permanent Staff</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight truncate sm:whitespace-normal">BIA Airport Partner</span>
+              <div className="shrink-0 snap-center flex items-center gap-2 bg-white px-3 py-2 sm:p-2.5 rounded-full sm:rounded-xl border border-slate-200 shadow-2xs whitespace-nowrap">
+                <CheckCircle className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                <span>BIA Airport Partner</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight truncate sm:whitespace-normal">Eco-Safe Detergents</span>
+              <div className="shrink-0 snap-center flex items-center gap-2 bg-white px-3 py-2 sm:p-2.5 rounded-full sm:rounded-xl border border-slate-200 shadow-2xs whitespace-nowrap">
+                <CheckCircle className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                <span>Eco-Safe Detergents</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white p-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-[#0F2557]/40 hover:shadow-xs transition-all duration-200 card-hover-lift">
-                <CheckCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#16A34A] shrink-0" />
-                <span className="leading-tight truncate sm:whitespace-normal">Free Inspection &amp; Quote</span>
+              <div className="shrink-0 snap-center flex items-center gap-2 bg-white px-3 py-2 sm:p-2.5 rounded-full sm:rounded-xl border border-slate-200 shadow-2xs whitespace-nowrap">
+                <CheckCircle className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                <span>24-Hour Re-Clean</span>
               </div>
             </div>
           </div>
@@ -250,12 +250,12 @@ export default function Hero() {
           {/* Right Column: 4-Slide Operational Showcase Synced to Micro Trust Highlights */}
           <div className="lg:col-span-5">
             <div
-              className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-slate-200/90 bg-[#0B1B3D] group hover:shadow-2xl transition-shadow duration-300"
+              className="relative w-full aspect-[16/10] sm:aspect-auto sm:h-[440px] lg:h-[580px] rounded-2xl overflow-hidden shadow-lg border border-slate-200/90 bg-[#0B1B3D] group hover:shadow-2xl transition-shadow duration-300"
               onMouseEnter={() => setIsTickerPaused(true)}
               onMouseLeave={() => setIsTickerPaused(false)}
             >
               {/* 5-Slide Crossfade Viewport */}
-              <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:h-[440px] lg:h-[580px] bg-slate-900 overflow-hidden">
+              <div className="relative w-full h-full bg-slate-900 overflow-hidden">
                 {HERO_SLIDES.map((slide, sIdx) => {
                   const isActive = slideIndex === sIdx;
                   return (

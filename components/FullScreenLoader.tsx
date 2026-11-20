@@ -7,10 +7,14 @@ export default function FullScreenLoader() {
   const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
-    // Check if user prefers reduced motion
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let prefersReducedMotion = false;
+    try {
+      prefersReducedMotion =
+        typeof window !== "undefined" &&
+        Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+    } catch {
+      prefersReducedMotion = false;
+    }
 
     const minDisplayTime = prefersReducedMotion ? 200 : 650;
 

@@ -19,10 +19,20 @@ export default function Reveal({
   const elementRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    // Check for prefers-reduced-motion
+    // Check for prefers-reduced-motion safely
+    let prefersReducedMotion = false;
+    try {
+      prefersReducedMotion =
+        typeof window !== "undefined" &&
+        Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+    } catch {
+      prefersReducedMotion = false;
+    }
+
     if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      prefersReducedMotion ||
+      typeof window === "undefined" ||
+      !("IntersectionObserver" in window)
     ) {
       setIsVisible(true);
       return;
