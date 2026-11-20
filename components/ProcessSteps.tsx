@@ -1,6 +1,8 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { MessageSquare, Calendar, Sparkles, HeartHandshake, ArrowRight } from "@/components/icons";
+import { MessageSquare, Calendar, Sparkles, HeartHandshake, ArrowRight } from "lucide-react";
 
 const STEPS = [
   {
@@ -50,7 +52,7 @@ export default function ProcessSteps() {
         {/* 01-04 Process Steps */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7 relative">
           {STEPS.map((s, idx) => {
-            const Icon = s.icon;
+            const StepIcon = s.icon;
             return (
               <div
                 key={idx}
@@ -62,8 +64,13 @@ export default function ProcessSteps() {
                   <span className="text-2xl sm:text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
                     {s.step}
                   </span>
-                  <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300">
-                    <Icon className="w-5 h-5 sm:w-8 sm:h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300" />
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300 shrink-0">
+                    <StepIcon
+                      size={28}
+                      strokeWidth={2.2}
+                      className="w-6 h-6 sm:w-8 sm:h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300 stroke-current shrink-0"
+                      aria-hidden="true"
+                    />
                   </div>
                 </div>
 

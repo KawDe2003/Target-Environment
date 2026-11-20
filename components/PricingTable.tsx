@@ -199,6 +199,100 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
           })}
         </div>
 
+        {/* Side-by-Side Detailed Package Comparison Matrix */}
+        <div className="mt-16 pt-12 border-t border-slate-200">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-black uppercase tracking-wider text-[#DC2626] block mb-2">
+              Feature-by-Feature Matrix
+            </span>
+            <h3 className="text-xl sm:text-2xl font-black text-[#0B1B3D] font-heading">
+              Side-by-Side Package Feature Comparison
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Direct comparison of inclusions, equipment, and supervision across all four service tiers.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[640px]">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 text-[#0F2557]">
+                  <th className="p-4 font-black uppercase tracking-wider text-xs">Cleaning Feature &amp; Scope</th>
+                  <th className="p-4 font-bold text-center">Basic Refresh</th>
+                  <th className="p-4 font-bold text-center bg-blue-50/50 text-[#0F2557]">Comprehensive Deep</th>
+                  <th className="p-4 font-bold text-center">Elite Sanitization</th>
+                  <th className="p-4 font-bold text-center bg-slate-100">Annual Contract</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-[#0B1B3D]">
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">High-power HEPA vacuuming &amp; dusting</td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Biodegradable wet floor mopping</td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Kitchen stove &amp; exhaust hood degreasing</td>
+                  <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Bathroom tile descaling &amp; limescale scrub</td>
+                  <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Interior window &amp; glass panel detailing</td>
+                  <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Hospital-grade ULV fogging / disinfection</td>
+                  <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
+                  <td className="p-4 text-center text-slate-300 font-bold bg-blue-50/20"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Dedicated on-site supervisor inspection</td>
+                  <td className="p-4 text-center text-slate-300 font-bold"><X className="w-4 h-4 mx-auto inline text-slate-300" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Free 24-hour supervisor re-clean promise</td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-slate-800">Police-cleared permanent uniformed crew</td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
+                  <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         {/* Custom Quote Notice */}
         <div className="mt-12 p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>

@@ -2,19 +2,44 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Award, Users, ArrowRight, ArrowLeft } from "@/components/icons";
+import {
+  ShieldCheck,
+  Award,
+  Leaf,
+  MapPin,
+  Clock,
+  HeartHandshake,
+  CheckCircle2,
+  CheckCircle,
+  Phone,
+  MessageSquare,
+  ArrowRight,
+  ArrowLeft,
+} from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
-import FaqAccordion from "@/components/FaqAccordion";
 import CTASection from "@/components/CTASection";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "About Target Environmental Services | Est. 1999 • 550+ Staff in Colombo 14",
+  title: "About Us | Target Environmental Services Company (Pvt) Ltd. Colombo",
   description:
-    "Established in 1999 by Mr. Sidath Rathnayake. Vision: A cleaner, healthier Sri Lanka, built on trust. Mission: Reliable, eco-safe cleaning delivered by vetted professionals and guaranteed every time.",
+    "Established in 1999. Target Environmental Services Company (Pvt) Ltd., founded by Mr. Sidath Rathnayake. Over 550+ police-vetted staff delivering eco-friendly commercial, hospital, and residential cleaning across Colombo 14 and Sri Lanka.",
+  keywords: [
+    "Target Environmental Services",
+    "Target Environmental Services Company Pvt Ltd",
+    "Sidath Rathnayake",
+    "cleaning company Colombo 14",
+    "Grandpass cleaning company",
+    "cleaning services Sri Lanka",
+    "commercial cleaning Colombo",
+    "eco-friendly cleaning Sri Lanka",
+    "police-cleared cleaners Colombo",
+  ],
   alternates: { canonical: "https://target-env.vercel.app/about" },
   openGraph: {
-    title: "About Target Environmental Services | Est. 1999 • 550+ Staff in Colombo 14",
-    description: "550+ permanent personnel managing national aviation hubs, state ministries, hospitals, and residencies across Greater Colombo.",
+    title: "About Us | Target Environmental Services Company (Pvt) Ltd.",
+    description:
+      "Established in 1999. Founded by Mr. Sidath Rathnayake. 550+ vetted staff, 27+ years of trusted cleaning for BIA Airport, state ministries, and Colombo residences.",
     url: "https://target-env.vercel.app/about",
     locale: "en_LK",
     type: "website",
@@ -23,19 +48,21 @@ export const metadata: Metadata = {
         url: "/images/og-preview.svg",
         width: 1200,
         height: 630,
-        alt: "About Target Environmental Services Company (Pvt) Ltd. — Colombo, Sri Lanka",
+        alt: "About Target Environmental Services Company (Pvt) Ltd.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Target Environmental Services | Est. 1999 • 550+ Staff in Colombo 14",
-    description: "550+ permanent staff, 27+ years of institutional and commercial facility management in Sri Lanka. Established in 1999.",
+    title: "About Us | Target Environmental Services Company (Pvt) Ltd.",
+    description: "Established in 1999. Founder: Sidath Rathnayake. 550+ vetted staff in Colombo 14.",
     images: ["/images/og-preview.svg"],
   },
 };
 
 export default function AboutPage() {
+  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Hero Header with Back to Home Link */}
@@ -44,7 +71,7 @@ export default function AboutPage() {
           <div className="flex items-center justify-center mb-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#0F2557] hover:text-[#0B1B3D] transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2557] bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs hover:bg-[#F8FAFC] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Home</span>
@@ -170,7 +197,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story & Philosophy Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
@@ -247,6 +274,128 @@ export default function AboutPage() {
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Upfront, tailored quotations with no hidden charges, unexpected transport surcharges, or surprise fees.
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Staff Vetting Protocol & Eco-Safe Chemical Standards */}
+      <section className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-xs font-black uppercase tracking-wider text-[#DC2626] block mb-2">
+              Enterprise Quality Assurance
+            </span>
+            <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
+              Rigorous Staff Vetting &amp; Eco-Safe Chemical Standards
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600">
+              How we ensure the highest degree of security, trust, and surface safety across Sri Lankan homes and national facilities.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            {/* 1. Four-Stage Staff Vetting Protocol */}
+            <div className="bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-8 h-8 rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center font-bold">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#0B1B3D] font-heading">
+                    4-Stage Staff Vetting Protocol
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 mb-6">
+                  Unlike platforms using unverified casual labor, all 550+ personnel are permanent employees selected through strict procedural screening:
+                </p>
+
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      1
+                    </span>
+                    <div>
+                      <h4 className="text-xs font-bold text-[#0B1B3D]">Grama Niladhari &amp; NIC Verification</h4>
+                      <p className="text-[11px] text-slate-500">Physical address verification and national identity validation before application acceptance.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      2
+                    </span>
+                    <div>
+                      <h4 className="text-xs font-bold text-[#0B1B3D]">Sri Lanka Police Criminal Clearance</h4>
+                      <p className="text-[11px] text-slate-500">Official police background record check to guarantee zero criminal record history.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      3
+                    </span>
+                    <div>
+                      <h4 className="text-xs font-bold text-[#0B1B3D]">40-Hour Technical Training Academy</h4>
+                      <p className="text-[11px] text-slate-500">Comprehensive training on HEPA extractors, chemical dilution, surface safety, and client etiquette.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      4
+                    </span>
+                    <div>
+                      <h4 className="text-xs font-bold text-[#0B1B3D]">Permanent EPF/ETF &amp; Photo ID Issuance</h4>
+                      <p className="text-[11px] text-slate-500">Full statutory benefits, permanent employment contract, official company uniform, and biometric security ID.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-[#16A34A]">
+                <CheckCircle className="w-4 h-4 text-[#16A34A]" />
+                <span>Zero casual daily hires • 100% full-time accountability</span>
+              </div>
+            </div>
+
+            {/* 2. Eco-Safe Chemical Standards */}
+            <div className="bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#16A34A] flex items-center justify-center font-bold">
+                    <Leaf className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#0B1B3D] font-heading">
+                    Eco-Safe Botanical Cleaning Formulations
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 mb-6">
+                  We formulate our cleaning chemistry around plant-derived surfactants that safely protect vulnerable occupants and expensive architectural finishes:
+                </p>
+
+                <div className="space-y-4">
+                  <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                    <h4 className="text-xs font-bold text-[#0B1B3D] mb-1">Non-Toxic &amp; Chlorine-Free</h4>
+                    <p className="text-[11px] text-slate-600">Free from hazardous VOC aerosols, harsh caustic acids, and synthetic chlorine bleach. Safe for asthma sufferers, toddlers, and family pets.</p>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                    <h4 className="text-xs font-bold text-[#0B1B3D] mb-1">Neutral pH Architectural Care</h4>
+                    <p className="text-[11px] text-slate-600">Specifically engineered for natural Italian marble, granite counters, imported ceramic tiles, and hardwood parquet without etching or dulling.</p>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <h4 className="text-xs font-bold text-[#0B1B3D] mb-1">Biodegradable Environmental Stewardship</h4>
+                    <p className="text-[11px] text-slate-600">Rapidly breaks down into harmless natural components upon entering greywater drainage, protecting Colombo&apos;s canal waterways and coastal ecology.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-[#0F2557]">
+                <ShieldCheck className="w-4 h-4 text-[#0F2557]" />
+                <span>Certified safe for residential homes, hospitals, and daycares</span>
               </div>
             </div>
           </div>

@@ -545,7 +545,7 @@ export const SERVICES: ServiceItem[] = [
     shortDesc: "Streak-free glass and track detailing for sea-facing balconies, showroom facades, and villas.",
     fullDesc: "Colombo's coastal sea breeze brings airborne salt, humidity grime, and road exhaust that create cloudy films on glass. Our purified-water wash systems and squeegees leave your panes transparent without scratching or chemical residue.",
     iconName: "Droplets",
-    image: "/images/hero-slide-4.jpg",
+    image: "/images/window-cleaning-colombo.jpg",
     startingPrice: "Custom Quotation",
     turnaroundTime: "2 – 3 hours",
     idealFor: "Condominium sea-facing balconies, showroom storefronts, glass partitions, and villas.",
@@ -812,3 +812,136 @@ export const FAQS: FaqItem[] = [
     answer: "No. Our team arrives fully equipped with commercial-grade HEPA vacuum cleaners, microfiber cloths, scrubbers, extendable poles, and eco-certified detergents. If you prefer us to use specific products you supply, we are happy to accommodate.",
   },
 ];
+
+export interface CoverageZone {
+  id: string;
+  slug: string;
+  name: string;
+  headline: string;
+  description: string;
+  dispatchTime: string;
+  centralHub: string;
+  landmarks: string[];
+  suburbs: { name: string; postal: string; tag: string }[];
+  keyServices: string[];
+}
+
+export const COVERAGE_ZONES: CoverageZone[] = [
+  {
+    id: "colombo-1-8",
+    slug: "colombo-1-8",
+    name: "Colombo 1–8 (Commercial Core)",
+    headline: "Commercial, High-Rise & Diplomatic Cleaning in Colombo 1–8",
+    description: "High-density corporate, diplomatic, and luxury condominium sanitation across Colombo's central business district, high-rises, and premium residences.",
+    dispatchTime: "15 – 25 Minutes from Colombo 14 HQ",
+    centralHub: "Dispatch via Central Hub (Jethawana Road)",
+    landmarks: ["World Trade Center Colombo", "Galle Face Green", "Port City", "Cinnamon Gardens Villas", "Havelock City Condominiums", "Bambalapitiya Corporate Corridor"],
+    suburbs: [
+      { name: "Fort & Port City", postal: "Colombo 01", tag: "Financial Hub" },
+      { name: "Slave Island & Union Place", postal: "Colombo 02", tag: "Corporate Core" },
+      { name: "Kollupitiya", postal: "Colombo 03", tag: "High-Rise Condos" },
+      { name: "Bambalapitiya", postal: "Colombo 04", tag: "Commercial & Residencies" },
+      { name: "Havelock Town & Kirulapone", postal: "Colombo 05", tag: "Apartment Towers" },
+      { name: "Wellawatte", postal: "Colombo 06", tag: "Coastal Residencies" },
+      { name: "Cinnamon Gardens", postal: "Colombo 07", tag: "Diplomatic & Villas" },
+      { name: "Borella", postal: "Colombo 08", tag: "Medical & Central" },
+    ],
+    keyServices: [
+      "Office & Commercial Daily Cleaning",
+      "Condominium Balcony & Window Detailing",
+      "Post-Construction High-Rise Handover",
+      "Executive Deep Sanitization & Carpet Care",
+    ],
+  },
+  {
+    id: "colombo-9-15",
+    slug: "colombo-9-15",
+    name: "Colombo 9–15 (Grandpass HQ & North)",
+    headline: "Direct Operations & Rapid Dispatch Across Colombo 9–15",
+    description: "Centrally deployed from our No. 38, Jethawana Road Grandpass headquarters and Kotahena depot, providing the fastest response times for homes, courts, hospitals, and commercial depots.",
+    dispatchTime: "5 – 15 Minutes Immediate Dispatch",
+    centralHub: "No. 38, Jethawana Road, Grandpass, Colombo 14",
+    landmarks: ["Hultsdorf Supreme Court Complex", "Sugathadasa Stadium", "St. Anthony's Shrine Kotahena", "Maradana Railway Hub", "Kelani Ganga Corridor", "Orugodawatta Logistics Terminal"],
+    suburbs: [
+      { name: "Grandpass & Jethawana", postal: "Colombo 14", tag: "Central Headquarters" },
+      { name: "Kotahena & Kochchikade", postal: "Colombo 13", tag: "Depot & Residential" },
+      { name: "Hultsdorf & Law Chambers", postal: "Colombo 12", tag: "Legal & Corporate" },
+      { name: "Pettah Trade District", postal: "Colombo 11", tag: "Wholesale & Commercial" },
+      { name: "Maradana & Panchikawatte", postal: "Colombo 10", tag: "Commercial Junction" },
+      { name: "Dematagoda & Orugodawatta", postal: "Colombo 09", tag: "Industrial Hub" },
+      { name: "Mutwal & Mattakkuliya", postal: "Colombo 15", tag: "Harbor & Northern Route" },
+    ],
+    keyServices: [
+      "Emergency Move-In / Move-Out Cleans",
+      "Commercial Warehouse & Facility Sanitization",
+      "Residential House Deep Scrubbing",
+      "Government & Institutional Regular Maintenance",
+    ],
+  },
+  {
+    id: "western-province-suburbs",
+    slug: "western-province-suburbs",
+    name: "Western Province Suburbs",
+    headline: "Dedicated Service Routes Across Greater Colombo Suburbs",
+    description: "Scheduled daily van dispatch and mobile cleaning crews servicing coastal residencies, family villas, and commercial properties throughout the Greater Colombo metropolitan basin.",
+    dispatchTime: "25 – 40 Minutes Scheduled Daily Dispatch",
+    centralHub: "Mobile Van Units Dispatched from Colombo 14",
+    landmarks: ["Mount Lavinia Hotel Coastal Strip", "Nugegoda Supermarket Core", "Sri Jayawardenepura Parliament Corridor", "Rajagiriya Wetland Complex", "Wattala Commercial Strip"],
+    suburbs: [
+      { name: "Dehiwala & Mount Lavinia", postal: "Suburbs South", tag: "Coastal Residencies" },
+      { name: "Nugegoda & Kohuwala", postal: "Suburbs Southeast", tag: "Family Residencies" },
+      { name: "Rajagiriya & Nawala", postal: "Suburbs East", tag: "Luxury Apartments" },
+      { name: "Battaramulla & Pelawatte", postal: "Administrative Capital", tag: "Offices & Villas" },
+      { name: "Wattala & Hendala", postal: "Suburbs North", tag: "Commercial & Residential" },
+    ],
+    keyServices: [
+      "Residential Villa & House Cleaning",
+      "Sofa, Carpet & Mattress Hot-Water Extraction",
+      "Post-Renovation Architectural Detailing",
+      "Full Move-Out Tenancy Handover Clean",
+    ],
+  },
+];
+
+// Helper to look up a service by either its canonical id or friendly slug
+export function getServiceBySlug(slug: string): ServiceItem | undefined {
+  const normalized = slug.toLowerCase();
+  if (normalized === "residential-cleaning") {
+    return SERVICES.find((s) => s.id === "residential-house-cleaning");
+  }
+  return SERVICES.find((s) => s.id === normalized);
+}
+
+// Helper to look up a zone by slug
+export function getZoneBySlug(slug: string): CoverageZone | undefined {
+  const normalized = slug.toLowerCase();
+  if (normalized === "colombo-1-8-commercial-south" || normalized === "colombo-1-8-commercial" || normalized === "colombo-central") {
+    return COVERAGE_ZONES.find((z) => z.id === "colombo-1-8");
+  }
+  if (normalized === "colombo-9-15-north-central" || normalized === "colombo-north") {
+    return COVERAGE_ZONES.find((z) => z.id === "colombo-9-15");
+  }
+  if (normalized === "suburbs" || normalized === "greater-colombo") {
+    return COVERAGE_ZONES.find((z) => z.id === "western-province-suburbs");
+  }
+  return COVERAGE_ZONES.find((z) => z.slug === normalized);
+}
+
+export const ALL_SERVICE_SLUGS = [
+  "residential-cleaning",
+  "residential-house-cleaning",
+  "office-commercial-cleaning",
+  "deep-cleaning",
+  "move-in-move-out-cleaning",
+  "carpet-upholstery-cleaning",
+  "post-construction-cleaning",
+  "disinfection-sanitization",
+  "window-glass-cleaning",
+];
+
+export const ALL_ZONE_SLUGS = [
+  "colombo-1-8",
+  "colombo-9-15",
+  "western-province-suburbs",
+];
+

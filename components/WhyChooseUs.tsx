@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   Leaf,
@@ -6,7 +8,7 @@ import {
   Clock,
   MapPin,
   CheckCircle2,
-} from "@/components/icons";
+} from "lucide-react";
 
 const USPs = [
   {
@@ -83,8 +85,13 @@ export default function WhyChooseUs() {
                 <div>
                   <div className="flex items-center justify-between mb-3.5 sm:mb-5">
                     {/* Feature Icon */}
-                    <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300 border border-[#E2E8F0] shadow-xs">
-                      <Icon className="w-5 h-5 sm:w-8 sm:h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300" />
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300 border border-[#E2E8F0] shadow-xs shrink-0">
+                      <Icon
+                        size={28}
+                        strokeWidth={2.2}
+                        className="w-6 h-6 sm:w-8 sm:h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300 stroke-current shrink-0"
+                        aria-hidden="true"
+                      />
                     </div>
                     <span className="text-[10px] sm:text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 sm:px-3 py-1 rounded-full border border-[#E2E8F0] group-hover:border-[#0F2557]/30 transition-colors">
                       {usp.badge}

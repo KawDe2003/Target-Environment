@@ -114,8 +114,8 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
 
           {/* Slider Container with Touch and Mouse Drag Support */}
           <div
-            className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none border border-slate-200 shadow-inner group touch-none"
-            style={{ touchAction: "none" }}
+            className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none border border-slate-200 shadow-inner group"
+            style={{ touchAction: "pan-y" }}
             id="before-after-slider-box"
           >
             {/* After Image View (Full Background) */}
@@ -172,7 +172,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
               max="100"
               value={sliderPosition}
               onChange={(e) => setSliderPosition(Number(e.target.value))}
-              className="absolute inset-0 opacity-0 cursor-ew-resize w-full h-full z-30 touch-none"
+              className="absolute inset-0 opacity-0 cursor-ew-resize w-full h-full z-30 touch-pan-y"
               aria-label={`Interactive split comparison slider for ${current.title}`}
             />
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { MapPin, Check, Clock, MessageSquare, ArrowRight } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
@@ -8,6 +8,23 @@ import { SITE_CONFIG } from "@/lib/config";
 export default function ServiceAreaMap() {
   const [selectedArea, setSelectedArea] = useState<string>("Kotahena");
   const [selectedZone, setSelectedZone] = useState<"all" | "colombo-central" | "colombo-north" | "suburbs">("all");
+  const [isMapLoaded, setIsMapLoaded] = useState<boolean>(false);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mapContainerRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsMapLoaded(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    observer.observe(mapContainerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
@@ -81,26 +98,41 @@ export default function ServiceAreaMap() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Map Embed Card */}
-          <div className="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E2E8F0] overflow-hidden card-hover-lift">
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-100">
-              {/* Map Loading Fallback & Context Badge (Positioned top-right to avoid Google's native card) */}
+          {/* Map Embed Card with IntersectionObserver Lazy Loading Facade */}
+          <div
+            ref={mapContainerRef}
+            className="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E2E8F0] overflow-hidden card-hover-lift"
+          >
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-100 flex items-center justify-center">
+              {/* Map Loading Fallback & Context Badge */}
               <div className="absolute top-3 right-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#E2E8F0] shadow-md text-xs flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
                 <span className="font-bold text-[#0B1B3D]">Active Operations Hub:</span>
                 <span className="text-[#0F2557] font-semibold">Colombo 14 Grandpass</span>
               </div>
 
-              <iframe
-                title="Target Environmental Services Company Headquarters Colombo Location"
-                src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full relative z-0"
-              />
+              {isMapLoaded ? (
+                <iframe
+                  title="Target Environmental Services Company Headquarters Colombo Location"
+                  src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full relative z-0 animate-fade-in"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center p-6 text-center text-slate-500 space-y-2">
+                  <div className="w-12 h-12 rounded-xl bg-slate-200 animate-pulse flex items-center justify-center text-[#0F2557]">
+                    <MapPin className="w-6 h-6 text-[#DC2626]" />
+                  </div>
+                  <span className="text-xs font-bold text-[#0F2557]">
+                    Target Environmental Services HQ • Grandpass Colombo 14
+                  </span>
+                  <span className="text-[11px] text-slate-400">Loading interactive map...</span>
+                </div>
+              )}
             </div>
 
             <div className="mt-4 p-3.5 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#0B1B3D]">

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Sora, Work_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -6,6 +7,20 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import BackToTop from "@/components/BackToTop";
 import { SITE_CONFIG } from "@/lib/config";
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
+});
+
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  variable: "--font-worksans",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
 
@@ -166,25 +181,19 @@ export default function RootLayout({
   const isDevMode = process.env.NODE_ENV !== "production";
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${sora.variable} ${workSans.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557] overflow-x-hidden min-h-screen flex flex-col">
+      <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557] overflow-x-hidden min-h-screen flex flex-col font-sans">
         {/* Sticky Header */}
         <Navbar />
 
         {/* Main Content with padding on mobile to never collide with bottom tab bar */}
-        <div className="flex-1 pb-20 md:pb-0 overflow-x-hidden">
+        <div className="flex-1 pb-16 md:pb-0 overflow-x-hidden">
           {children}
         </div>
 
