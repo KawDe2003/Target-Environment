@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { MessageSquare, Calendar, Sparkles, HeartHandshake, ArrowRight } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const STEPS = [
   {
@@ -54,34 +55,37 @@ export default function ProcessSteps() {
           {STEPS.map((s, idx) => {
             const StepIcon = s.icon;
             return (
-              <div
-                key={idx}
-                style={{ animationDelay: `${idx * 75}ms` }}
-                className="relative flex flex-col p-4 sm:p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 card-hover-lift transition-all duration-300 hover:bg-white hover:shadow-lg group animate-fade-in-up"
-              >
-                {/* Step Number Stamp & Icon */}
-                <div className="flex items-center justify-between mb-4 sm:mb-6">
-                  <span className="text-2xl sm:text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
-                    {s.step}
-                  </span>
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-white text-[#0F2557] flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-300 shrink-0">
-                    <StepIcon
-                      size={28}
-                      strokeWidth={2.2}
-                      className="w-6 h-6 sm:w-8 sm:h-8 text-[#0F2557] group-hover:text-white transition-colors duration-300 stroke-current shrink-0"
-                      aria-hidden="true"
-                    />
+              <Reveal key={idx} delayMs={idx * 75} className="h-full">
+                <div
+                  className="relative flex flex-col justify-between h-full p-5 sm:p-7 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/40 card-hover-lift transition-all duration-300 hover:bg-white hover:shadow-lg group"
+                >
+                  <div>
+                    {/* Step Number Stamp & High-Contrast Icon */}
+                    <div className="flex items-center justify-between mb-4 sm:mb-6">
+                      <span className="text-2xl sm:text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
+                        {s.step}
+                      </span>
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-slate-100 flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] transition-all duration-300 shrink-0">
+                        <StepIcon
+                          size={28}
+                          color="#0F2557"
+                          strokeWidth={2.2}
+                          className="w-6 h-6 sm:w-8 sm:h-8 group-hover:!text-white group-hover:!stroke-white transition-colors duration-300 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-bold text-[#0B1B3D] mb-1.5 sm:mb-2 font-heading group-hover:text-[#0F2557] transition-colors">
+                      {s.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {s.desc}
+                    </p>
                   </div>
                 </div>
-
-                <h3 className="text-base sm:text-lg font-bold text-[#0B1B3D] mb-1.5 sm:mb-2 font-heading group-hover:text-[#0F2557] transition-colors">
-                  {s.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {s.desc}
-                </p>
-              </div>
+              </Reveal>
             );
           })}
         </div>
@@ -89,6 +93,7 @@ export default function ProcessSteps() {
         <div className="mt-8 sm:mt-12 text-center">
           <Link
             href="/pricing"
+            prefetch={true}
             className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all btn-pressable btn-shine active:scale-95 group"
           >
             <span>Configure Scope &amp; Quote</span>

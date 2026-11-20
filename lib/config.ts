@@ -921,7 +921,7 @@ export function getZoneBySlug(slug: string): CoverageZone | undefined {
   if (normalized === "colombo-9-15-north-central" || normalized === "colombo-north") {
     return COVERAGE_ZONES.find((z) => z.id === "colombo-9-15");
   }
-  if (normalized === "suburbs" || normalized === "greater-colombo") {
+  if (normalized === "suburbs" || normalized === "greater-colombo" || normalized === "western-province") {
     return COVERAGE_ZONES.find((z) => z.id === "western-province-suburbs");
   }
   return COVERAGE_ZONES.find((z) => z.slug === normalized);
@@ -943,5 +943,6 @@ export const ALL_ZONE_SLUGS = [
   "colombo-1-8",
   "colombo-9-15",
   "western-province-suburbs",
+  "western-province",
 ];
 

@@ -224,8 +224,8 @@ body {
 /* Page entrance transition: smooth and instantaneous to preserve LCP */
 @keyframes pageEntrance {
   0% {
-    opacity: 0.92;
-    transform: translateY(3px);
+    opacity: 0;
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -233,8 +233,18 @@ body {
   }
 }
 
-.animate-page-entrance {
-  animation: pageEntrance 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-page-entrance,
+.page-transition {
+  animation: pageEntrance 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-entrance,
+  .page-transition {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -244,6 +254,36 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Dropdown and Drawer Animation Utilities */
+@keyframes dropdownFade {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideLeft {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-dropdown-fade {
+  animation: dropdownFade 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top center;
+}
+
+.animate-slide-left {
+  animation: slideLeft 250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Snappy Animation Utility Classes */

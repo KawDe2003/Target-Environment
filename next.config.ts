@@ -1,15 +1,15 @@
 import type { NextConfig } from "next";
 import path from "path";
 
-// Strict Content Security Policy (No unsafe-eval)
+// Content Security Policy allowing necessary Next.js runtime, Google Maps and Vercel Analytics
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://*.vercel-scripts.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' https://fonts.gstatic.com data:;
   img-src 'self' data: blob: https:;
-  frame-src 'self' https://www.google.com https://maps.google.com;
-  connect-src 'self' https://va.vercel-scripts.com https://*.vercel-insights.com;
+  frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com;
+  connect-src 'self' https://va.vercel-scripts.com https://*.vercel-insights.com https://vitals.vercel-insights.com https://*.google.com https://*.googleapis.com;
   object-src 'none';
   base-uri 'self';
   form-action 'self';

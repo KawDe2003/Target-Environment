@@ -107,25 +107,25 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">Home</Link>
+                <Link href="/" prefetch={true} className="hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">Services Catalog</Link>
+                <Link href="/services" prefetch={true} className="hover:text-white transition-colors">Services Catalog</Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-white transition-colors">Packages &amp; Quotation</Link>
+                <Link href="/pricing" prefetch={true} className="hover:text-white transition-colors">Packages &amp; Quotation</Link>
               </li>
               <li>
-                <Link href="/clients" className="hover:text-white transition-colors">Clients &amp; Results</Link>
+                <Link href="/clients" prefetch={true} className="hover:text-white transition-colors">Clients &amp; Results</Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">About &amp; Leadership</Link>
+                <Link href="/about" prefetch={true} className="hover:text-white transition-colors">About &amp; Leadership</Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">Contact &amp; Dispatch Desk</Link>
+                <Link href="/contact" prefetch={true} className="hover:text-white transition-colors">Contact &amp; Dispatch Desk</Link>
               </li>
               <li>
-                <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>
+                <Link href="/privacy" prefetch={true} className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>
               </li>
             </ul>
           </div>
@@ -139,7 +139,8 @@ export default function Footer() {
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <Link
-                    href={`/services#${srv.id}`}
+                    href={`/services/${srv.id}`}
+                    prefetch={true}
                     className="hover:text-white transition-colors line-clamp-1"
                   >
                     {srv.title}
