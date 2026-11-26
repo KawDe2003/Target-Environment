@@ -181,11 +181,19 @@ export default function Footer() {
 
         {/* Bottom Bar & Copyright */}
         <div className="pt-8 mt-4 border-t border-slate-800 text-xs text-slate-300 flex flex-col md:flex-row items-center justify-between gap-4 md:pr-24">
-          <p>
-            © {new Date().getFullYear()} Target Environmental Services Company (Pvt) Ltd. All rights reserved. Registered contractor based in Grandpass, Colombo 14, Sri Lanka.
-          </p>
+          <div className="space-y-1 text-center md:text-left">
+            <p>
+              © {new Date().getFullYear()} Target Environmental Services Company (Pvt) Ltd. All rights reserved. Registered contractor based in Grandpass, Colombo 14, Sri Lanka.
+            </p>
+            <p className="text-slate-400 text-[11px]">
+              Development by{" "}
+              <span className="text-slate-200 font-semibold hover:text-white transition-colors">
+                Seynex Technology
+              </span>
+            </p>
+          </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-4 text-xs shrink-0">
             <Link href="/privacy" className="text-slate-300 hover:text-white transition-colors">
               Privacy Policy
             </Link>
