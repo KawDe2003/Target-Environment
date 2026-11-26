@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { Phone, Mail, MapPin, Clock, MessageSquare, ShieldCheck, HeartHandshake, CheckCircle2 } from "@/components/icons";
+import { Code2 } from "lucide-react";
 import { SITE_CONFIG, SERVICES } from "@/lib/config";
 
 export default function Footer() {
@@ -179,18 +180,33 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar & Copyright */}
-        <div className="pt-8 mt-4 border-t border-slate-800 text-xs text-slate-300 flex flex-col md:flex-row items-center justify-between gap-4 md:pr-24">
-          <div className="space-y-1 text-center md:text-left">
-            <p>
-              © {new Date().getFullYear()} Target Environmental Services Company (Pvt) Ltd. All rights reserved. Registered contractor based in Grandpass, Colombo 14, Sri Lanka.
-            </p>
-            <p className="text-slate-400 text-[11px]">
-              Development by{" "}
-              <span className="text-slate-200 font-semibold hover:text-white transition-colors">
+        {/* Bottom Bar & Copyright with Creative Seynex Technology Signature */}
+        <div className="pt-8 mt-4 border-t border-slate-800 text-xs text-slate-300 flex flex-col lg:flex-row items-center justify-between gap-5 md:pr-24">
+          <p className="text-center lg:text-left text-slate-400 max-w-xl text-xs leading-relaxed">
+            © {new Date().getFullYear()} Target Environmental Services Company (Pvt) Ltd. All rights reserved. Registered commercial &amp; residential facility contractor based in Grandpass, Colombo 14, Sri Lanka.
+          </p>
+
+          {/* Creative Interactive Developer Signature Badge */}
+          <div className="flex items-center justify-center">
+            <div className="relative group/dev inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-[#0d1d42] border border-cyan-500/25 hover:border-cyan-400/60 shadow-[0_0_15px_-3px_rgba(6,182,212,0.18)] hover:shadow-[0_0_22px_rgba(6,182,212,0.4)] transition-all duration-300 cursor-default select-none hover:-translate-y-0.5">
+              {/* Active Pulse Glow Signal */}
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+              </span>
+
+              <span className="text-[11px] text-slate-400 font-medium tracking-wide">
+                Developed by
+              </span>
+
+              <span className="text-[11px] font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-sky-400 group-hover/dev:from-white group-hover/dev:via-cyan-200 group-hover/dev:to-cyan-300 transition-all">
                 Seynex Technology
               </span>
-            </p>
+
+              <div className="w-4 h-4 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover/dev:text-cyan-300 group-hover/dev:scale-110 group-hover/dev:rotate-12 transition-all duration-300">
+                <Code2 className="w-2.5 h-2.5" />
+              </div>
+            </div>
           </div>
 
           <div className="flex items-center gap-4 text-xs shrink-0">
