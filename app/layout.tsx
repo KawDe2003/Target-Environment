@@ -131,8 +131,8 @@ export default function RootLayout({
     "description": "Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning in Sri Lanka with 550+ vetted permanent staff.",
     "foundingDate": "1999",
     "slogan": "A cleaner, healthier Sri Lanka, built on trust.",
-    "image": `${siteUrl}/images/og-preview.svg`,
-    "logo": `${siteUrl}/images/og-preview.svg`,
+    "image": `${siteUrl}/images/og-preview.png`,
+    "logo": `${siteUrl}/images/og-preview.png`,
     "telephone": "+94-11-436-1614",
     "email": SITE_CONFIG.contact.emailRaw,
     "faxNumber": SITE_CONFIG.contact.fax,
@@ -197,7 +197,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557] overflow-x-hidden min-h-screen flex flex-col font-sans">
+      <body className="antialiased bg-white text-[#0B1B3D] selection:bg-[#F8FAFC] selection:text-[#0F2557] overflow-x-clip min-h-screen flex flex-col font-sans">
         {/* Full-Screen Branded Initial Loading Animation */}
         <FullScreenLoader />
 
@@ -210,7 +210,7 @@ export default function RootLayout({
         <Navbar />
 
         {/* Main Content with padding on mobile to never collide with bottom tab bar */}
-        <div className="flex-1 pb-16 md:pb-0 overflow-x-hidden">
+        <div className="flex-1 pb-16 md:pb-0 overflow-x-clip">
           {children}
         </div>
 

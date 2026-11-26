@@ -1,16 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { MessageSquare, CheckCircle2, Star, ArrowRight, Quote } from "@/components/icons";
 import { TESTIMONIALS } from "@/lib/config";
+import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
 
 interface TestimonialCarouselProps {
   showTeaserOnly?: boolean;
 }
 
 export default function TestimonialCarousel({ showTeaserOnly = true }: TestimonialCarouselProps) {
-  const [activeTab, setActiveTab] = useState<number>(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const items = showTeaserOnly ? TESTIMONIALS.slice(0, 3) : TESTIMONIALS;
 
   return (
@@ -37,8 +38,13 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
         </div>
 
         {/* Testimonials: Swipe Carousel on Mobile (<640px), 3-col Grid on Desktop */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-6 mb-6 sm:mb-10 scrollbar-none">
-          {items.map((item, idx) => (
+        <div
+          ref={carouselRef}
+          className={`flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 ${
+            showTeaserOnly ? "md:grid-cols-3" : "lg:grid-cols-4"
+          } sm:gap-6 mb-2 sm:mb-10 scrollbar-none`}
+        >
+          {items.map((item) => (
             <div
               key={item.id}
               className="shrink-0 w-[84vw] max-w-[340px] sm:w-auto snap-center bg-[#F8FAFC] rounded-2xl p-4 sm:p-7 border border-[#E2E8F0] shadow-xs hover:border-[#0F2557]/40 hover:shadow-md card-hover-lift flex flex-col justify-between transition-all duration-200"
@@ -46,7 +52,7 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
               <div>
                 {/* Star rating & quote icon */}
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1" aria-label={`${item.rating} out of 5 stars`}>
                     {[...Array(item.rating)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                     ))}
@@ -65,9 +71,9 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
               {/* Client info & verified badge */}
               <div className="pt-4 border-t border-slate-200/70 flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1B3D] font-heading">
+                  <h3 className="text-sm font-bold text-[#0B1B3D] font-heading">
                     {item.name}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-slate-500">
                     {item.area}
                   </p>
@@ -81,6 +87,8 @@ export default function TestimonialCarousel({ showTeaserOnly = true }: Testimoni
             </div>
           ))}
         </div>
+
+        <MobileCarouselIndicators containerRef={carouselRef} total={items.length} className="mb-4" />
 
         {/* Trust Bottom Strip */}
         <div className="bg-[#F8FAFC] rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">

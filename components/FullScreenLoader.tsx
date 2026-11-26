@@ -16,18 +16,21 @@ export default function FullScreenLoader() {
       prefersReducedMotion = false;
     }
 
-    const minDisplayTime = prefersReducedMotion ? 200 : 650;
+    const minDisplayTime = prefersReducedMotion ? 150 : 450;
+    let cleanupTimer: ReturnType<typeof setTimeout> | undefined;
 
     const timer = setTimeout(() => {
       setLoading(false);
       // Wait for fade-out transition before removing from DOM
-      const cleanupTimer = setTimeout(() => {
+      cleanupTimer = setTimeout(() => {
         setMounted(false);
-      }, 400);
-      return () => clearTimeout(cleanupTimer);
+      }, 320);
     }, minDisplayTime);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (cleanupTimer) clearTimeout(cleanupTimer);
+    };
   }, []);
 
   if (!mounted) return null;
@@ -37,8 +40,12 @@ export default function FullScreenLoader() {
       aria-label="Loading Target Environmental Services"
       aria-live="polite"
       role="status"
-      className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#0B1B3D] text-white transition-opacity duration-400 select-none ${
-        loading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+      onClick={() => {
+        setLoading(false);
+        setTimeout(() => setMounted(false), 200);
+      }}
+      className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#0B1B3D] text-white transition-opacity duration-300 select-none ${
+        loading ? "opacity-100 pointer-events-auto cursor-pointer" : "opacity-0 pointer-events-none"
       }`}
     >
       {/* Background Radial Glow */}
@@ -71,7 +78,7 @@ export default function FullScreenLoader() {
             ENVIRONMENTAL
           </span>
         </div>
-        <p className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-slate-400">
+        <p className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-slate-300">
           Company (Pvt) Ltd • Est. 1999
         </p>
       </div>
@@ -81,7 +88,7 @@ export default function FullScreenLoader() {
         <div className="h-full bg-gradient-to-r from-[#DC2626] via-red-400 to-[#DC2626] rounded-full animate-[progress_1s_ease-in-out_infinite]" />
       </div>
 
-      <p className="text-[11px] text-slate-400 mt-3 font-medium tracking-wide">
+      <p className="text-[11px] text-slate-300 mt-3 font-medium tracking-wide">
         Colombo 14 Operations Dispatch
       </p>
     </div>

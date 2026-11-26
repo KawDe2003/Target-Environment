@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Building, Users, MapPin, CheckCircle2, Award, ArrowRight, ShieldCheck, Phone, MessageSquare, FileText } from "@/components/icons";
 import { VERIFIED_CLIENTS, SITE_CONFIG } from "@/lib/config";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 import InstitutionalTenderModal from "@/components/InstitutionalTenderModal";
+import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
 
 interface ClientContractsProps {
   title?: string;
@@ -21,6 +22,7 @@ export default function ClientContracts({
 }: ClientContractsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [isTenderModalOpen, setIsTenderModalOpen] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const categories = [
     { id: "All", label: "All Contracts (12)" },
@@ -139,7 +141,10 @@ export default function ClientContracts({
         </div>
 
         {/* Client Cards: Swipe Carousel on Mobile (<640px), 3-col Grid on Desktop */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 scrollbar-none">
+        <div
+          ref={carouselRef}
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 scrollbar-none"
+        >
           {filteredClients.map((client) => (
             <div
               key={client.id}
@@ -193,6 +198,8 @@ export default function ClientContracts({
             </div>
           ))}
         </div>
+
+        <MobileCarouselIndicators containerRef={carouselRef} total={filteredClients.length} className="mb-2" />
 
         {/* View All Clients CTA Button (On Home Screen) */}
         {isHomeView && (

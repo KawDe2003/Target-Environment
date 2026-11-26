@@ -8,7 +8,7 @@ import { MapPin, Phone, MessageSquare, CheckCircle2 } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Cleaning Services in Kotahena, Colombo 13 | Target Environmental Services",
   description:
-    "Target Environmental Services Company (Pvt) Ltd. is headquartered in Kotahena, Colombo 13. We provide residential, office, deep cleaning, and disinfection services to homes and businesses in Kotahena and surrounding Colombo 13 areas.",
+    "Target Environmental Services Company (Pvt) Ltd., headquartered in adjacent Grandpass (Colombo 14), dispatches fast residential, office, deep cleaning, and disinfection teams to Kotahena and Colombo 13.",
   keywords: [
     "cleaning services Kotahena",
     "house cleaning Colombo 13",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://target-env.vercel.app/areas/kotahena" },
   openGraph: {
     title: "Cleaning Services in Kotahena, Colombo 13 | Target Environmental Services",
-    description: "Professional cleaning services headquartered in Kotahena, Colombo 13. Residential, commercial, and deep cleaning. Vetted staff, eco-safe products.",
+    description: "Rapid-dispatch cleaning services for Kotahena, Colombo 13 from our adjacent Grandpass HQ. Residential, commercial, and deep cleaning with vetted staff.",
     url: "https://target-env.vercel.app/areas/kotahena",
   },
 };
@@ -35,33 +35,43 @@ export default function KotahenaPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F2557]/10 text-[#0F2557] text-xs font-bold mb-4 border border-[#0F2557]/15">
             <MapPin className="w-3.5 h-3.5 text-[#DC2626]" />
-            <span>Colombo 13 — Kotahena</span>
+            <span>Colombo 13 — Kotahena (North Hub)</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight mb-4">
             Professional Cleaning Services<br className="hidden sm:block" /> in Kotahena, Colombo 13
           </h1>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
-            Target Environmental Services Company (Pvt) Ltd. is based right here in Kotahena. 
-            Our crews are on-site faster, know the area well, and serve homes, 
-            offices, and businesses across Colombo 13.
+            Target Environmental Services Company (Pvt) Ltd. deploys directly from our adjacent Central HQ in Grandpass (Colombo 14).
+            Our crews reach Kotahena in minutes and serve homes, offices, and businesses across Colombo 13.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
             <a
               href={`https://wa.me/${cleanWa}?text=${encodeURIComponent("Hello! I need cleaning services in Kotahena, Colombo 13.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all flex items-center gap-2"
+              className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
               WhatsApp for Kotahena Quote
             </a>
-            <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md transition-all flex items-center gap-2"
-            >
-              <Phone className="w-4 h-4" />
-              {SITE_CONFIG.contact.phoneDisplay}
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href="tel:+94114361614"
+                className="min-h-[48px] px-5 py-3.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md transition-all flex items-center gap-2"
+                title="Call Hotline: 011 436 1614"
+              >
+                <Phone className="w-4 h-4" />
+                <span>011 436 1614</span>
+              </a>
+              <a
+                href="tel:+94114361615"
+                className="min-h-[48px] px-5 py-3.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md transition-all flex items-center gap-2"
+                title="Call Hotline: 011 436 1615"
+              >
+                <Phone className="w-4 h-4" />
+                <span>011 436 1615</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

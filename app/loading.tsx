@@ -21,7 +21,7 @@ export default function Loading() {
       <span className="text-xs font-bold uppercase tracking-wider text-[#0F2557] animate-pulse">
         Target Environmental Services
       </span>
-      <span className="text-[11px] text-slate-400 mt-1">Loading page content...</span>
+      <span className="text-[11px] text-slate-600 mt-1 font-medium">Loading page content...</span>
     </div>
   );
 }

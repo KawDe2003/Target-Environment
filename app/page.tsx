@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-preview.svg",
+        url: "/images/og-preview.png",
         width: 1200,
         height: 630,
         alt: "Target Environmental Services Company (Pvt) Ltd. — Colombo, Sri Lanka",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
     description: "Established in 1999. Commercial, hospital & residential cleaning in Sri Lanka. 550+ staff. Colombo 14.",
-    images: ["/images/og-preview.svg"],
+    images: ["/images/og-preview.png"],
   },
 };
 

@@ -9,6 +9,7 @@ export default function ServiceAreaMap() {
   const [selectedArea, setSelectedArea] = useState<string>("Kotahena");
   const [selectedZone, setSelectedZone] = useState<"all" | "colombo-central" | "colombo-north" | "suburbs">("all");
   const [isMapLoaded, setIsMapLoaded] = useState<boolean>(false);
+  const [isMapInteractive, setIsMapInteractive] = useState<boolean>(false);
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -109,23 +110,50 @@ export default function ServiceAreaMap() {
           >
             <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-100 flex items-center justify-center">
               {/* Map Loading Fallback & Context Badge */}
-              <div className="absolute top-3 right-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#E2E8F0] shadow-md text-xs flex items-center gap-2">
+              <div className="absolute top-3 right-3 z-20 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#E2E8F0] shadow-md text-xs flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
-                <span className="font-bold text-[#0B1B3D]">Active Operations Hub:</span>
+                <span className="font-bold text-[#0B1B3D] hidden sm:inline">Active Operations Hub:</span>
                 <span className="text-[#0F2557] font-semibold">Colombo 14 Grandpass</span>
               </div>
 
               {isMapLoaded ? (
-                <iframe
-                  title="Target Environmental Services Company Headquarters Colombo Location"
-                  src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-full relative z-0 animate-fade-in"
-                />
+                <>
+                  <iframe
+                    title="Target Environmental Services Company Headquarters Colombo Location"
+                    src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className={`w-full h-full relative z-0 animate-fade-in ${
+                      isMapInteractive ? "pointer-events-auto" : "pointer-events-none"
+                    }`}
+                  />
+
+                  {/* Scroll-safe Touch Shield until user chooses to pan/zoom */}
+                  {!isMapInteractive ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsMapInteractive(true)}
+                      className="absolute inset-0 z-10 flex items-end justify-center p-3 sm:p-4 bg-gradient-to-t from-[#0B1B3D]/40 via-transparent to-transparent group focus:outline-none focus:ring-2 focus:ring-[#0F2557] cursor-pointer"
+                      aria-label="Enable interactive map pan and zoom"
+                    >
+                      <span className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl bg-white/95 text-[#0F2557] text-xs font-bold shadow-lg border border-slate-200 group-hover:bg-[#0F2557] group-hover:text-white transition-colors">
+                        <MapPin className="w-4 h-4 text-[#DC2626] group-hover:text-white" />
+                        <span>Tap to Zoom &amp; Pan Map</span>
+                      </span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setIsMapInteractive(false)}
+                      className="absolute bottom-3 left-3 z-20 px-3 py-1.5 min-h-[36px] rounded-lg bg-[#0B1B3D]/90 text-white text-[11px] font-bold shadow-md border border-white/20 hover:bg-[#0F2557] transition-colors"
+                    >
+                      Lock Map Scroll
+                    </button>
+                  )}
+                </>
               ) : (
                 <div className="flex flex-col items-center justify-center p-6 text-center text-slate-500 space-y-2">
                   <div className="w-12 h-12 rounded-xl bg-slate-200 animate-pulse flex items-center justify-center text-[#0F2557]">

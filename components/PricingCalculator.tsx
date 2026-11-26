@@ -21,6 +21,8 @@ export default function PricingCalculator() {
     sofa: false,
   });
 
+  const [contactName, setContactName] = useState<string>("");
+  const [contactPhone, setContactPhone] = useState<string>("");
   const [modalData, setModalData] = useState<QuoteModalData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -92,35 +94,38 @@ export default function PricingCalculator() {
       .join(", ") || "None";
 
     let refId = `TES-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const hasContactDetails = contactName.trim().length >= 2 && contactPhone.trim().length >= 9;
 
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: "Calculator User",
-          phone: "0770000000",
-          service: `${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"} (${propertyType})`,
-          propertyType: propertyType.toUpperCase(),
-          size: `${bedrooms} Bed, ${bathrooms} Bath`,
-          suburb: "Colombo Greater Area",
-          calculatedEstimate: `LKR ${minPrice.toLocaleString()} – ${maxPrice.toLocaleString()}`,
-          notes: `Add-ons: ${activeAddonsList} | Frequency: ${frequency}`,
-          source: "interactive_calculator",
-        }),
-      });
-      const data = await res.json();
-      if (data.success && data.referenceId) {
-        refId = data.referenceId;
+    if (hasContactDetails) {
+      try {
+        const res = await fetch("/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: contactName.trim(),
+            phone: contactPhone.trim(),
+            service: `${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"} (${propertyType})`,
+            propertyType: propertyType.toUpperCase(),
+            size: `${bedrooms} Bed, ${bathrooms} Bath`,
+            suburb: "Colombo Greater Area",
+            calculatedEstimate: `LKR ${minPrice.toLocaleString()} – ${maxPrice.toLocaleString()}`,
+            notes: `Add-ons: ${activeAddonsList} | Frequency: ${frequency}`,
+            source: "interactive_calculator",
+          }),
+        });
+        const data = await res.json();
+        if (data.success && data.referenceId) {
+          refId = data.referenceId;
+        }
+      } catch {
+        // offline fallback
       }
-    } catch {
-      // offline fallback
     }
 
     setModalData({
       referenceId: refId,
-      name: "Valued Client",
-      phone: "Via WhatsApp / Phone",
+      name: contactName.trim() || "Scope Estimator User",
+      phone: contactPhone.trim() || "Via WhatsApp Direct",
       service: `${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"} (${propertyType.toUpperCase()})`,
       propertyType: `${propertyType.toUpperCase()} (${bedrooms} BHK, ${bathrooms} Baths)`,
       size: `${frequency} cleaning schedule`,
@@ -132,7 +137,7 @@ export default function PricingCalculator() {
     if (hasWa) {
       const msg = `*CLEANING SCOPE & QUOTATION REQUEST - TARGET ENVIRONMENTAL SERVICES*
 Reference ID: ${refId}
-----------------------------------------
+${contactName.trim() ? `*Client:* ${contactName.trim()}\n` : ""}${contactPhone.trim() ? `*Phone:* ${contactPhone.trim()}\n` : ""}----------------------------------------
 *Property:* ${propertyType.toUpperCase()}
 *Layout:* ${bedrooms} Bedrooms | ${bathrooms} Bathrooms
 *Clean Depth:* ${cleanType === "deep" ? "Deep Intensive Clean" : "Standard Care Clean"}
@@ -205,11 +210,11 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
               <div className="bg-white p-4 rounded-2xl border border-[#E2E8F0]">
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-xs font-bold text-slate-700">Bedrooms / Main Rooms</span>
-                  <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-200">
+                  <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200">
                     <button
                       type="button"
                       onClick={() => setBedrooms(Math.max(1, bedrooms - 1))}
-                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-lg flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
                       aria-label="Decrease bedrooms"
                     >
                       −
@@ -218,7 +223,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                     <button
                       type="button"
                       onClick={() => setBedrooms(Math.min(5, bedrooms + 1))}
-                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-lg flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
                       aria-label="Increase bedrooms"
                     >
                       +
@@ -232,9 +237,9 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                   value={bedrooms}
                   onChange={(e) => setBedrooms(Number(e.target.value))}
                   aria-label="Bedrooms count"
-                  className="w-full accent-[#0F2557] cursor-pointer"
+                  className="w-full h-3 accent-[#0F2557] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-medium">
+                <div className="flex justify-between text-[10px] text-slate-600 mt-1 font-medium">
                   <span>1 Bed</span>
                   <span>5+ Beds</span>
                 </div>
@@ -243,11 +248,11 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
               <div className="bg-white p-4 rounded-2xl border border-[#E2E8F0]">
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-xs font-bold text-slate-700">Bathrooms / Washrooms</span>
-                  <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-200">
+                  <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200">
                     <button
                       type="button"
                       onClick={() => setBathrooms(Math.max(1, bathrooms - 1))}
-                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-lg flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
                       aria-label="Decrease bathrooms"
                     >
                       −
@@ -256,7 +261,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                     <button
                       type="button"
                       onClick={() => setBathrooms(Math.min(4, bathrooms + 1))}
-                      className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-base flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-white border border-slate-200 text-[#0F2557] font-black text-lg flex items-center justify-center active:scale-90 transition-transform shadow-2xs"
                       aria-label="Increase bathrooms"
                     >
                       +
@@ -270,7 +275,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                   value={bathrooms}
                   onChange={(e) => setBathrooms(Number(e.target.value))}
                   aria-label="Bathrooms count"
-                  className="w-full accent-[#0F2557] cursor-pointer"
+                  className="w-full h-3 accent-[#0F2557] cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-medium">
                   <span>1 Bath</span>
@@ -367,10 +372,13 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                 {Object.entries(ADD_ON_ITEMS).map(([key, item]) => {
                   const isChecked = addOns[key as keyof typeof addOns];
                   return (
-                    <label
+                    <button
                       key={key}
+                      type="button"
+                      role="checkbox"
+                      aria-checked={isChecked}
                       onClick={() => toggleAddOn(key as keyof typeof addOns)}
-                      className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer select-none transition-all ${
+                      className={`w-full min-h-[48px] flex items-center justify-between gap-2 p-3.5 rounded-xl border cursor-pointer select-none transition-all text-left focus:outline-none focus:ring-2 focus:ring-[#0F2557] ${
                         isChecked
                           ? "bg-white border-[#0F2557] shadow-xs text-[#0B1B3D] font-semibold"
                           : "bg-white border-[#E2E8F0] text-slate-700 hover:bg-slate-50"
@@ -378,28 +386,29 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
                     >
                       <div className="flex items-center gap-3 text-xs sm:text-sm">
                         <div
-                          className={`w-5 h-5 rounded flex items-center justify-center border transition-colors ${
+                          className={`w-5 h-5 rounded flex items-center justify-center border shrink-0 transition-colors ${
                             isChecked
                               ? "bg-[#0F2557] border-[#0F2557] text-white"
                               : "border-slate-300 bg-white"
                           }`}
+                          aria-hidden="true"
                         >
                           {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                         </div>
                         <span>{item.label}</span>
                       </div>
-                      <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-slate-200">
+                      <span className="text-[11px] font-bold text-[#0F2557] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
                         {item.tag}
                       </span>
-                    </label>
+                    </button>
                   );
                 })}
               </div>
             </div>
           </div>
 
-          {/* Right: Summary Box */}
-          <div className="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-8 border border-[#E2E8F0] shadow-md flex flex-col justify-between h-full sticky top-24">
+          {/* Right: Summary Box (Sticky cleanly inside grid now that overflow-x-clip & non-full height apply) */}
+          <div className="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-8 border border-[#E2E8F0] shadow-md flex flex-col justify-between lg:sticky lg:top-24">
             <div>
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 shrink-0">
@@ -478,6 +487,28 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
             </div>
 
             <div className="space-y-3 pt-2">
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Your Name (optional)"
+                  aria-label="Your Name (optional)"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                />
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="Phone (optional)"
+                  aria-label="Phone number (optional)"
+                  value={contactPhone}
+                  onChange={(e) => setContactPhone(e.target.value)}
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-xs text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                />
+              </div>
+
               <button
                 type="button"
                 onClick={handleWhatsAppSend}
@@ -488,20 +519,20 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
               </button>
 
               <Link
-                href={`/contact?propertyType=${encodeURIComponent(propertyType)}&bedrooms=${encodeURIComponent(bedrooms)}&standard=${encodeURIComponent(cleanType)}`}
+                href={`/contact?propertyType=${encodeURIComponent(propertyType)}&bedrooms=${encodeURIComponent(bedrooms)}&standard=${encodeURIComponent(cleanType)}&estimate=${encodeURIComponent(`LKR ${minPrice.toLocaleString()} - ${maxPrice.toLocaleString()}`)}#quote`}
                 className="w-full min-h-[46px] py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#E2E8F0] transition-all flex items-center justify-center gap-2 text-center active:scale-95"
               >
                 <span>Proceed to Official Booking Form &rarr;</span>
               </Link>
 
-              <p className="text-[11px] text-slate-500 text-center font-medium">
+              <p className="text-[11px] text-slate-600 text-center font-medium">
                 Our supervisor confirms availability and dispatch schedule.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Mobile Sticky Estimate Bar (shows for mobile users without scrolling down) */}
+        {/* Mobile Quick Dispatch Strip */}
         <div className="lg:hidden mt-6 bg-[#0B1B3D] text-white p-4 rounded-2xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 border border-slate-700">
           <div className="text-center sm:text-left w-full sm:w-auto">
             <span className="text-[10px] text-slate-300 uppercase tracking-widest block font-bold">Configured Scope</span>

@@ -95,7 +95,11 @@ export default function Logo({
         </div>
 
         {showTagline && (
-          <span className="text-[8.5px] sm:text-[9.5px] tracking-wider uppercase text-slate-400 font-semibold mt-1.5 whitespace-nowrap">
+          <span
+            className={`text-[8.5px] sm:text-[9.5px] tracking-wider uppercase font-semibold mt-1.5 whitespace-nowrap ${
+              isLight ? "text-slate-300" : "text-slate-600"
+            }`}
+          >
             Colombo 14 • Quick &amp; Reliable Services
           </span>
         )}

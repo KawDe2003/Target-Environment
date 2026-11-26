@@ -58,7 +58,7 @@ export default function ErrorBoundary({
 
         {/* Immediate Direct Contact Fallback Strip */}
         <div className="pt-6 border-t border-slate-100 mt-6 space-y-2">
-          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+          <p className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
             Need Immediate Assistance?
           </p>
           <div className="grid grid-cols-2 gap-2 pt-1">

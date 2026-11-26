@@ -65,9 +65,9 @@ export default function ClientLogoMarquee({
         <span className="text-[10.5px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
           {client.category.split("&")[0].trim()}
         </span>
-        <h4 className="text-xs sm:text-lg font-black text-[#0B1B3D] font-heading leading-tight sm:leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
+        <p className="text-xs sm:text-lg font-black text-[#0B1B3D] font-heading leading-tight sm:leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
           {client.shortName || client.name}
-        </h4>
+        </p>
         <div className="flex items-center gap-1 sm:gap-2 text-[10.5px] sm:text-sm text-slate-600 pt-0.5">
           <MapPin className="w-3 sm:w-4 h-3 sm:h-4 text-[#0F2557] shrink-0" />
           <span className="truncate leading-tight font-medium">

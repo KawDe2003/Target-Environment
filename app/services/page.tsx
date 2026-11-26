@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-preview.svg",
+        url: "/images/og-preview.png",
         width: 1200,
         height: 630,
         alt: "8 Professional Cleaning Services in Colombo — Target Environmental Services",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "8 Professional Cleaning & Sanitization Services in Colombo | Target Environmental Services",
     description: "8 professional cleaning services across Colombo. Vetted staff, satisfaction guaranteed.",
-    images: ["/images/og-preview.svg"],
+    images: ["/images/og-preview.png"],
   },
 };
 

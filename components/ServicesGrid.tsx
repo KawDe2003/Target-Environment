@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, Check, ServiceIcon, MessageSquare } from "@/components/icons";
 import { SERVICES, SITE_CONFIG } from "@/lib/config";
 import Reveal from "@/components/Reveal";
+import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
 
 interface ServicesGridProps {
   isHomeTeaser?: boolean;
@@ -19,6 +20,7 @@ export default function ServicesGrid({
   subtitle = "Tailored for private residences, luxury condominiums, commercial headquarters, and institutional facilities across Colombo 01–15.",
 }: ServicesGridProps) {
   const [filter, setFilter] = useState<string>("All");
+  const teaserScrollRef = useRef<HTMLDivElement>(null);
 
   const categories = [
     { id: "All", label: "All 8 Services" },
@@ -84,7 +86,10 @@ export default function ServicesGrid({
           </div>
 
           {/* 8 Services: Horizontal Swipe Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-6 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 mb-8 sm:mb-12 scrollbar-none">
+          <div
+            ref={teaserScrollRef}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-6 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 mb-2 sm:mb-12 scrollbar-none"
+          >
             {SERVICES.map((service, idx) => (
               <Reveal key={service.id} delayMs={idx * 50} className="shrink-0 w-[72vw] max-w-[275px] sm:w-auto snap-center h-full">
                 <Link
@@ -131,6 +136,8 @@ export default function ServicesGrid({
               </Reveal>
             ))}
           </div>
+
+          <MobileCarouselIndicators containerRef={teaserScrollRef} total={SERVICES.length} className="mb-6" />
 
           {/* CTA Link to Full /services page */}
           <div className="text-center">

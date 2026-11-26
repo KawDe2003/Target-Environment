@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-preview.svg",
+        url: "/images/og-preview.png",
         width: 1200,
         height: 630,
         alt: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka — Target Environmental Services",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka | Target Environmental Services",
     description: "550+ permanent personnel servicing state ministries, airports, and hospitals nationwide.",
-    images: ["/images/og-preview.svg"],
+    images: ["/images/og-preview.png"],
   },
 };
 

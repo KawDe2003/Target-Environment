@@ -122,7 +122,7 @@ export default function ServiceAreasHubPage() {
                   </p>
 
                   <div className="space-y-2 mb-6">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-600 block">
                       Suburbs &amp; Districts Included:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -160,9 +160,9 @@ export default function ServiceAreasHubPage() {
       <section className="py-12 sm:py-16 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <h3 className="text-xl font-bold text-[#0B1B3D] font-heading">
+            <h2 className="text-xl font-bold text-[#0B1B3D] font-heading">
               Dedicated Local Neighborhood Landing Pages
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Explore dedicated cleaning guides for high-demand residential and commercial hubs:
             </p>
@@ -174,12 +174,12 @@ export default function ServiceAreasHubPage() {
               className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#0F2557] hover:bg-white transition-all card-hover-lift flex items-center justify-between group"
             >
               <div>
-                <h4 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626]">
+                <h3 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626]">
                   Kotahena (Colombo 13)
-                </h4>
+                </h3>
                 <p className="text-[11px] text-slate-500">Adjacent to Grandpass HQ</p>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
+              <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
             </Link>
 
             <Link
@@ -187,12 +187,12 @@ export default function ServiceAreasHubPage() {
               className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#0F2557] hover:bg-white transition-all card-hover-lift flex items-center justify-between group"
             >
               <div>
-                <h4 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626]">
+                <h3 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626]">
                   Dehiwala &amp; Mount Lavinia
-                </h4>
+                </h3>
                 <p className="text-[11px] text-slate-500">Coastal Residencies &amp; Hotels</p>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
+              <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
             </Link>
 
             <Link
@@ -200,12 +200,12 @@ export default function ServiceAreasHubPage() {
               className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#0F2557] hover:bg-white transition-all card-hover-lift flex items-center justify-between group"
             >
               <div>
-                <h4 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626]">
+                <h3 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626]">
                   Nugegoda &amp; Kohuwala
-                </h4>
+                </h3>
                 <p className="text-[11px] text-slate-500">Southeast Residential Basin</p>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
+              <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

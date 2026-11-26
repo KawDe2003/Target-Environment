@@ -84,7 +84,7 @@ export default async function AreaDetailPage({ params }: AreaPageProps) {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": `Target Environmental Services - ${zone.name}`,
-    "image": `${siteUrl}/images/og-preview.svg`,
+    "image": `${siteUrl}/images/og-preview.png`,
     "telephone": "+94-11-436-1614",
     "address": {
       "@type": "PostalAddress",
@@ -137,15 +137,15 @@ export default async function AreaDetailPage({ params }: AreaPageProps) {
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mt-6">
             <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-              <span className="text-[10px] uppercase font-black text-slate-400 block">Typical Dispatch</span>
+              <span className="text-[10px] uppercase font-black text-slate-600 block">Typical Dispatch</span>
               <span className="text-xs sm:text-sm font-bold text-[#0F2557]">{zone.dispatchTime}</span>
             </div>
             <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-              <span className="text-[10px] uppercase font-black text-slate-400 block">Fleet Base</span>
+              <span className="text-[10px] uppercase font-black text-slate-600 block">Fleet Base</span>
               <span className="text-xs sm:text-sm font-bold text-[#0F2557]">{zone.centralHub}</span>
             </div>
             <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-              <span className="text-[10px] uppercase font-black text-slate-400 block">Vetting Guarantee</span>
+              <span className="text-[10px] uppercase font-black text-slate-600 block">Vetting Guarantee</span>
               <span className="text-xs sm:text-sm font-bold text-[#16A34A]">100% Police Cleared</span>
             </div>
           </div>
@@ -197,7 +197,7 @@ export default async function AreaDetailPage({ params }: AreaPageProps) {
                     className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 shadow-2xs flex items-center justify-between"
                   >
                     <div>
-                      <h4 className="font-bold text-sm text-[#0B1B3D]">{suburb.name}</h4>
+                      <h3 className="font-bold text-sm text-[#0B1B3D]">{suburb.name}</h3>
                       <p className="text-[11px] text-slate-500">{suburb.postal}</p>
                     </div>
                     <span className="text-[10px] font-bold text-[#0F2557] bg-white px-2 py-0.5 rounded-full border border-slate-200">
@@ -260,9 +260,9 @@ export default async function AreaDetailPage({ params }: AreaPageProps) {
       {/* Other Operational Zones */}
       <section className="py-10 sm:py-14 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-base font-bold text-[#0B1B3D] mb-4">
+          <h2 className="text-base font-bold text-[#0B1B3D] mb-4">
             Explore Other Colombo Dispatch Zones
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {otherZones.map((oz) => (
               <Link
@@ -271,12 +271,12 @@ export default async function AreaDetailPage({ params }: AreaPageProps) {
                 className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#0F2557] shadow-2xs card-hover-lift flex items-center justify-between group"
               >
                 <div>
-                  <h4 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626] transition-colors">
+                  <h3 className="font-bold text-sm text-[#0B1B3D] group-hover:text-[#DC2626] transition-colors">
                     {oz.name}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-slate-500">{oz.dispatchTime}</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
+                <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-1" />
               </Link>
             ))}
           </div>

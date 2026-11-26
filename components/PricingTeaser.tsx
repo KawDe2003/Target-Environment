@@ -1,11 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck, Sparkles } from "@/components/icons";
 import { PRICING_TIERS } from "@/lib/config";
+import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
 
 export default function PricingTeaser() {
+  const carouselRef = useRef<HTMLDivElement>(null);
   return (
     <section className="py-10 sm:py-16 md:py-20 bg-white border-b border-slate-200 scroll-mt-20" id="pricing">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,7 +39,10 @@ export default function PricingTeaser() {
         </div>
 
         {/* 4 Tier Overview Cards: Horizontal Snap Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-8 sm:mb-12 no-scrollbar">
+        <div
+          ref={carouselRef}
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-2 sm:mb-12 no-scrollbar"
+        >
           {PRICING_TIERS.map((tier, idx) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
@@ -154,6 +159,8 @@ export default function PricingTeaser() {
             );
           })}
         </div>
+
+        <MobileCarouselIndicators containerRef={carouselRef} total={PRICING_TIERS.length} className="mb-6" />
 
         {/* CTA to Full /pricing page with Interactive Calculator */}
         <div className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">

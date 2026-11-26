@@ -331,7 +331,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
             </div>
 
             {/* Comprehensive Booking & Quote Form (Right) */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 scroll-mt-24" id="quote">
               <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 shadow-sm border border-slate-200">
                 <div className="mb-6">
                   <span className="text-xs font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#0F2557]/15 inline-block mb-2">

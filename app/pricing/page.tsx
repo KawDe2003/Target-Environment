@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-preview.svg",
+        url: "/images/og-preview.png",
         width: 1200,
         height: 630,
         alt: "Cleaning Service Packages & Quotation — Target Environmental Services Colombo",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cleaning Packages & Free Quotation Request | Target Environmental Services",
     description: "Tailored cleaning packages and free quotations with zero hidden fees across Colombo.",
-    images: ["/images/og-preview.svg"],
+    images: ["/images/og-preview.png"],
   },
 };
 

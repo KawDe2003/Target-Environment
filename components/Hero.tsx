@@ -137,7 +137,7 @@ export default function Hero() {
   const currentSlide = HERO_SLIDES[slideIndex] || HERO_SLIDES[0];
 
   return (
-    <section className="bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-slate-200 pt-5 pb-8 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
+    <section className="bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-b border-slate-200 pt-4 pb-8 max-lg:landscape:py-4 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-18 scroll-mt-20" id="hero">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Hero Grid */}
@@ -177,18 +177,22 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Progress Dash Indicators */}
-              <div className="hidden sm:flex items-center gap-1 shrink-0 pl-1.5 border-l border-slate-200">
+              {/* Progress Dash Indicators (with expanded touch hit area) */}
+              <div className="hidden sm:flex items-center gap-0.5 shrink-0 pl-1.5 border-l border-slate-200">
                 {TICKER_ITEMS.map((_, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => setTickerIndex(i)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      tickerIndex === i ? "w-4 bg-[#DC2626]" : "w-1.5 bg-slate-200 hover:bg-slate-300"
-                    }`}
+                    className="py-1.5 px-1 flex items-center justify-center cursor-pointer"
                     aria-label={`Highlight ${i + 1} of ${TICKER_ITEMS.length}`}
-                  />
+                  >
+                    <span
+                      className={`h-1.5 rounded-full transition-all duration-300 block ${
+                        tickerIndex === i ? "w-4 bg-[#DC2626]" : "w-1.5 bg-slate-300 hover:bg-slate-400"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
@@ -251,7 +255,7 @@ export default function Hero() {
           {/* Right Column: 4-Slide Operational Showcase Synced to Micro Trust Highlights */}
           <div className="lg:col-span-5">
             <div
-              className="relative w-full aspect-[16/10] sm:aspect-auto sm:h-[440px] lg:h-[580px] rounded-2xl overflow-hidden shadow-lg border border-slate-200/90 bg-[#0B1B3D] group hover:shadow-2xl transition-shadow duration-300"
+              className="relative w-full h-[250px] sm:h-[360px] md:h-[400px] lg:h-[580px] rounded-2xl overflow-hidden shadow-lg border border-slate-200/90 bg-[#0B1B3D] group hover:shadow-2xl transition-shadow duration-300"
               onMouseEnter={() => setIsTickerPaused(true)}
               onMouseLeave={() => setIsTickerPaused(false)}
             >
@@ -289,23 +293,23 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Manual Navigation Controls (Previous / Next Buttons on Hover) */}
-                <div className="absolute inset-y-0 inset-x-2 z-30 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                {/* Manual Navigation Controls (Visible on touch, hover-reveal on desktop) */}
+                <div className="absolute inset-y-0 inset-x-2 z-30 flex items-center justify-between pointer-events-none opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300">
                   <button
                     type="button"
                     onClick={() => setTickerIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
                     aria-label="Previous slide"
-                    className="w-8 sm:w-9 h-8 sm:h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
                   >
-                    <ChevronLeft className="w-4 sm:w-5 h-4 sm:h-5" />
+                    <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setTickerIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
                     aria-label="Next slide"
-                    className="w-8 sm:w-9 h-8 sm:h-9 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0B1B3D]/80 hover:bg-[#0B1B3D] text-white flex items-center justify-center border border-white/20 shadow-lg pointer-events-auto transition-transform active:scale-90"
                   >
-                    <ChevronRight className="w-4 sm:w-5 h-4 sm:h-5" />
+                    <ChevronRight className="w-5 h-5" />
                   </button>
                 </div>
 
@@ -317,17 +321,21 @@ export default function Hero() {
                       <span className="truncate">{currentSlide.caption}</span>
                     </span>
                     {/* Slide Dots Indicator */}
-                    <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-white/20 shrink-0">
+                    <div className="flex items-center gap-0.5 bg-black/40 backdrop-blur-md px-1.5 sm:px-2 py-0.5 rounded-full border border-white/20 shrink-0">
                       {HERO_SLIDES.map((_, dotIdx) => (
                         <button
                           key={dotIdx}
                           type="button"
                           onClick={() => setTickerIndex(dotIdx)}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${
-                            slideIndex === dotIdx ? "w-3 sm:w-4 bg-[#DC2626]" : "w-1.5 bg-white/50 hover:bg-white"
-                          }`}
+                          className="p-1.5 flex items-center justify-center"
                           aria-label={`Show slide ${dotIdx + 1} of ${HERO_SLIDES.length}`}
-                        />
+                        >
+                          <span
+                            className={`h-1.5 rounded-full transition-all duration-300 block ${
+                              slideIndex === dotIdx ? "w-3 sm:w-4 bg-[#DC2626]" : "w-1.5 bg-white/60 hover:bg-white"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -339,9 +347,16 @@ export default function Hero() {
                   <div className="pt-1.5 sm:pt-2 border-t border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3">
                     <div className="leading-tight">
                       <p className="text-[10px] sm:text-xs text-slate-300">Fast Scheduling &amp; Inspections:</p>
-                      <p className="text-xs sm:text-sm font-black text-white font-heading">
-                        Hotline: 011 436 1614 / 077 763 8087
-                      </p>
+                      <div className="text-xs sm:text-sm font-black text-white font-heading flex items-center gap-1.5 flex-wrap">
+                        <span>Hotline:</span>
+                        <a href="tel:+94114361614" className="hover:text-[#FCA5A5] underline decoration-white/30 transition-colors">
+                          011 436 1614
+                        </a>
+                        <span className="text-white/50">/</span>
+                        <a href="tel:+94777638087" className="hover:text-[#86EFAC] underline decoration-white/30 transition-colors">
+                          077 763 8087
+                        </a>
+                      </div>
                     </div>
 
                     <a

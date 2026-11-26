@@ -112,9 +112,9 @@ export default function Footer() {
 
           {/* Quick Nav Links */}
           <div>
-            <h4 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
+            <h3 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
               Explore Pages
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
               <li>
                 <Link href="/" prefetch={true} className="hover:text-white transition-colors">Home</Link>
@@ -142,9 +142,9 @@ export default function Footer() {
 
           {/* All 8 Genuine Services */}
           <div>
-            <h4 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#DC2626] pl-2.5">
+            <h3 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#DC2626] pl-2.5">
               Our 8 Services
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs text-slate-300 font-medium">
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
@@ -162,9 +162,9 @@ export default function Footer() {
 
           {/* Colombo Service Areas & Working Hours */}
           <div>
-            <h4 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
+            <h3 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
               Colombo Coverage
-            </h4>
+            </h3>
             <p className="text-xs text-slate-300 mb-3 leading-relaxed">
               Centrally dispatched from Grandpass (HQ Colombo 14), serving Kotahena, Pettah, Fort, Maradana, Kollupitiya, Cinnamon Gardens, Havelock Town, Wellawatte, Dehiwala, Mount Lavinia, and Nugegoda.
             </p>

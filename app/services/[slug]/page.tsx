@@ -350,13 +350,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* Core Assurances */}
       <section className="py-12 bg-[#F8FAFC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">Core Service Assurances</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-start gap-4">
               <div className="p-3 rounded-xl bg-red-50 text-[#DC2626] shrink-0">
                 <Users className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0B1B3D] mb-1">550+ Permanent Staff</h4>
+                <h3 className="font-bold text-sm text-[#0B1B3D] mb-1">550+ Permanent Staff</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Never casual daily-wage contractors. All staff are full-time company employees with verified police background records.
                 </p>
@@ -368,7 +369,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <Leaf className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0B1B3D] mb-1">Certified Eco-Safe Detergents</h4>
+                <h3 className="font-bold text-sm text-[#0B1B3D] mb-1">Certified Eco-Safe Detergents</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Biodegradable non-toxic botanical formulations safe around infants, elderly relatives, and household pets.
                 </p>
@@ -380,7 +381,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0B1B3D] mb-1">24-Hour Free Re-Clean</h4>
+                <h3 className="font-bold text-sm text-[#0B1B3D] mb-1">24-Hour Free Re-Clean</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Backed by supervisor on-site walk-through. If any agreed item is missed, we re-clean within 24 hours at zero charge.
                 </p>

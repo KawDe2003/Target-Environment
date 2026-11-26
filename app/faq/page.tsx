@@ -9,7 +9,7 @@ import CTASection from "@/components/CTASection";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Find answers to common questions about quotations, eco-friendly supplies, Kotahena dispatch, background-checked staff, and our 24h satisfaction guarantee.",
+    "Find answers to common questions about quotations, eco-friendly supplies, Grandpass (Colombo 14) dispatch, background-checked staff, and our 24h satisfaction guarantee.",
 };
 
 export default function FaqPage() {

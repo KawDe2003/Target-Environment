@@ -44,23 +44,34 @@ export default function NugegodaPage() {
             Sri Jayewardenepura General Hospital nearby. Homes, apartments, and 
             offices — our teams cover it all.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
             <a
               href={`https://wa.me/${cleanWa}?text=${encodeURIComponent("Hello! I need cleaning services in Nugegoda or Kohuwala.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all flex items-center gap-2"
+              className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
               WhatsApp for Nugegoda Quote
             </a>
-            <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md transition-all flex items-center gap-2"
-            >
-              <Phone className="w-4 h-4" />
-              {SITE_CONFIG.contact.phoneDisplay}
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href="tel:+94114361614"
+                className="min-h-[48px] px-5 py-3.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md transition-all flex items-center gap-2"
+                title="Call Hotline: 011 436 1614"
+              >
+                <Phone className="w-4 h-4" />
+                <span>011 436 1614</span>
+              </a>
+              <a
+                href="tel:+94114361615"
+                className="min-h-[48px] px-5 py-3.5 rounded-xl font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md transition-all flex items-center gap-2"
+                title="Call Hotline: 011 436 1615"
+              >
+                <Phone className="w-4 h-4" />
+                <span>011 436 1615</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
