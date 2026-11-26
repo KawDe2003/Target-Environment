@@ -30,8 +30,14 @@ export default function PricingTeaser() {
           </div>
         </div>
 
-        {/* 4 Tier Overview Cards (Teaser format) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12">
+        {/* Mobile Swipe Hint */}
+        <div className="sm:hidden flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
+          <span className="font-semibold">Swipe to compare 4 packages</span>
+          <span className="text-[#0F2557] font-bold text-[11px]">Packages →</span>
+        </div>
+
+        {/* 4 Tier Overview Cards: Horizontal Snap Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 mb-8 sm:mb-12 no-scrollbar">
           {PRICING_TIERS.map((tier, idx) => {
             const isPopular = tier.popular;
             const isAnnual = tier.id === "essential-annual";
@@ -49,7 +55,7 @@ export default function PricingTeaser() {
               <div
                 key={tier.id}
                 style={{ animationDelay: `${idx * 70}ms` }}
-                className={`p-4 sm:p-6 rounded-2xl border flex flex-col justify-between transition-all duration-200 card-hover-lift animate-fade-in-up ${
+                className={`shrink-0 w-[82vw] max-w-[320px] sm:w-auto snap-center p-5 sm:p-6 rounded-2xl border flex flex-col justify-between transition-all duration-200 card-hover-lift animate-fade-in-up ${
                   isAnnual
                     ? "bg-[#0B1B3D] !text-white border-slate-700 shadow-md ring-1 ring-[#DC2626]/30"
                     : isPopular
@@ -62,7 +68,7 @@ export default function PricingTeaser() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span
-                      className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                      className={`text-[10.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                         isAnnual
                           ? "bg-[#DC2626] text-white"
                           : isPopular
@@ -86,13 +92,17 @@ export default function PricingTeaser() {
 
                   <p
                     className={`text-xs mb-4 line-clamp-2 ${
-                      isPopular || isAnnual ? "text-[#E2E8F0]" : "text-slate-500"
+                      isPopular || isAnnual ? "text-[#E2E8F0]" : "text-slate-600"
                     }`}
                   >
                     {tier.tagline}
                   </p>
 
-                  <div className="mb-4 pb-4 border-b border-white/20">
+                  <div
+                    className={`mb-4 pb-4 border-b ${
+                      isPopular || isAnnual ? "border-white/20" : "border-slate-200"
+                    }`}
+                  >
                     <span
                       className={`text-2xl font-black font-heading block ${
                         isPopular || isAnnual ? "text-white" : "text-[#0B1B3D]"

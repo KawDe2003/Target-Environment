@@ -79,21 +79,27 @@ export default function Footer() {
               <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-2">
                 Direct Contact Channels
               </span>
-              <ul className="space-y-2 text-xs text-slate-200">
+              <ul className="space-y-2.5 text-xs text-slate-200">
                 <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#DC2626]" />
-                  <span>Phone: <strong className="text-white font-bold">{SITE_CONFIG.contact.phoneDisplay}</strong></span>
+                  <Phone className="w-4 h-4 text-[#FCA5A5] shrink-0" />
+                  <a href={`tel:${SITE_CONFIG.contact.phoneRaw}`} className="hover:text-white transition-colors">
+                    Phone: <strong className="text-white font-bold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.phoneDisplay}</strong>
+                  </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[#16A34A]" />
-                  <span>WhatsApp: <strong className="text-white font-bold">{SITE_CONFIG.contact.whatsappDisplay}</strong></span>
+                  <MessageSquare className="w-4 h-4 text-[#86EFAC] shrink-0" />
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                    WhatsApp: <strong className="text-white font-bold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.whatsappDisplay}</strong>
+                  </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#60A5FA]" />
-                  <span>Email: <strong className="text-white font-bold">{SITE_CONFIG.contact.email}</strong></span>
+                  <Mail className="w-4 h-4 text-[#93C5FD] shrink-0" />
+                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors">
+                    Email: <strong className="text-white font-bold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.email}</strong>
+                  </a>
                 </li>
                 <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#FCA5A5] shrink-0 mt-0.5" />
                   <span>Address: <strong className="text-white font-bold">{SITE_CONFIG.contact.address}</strong></span>
                 </li>
               </ul>
@@ -125,7 +131,7 @@ export default function Footer() {
                 <Link href="/contact" prefetch={true} className="hover:text-white transition-colors">Contact &amp; Dispatch Desk</Link>
               </li>
               <li>
-                <Link href="/privacy" prefetch={true} className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link>
+                <Link href="/privacy" prefetch={true} className="text-slate-300 hover:text-white transition-colors">Privacy Policy</Link>
               </li>
             </ul>
           </div>
@@ -174,13 +180,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar & Copyright */}
-        <div className="pt-8 mt-4 border-t border-slate-800 text-xs text-slate-400 flex flex-col md:flex-row items-center justify-between gap-4 md:pr-24">
+        <div className="pt-8 mt-4 border-t border-slate-800 text-xs text-slate-300 flex flex-col md:flex-row items-center justify-between gap-4 md:pr-24">
           <p>
             © {new Date().getFullYear()} Target Environmental Services Company (Pvt) Ltd. All rights reserved. Registered contractor based in Grandpass, Colombo 14, Sri Lanka.
           </p>
 
           <div className="flex items-center gap-4 text-xs">
-            <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">
+            <Link href="/privacy" className="text-slate-300 hover:text-white transition-colors">
               Privacy Policy
             </Link>
             <span className="text-slate-700">|</span>

@@ -62,7 +62,7 @@ export default function ProcessSteps() {
                   <div>
                     {/* Step Number Stamp & High-Contrast Icon */}
                     <div className="flex items-center justify-between mb-4 sm:mb-6">
-                      <span className="text-2xl sm:text-3xl font-black font-heading text-slate-300 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
+                      <span className="text-2xl sm:text-3xl font-black font-heading text-[#0F2557]/30 group-hover:text-[#DC2626] group-hover:scale-110 transition-all duration-300 inline-block">
                         {s.step}
                       </span>
                       <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-slate-100 flex items-center justify-center border border-[#E2E8F0] shadow-2xs group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#0F2557] transition-all duration-300 shrink-0">

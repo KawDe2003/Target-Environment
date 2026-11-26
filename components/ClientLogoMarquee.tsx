@@ -60,14 +60,14 @@ export default function ClientLogoMarquee({
 
       {/* Client Name & Details */}
       <div className="flex-1 min-w-0 text-left space-y-0.5 sm:space-y-1.5">
-        <span className="text-[9px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
+        <span className="text-[10.5px] sm:text-xs font-black uppercase tracking-wider text-[#DC2626] block leading-tight">
           {client.category.split("&")[0].trim()}
         </span>
-        <h4 className="text-[11px] sm:text-lg font-black text-[#0B1B3D] font-heading leading-tight sm:leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
+        <h4 className="text-xs sm:text-lg font-black text-[#0B1B3D] font-heading leading-tight sm:leading-snug line-clamp-2 group-hover:text-[#0F2557] transition-colors">
           {client.shortName || client.name}
         </h4>
-        <div className="flex items-center gap-1 sm:gap-2 text-[9.5px] sm:text-sm text-slate-500 pt-0.5">
-          <MapPin className="w-2.5 sm:w-4 h-2.5 sm:h-4 text-[#0F2557] shrink-0" />
+        <div className="flex items-center gap-1 sm:gap-2 text-[10.5px] sm:text-sm text-slate-600 pt-0.5">
+          <MapPin className="w-3 sm:w-4 h-3 sm:h-4 text-[#0F2557] shrink-0" />
           <span className="truncate leading-tight font-medium">
             {client.location.split(",")[0]}
           </span>
@@ -98,10 +98,10 @@ export default function ClientLogoMarquee({
       {/* Dual Marquee Track Container: Two Lines Moving in Opposite Directions */}
       <div className="relative w-full overflow-hidden space-y-2.5 sm:space-y-5 py-2 sm:py-3 pause-on-hover">
         {/* Left Fade Mask */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
 
         {/* Right Fade Mask */}
-        <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-6 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
 
         {/* Line 1: Moving Right-to-Left (←) */}
         <div className="animate-marquee-left flex items-center gap-4 sm:gap-6">

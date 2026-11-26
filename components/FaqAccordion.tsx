@@ -64,16 +64,16 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
           </p>
         </div>
 
-        {/* Category Filter Chips with Visibly Distinct Active State */}
+        {/* Category Filter Chips: Horizontal Scroll on Mobile, Centered Wrap on Tablet/Desktop */}
         {showCategoryFilter && (
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+          <div className="flex overflow-x-auto sm:flex-wrap items-center justify-start sm:justify-center gap-2 mb-6 sm:mb-8 pb-2 sm:pb-0 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((cat) => {
               const isActive = selectedCategory === cat;
               return (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 btn-pressable ${
+                  className={`shrink-0 min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 btn-pressable whitespace-nowrap ${
                     isActive
                       ? "bg-[#0F2557] text-white shadow-md scale-102 ring-2 ring-[#0F2557]/30"
                       : "bg-white text-slate-700 hover:bg-slate-50 hover:text-[#0F2557] border border-[#E2E8F0] shadow-2xs"
@@ -100,7 +100,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
               >
                 <button
                   onClick={() => toggle(faq.id)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none select-none btn-pressable"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none select-none active:bg-slate-50/80 transition-colors"
                   aria-expanded={isOpen}
                 >
                   <span className={`font-bold text-sm sm:text-base pr-2 transition-colors ${isOpen ? "text-[#0F2557]" : "text-[#0B1B3D]"}`}>

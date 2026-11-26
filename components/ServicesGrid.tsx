@@ -137,10 +137,10 @@ export default function ServicesGrid({
             <Link
               href="/services"
               prefetch={true}
-              className="btn-shine inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-xl transition-all duration-300 active:scale-95"
+              className="group btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-md hover:shadow-xl transition-all duration-300 active:scale-95"
             >
-              <span>Explore All 8 Services with Full Checklists &amp; Scope</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              <span>Explore All 8 Services &amp; Full Scope</span>
+              <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
