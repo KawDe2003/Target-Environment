@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { Building2, MapPin } from "lucide-react";
 import { VERIFIED_CLIENTS } from "@/lib/config";
@@ -15,6 +15,8 @@ export default function ClientLogoMarquee({
   showControls = true,
   className = "",
 }: ClientLogoMarqueeProps) {
+  const [isTouchPaused, setIsTouchPaused] = useState(false);
+
   // Clients with verified logos
   const clientsWithLogos = VERIFIED_CLIENTS.filter((c) => Boolean(c.logo));
 
@@ -96,7 +98,13 @@ export default function ClientLogoMarquee({
       )}
 
       {/* Dual Marquee Track Container: Two Lines Moving in Opposite Directions */}
-      <div className="relative w-full overflow-hidden space-y-2.5 sm:space-y-5 py-2 sm:py-3 pause-on-hover">
+      <div
+        className={`relative w-full overflow-hidden space-y-2.5 sm:space-y-5 py-2 sm:py-3 pause-on-hover ${
+          isTouchPaused ? "[&_.animate-marquee-left]:[animation-play-state:paused] [&_.animate-marquee-right]:[animation-play-state:paused]" : ""
+        }`}
+        onTouchStart={() => setIsTouchPaused(true)}
+        onTouchEnd={() => setIsTouchPaused(false)}
+      >
         {/* Left Fade Mask */}
         <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
 

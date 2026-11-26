@@ -365,9 +365,9 @@ export default function Navbar() {
                           <HomeIcon className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="text-xs font-black uppercase tracking-wider text-[#0F2557]">
+                          <p className="text-xs font-black uppercase tracking-wider text-[#0F2557]">
                             Residential Cleaning
-                          </h4>
+                          </p>
                           <p className="text-[11px] text-slate-500">Homes, apartments &amp; residencies</p>
                         </div>
                       </div>
@@ -401,9 +401,9 @@ export default function Navbar() {
                           <Building className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="text-xs font-black uppercase tracking-wider text-[#0F2557]">
+                          <p className="text-xs font-black uppercase tracking-wider text-[#0F2557]">
                             Commercial &amp; Institutional
-                          </h4>
+                          </p>
                           <p className="text-[11px] text-slate-500">Corporate, healthcare &amp; state sites</p>
                         </div>
                       </div>

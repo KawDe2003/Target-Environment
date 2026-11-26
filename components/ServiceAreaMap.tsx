@@ -45,8 +45,8 @@ export default function ServiceAreaMap() {
       name: "Colombo 9–15 (Depot & North Hub)",
       description: "Direct dispatch from Grandpass / Colombo 14 central depot & Kotahena base",
       areas: [
-        { name: "Kotahena", postal: "Colombo 13", tag: "HQ Dispatch" },
-        { name: "Grandpass & Jethawana", postal: "Colombo 14", tag: "Central Depot" },
+        { name: "Grandpass & Jethawana", postal: "Colombo 14", tag: "Central HQ" },
+        { name: "Kotahena", postal: "Colombo 13", tag: "North Hub" },
         { name: "Hultsdorf & Law Chambers", postal: "Colombo 12", tag: "Corporate Core" },
         { name: "Maradana & Panchikawatte", postal: "Colombo 10", tag: "Fast Dispatch" },
         { name: "Dematagoda & Orugodawatta", postal: "Colombo 9", tag: "Industrial Hub" },
@@ -134,7 +134,7 @@ export default function ServiceAreaMap() {
                   <span className="text-xs font-bold text-[#0F2557]">
                     Target Environmental Services HQ • Grandpass Colombo 14
                   </span>
-                  <span className="text-[11px] text-slate-400">Loading interactive map...</span>
+                  <span className="text-[11px] text-slate-600 font-medium">Loading interactive map...</span>
                 </div>
               )}
             </div>
@@ -195,8 +195,8 @@ export default function ServiceAreaMap() {
                 </button>
               </div>
 
-              {/* Grouped Area Pills Container */}
-              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-1">
+              {/* Grouped Area Pills Container - Natural mobile flow, smooth scroll on desktop */}
+              <div className="space-y-4 sm:max-h-[340px] sm:overflow-y-auto pr-1 overscroll-contain">
                 {ZONES.filter((z) => selectedZone === "all" || z.id === selectedZone).map((zone) => (
                   <div key={zone.id}>
                     <div className="flex items-center justify-between pb-1 mb-2 border-b border-slate-100">

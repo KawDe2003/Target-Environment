@@ -476,7 +476,9 @@ body {
 }
 
 .pause-on-hover:hover .animate-marquee-left,
-.pause-on-hover:hover .animate-marquee-right {
+.pause-on-hover:hover .animate-marquee-right,
+.pause-on-hover:active .animate-marquee-left,
+.pause-on-hover:active .animate-marquee-right {
   animation-play-state: paused;
 }
 

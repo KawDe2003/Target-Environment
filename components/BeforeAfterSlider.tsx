@@ -126,7 +126,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 896px) 100vw, 896px"
-                priority
+                loading="lazy"
               />
               {/* After badge placed safely in the top-right corner to never obstruct captions */}
               <span className="absolute top-4 right-4 z-10 bg-[#0B1B3D]/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">
@@ -147,7 +147,7 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 896px) 100vw, 896px"
-                priority
+                loading="lazy"
               />
               {/* Before badge placed safely in the top-left corner */}
               <span className="absolute top-4 left-4 z-10 bg-[#DC2626]/95 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg border border-white/20">

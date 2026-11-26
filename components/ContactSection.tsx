@@ -54,12 +54,11 @@ export default function ContactSection() {
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
                 Direct Hotline
               </span>
-              <a
-                href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="font-black text-base text-[#0B1B3D] hover:text-[#0F2557] transition-colors block"
-              >
-                {SITE_CONFIG.contact.phoneDisplay}
-              </a>
+              <div className="flex items-center gap-1.5 flex-wrap font-black text-base text-[#0B1B3D]">
+                <a href="tel:+94114361614" className="hover:text-[#DC2626] transition-colors underline decoration-slate-300">011 436 1614</a>
+                <span className="text-slate-400 font-normal">/</span>
+                <a href="tel:+94114361615" className="hover:text-[#DC2626] transition-colors underline decoration-slate-300">011 436 1615</a>
+              </div>
               <span className="text-[11px] text-slate-500 mt-1 block">7:30 AM – 7:30 PM Daily</span>
             </div>
 

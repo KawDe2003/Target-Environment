@@ -206,12 +206,11 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         Direct Landlines
                       </span>
                       {hasPhone ? (
-                        <a
-                          href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                          className="font-bold text-[#0B1B3D] hover:text-[#0F2557] transition-colors text-base"
-                        >
-                          {SITE_CONFIG.contact.phoneDisplay}
-                        </a>
+                        <div className="flex items-center gap-1.5 flex-wrap text-base font-bold text-[#0B1B3D]">
+                          <a href="tel:+94114361614" className="hover:text-[#DC2626] transition-colors underline decoration-slate-300">011 436 1614</a>
+                          <span className="text-slate-400 font-normal">/</span>
+                          <a href="tel:+94114361615" className="hover:text-[#DC2626] transition-colors underline decoration-slate-300">011 436 1615</a>
+                        </div>
                       ) : (
                         <span className="font-semibold text-slate-600 block">
                           {SITE_CONFIG.contact.phoneDisplay}
@@ -371,6 +370,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-name"
                         type="text"
                         required
+                        autoComplete="name"
                         placeholder="e.g. A. Perera / Company Name"
                         value={formData.name}
                         onChange={(e) => {
@@ -397,6 +397,8 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         id="c-phone"
                         type="tel"
                         required
+                        inputMode="tel"
+                        autoComplete="tel"
                         placeholder="e.g. 077 123 4567"
                         value={formData.phone}
                         onChange={(e) => {
@@ -426,6 +428,8 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       <input
                         id="c-email"
                         type="email"
+                        inputMode="email"
+                        autoComplete="email"
                         placeholder="yourname@domain.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}

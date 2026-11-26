@@ -214,7 +214,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
           </div>
 
           {/* Mobile Swipe Hint */}
-          <div className="flex items-center justify-end md:hidden text-[11px] font-bold text-slate-400 mb-2 gap-1">
+          <div className="flex items-center justify-end md:hidden text-[11px] font-bold text-slate-600 mb-2 gap-1">
             <span>Swipe table →</span>
           </div>
 

@@ -83,9 +83,12 @@ export default function Footer() {
               <ul className="space-y-2.5 text-xs text-slate-200">
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#FCA5A5] shrink-0" />
-                  <a href={`tel:${SITE_CONFIG.contact.phoneRaw}`} className="hover:text-white transition-colors">
-                    Phone: <strong className="text-white font-bold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.phoneDisplay}</strong>
-                  </a>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-slate-300">Phone:</span>
+                    <a href="tel:+94114361614" className="text-white font-bold underline decoration-white/25 hover:text-[#FCA5A5] transition-colors">011 436 1614</a>
+                    <span className="text-slate-600">/</span>
+                    <a href="tel:+94114361615" className="text-white font-bold underline decoration-white/25 hover:text-[#FCA5A5] transition-colors">011 436 1615</a>
+                  </div>
                 </li>
                 <li className="flex items-center gap-2">
                   <MessageSquare className="w-4 h-4 text-[#86EFAC] shrink-0" />
@@ -163,7 +166,7 @@ export default function Footer() {
               Colombo Coverage
             </h4>
             <p className="text-xs text-slate-300 mb-3 leading-relaxed">
-              Serving Kotahena (HQ), Pettah, Fort, Maradana, Kollupitiya, Cinnamon Gardens, Havelock Town, Wellawatte, Dehiwala, Mount Lavinia, and Nugegoda.
+              Centrally dispatched from Grandpass (HQ Colombo 14), serving Kotahena, Pettah, Fort, Maradana, Kollupitiya, Cinnamon Gardens, Havelock Town, Wellawatte, Dehiwala, Mount Lavinia, and Nugegoda.
             </p>
             <div className="bg-white/5 p-3.5 rounded-xl border border-white/10 text-xs">
               <span className="text-white block mb-1 font-bold uppercase tracking-wider text-[11px]">

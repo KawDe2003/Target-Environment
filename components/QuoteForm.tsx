@@ -278,6 +278,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-name"
               type="text"
               required
+              autoComplete="name"
               placeholder="e.g. A. Perera"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -294,6 +295,8 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               id="quote-phone"
               type="tel"
               required
+              inputMode="tel"
+              autoComplete="tel"
               placeholder="e.g. 077 123 4567"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}

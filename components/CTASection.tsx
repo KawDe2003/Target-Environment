@@ -23,7 +23,7 @@ export default function CTASection() {
         </h2>
 
         <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed font-normal">
-          Book your trusted cleaning team today. Transparent tailored quotations, background-checked cleaners, and guaranteed satisfaction from Kotahena.
+          Book your trusted cleaning team today. Transparent tailored quotations, background-checked cleaners, and guaranteed satisfaction across Greater Colombo from our Grandpass HQ.
         </p>
 
         {/* Action Buttons in Red Brand CTA */}
@@ -58,24 +58,25 @@ export default function CTASection() {
             </Link>
           )}
 
-          {/* Phone Button */}
-          {hasPhone ? (
+          {/* Phone Buttons */}
+          <div className="flex items-center gap-2">
             <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-bold text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2"
+              href="tel:+94114361614"
+              className="min-h-[46px] sm:min-h-[50px] px-4 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 active:scale-95 flex items-center justify-center gap-1.5"
+              title="Call Hotline: 011 436 1614"
             >
               <Phone className="w-4 h-4 text-white" />
-              <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+              <span>011 436 1614</span>
             </a>
-          ) : (
-            <div
-              className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 rounded-xl font-semibold text-sm text-white/90 bg-white/10 border border-white/20 flex items-center justify-center gap-2 cursor-default"
-              title="Contact number not yet added"
+            <a
+              href="tel:+94114361615"
+              className="min-h-[46px] sm:min-h-[50px] px-4 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 active:scale-95 flex items-center justify-center gap-1.5"
+              title="Call Line 2: 011 436 1615"
             >
-              <Phone className="w-4 h-4 text-white/70" />
-              <span>{SITE_CONFIG.contact.phoneDisplay}</span>
-            </div>
-          )}
+              <Phone className="w-4 h-4 text-white" />
+              <span>011 436 1615</span>
+            </a>
+          </div>
         </div>
 
         {/* Guarantee Strip with High Contrast */}

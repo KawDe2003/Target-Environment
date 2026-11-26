@@ -88,7 +88,7 @@ export const SITE_CONFIG = {
     name: "Mr. Sidath Rathnayake",
     role: "Founder & Managing Director",
     image: "/images/sidath-rathnayake.jpg",
-    bio: "Under Mr. Sidath Rathnayake's leadership, Target Environmental Services Company (Pvt) Ltd. has grown to manage over 550+ deployed permanent personnel across Sri Lanka's critical national facilities, including Bandaranaike International Airport, government ministries, state hospitals, and national universities.",
+    bio: "Under Mr. Sidath Rathnayake's leadership, Target Environmental Services Company (Pvt) Ltd. has grown to manage 550+ deployed permanent personnel across Sri Lanka's critical national facilities, including Bandaranaike International Airport, government ministries, state hospitals, and national universities.",
   },
 
   // Pricing transparency notice
@@ -118,7 +118,7 @@ export const SITE_CONFIG = {
     province: "Western Province",
     country: "Sri Lanka",
     postalCode: "01400",
-    establishedText: "Established in 1999 • Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 with over 550+ deployed staff nationwide",
+    establishedText: "Established in 1999 • Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 with 550+ deployed staff nationwide",
     workingHours: "Monday – Sunday: 7:30 AM – 7:30 PM (24/7 commercial & hospital shifts active)",
     emergencyAvailable: true,
   },
@@ -784,8 +784,8 @@ export const FAQS: FaqItem[] = [
   {
     id: "faq-4",
     category: "Service Coverage",
-    question: "Do you service areas outside of Kotahena?",
-    answer: "Yes. While our base is in Kotahena (Colombo 13), our mobile cleaning teams cover all of Colombo 1 through 15 (Fort, Pettah, Kollupitiya, Bambalapitiya, Cinnamon Gardens, Borella, Maradana, etc.) as well as key suburbs including Dehiwala, Mount Lavinia, Nugegoda, Rajagiriya, Nawala, and Battaramulla.",
+    question: "What areas do you service across Colombo?",
+    answer: "Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14, our mobile cleaning teams operate across all of Colombo 1 through 15 (Fort, Pettah, Kotahena, Kollupitiya, Bambalapitiya, Cinnamon Gardens, Borella, Maradana, etc.) as well as suburban Western Province hubs including Dehiwala, Mount Lavinia, Nugegoda, Rajagiriya, Nawala, and Battaramulla.",
   },
   {
     id: "faq-5",

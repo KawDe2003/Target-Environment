@@ -16,7 +16,7 @@ interface ClientContractsProps {
 
 export default function ClientContracts({
   title = "Our Trusted Client Base & Major Ongoing Contracts",
-  subtitle = "Target Environmental Services Company (Pvt) Ltd. deploys over 550+ vetted personnel across major national aviation hubs, state ministries, universities, hospitals, and industrial facilities in Sri Lanka.",
+  subtitle = "Target Environmental Services Company (Pvt) Ltd. deploys 550+ vetted personnel across major national aviation hubs, state ministries, universities, hospitals, and industrial facilities in Sri Lanka.",
   isHomeView = false,
 }: ClientContractsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");

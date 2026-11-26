@@ -45,7 +45,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading tracking-tight">
-                  Over <AnimatedCounter value={550} suffix="+" /> Personnel Serving Sri Lanka&apos;s Critical National Facilities
+                  <AnimatedCounter value={550} suffix="+" /> Permanent Personnel Serving Sri Lanka&apos;s Critical National Facilities
                 </h2>
 
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
@@ -149,7 +149,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                 </div>
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
-                  <span>Kotahena Dispatch HQ</span>
+                  <span>Grandpass Colombo 14 HQ</span>
                 </div>
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
