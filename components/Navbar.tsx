@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import Logo from "@/components/Logo";
 import {
   Phone,
@@ -343,14 +344,19 @@ export default function Navbar() {
               <div className="absolute top-full left-0 right-0 h-3 pointer-events-auto" />
 
               {/* Mega-Menu Panel: 100% Solid Opaque Background, z-[60], shadow-2xl */}
-              {servicesDropdownOpen && (
-                <div
-                  className="absolute top-[calc(100%+6px)] left-[-60px] sm:left-[-100px] lg:left-[-140px] xl:left-[-180px] w-[740px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 z-[60] animate-dropdown-fade"
-                  role="menu"
-                  aria-label="Services Mega-Menu"
-                  onMouseEnter={handleServicesEnter}
-                  onMouseLeave={handleServicesLeave}
-                >
+              <AnimatePresence>
+                {servicesDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute top-[calc(100%+6px)] left-[-60px] sm:left-[-100px] lg:left-[-140px] xl:left-[-180px] w-[740px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 z-[60]"
+                    role="menu"
+                    aria-label="Services Mega-Menu"
+                    onMouseEnter={handleServicesEnter}
+                    onMouseLeave={handleServicesLeave}
+                  >
                   <div className="grid grid-cols-2 gap-7">
                     {/* Residential Services Column */}
                     <div>
@@ -441,8 +447,9 @@ export default function Navbar() {
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
-                </div>
+                </motion.div>
               )}
+            </AnimatePresence>
             </div>
 
             {/* 3. Service Areas Dropdown (Hover-Intent + Click Toggle + Keyboard) */}
@@ -484,53 +491,59 @@ export default function Navbar() {
               <div className="absolute top-full left-0 right-0 h-3 pointer-events-auto" />
 
               {/* Areas Dropdown Panel: 100% Solid Opaque Background, z-[60], shadow-2xl */}
-              {areasDropdownOpen && (
-                <div
-                  className="absolute top-[calc(100%+6px)] left-0 w-[390px] max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-[60] animate-dropdown-fade"
-                  role="menu"
-                  aria-label="Coverage Areas Dropdown"
-                  onMouseEnter={handleAreasEnter}
-                  onMouseLeave={handleAreasLeave}
-                >
-                  <div className="space-y-1.5">
-                    {COVERAGE_AREAS.map((area) => (
+              <AnimatePresence>
+                {areasDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute top-[calc(100%+6px)] left-0 w-[390px] max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-[60]"
+                    role="menu"
+                    aria-label="Coverage Areas Dropdown"
+                    onMouseEnter={handleAreasEnter}
+                    onMouseLeave={handleAreasLeave}
+                  >
+                    <div className="space-y-1.5">
+                      {COVERAGE_AREAS.map((area) => (
+                        <Link
+                          key={area.href}
+                          href={area.href}
+                          prefetch={true}
+                          onClick={() => setAreasDropdownOpen(false)}
+                          className="block p-3 rounded-xl hover:bg-slate-50 transition-colors group"
+                          role="menuitem"
+                        >
+                          <div className="flex items-center justify-between mb-0.5">
+                            <span className="text-xs font-bold text-[#0B1B3D] group-hover:text-[#DC2626] transition-colors">
+                              {area.name}
+                            </span>
+                            <span className="text-[10px] font-bold text-[#16A34A] bg-emerald-50 px-2 py-0.5 rounded-full">
+                              {area.tag}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-500 leading-tight">
+                            {area.desc}
+                          </p>
+                        </Link>
+                      ))}
+                    </div>
+
+                    <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
                       <Link
-                        key={area.href}
-                        href={area.href}
+                        href="/areas"
                         prefetch={true}
                         onClick={() => setAreasDropdownOpen(false)}
-                        className="block p-3 rounded-xl hover:bg-slate-50 transition-colors group"
-                        role="menuitem"
+                        className="text-xs font-bold text-[#0F2557] hover:text-[#DC2626] flex items-center gap-1 transition-colors"
                       >
-                        <div className="flex items-center justify-between mb-0.5">
-                          <span className="text-xs font-bold text-[#0B1B3D] group-hover:text-[#DC2626] transition-colors">
-                            {area.name}
-                          </span>
-                          <span className="text-[10px] font-bold text-[#16A34A] bg-emerald-50 px-2 py-0.5 rounded-full">
-                            {area.tag}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-500 leading-tight">
-                          {area.desc}
-                        </p>
+                        <span>All Service Areas Hub &amp; Map</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                    ))}
-                  </div>
-
-                  <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href="/areas"
-                      prefetch={true}
-                      onClick={() => setAreasDropdownOpen(false)}
-                      className="text-xs font-bold text-[#0F2557] hover:text-[#DC2626] flex items-center gap-1 transition-colors"
-                    >
-                      <span>All Service Areas Hub &amp; Map</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                    <span className="text-[10px] text-slate-400 font-semibold">HQ: Colombo 14</span>
-                  </div>
-                </div>
-              )}
+                      <span className="text-[10px] text-slate-400 font-semibold">HQ: Colombo 14</span>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* 4. Packages & Quote */}
@@ -626,295 +639,329 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Attractive Mobile Sidebar mounted directly onto document.body to guarantee zero layout trapping (md:hidden, w-[85vw] max-w-[340px], z-[100]) */}
-      {mounted && mobileMenuOpen && createPortal(
-        <div className="md:hidden fixed inset-0 z-[100] flex justify-end">
-          {/* Backdrop Fade with Blur (z-[95]) */}
-          <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300 animate-fade-in"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
+      {/* Attractive Mobile Sidebar mounted directly onto document.body to guarantee zero layout trapping (lg:hidden, w-[88vw] max-w-[360px], z-[100]) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <div className="lg:hidden fixed inset-0 z-[100] flex justify-end">
+                {/* Backdrop Fade with Blur */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.22 }}
+                  className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-hidden="true"
+                />
 
-          {/* Slide-Over Drawer Body */}
-          <div
-            className="relative w-[85vw] max-w-[340px] h-full min-h-screen bg-white shadow-2xl flex flex-col justify-between z-10 animate-slide-left"
-            style={{ height: "100dvh" }}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            {/* Sidebar Header: Dark navy branded header (#0B1E3D) with company name, subtitle, and 44x44px close button */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#0B1E3D] text-white shrink-0 border-b border-slate-800 shadow-md">
-              <div>
-                <div className="flex items-center gap-1.5 leading-none">
-                  <span className="font-black text-lg tracking-tight font-heading text-[#DC2626]">TARGET</span>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-white">ENVIRONMENTAL</span>
-                </div>
-                <p className="text-[10px] text-slate-300 font-medium mt-1">Est. 1999 • Colombo 14 HQ</p>
-              </div>
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center active:scale-95 transition-all focus:outline-none"
-                aria-label="Close navigation menu"
-              >
-                <X className="w-5 h-5 text-white" />
-              </button>
-            </div>
-
-            {/* Navigation Links and Accordions Body with Clean Icons & Active Route Pills */}
-            <div className="flex-1 overflow-y-auto min-h-0 px-3.5 py-3 space-y-1.5">
-              {/* 1. Home Link */}
-              <Link
-                href="/"
-                prefetch={true}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-                  pathname === "/"
-                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
-                    : "text-[#0F2557] hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <HomeIcon className="w-4 h-4 text-slate-500" />
-                  <span>Home</span>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-300" />
-              </Link>
-
-              {/* 2. Services Accordion with Grid Height Animation */}
-              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                <button
-                  type="button"
-                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
-                  aria-expanded={mobileServicesOpen}
+                {/* Slide-Over Drawer Body */}
+                <motion.div
+                  initial={{ x: "100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "100%" }}
+                  transition={{ type: "spring", damping: 28, stiffness: 280 }}
+                  className="relative w-[88vw] max-w-[360px] h-[100dvh] max-h-[100dvh] bg-white shadow-2xl flex flex-col justify-between z-10 overscroll-contain overflow-hidden"
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
                 >
-                  <div className="flex items-center gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[#DC2626]" />
-                    <span>Services (8 Types)</span>
+                  {/* Sidebar Header: Crisp White Branded Header with Logo & 44x44px Close Button */}
+                  <div className="flex items-center justify-between px-4 py-3 bg-white border-b border-slate-100 shrink-0">
+                    <Logo className="shrink-0" compactOnMobile={true} />
+                    <button
+                      type="button"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#0F2557] flex items-center justify-center active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#0F2557]"
+                      aria-label="Close navigation menu"
+                    >
+                      <X className="w-5 h-5 text-[#0F2557]" />
+                    </button>
                   </div>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-                      mobileServicesOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
 
-                <div
-                  className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                    mobileServicesOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
-                >
-                  <div className="overflow-hidden min-h-0 bg-white">
-                    <div className="p-1.5 space-y-0.5 border-t border-slate-100">
-                      <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-400 block px-2.5 py-1">
-                        Residential Care
-                      </span>
-                      {RESIDENTIAL_SERVICES.map((s) => (
-                        <Link
-                          key={s.href}
-                          href={s.href}
-                          prefetch={true}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
-                        >
-                          <span>{s.name}</span>
-                          <ChevronRight className="w-3 h-3 text-slate-300" />
-                        </Link>
-                      ))}
+                  {/* Top Quick-Action Hero Card (Request a Free Quote + Direct Call & WhatsApp) - Matching User Screenshot */}
+                  <div className="px-4 py-3 bg-slate-50/90 border-b border-slate-200/80 shrink-0 space-y-2.5">
+                    <Link
+                      href="/contact#quote"
+                      prefetch={true}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md text-center text-xs active:scale-95 btn-shine transition-all"
+                    >
+                      <span>Request a Free Quote</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
 
-                      <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-400 block px-2.5 pt-2 pb-0.5 border-t border-slate-100 mt-1">
-                        Commercial &amp; Institutional
-                      </span>
-                      {COMMERCIAL_SERVICES.map((s) => (
-                        <Link
-                          key={s.href}
-                          href={s.href}
-                          prefetch={true}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
-                        >
-                          <span>{s.name}</span>
-                          <ChevronRight className="w-3 h-3 text-slate-300" />
-                        </Link>
-                      ))}
+                    <div className="flex items-center justify-between px-1 text-xs">
+                      <a
+                        href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                        className="flex items-center gap-1.5 font-bold text-[#DC2626] hover:underline"
+                        title="Call Hotline: 011 436 1614"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#DC2626]" />
+                        <span>011 436 1614</span>
+                      </a>
 
-                      <div className="pt-1.5 border-t border-slate-100 px-1">
-                        <Link
-                          href="/services"
-                          prefetch={true}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-[11px] font-bold text-[#DC2626] bg-red-50 hover:bg-red-100 transition-colors"
-                        >
-                          <span>View All Services Directory</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </Link>
-                      </div>
+                      <span className="text-slate-300">|</span>
+
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 font-bold text-[#16A34A] hover:underline"
+                        title="Chat on WhatsApp: 077 763 8087"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-[#16A34A]" />
+                        <span>WhatsApp</span>
+                      </a>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              {/* 3. Service Areas Accordion with Grid Height Animation */}
-              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                <button
-                  type="button"
-                  onClick={() => setMobileAreasOpen(!mobileAreasOpen)}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
-                  aria-expanded={mobileAreasOpen}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <MapPin className="w-4 h-4 text-[#0F2557]" />
-                    <span>Service Areas</span>
-                  </div>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-                      mobileAreasOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+                  {/* Navigation Links and Accordions Body with Clean Icons & Active Route Pills */}
+                  <div className="flex-1 overflow-y-auto min-h-0 px-3.5 py-3 space-y-1.5 overscroll-contain">
+                    {/* 1. Home Link */}
+                    <Link
+                      href="/"
+                      prefetch={true}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                        pathname === "/"
+                          ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
+                          : "text-[#0F2557] hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <HomeIcon className="w-4 h-4 text-slate-500" />
+                        <span>Home</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-300" />
+                    </Link>
 
-                <div
-                  className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                    mobileAreasOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
-                >
-                  <div className="overflow-hidden min-h-0 bg-white">
-                    <div className="p-1.5 space-y-0.5 border-t border-slate-100">
-                      {COVERAGE_AREAS.map((area) => (
-                        <Link
-                          key={area.href}
-                          href={area.href}
-                          prefetch={true}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
-                        >
-                          <div>
-                            <div className="font-bold text-[#0B1B3D] text-[11px]">{area.name}</div>
-                            <div className="text-[9.5px] text-slate-500">{area.tag}</div>
+                    {/* 2. Services Accordion with Grid Height Animation */}
+                    <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                      <button
+                        type="button"
+                        onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
+                        aria-expanded={mobileServicesOpen}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Sparkles className="w-4 h-4 text-[#DC2626]" />
+                          <span>Services (8 Types)</span>
+                        </div>
+                        <ChevronDown
+                          className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                            mobileServicesOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <div
+                        className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                          mobileServicesOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden min-h-0 bg-white">
+                          <div className="p-1.5 space-y-0.5 border-t border-slate-100">
+                            <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-400 block px-2.5 py-1">
+                              Residential Care
+                            </span>
+                            {RESIDENTIAL_SERVICES.map((s) => (
+                              <Link
+                                key={s.href}
+                                href={s.href}
+                                prefetch={true}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
+                              >
+                                <span>{s.name}</span>
+                                <ChevronRight className="w-3 h-3 text-slate-300" />
+                              </Link>
+                            ))}
+
+                            <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-400 block px-2.5 pt-2 pb-0.5 border-t border-slate-100 mt-1">
+                              Commercial &amp; Institutional
+                            </span>
+                            {COMMERCIAL_SERVICES.map((s) => (
+                              <Link
+                                key={s.href}
+                                href={s.href}
+                                prefetch={true}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
+                              >
+                                <span>{s.name}</span>
+                                <ChevronRight className="w-3 h-3 text-slate-300" />
+                              </Link>
+                            ))}
+
+                            <div className="pt-1.5 border-t border-slate-100 px-1">
+                              <Link
+                                href="/services"
+                                prefetch={true}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-[11px] font-bold text-[#DC2626] bg-red-50 hover:bg-red-100 transition-colors"
+                              >
+                                <span>View All Services Directory</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            </div>
                           </div>
-                          <ChevronRight className="w-3 h-3 text-slate-300" />
-                        </Link>
-                      ))}
-
-                      <div className="pt-1.5 border-t border-slate-100 px-1">
-                        <Link
-                          href="/areas"
-                          prefetch={true}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-[11px] font-bold text-[#0F2557] bg-slate-100 hover:bg-slate-200 transition-colors"
-                        >
-                          <span>All Service Areas Hub &amp; Map</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </Link>
+                        </div>
                       </div>
                     </div>
+
+                    {/* 3. Service Areas Accordion with Grid Height Animation */}
+                    <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                      <button
+                        type="button"
+                        onClick={() => setMobileAreasOpen(!mobileAreasOpen)}
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-[#0F2557] bg-slate-50 hover:bg-slate-100 transition-colors"
+                        aria-expanded={mobileAreasOpen}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <MapPin className="w-4 h-4 text-[#0F2557]" />
+                          <span>Service Areas</span>
+                        </div>
+                        <ChevronDown
+                          className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                            mobileAreasOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <div
+                        className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                          mobileAreasOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden min-h-0 bg-white">
+                          <div className="p-1.5 space-y-0.5 border-t border-slate-100">
+                            {COVERAGE_AREAS.map((area) => (
+                              <Link
+                                key={area.href}
+                                href={area.href}
+                                prefetch={true}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50 transition-colors"
+                              >
+                                <div>
+                                  <div className="font-bold text-[#0B1B3D] text-[11px]">{area.name}</div>
+                                  <div className="text-[9.5px] text-slate-500">{area.tag}</div>
+                                </div>
+                                <ChevronRight className="w-3 h-3 text-slate-300" />
+                              </Link>
+                            ))}
+
+                            <div className="pt-1.5 border-t border-slate-100 px-1">
+                              <Link
+                                href="/areas"
+                                prefetch={true}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-[11px] font-bold text-[#0F2557] bg-slate-100 hover:bg-slate-200 transition-colors"
+                              >
+                                <span>All Service Areas Hub &amp; Map</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 4. Packages & Quote */}
+                    <Link
+                      href="/pricing"
+                      prefetch={true}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                        pathname === "/pricing"
+                          ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
+                          : "text-[#0F2557] hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Tag className="w-4 h-4 text-slate-500" />
+                        <span>Packages &amp; Quote</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-300" />
+                    </Link>
+
+                    {/* 5. Clients & Results */}
+                    <Link
+                      href="/clients"
+                      prefetch={true}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                        pathname === "/clients"
+                          ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
+                          : "text-[#0F2557] hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Building2 className="w-4 h-4 text-slate-500" />
+                        <span>Clients &amp; Results</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-300" />
+                    </Link>
+
+                    {/* 6. About */}
+                    <Link
+                      href="/about"
+                      prefetch={true}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                        pathname === "/about"
+                          ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
+                          : "text-[#0F2557] hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Users className="w-4 h-4 text-slate-500" />
+                        <span>About Target Environmental</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-300" />
+                    </Link>
+
+                    {/* 7. Contact */}
+                    <Link
+                      href="/contact"
+                      prefetch={true}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                        pathname === "/contact"
+                          ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
+                          : "text-[#0F2557] hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Phone className="w-4 h-4 text-slate-500" />
+                        <span>Contact Headquarters</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-300" />
+                    </Link>
                   </div>
-                </div>
+
+                  {/* Sidebar Footer (Pinned Bottom): 550+ Police-Vetted Staff • 24-Hr Guarantee + full-width Call 011 436 1614 */}
+                  <div className="p-3.5 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2 pb-[max(env(safe-area-inset-bottom),14px)]">
+                    <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>550+ Police-Vetted Staff • 24-Hr Guarantee</span>
+                    </div>
+
+                    <a
+                      href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#0F2557] hover:bg-[#0B1B3D] text-white text-xs font-bold active:scale-95 transition-all shadow-xs"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#FCA5A5]" />
+                      <span>Call 011 436 1614</span>
+                    </a>
+                  </div>
+                </motion.div>
               </div>
-
-              {/* 4. Packages & Quote */}
-              <Link
-                href="/pricing"
-                prefetch={true}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-                  pathname === "/pricing"
-                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
-                    : "text-[#0F2557] hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <Tag className="w-4 h-4 text-slate-500" />
-                  <span>Packages &amp; Quote</span>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-300" />
-              </Link>
-
-              {/* 5. Clients & Results */}
-              <Link
-                href="/clients"
-                prefetch={true}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-                  pathname === "/clients"
-                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
-                    : "text-[#0F2557] hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <Building2 className="w-4 h-4 text-slate-500" />
-                  <span>Clients &amp; Results</span>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-300" />
-              </Link>
-
-              {/* 6. About */}
-              <Link
-                href="/about"
-                prefetch={true}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-                  pathname === "/about"
-                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
-                    : "text-[#0F2557] hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <Users className="w-4 h-4 text-slate-500" />
-                  <span>About Target Environmental</span>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-300" />
-              </Link>
-
-              {/* 7. Contact */}
-              <Link
-                href="/contact"
-                prefetch={true}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-                  pathname === "/contact"
-                    ? "bg-red-50 text-red-700 font-semibold border-l-4 border-[#DC2626]"
-                    : "text-[#0F2557] hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-slate-500" />
-                  <span>Contact Headquarters</span>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-300" />
-              </Link>
-            </div>
-
-            {/* Sidebar Footer (Pinned Bottom): 550+ Police-Vetted Staff • 24-Hr Guarantee + full-width Call 011 436 1614 and Get Free Quote */}
-            <div className="p-3.5 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2 pb-[max(env(safe-area-inset-bottom),14px)]">
-              <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>550+ Police-Vetted Staff • 24-Hr Guarantee</span>
-              </div>
-
-              <Link
-                href="/contact#quote"
-                prefetch={true}
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md text-center text-xs active:scale-95 btn-shine transition-all"
-              >
-                <span>Get Free Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <a
-                href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#0F2557] hover:bg-[#0B1B3D] text-white text-xs font-bold active:scale-95 transition-all shadow-xs"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#FCA5A5]" />
-                <span>Call 011 436 1614</span>
-              </a>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </>
   );
 }

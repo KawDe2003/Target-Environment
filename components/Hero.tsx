@@ -20,6 +20,7 @@ import {
 } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
+import AnimatedCounter from "@/components/AnimatedCounter";
 
 const TICKER_ITEMS = [
   {
@@ -230,7 +231,7 @@ export default function Hero() {
             <div className="pt-1 sm:pt-2 flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-3 text-xs text-slate-700 font-semibold max-w-xl mx-auto lg:mx-0">
               <div className="shrink-0 snap-center flex items-center gap-2 bg-white px-3 py-2 sm:p-2.5 rounded-full sm:rounded-xl border border-slate-200 shadow-2xs whitespace-nowrap">
                 <CheckCircle className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
-                <span>550+ Permanent Staff</span>
+                <span><AnimatedCounter value={550} suffix="+" /> Permanent Staff</span>
               </div>
               <div className="shrink-0 snap-center flex items-center gap-2 bg-white px-3 py-2 sm:p-2.5 rounded-full sm:rounded-xl border border-slate-200 shadow-2xs whitespace-nowrap">
                 <CheckCircle className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
@@ -367,14 +368,14 @@ export default function Hero() {
                 Ongoing National Institutional Contracts
               </span>
               <p className="text-xs text-slate-600 mt-0.5">
-                550+ deployed permanent cleaners across Sri Lanka’s key state facilities, universities, and commercial complexes.
+                <AnimatedCounter value={550} suffix="+" /> deployed permanent cleaners across Sri Lanka’s key state facilities, universities, and commercial complexes.
               </p>
             </div>
             <Link
               href="/clients"
               className="shrink-0 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F2557] hover:text-[#0B1B3D] text-xs font-bold border border-slate-300 hover:border-[#0F2557]/50 transition-all flex items-center gap-2 shadow-2xs hover:shadow-xs group mr-0 sm:mr-14 md:mr-16 lg:mr-0"
             >
-              <span>View All Clients &amp; Ongoing Contracts (12)</span>
+              <span>View All Clients &amp; Ongoing Contracts (<AnimatedCounter value={12} />)</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ShieldCheck, Leaf, HeartHandshake, CheckCircle2, MapPin, Award, Users, ArrowRight, FileText } from "@/components/icons";
 import { SITE_CONFIG } from "@/lib/config";
 import InstitutionalTenderModal from "@/components/InstitutionalTenderModal";
+import AnimatedCounter from "@/components/AnimatedCounter";
 
 interface AboutSectionProps {
   isHomeTeaser?: boolean;
@@ -40,11 +41,11 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
               <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold border border-[#E2E8F0]">
                   <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-                  <span>Established in 1999 • 27+ Years of Trust</span>
+                  <span>Established in 1999 • <AnimatedCounter value={27} suffix="+" /> Years of Trust</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading tracking-tight">
-                  Over 550+ Personnel Serving Sri Lanka&apos;s Critical National Facilities
+                  Over <AnimatedCounter value={550} suffix="+" /> Personnel Serving Sri Lanka&apos;s Critical National Facilities
                 </h2>
 
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
@@ -62,7 +63,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                   </span>
                   <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
-                    27+ Years Proven Facility Operations
+                    <AnimatedCounter value={27} suffix="+" /> Years Proven Facility Operations
                   </span>
                 </div>
 
@@ -144,7 +145,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
               <div className="pt-2 flex flex-wrap justify-center md:justify-start gap-3 text-xs text-slate-700 font-medium">
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
-                  <span>550+ Permanent Staff</span>
+                  <span><AnimatedCounter value={550} suffix="+" /> Permanent Staff</span>
                 </div>
                 <div className="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
