@@ -189,26 +189,13 @@ export default function Footer() {
             © {new Date().getFullYear()} Target Environmental Services Company (Pvt) Ltd. All rights reserved. Registered commercial &amp; residential facility contractor based in Grandpass, Colombo 14, Sri Lanka.
           </p>
 
-          {/* Creative Interactive Developer Signature Badge */}
+          {/* Understated Developer Credit */}
           <div className="flex items-center justify-center">
-            <div className="relative group/dev inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-[#0d1d42] border border-cyan-500/25 hover:border-cyan-400/60 shadow-[0_0_15px_-3px_rgba(6,182,212,0.18)] hover:shadow-[0_0_22px_rgba(6,182,212,0.4)] transition-all duration-300 cursor-default select-none hover:-translate-y-0.5">
-              {/* Active Pulse Glow Signal */}
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-300">
+              <Code2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span>
+                Developed by <strong className="font-semibold text-white">Seynex Technology</strong>
               </span>
-
-              <span className="text-[11px] text-slate-400 font-medium tracking-wide">
-                Developed by
-              </span>
-
-              <span className="text-[11px] font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-sky-400 group-hover/dev:from-white group-hover/dev:via-cyan-200 group-hover/dev:to-cyan-300 transition-all">
-                Seynex Technology
-              </span>
-
-              <div className="w-4 h-4 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover/dev:text-cyan-300 group-hover/dev:scale-110 group-hover/dev:rotate-12 transition-all duration-300">
-                <Code2 className="w-2.5 h-2.5" />
-              </div>
             </div>
           </div>
 

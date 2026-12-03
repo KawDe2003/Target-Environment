@@ -29,10 +29,9 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Fast Booking &amp; Dispatch Desk</span>
-          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+            Fast Booking &amp; Dispatch Desk
+          </span>
 
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Ready to Schedule Your Cleaning?
@@ -124,8 +123,8 @@ export default function ContactSection() {
 
             <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
               <Link
-                href="/contact"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md transition-all flex items-center justify-center gap-2 active:scale-98"
+                href="/contact#quote"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-lg font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-xs transition-colors flex items-center justify-center gap-2 active:scale-98"
               >
                 <span>Open Full Contact Form</span>
                 <ArrowRight className="w-4 h-4" />
@@ -134,9 +133,9 @@ export default function ContactSection() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all flex items-center justify-center gap-2 active:scale-98"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-lg font-semibold text-xs sm:text-sm text-[#0B1B3D] bg-white hover:bg-slate-50 border border-slate-300 transition-colors flex items-center justify-center gap-2 active:scale-98"
               >
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4 text-[#16A34A]" />
                 <span>WhatsApp Us</span>
               </a>
             </div>

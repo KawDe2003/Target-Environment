@@ -197,10 +197,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold border border-[#E2E8F0] shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-                <span>Specialized Colombo Service • Est. 1999</span>
-              </div>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block">
+                Specialized Colombo Service • Est. 1999
+              </span>
 
               <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight leading-[1.15]">
                 {service.title} in Colombo
@@ -239,23 +238,23 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
               {/* Dual Action CTAs */}
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-                <a
-                  href={waInquiryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95"
-                >
-                  <MessageSquare className="w-4 h-4 text-white" />
-                  <span>WhatsApp Instant Quote</span>
-                </a>
-
                 <Link
-                  href="/contact"
-                  className="btn-shine w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95"
+                  href="/contact#quote"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-lg font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors flex items-center justify-center gap-2 active:scale-98"
                 >
                   <span>Request Written Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+
+                <a
+                  href={waInquiryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-lg font-semibold text-xs sm:text-sm text-[#0B1B3D] bg-white hover:bg-slate-50 border border-slate-300 shadow-2xs transition-colors flex items-center justify-center gap-2 active:scale-98"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#16A34A]" />
+                  <span>WhatsApp Instant Quote</span>
+                </a>
               </div>
             </div>
 

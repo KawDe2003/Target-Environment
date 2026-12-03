@@ -62,10 +62,9 @@ export default function ClientsPage() {
             </Link>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-4 border border-[#0F2557]/15 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>National Enterprise &amp; Institutional Clients</span>
-          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+            National Enterprise &amp; Institutional Clients
+          </span>
 
           <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
             Verified Institutional Portfolio &amp; Major National Contracts

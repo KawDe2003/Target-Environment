@@ -90,10 +90,9 @@ export default function ServiceAreaMap() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0] shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Service Coverage Matrix</span>
-          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+            Service Coverage Matrix
+          </span>
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Serving Kotahena, Colombo 1–15 &amp; Suburbs
           </h2>

@@ -41,7 +41,7 @@ export default function ErrorBoundary({
         <div className="space-y-3">
           <button
             onClick={() => reset()}
-            className="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 btn-shine"
+            className="w-full py-3.5 px-4 rounded-lg font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm flex items-center justify-center gap-2 transition-colors active:scale-98"
           >
             <RotateCcw className="w-4 h-4 text-white" />
             <span>Reload Page</span>

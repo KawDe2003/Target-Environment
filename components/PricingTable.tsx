@@ -13,10 +13,9 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Service Packages &amp; Scope</span>
-          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+            Service Packages &amp; Scope
+          </span>
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Compare Cleaning Tiers &amp; Service Inclusions
           </h2>
@@ -67,7 +66,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                     isAnnual
                       ? "bg-[#DC2626] text-white ring-2 ring-white/20"
                       : isPopular
-                      ? "bg-[#DC2626] text-white animate-pulse-subtle ring-2 ring-white/20"
+                      ? "bg-[#DC2626] text-white ring-2 ring-white/20"
                       : isElite
                       ? "bg-[#0F2557] text-white"
                       : "bg-[#F8FAFC] text-[#0F2557] border border-[#E2E8F0]"
@@ -182,12 +181,10 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                 <div>
                   <Link
                     href={`/contact?tier=${encodeURIComponent(tier.id)}#quote`}
-                    className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 btn-pressable group transition-all duration-200 active:scale-95 ${
-                      isAnnual
-                        ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-lg shadow-[#DC2626]/30 btn-shine"
-                        : isPopular
-                        ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-lg shadow-[#DC2626]/30 btn-shine"
-                        : "bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-sm"
+                    className={`w-full py-3.5 px-4 rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2 group transition-colors duration-200 active:scale-98 ${
+                      isAnnual || isPopular
+                        ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-sm"
+                        : "bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-xs"
                     }`}
                   >
                     <span>{tier.ctaText}</span>

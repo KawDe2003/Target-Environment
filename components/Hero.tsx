@@ -208,11 +208,11 @@ export default function Hero() {
               We maintain national facilities including Bandaranaike International Airport, government ministries, state hospitals, universities, and residencies across Greater Colombo.
             </p>
 
-            {/* Direct Action Hotlines with Shine & Spring Feedback - Full-width on Mobile (min-h-[48px]) */}
+            {/* Direct Action Hotlines - Clear Primary + Outlined Secondary Hierarchy */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1 sm:pt-2 w-full">
               <a
                 href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="btn-shine w-full sm:w-auto min-h-[48px] px-5 sm:px-7 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95 text-center"
+                className="w-full sm:w-auto min-h-[48px] px-5 sm:px-7 py-3 rounded-lg font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 active:scale-98 text-center"
                 title="Call Target Environmental Services Hotlines"
               >
                 <Phone className="w-4 h-4 text-white shrink-0" />
@@ -223,10 +223,10 @@ export default function Hero() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shine w-full sm:w-auto min-h-[48px] px-5 sm:px-7 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-95 text-center"
+                className="w-full sm:w-auto min-h-[48px] px-5 sm:px-7 py-3 rounded-lg font-semibold text-xs sm:text-sm text-[#0B1B3D] bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#0F2557]/40 shadow-2xs transition-colors duration-200 flex items-center justify-center gap-2 active:scale-98 text-center"
                 title="Instant WhatsApp Consultation"
               >
-                <MessageSquare className="w-4 h-4 text-white shrink-0" />
+                <MessageSquare className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>WhatsApp: 077 763 8087</span>
               </a>
             </div>
@@ -288,7 +288,7 @@ export default function Hero() {
                 {/* Top Corner Pill: Dynamic Active Operations Badge */}
                 <div className="absolute top-3 sm:top-4 left-3 sm:left-4 z-30">
                   <div className={`inline-flex items-center gap-1.5 sm:gap-2 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/20 text-white text-[11px] sm:text-xs font-bold shadow-lg transition-colors duration-300 ${currentSlide.badgeColor}`}>
-                    <span className={`w-2 h-2 rounded-full pulse-ring ${currentSlide.dotColor}`} />
+                    <span className={`w-2 h-2 rounded-full ${currentSlide.dotColor}`} />
                     <span>{currentSlide.badge}</span>
                   </div>
                 </div>

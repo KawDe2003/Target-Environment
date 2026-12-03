@@ -38,10 +38,9 @@ export default function ProcessSteps() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Simple &amp; Transparent</span>
-          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+            Simple &amp; Transparent
+          </span>
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             How Target Environmental Services Works
           </h2>
@@ -94,7 +93,7 @@ export default function ProcessSteps() {
           <Link
             href="/pricing"
             prefetch={true}
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all btn-pressable btn-shine active:scale-95 group"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors active:scale-98 group"
           >
             <span>Configure Scope &amp; Quote</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

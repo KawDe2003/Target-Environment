@@ -39,10 +39,9 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
               {/* Teaser Copy */}
               <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold border border-[#E2E8F0]">
-                  <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-                  <span>Established in 1999 • <AnimatedCounter value={27} suffix="+" /> Years of Trust</span>
-                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block">
+                  Established in 1999 • <AnimatedCounter value={27} suffix="+" /> Years of Trust
+                </span>
 
                 <h2 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading tracking-tight">
                   <AnimatedCounter value={550} suffix="+" /> Permanent Personnel Serving Sri Lanka&apos;s Critical National Facilities
@@ -90,10 +89,9 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Company Background &amp; Leadership</span>
-          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+            Company Background &amp; Leadership
+          </span>
 
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             About Target Environmental Services

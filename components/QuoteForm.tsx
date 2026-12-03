@@ -139,10 +139,9 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
   return (
     <div className="bg-white rounded-2xl p-4 sm:p-10 shadow-md border border-[#E2E8F0]">
       <div className="mb-6 sm:mb-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
-          <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-          <span>Quick Inquiry Desk</span>
-        </div>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+          Quick Inquiry Desk
+        </span>
         <h3 className="text-lg sm:text-2xl font-black text-[#0B1B3D] font-heading">
           Get Your Free Custom Cleaning Quote
         </h3>

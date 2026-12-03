@@ -521,7 +521,7 @@ export default function Navbar() {
             <Link
               href="/contact#quote"
               prefetch={true}
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm hover:shadow transition-all duration-150 btn-pressable btn-shine active:scale-95 group"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg font-bold text-xs text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-xs transition-colors duration-150 active:scale-98 group"
             >
               <span>Get Free Quote</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -601,13 +601,13 @@ export default function Navbar() {
                     </button>
                   </div>
 
-                  {/* Top Quick-Action Hero Card: Quote + WhatsApp (44px touch targets, no duplicate hotline) */}
+                  {/* Top Quick-Action Hero Card: Primary Quote + Clean Outlined WhatsApp */}
                   <div className="px-3.5 py-2.5 bg-slate-50/90 border-b border-slate-200/80 shrink-0 grid grid-cols-2 gap-2">
                     <Link
                       href="/contact#quote"
                       prefetch={true}
                       onClick={closeDrawerForNavigation}
-                      className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm text-center text-xs active:scale-95 btn-shine transition-all"
+                      className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg font-bold text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-xs text-center text-xs active:scale-98 transition-colors"
                     >
                       <span>Free Quote</span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -617,10 +617,10 @@ export default function Navbar() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-white bg-[#16A34A] hover:bg-[#15803D] shadow-sm text-center text-xs active:scale-95 transition-all"
+                      className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg font-semibold text-[#0B1B3D] bg-white hover:bg-slate-100 border border-slate-300 text-center text-xs active:scale-98 transition-colors"
                       title="Chat on WhatsApp: 077 763 8087"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 shrink-0 text-white" />
+                      <MessageSquare className="w-3.5 h-3.5 shrink-0 text-[#16A34A]" />
                       <span>WhatsApp</span>
                     </a>
                   </div>

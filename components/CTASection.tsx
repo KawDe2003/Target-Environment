@@ -26,12 +26,12 @@ export default function CTASection() {
           Book your trusted cleaning team today. Transparent tailored quotations, background-checked cleaners, and guaranteed satisfaction across Greater Colombo from our Grandpass HQ.
         </p>
 
-        {/* Action Buttons in Red Brand CTA */}
+        {/* Action Buttons - Clean Primary + Subdued Secondary Hierarchy */}
         <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-          {/* Primary CTA in Target Red */}
+          {/* Primary CTA */}
           <Link
-            href="/contact"
-            className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-lg shadow-[#DC2626]/30 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 btn-pressable btn-shine group flex items-center justify-center gap-2"
+            href="/contact#quote"
+            className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-bold text-sm sm:text-base text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm transition-colors duration-200 active:scale-98 group flex items-center justify-center gap-2"
           >
             <span>Get a Free Instant Quote</span>
             <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -43,15 +43,15 @@ export default function CTASection() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base text-white bg-[#16A34A] hover:bg-[#15803D] shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[46px] sm:min-h-[50px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-semibold text-sm sm:text-base text-white bg-white/10 hover:bg-white/15 border border-white/25 transition-colors duration-200 active:scale-98 flex items-center justify-center gap-2"
             >
-              <MessageSquare className="w-5 h-5 text-white" />
+              <MessageSquare className="w-5 h-5 text-[#4ADE80]" />
               <span>Chat on WhatsApp</span>
             </a>
           ) : (
             <Link
               href="/contact"
-              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl font-bold text-base text-white bg-white/10 hover:bg-white/20 border border-white/20 shadow-md transition-all duration-200 active:scale-95 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-lg font-semibold text-base text-white bg-white/10 hover:bg-white/15 border border-white/25 transition-colors duration-200 active:scale-98 flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-5 h-5 text-white" />
               <span>Contact Our Team</span>
@@ -62,18 +62,18 @@ export default function CTASection() {
           <div className="flex items-center gap-2">
             <a
               href="tel:+94114361614"
-              className="min-h-[46px] sm:min-h-[50px] px-4 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 active:scale-95 flex items-center justify-center gap-1.5"
+              className="min-h-[46px] sm:min-h-[50px] px-4 py-3 sm:py-3.5 rounded-lg font-semibold text-xs sm:text-sm text-slate-200 hover:text-white bg-white/5 hover:bg-white/15 border border-white/15 transition-colors duration-200 active:scale-98 flex items-center justify-center gap-1.5"
               title="Call Hotline: 011 436 1614"
             >
-              <Phone className="w-4 h-4 text-white" />
+              <Phone className="w-4 h-4 text-[#FCA5A5]" />
               <span>011 436 1614</span>
             </a>
             <a
               href="tel:+94114361615"
-              className="min-h-[46px] sm:min-h-[50px] px-4 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 active:scale-95 flex items-center justify-center gap-1.5"
+              className="min-h-[46px] sm:min-h-[50px] px-4 py-3 sm:py-3.5 rounded-lg font-semibold text-xs sm:text-sm text-slate-200 hover:text-white bg-white/5 hover:bg-white/15 border border-white/15 transition-colors duration-200 active:scale-98 flex items-center justify-center gap-1.5"
               title="Call Line 2: 011 436 1615"
             >
-              <Phone className="w-4 h-4 text-white" />
+              <Phone className="w-4 h-4 text-[#FCA5A5]" />
               <span>011 436 1615</span>
             </a>
           </div>

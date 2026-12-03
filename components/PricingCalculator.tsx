@@ -157,10 +157,9 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#E2E8F0]">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Interactive Scope &amp; Quotation Estimator</span>
-          </div>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+            Interactive Scope &amp; Quotation Estimator
+          </span>
           <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
             Configure Scope &amp; Request a Quote
           </h2>
@@ -512,7 +511,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
               <button
                 type="button"
                 onClick={handleWhatsAppSend}
-                className="w-full min-h-[50px] py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 btn-pressable btn-shine active:scale-95 group"
+                className="w-full min-h-[50px] py-3.5 px-4 rounded-lg font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors flex items-center justify-center gap-2 active:scale-98 group"
               >
                 <MessageSquare className="w-5 h-5 text-white transition-transform duration-200 group-hover:scale-110" />
                 <span>{hasWa ? "Send Scope via WhatsApp for Quote" : "Inquire with Cleaning Team"}</span>
