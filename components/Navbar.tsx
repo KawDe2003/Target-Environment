@@ -24,9 +24,6 @@ import {
   Building2,
   Users,
   ShieldCheck,
-  HelpCircle,
-  Images,
-  Star,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 
@@ -77,54 +74,28 @@ const COMMERCIAL_SERVICES = [
   },
 ];
 
-// Structured Area Coverage Navigation
-const COVERAGE_AREAS = [
-  {
-    name: "Colombo 1–8 (Commercial Core)",
-    href: "/areas/colombo-1-8",
-    desc: "Fort, Slave Island, Kollupitiya, Bambalapitiya, Havelock & Colombo 7",
-    tag: "15–20 Min Dispatch",
-  },
-  {
-    name: "Colombo 9–15 (HQ & North Hub)",
-    href: "/areas/colombo-9-15",
-    desc: "Grandpass HQ, Kotahena, Maradana, Dematagoda, Mutwal & Colombo 14",
-    tag: "Immediate HQ Base",
-  },
-  {
-    name: "Western Province Suburbs",
-    href: "/areas/western-province",
-    desc: "Dehiwala, Mount Lavinia, Nugegoda, Rajagiriya, Kotte & Battaramulla",
-    tag: "Daily Route Vans",
-  },
-];
-
 export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-  const [areasDropdownOpen, setAreasDropdownOpen] = useState(false);
 
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Mobile Accordion States (expand only the active section by default so the menu fits small screens cleanly)
+  // Mobile Accordion State (expand only when on a service page)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(() => pathname.startsWith("/services"));
-  const [mobileAreasOpen, setMobileAreasOpen] = useState(() => pathname.startsWith("/areas"));
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const servicesDropdownRef = useRef<HTMLDivElement>(null);
-  const areasDropdownRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const closedByNavigationRef = useRef<boolean>(false);
 
-  // Hover-intent timeout references (180ms delay prevents accidental mouse drop)
+  // Hover-intent timeout reference (180ms delay prevents accidental mouse drop)
   const servicesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const areasTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Swipe to close mobile drawer on touch devices
   const touchStartXRef = useRef<number | null>(null);
@@ -152,9 +123,7 @@ export default function Navbar() {
     closedByNavigationRef.current = true;
     setMobileMenuOpen(false);
     setServicesDropdownOpen(false);
-    setAreasDropdownOpen(false);
     setMobileServicesOpen(pathname.startsWith("/services"));
-    setMobileAreasOpen(pathname.startsWith("/areas"));
   }, [pathname]);
 
   // Handle scroll state
@@ -170,8 +139,6 @@ export default function Navbar() {
   // Services dropdown hover handlers with 180ms hover-intent delay
   const handleServicesEnter = () => {
     if (servicesTimeoutRef.current) clearTimeout(servicesTimeoutRef.current);
-    if (areasTimeoutRef.current) clearTimeout(areasTimeoutRef.current);
-    setAreasDropdownOpen(false);
     setServicesDropdownOpen(true);
   };
 
@@ -181,26 +148,11 @@ export default function Navbar() {
     }, 180);
   };
 
-  // Areas dropdown hover handlers with 180ms hover-intent delay
-  const handleAreasEnter = () => {
-    if (areasTimeoutRef.current) clearTimeout(areasTimeoutRef.current);
-    if (servicesTimeoutRef.current) clearTimeout(servicesTimeoutRef.current);
-    setServicesDropdownOpen(false);
-    setAreasDropdownOpen(true);
-  };
-
-  const handleAreasLeave = () => {
-    areasTimeoutRef.current = setTimeout(() => {
-      setAreasDropdownOpen(false);
-    }, 180);
-  };
-
   // Close dropdowns on outside click or Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setServicesDropdownOpen(false);
-        setAreasDropdownOpen(false);
         setMobileMenuOpen(false);
       }
     };
@@ -212,12 +164,6 @@ export default function Navbar() {
       ) {
         setServicesDropdownOpen(false);
       }
-      if (
-        areasDropdownRef.current &&
-        !areasDropdownRef.current.contains(e.target as Node)
-      ) {
-        setAreasDropdownOpen(false);
-      }
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -226,7 +172,6 @@ export default function Navbar() {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
       if (servicesTimeoutRef.current) clearTimeout(servicesTimeoutRef.current);
-      if (areasTimeoutRef.current) clearTimeout(areasTimeoutRef.current);
     };
   }, []);
 
@@ -284,7 +229,6 @@ export default function Navbar() {
   )}`;
 
   const isServicesActive = pathname.startsWith("/services");
-  const isAreasActive = pathname.startsWith("/areas");
 
   return (
     <>
@@ -374,7 +318,6 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => {
-                  setAreasDropdownOpen(false);
                   setServicesDropdownOpen((prev) => !prev);
                 }}
                 onKeyDown={(e) => {
@@ -511,99 +454,14 @@ export default function Navbar() {
             </AnimatePresence>
             </div>
 
-            {/* 3. Service Areas Dropdown (Hover-Intent + Click Toggle + Keyboard) */}
-            <div
-              ref={areasDropdownRef}
-              className="relative"
-              onMouseEnter={handleAreasEnter}
-              onMouseLeave={handleAreasLeave}
+            {/* 3. Service Areas (Direct link to Coverage Map on Homepage) */}
+            <Link
+              href="/#service-areas"
+              prefetch={true}
+              className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50 transition-all duration-150"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setServicesDropdownOpen(false);
-                  setAreasDropdownOpen((prev) => !prev);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setAreasDropdownOpen((prev) => !prev);
-                  }
-                }}
-                aria-expanded={areasDropdownOpen}
-                aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer ${
-                  isAreasActive || areasDropdownOpen
-                    ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
-                    : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
-                }`}
-              >
-                <span>Service Areas</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    areasDropdownOpen ? "rotate-180 text-[#DC2626]" : "text-slate-600"
-                  }`}
-                />
-              </button>
-
-              {/* Invisible Hover Bridge */}
-              <div className="absolute top-full left-0 right-0 h-3 pointer-events-auto" />
-
-              {/* Areas Dropdown Panel: 100% Solid Opaque Background, z-[60], shadow-2xl */}
-              <AnimatePresence>
-                {areasDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute top-[calc(100%+6px)] left-0 w-[390px] max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-[60]"
-                    role="menu"
-                    aria-label="Coverage Areas Dropdown"
-                    onMouseEnter={handleAreasEnter}
-                    onMouseLeave={handleAreasLeave}
-                  >
-                    <div className="space-y-1.5">
-                      {COVERAGE_AREAS.map((area) => (
-                        <Link
-                          key={area.href}
-                          href={area.href}
-                          prefetch={true}
-                          onClick={() => setAreasDropdownOpen(false)}
-                          className="block p-3 rounded-xl hover:bg-slate-50 transition-colors group"
-                          role="menuitem"
-                        >
-                          <div className="flex items-center justify-between mb-0.5">
-                            <span className="text-xs font-bold text-[#0B1B3D] group-hover:text-[#DC2626] transition-colors">
-                              {area.name}
-                            </span>
-                            <span className="text-[10px] font-bold text-[#16A34A] bg-emerald-50 px-2 py-0.5 rounded-full">
-                              {area.tag}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-500 leading-tight">
-                            {area.desc}
-                          </p>
-                        </Link>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-                      <Link
-                        href="/areas"
-                        prefetch={true}
-                        onClick={() => setAreasDropdownOpen(false)}
-                        className="text-xs font-bold text-[#0F2557] hover:text-[#DC2626] flex items-center gap-1 transition-colors"
-                      >
-                        <span>All Service Areas Hub &amp; Map</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <span className="text-[10px] text-slate-600 font-semibold">HQ: Colombo 14</span>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+              Service Areas
+            </Link>
 
             {/* 4. Packages & Quote */}
             <Link
@@ -879,76 +737,19 @@ export default function Navbar() {
                       </div>
                     </div>
 
-                    {/* 3. Service Areas Accordion with Grid Height Animation */}
-                    <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                      <button
-                        type="button"
-                        onClick={() => setMobileAreasOpen(!mobileAreasOpen)}
-                        className={`w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 text-xs font-bold transition-colors ${
-                          isAreasActive
-                            ? "bg-red-50/80 text-[#DC2626] border-l-4 border-[#DC2626]"
-                            : "text-[#0F2557] bg-slate-50 hover:bg-slate-100"
-                        }`}
-                        aria-expanded={mobileAreasOpen}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <MapPin className="w-4 h-4 text-[#0F2557]" />
-                          <span>Service Areas</span>
-                        </div>
-                        <ChevronDown
-                          className={`w-4 h-4 text-slate-600 transition-transform duration-200 ${
-                            mobileAreasOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-
-                      <div
-                        className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                          mobileAreasOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                        }`}
-                      >
-                        <div className="overflow-hidden min-h-0 bg-white">
-                          <div className="p-1.5 space-y-0.5 border-t border-slate-100">
-                            {COVERAGE_AREAS.map((area) => {
-                              const isActive = pathname === area.href;
-                              return (
-                                <Link
-                                  key={area.href}
-                                  href={area.href}
-                                  prefetch={true}
-                                  onClick={closeDrawerForNavigation}
-                                  className={`min-h-[44px] flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors ${
-                                    isActive
-                                      ? "bg-red-50 text-[#DC2626] font-bold"
-                                      : "font-medium text-slate-700 hover:text-[#DC2626] hover:bg-slate-50"
-                                  }`}
-                                >
-                                  <div>
-                                    <div className={`font-bold text-xs ${isActive ? "text-[#DC2626]" : "text-[#0B1B3D]"}`}>
-                                      {area.name}
-                                    </div>
-                                    <div className="text-[10px] text-slate-600">{area.tag}</div>
-                                  </div>
-                                  <ChevronRight className={`w-3.5 h-3.5 ${isActive ? "text-[#DC2626]" : "text-slate-400"}`} />
-                                </Link>
-                              );
-                            })}
-
-                            <div className="pt-1.5 border-t border-slate-100 px-1">
-                              <Link
-                                href="/areas"
-                                prefetch={true}
-                                onClick={closeDrawerForNavigation}
-                                className="w-full min-h-[44px] flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold text-[#0F2557] bg-slate-100 hover:bg-slate-200 transition-colors"
-                              >
-                                <span>All Service Areas Hub &amp; Map</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
-                            </div>
-                          </div>
-                        </div>
+                    {/* 3. Service Areas (Direct link to Coverage Map) */}
+                    <Link
+                      href="/#service-areas"
+                      prefetch={true}
+                      onClick={closeDrawerForNavigation}
+                      className="min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0F2557] hover:bg-slate-50 transition-colors"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <MapPin className="w-4 h-4 text-[#0F2557]" />
+                        <span>Service Areas</span>
                       </div>
-                    </div>
+                      <ChevronRight className="w-4 h-4 text-slate-400" />
+                    </Link>
 
                     {/* 4. Packages & Quote */}
                     <Link
@@ -1021,49 +822,6 @@ export default function Navbar() {
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
                     </Link>
-
-                    {/* Compact Quick Links Row: FAQ, Gallery, Reviews */}
-                    <div className="pt-2 mt-2 border-t border-slate-100 grid grid-cols-3 gap-1.5">
-                      <Link
-                        href="/faq"
-                        prefetch={true}
-                        onClick={closeDrawerForNavigation}
-                        className={`min-h-[44px] flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold border transition-colors ${
-                          pathname === "/faq"
-                            ? "bg-red-50 text-[#DC2626] border-red-200"
-                            : "bg-slate-50 text-[#0F2557] border-slate-200 hover:bg-slate-100"
-                        }`}
-                      >
-                        <HelpCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>FAQ</span>
-                      </Link>
-                      <Link
-                        href="/gallery"
-                        prefetch={true}
-                        onClick={closeDrawerForNavigation}
-                        className={`min-h-[44px] flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold border transition-colors ${
-                          pathname === "/gallery"
-                            ? "bg-red-50 text-[#DC2626] border-red-200"
-                            : "bg-slate-50 text-[#0F2557] border-slate-200 hover:bg-slate-100"
-                        }`}
-                      >
-                        <Images className="w-3.5 h-3.5 shrink-0" />
-                        <span>Gallery</span>
-                      </Link>
-                      <Link
-                        href="/testimonials"
-                        prefetch={true}
-                        onClick={closeDrawerForNavigation}
-                        className={`min-h-[44px] flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold border transition-colors ${
-                          pathname === "/testimonials"
-                            ? "bg-red-50 text-[#DC2626] border-red-200"
-                            : "bg-slate-50 text-[#0F2557] border-slate-200 hover:bg-slate-100"
-                        }`}
-                      >
-                        <Star className="w-3.5 h-3.5 shrink-0" />
-                        <span>Reviews</span>
-                      </Link>
-                    </div>
                   </div>
 
                   {/* Sidebar Footer (Pinned Bottom): Direct Dual Hotlines + Trust Assurance */}

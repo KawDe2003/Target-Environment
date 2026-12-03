@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { ChevronDown, ArrowRight } from "@/components/icons";
 import { FAQS } from "@/lib/config";
 
@@ -14,6 +13,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
   // Only one answer expanded at a time
   const [openId, setOpenId] = useState<string | null>("faq-1");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [showAll, setShowAll] = useState<boolean>(false);
 
   const categories = ["All", "Quotations & Scope", "Booking & Scheduling", "Eco-Friendly Products", "Service Coverage", "Guarantee"];
 
@@ -26,7 +26,7 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
     return faq.category === selectedCategory;
   });
 
-  const displayedFaqs = limit ? filteredFaqs.slice(0, limit) : filteredFaqs;
+  const displayedFaqs = limit && !showAll ? filteredFaqs.slice(0, limit) : filteredFaqs;
 
   // Schema.org FAQPage JSON-LD structured data for Google Rich Results
   const faqJsonLd = {
@@ -142,13 +142,14 @@ export default function FaqAccordion({ limit, showCategoryFilter = false }: FaqA
 
         {limit && limit < FAQS.length && (
           <div className="mt-8 text-center">
-            <Link
-              href="/faq"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2557] hover:text-[#0B1B3D] hover:underline"
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold text-[#0F2557] hover:text-[#0B1B3D] hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"
             >
-              <span>View all {FAQS.length} frequently asked questions</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+              <span>{showAll ? "Show fewer questions" : `View all ${FAQS.length} frequently asked questions`}</span>
+              <ArrowRight className={`w-3.5 h-3.5 transition-transform ${showAll ? "-rotate-90" : ""}`} />
+            </button>
           </div>
         )}
       </div>

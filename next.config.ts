@@ -22,6 +22,15 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
+  async redirects() {
+    return [
+      { source: "/gallery", destination: "/#transformations", permanent: true },
+      { source: "/testimonials", destination: "/#reviews", permanent: true },
+      { source: "/faq", destination: "/#faq", permanent: true },
+      { source: "/areas", destination: "/#service-areas", permanent: true },
+      { source: "/areas/:slug*", destination: "/#service-areas", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
