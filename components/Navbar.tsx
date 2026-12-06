@@ -233,25 +233,31 @@ export default function Navbar() {
   return (
     <>
       {/* Top Utility Bar in Deep Brand Navy — hidden on mobile */}
-      <div className="bg-[#0B1B3D] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden md:block">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-1.5 text-slate-200">
+      <div className="bg-[#0B1B3D] text-slate-300 text-xs py-2 border-b border-slate-800 hidden md:block">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 xl:gap-6 min-w-0">
+            <div className="flex items-center gap-1.5 text-slate-200 whitespace-nowrap shrink-0">
               <MapPin className="w-3.5 h-3.5 text-[#FCA5A5] shrink-0" />
-              <span>Est. 1999 • Grandpass &amp; Colombo 1–15 Operations • HQ: No. 38, Jethawana Rd, Colombo 14</span>
+              <span>
+                <span className="hidden xl:inline">Est. 1999 • </span>
+                No. 38, Jethawana Rd, Colombo 14
+              </span>
             </div>
-            <div className="hidden lg:flex items-center gap-1.5 text-slate-300">
+            <div className="hidden lg:flex items-center gap-1.5 text-slate-300 whitespace-nowrap shrink-0">
               <Clock className="w-3.5 h-3.5 text-[#93C5FD] shrink-0" />
-              <span>Daily Shifts: 7:30 AM – 7:30 PM (24/7 Facility Contracts)</span>
+              <span>
+                Daily Shifts: 7:30 AM – 7:30 PM{" "}
+                <span className="hidden xl:inline">(24/7 Contracts)</span>
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-5">
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-3 xl:gap-4 shrink-0 whitespace-nowrap">
+            <div className="flex items-center gap-1.5 whitespace-nowrap shrink-0">
               <Phone className="w-3.5 h-3.5 text-[#FCA5A5] shrink-0" />
               <a
                 href="tel:+94114361614"
-                className="font-bold text-white hover:text-[#FCA5A5] transition-colors"
+                className="font-bold text-white hover:text-[#FCA5A5] transition-colors whitespace-nowrap"
                 title="Call Target Environmental Services Hotline 1"
               >
                 011 436 1614
@@ -259,20 +265,20 @@ export default function Navbar() {
               <span className="text-slate-500">/</span>
               <a
                 href="tel:+94114361615"
-                className="font-bold text-white hover:text-[#FCA5A5] transition-colors"
+                className="font-bold text-white hover:text-[#FCA5A5] transition-colors whitespace-nowrap"
                 title="Call Target Environmental Services Hotline 2"
               >
                 011 436 1615
               </a>
             </div>
 
-            <span className="text-slate-600">|</span>
+            <span className="text-slate-600" aria-hidden="true">|</span>
 
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-[#86EFAC] hover:text-white font-semibold transition-colors"
+              className="flex items-center gap-1.5 text-[#86EFAC] hover:text-white font-semibold transition-colors whitespace-nowrap shrink-0"
             >
               <MessageSquare className="w-3.5 h-3.5 text-[#86EFAC] shrink-0" />
               <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
@@ -299,7 +305,7 @@ export default function Navbar() {
             <Link
               href="/"
               prefetch={true}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/"
                   ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
@@ -328,7 +334,7 @@ export default function Navbar() {
                 }}
                 aria-expanded={servicesDropdownOpen}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer ${
+                className={`flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer ${
                   isServicesActive || servicesDropdownOpen
                     ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
                     : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
@@ -458,7 +464,7 @@ export default function Navbar() {
             <Link
               href="/#service-areas"
               prefetch={true}
-              className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50 transition-all duration-150"
+              className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50 transition-all duration-150"
             >
               Service Areas
             </Link>
@@ -467,7 +473,7 @@ export default function Navbar() {
             <Link
               href="/pricing"
               prefetch={true}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/pricing"
                   ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
@@ -480,7 +486,7 @@ export default function Navbar() {
             <Link
               href="/clients"
               prefetch={true}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/clients"
                   ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
@@ -493,7 +499,7 @@ export default function Navbar() {
             <Link
               href="/about"
               prefetch={true}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/about"
                   ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
@@ -506,7 +512,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               prefetch={true}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/contact"
                   ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
