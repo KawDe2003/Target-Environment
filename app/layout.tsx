@@ -5,7 +5,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import MobileStickyBar from "@/components/MobileStickyBar";
 import BackToTop from "@/components/BackToTop";
 import RouteProgressBar from "@/components/RouteProgressBar";
 import FullScreenLoader from "@/components/FullScreenLoader";
@@ -209,8 +208,8 @@ export default function RootLayout({
         {/* Sticky Header */}
         <Navbar />
 
-        {/* Main Content with padding on mobile to never collide with bottom tab bar */}
-        <div className="flex-1 pb-16 md:pb-0 overflow-x-clip">
+        {/* Main Content */}
+        <div className="flex-1 overflow-x-clip">
           {children}
         </div>
 
@@ -220,7 +219,6 @@ export default function RootLayout({
         {/* Global Floating Elements */}
         <FloatingWhatsApp />
         <BackToTop />
-        <MobileStickyBar />
       </body>
     </html>
   );

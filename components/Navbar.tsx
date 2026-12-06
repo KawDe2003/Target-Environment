@@ -601,30 +601,6 @@ export default function Navbar() {
                     </button>
                   </div>
 
-                  {/* Top Quick-Action Hero Card: Primary Quote + Clean Outlined WhatsApp */}
-                  <div className="px-3.5 py-2.5 bg-slate-50/90 border-b border-slate-200/80 shrink-0 grid grid-cols-2 gap-2">
-                    <Link
-                      href="/contact#quote"
-                      prefetch={true}
-                      onClick={closeDrawerForNavigation}
-                      className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg font-bold text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-xs text-center text-xs active:scale-98 transition-colors"
-                    >
-                      <span>Free Quote</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                    </Link>
-
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg font-semibold text-[#0B1B3D] bg-white hover:bg-slate-100 border border-slate-300 text-center text-xs active:scale-98 transition-colors"
-                      title="Chat on WhatsApp: 077 763 8087"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5 shrink-0 text-[#16A34A]" />
-                      <span>WhatsApp</span>
-                    </a>
-                  </div>
-
                   {/* Navigation Links and Accordions Body with 44px Targets & Active Route Highlights */}
                   <div className="flex-1 overflow-y-auto min-h-0 px-3.5 py-3 space-y-1.5 overscroll-contain">
                     {/* 1. Home Link */}
@@ -824,30 +800,51 @@ export default function Navbar() {
                     </Link>
                   </div>
 
-                  {/* Sidebar Footer (Pinned Bottom): Direct Dual Hotlines + Trust Assurance */}
-                  <div className="p-3 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2 pb-[max(env(safe-area-inset-bottom),12px)]">
-                    <div className="flex [@media(max-height:520px)]:hidden items-center justify-center gap-1.5 py-1 px-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>550+ Police-Vetted Staff • 24-Hr Guarantee</span>
+                  {/* Sidebar Footer (Pinned Bottom): 3-Button Conversion Bar + Hotlines */}
+                  <div className="p-3 border-t border-slate-200 bg-white shrink-0 space-y-2.5 pb-[max(env(safe-area-inset-bottom),12px)]">
+                    <div className="flex [@media(max-height:520px)]:hidden items-center justify-between gap-2 px-1 text-[11px] text-slate-600">
+                      <span className="inline-flex items-center gap-1 font-semibold text-emerald-800">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                        <span>550+ Vetted Staff</span>
+                      </span>
+                      <div className="flex items-center gap-1.5 font-bold text-[#0F2557]">
+                        <a href="tel:+94114361614" className="hover:text-[#DC2626] transition-colors">011 436 1614</a>
+                        <span className="text-slate-300">/</span>
+                        <a href="tel:+94114361615" className="hover:text-[#DC2626] transition-colors">1615</a>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-3 gap-2">
                       <a
-                        href="tel:+94114361614"
-                        className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#0F2557] hover:bg-[#0B1B3D] text-white text-xs font-bold active:scale-95 transition-all shadow-xs"
+                        href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                        className="flex items-center justify-center gap-1 min-h-[44px] py-2 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0B1B3D] text-xs font-semibold active:scale-98 transition-colors text-center leading-tight truncate"
                         title="Call Hotline: 011 436 1614"
                       >
-                        <Phone className="w-3.5 h-3.5 text-[#FCA5A5] shrink-0" />
-                        <span>011 436 1614</span>
+                        <Phone className="w-3.5 h-3.5 shrink-0 text-[#0F2557]" />
+                        <span className="truncate">Call Us</span>
                       </a>
+
                       <a
-                        href="tel:+94114361615"
-                        className="min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#0F2557] hover:bg-[#0B1B3D] text-white text-xs font-bold active:scale-95 transition-all shadow-xs"
-                        title="Call Hotline: 011 436 1615"
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1 min-h-[44px] py-2 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0B1B3D] text-xs font-semibold active:scale-98 transition-colors text-center leading-tight truncate"
+                        title="WhatsApp Operations: 077 763 8087"
                       >
-                        <Phone className="w-3.5 h-3.5 text-[#FCA5A5] shrink-0" />
-                        <span>011 436 1615</span>
+                        <MessageSquare className="w-3.5 h-3.5 shrink-0 text-[#16A34A]" />
+                        <span className="truncate">WhatsApp</span>
                       </a>
+
+                      <Link
+                        href="/contact#quote"
+                        prefetch={true}
+                        onClick={closeDrawerForNavigation}
+                        className="flex items-center justify-center gap-1 min-h-[44px] py-2 px-2 rounded-lg bg-[#0F2557] hover:bg-[#0B1B3D] text-white text-xs font-bold shadow-xs active:scale-98 transition-colors text-center leading-tight truncate"
+                        title="Free Quote"
+                      >
+                        <span className="truncate">Free Quote</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0 text-white" />
+                      </Link>
                     </div>
                   </div>
                 </motion.div>
