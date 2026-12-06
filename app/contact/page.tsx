@@ -312,22 +312,6 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                   </div>
                 </div>
               </div>
-
-              {/* Map Card */}
-              <div className="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 overflow-hidden">
-                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-100">
-                  <iframe
-                    title="Target Environmental Services Location"
-                    src="https://maps.google.com/maps?q=Jethawana%20Road,%20Colombo,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="w-full h-full"
-                  />
-                </div>
-              </div>
             </div>
 
             {/* Comprehensive Booking & Quote Form (Right) */}
@@ -556,16 +540,16 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-[#22C55E] hover:bg-[#16A34A] shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60"
+                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-lg font-bold text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60"
                     >
-                      <MessageSquare className="w-4 h-4 text-white" />
+                      <MessageSquare className="w-4 h-4 text-[#4ADE80]" />
                       <span>{isSubmitting ? "Registering Quote..." : hasWa ? "Send via WhatsApp & Get Quote ID" : "Submit Quote Request"}</span>
                     </button>
                     <button
                       type="button"
                       disabled={isSubmitting}
                       onClick={handleEmailSend}
-                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-xl font-semibold text-[#0F2557] bg-[#F8FAFC] hover:bg-[#E2EAF8] border border-[#0F2557]/20 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98 disabled:opacity-60"
+                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-lg font-semibold text-[#0F2557] bg-[#F8FAFC] hover:bg-slate-100 border border-slate-300 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98 disabled:opacity-60"
                     >
                       <Mail className="w-4 h-4 text-[#0F2557]" />
                       <span>Generate Quote Summary</span>
@@ -573,15 +557,15 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                   </div>
 
                   {submitted && (
-                    <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center justify-between gap-2.5">
+                    <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
                         <span>Quotation registered with Reference ID: <strong>{modalData?.referenceId || "Confirmed"}</strong></span>
                       </div>
                       <button
                         type="button"
                         onClick={() => setIsModalOpen(true)}
-                        className="text-[11px] font-bold text-[#0F2557] underline hover:text-[#0B1B3D]"
+                        className="min-h-[36px] px-2.5 py-1 text-xs font-bold text-[#0F2557] underline hover:text-[#0B1B3D]"
                       >
                         View Summary
                       </button>

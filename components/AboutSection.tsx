@@ -69,7 +69,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
                 <div className="pt-3">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-all duration-150 active:scale-98"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-lg font-bold text-xs sm:text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors duration-150 active:scale-98"
                   >
                     <span>Read Our Full Story &amp; Leadership</span>
                     <ArrowRight className="w-4 h-4" />
@@ -122,10 +122,9 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
 
             {/* Founder Bio & Credentials */}
             <div className="flex-1 text-center md:text-left space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F2557] border border-[#E2E8F0] text-xs font-bold">
-                <Award className="w-4 h-4 text-[#DC2626]" />
-                <span>Executive Leadership</span>
-              </div>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block">
+                Executive Leadership
+              </span>
 
               <div>
                 <h3 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] font-heading">
@@ -164,7 +163,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
             <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3 border border-[#E2E8F0]">
               <ShieldCheck className="w-5 h-5 text-[#0F2557]" />
             </div>
-            <h4 className="font-bold text-[#0B1B3D] text-sm mb-1.5">100% Police Vetted Personnel</h4>
+            <h3 className="font-bold text-[#0B1B3D] text-sm mb-1.5">100% Police Vetted Personnel</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Every cleaner is a direct full-time employee with verified identity, police clearance, and liability insurance coverage.
             </p>
@@ -174,7 +173,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
             <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3 border border-[#E2E8F0]">
               <Leaf className="w-5 h-5 text-[#16A34A]" />
             </div>
-            <h4 className="font-bold text-[#0B1B3D] text-sm mb-1.5">Child &amp; Pet-Safe Botanical Formulations</h4>
+            <h3 className="font-bold text-[#0B1B3D] text-sm mb-1.5">Child &amp; Pet-Safe Botanical Formulations</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               We exclusively deploy biodegradable, non-toxic detergents without corrosive bleaches or respiratory irritants.
             </p>
@@ -184,7 +183,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
             <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3 border border-[#E2E8F0]">
               <HeartHandshake className="w-5 h-5 text-[#DC2626]" />
             </div>
-            <h4 className="font-bold text-[#0B1B3D] text-sm mb-1.5">24-Hour Supervisor Guarantee</h4>
+            <h3 className="font-bold text-[#0B1B3D] text-sm mb-1.5">24-Hour Supervisor Guarantee</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               If any agreed area in your scope falls short, our supervisor dispatches a re-clean team within 24 hours at zero extra charge.
             </p>
@@ -209,7 +208,7 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
           <button
             type="button"
             onClick={() => setIsTenderModalOpen(true)}
-            className="shrink-0 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98"
+            className="shrink-0 min-h-[44px] px-6 py-3 rounded-lg font-bold text-xs sm:text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-sm transition-colors flex items-center justify-center gap-2 active:scale-98"
           >
             <FileText className="w-4 h-4 text-white" />
             <span>Request Corporate Tender Dossier</span>

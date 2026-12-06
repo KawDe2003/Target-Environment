@@ -174,8 +174,8 @@ export default function Footer() {
               </span>
               <p className="text-white font-bold">{SITE_CONFIG.contact.workingHours}</p>
               <div className="mt-2.5 pt-2.5 border-t border-slate-800 flex items-center justify-between">
-                <span className="text-[11px] text-[#16A34A] font-semibold">● Operating Daily</span>
-                <Link href="/contact" className="text-[#DC2626] hover:underline font-bold text-[11px]">
+                <span className="text-[11px] text-[#4ADE80] font-semibold">● Operating Daily</span>
+                <Link href="/contact#quote" className="text-[#FCA5A5] hover:text-white hover:underline font-bold text-[11px]">
                   Book Shift
                 </Link>
               </div>
@@ -204,7 +204,7 @@ export default function Footer() {
               Privacy Policy
             </Link>
             <span className="text-slate-700">|</span>
-            <Link href="/pricing" className="text-[#DC2626] hover:underline font-bold">
+            <Link href="/pricing" className="text-[#FCA5A5] hover:text-white hover:underline font-bold">
               Get a Free Quote
             </Link>
           </div>
