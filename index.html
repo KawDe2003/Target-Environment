@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Target Environmental Services | Cleaning in Colombo since 1999</title>
+  <meta name="description" content="Target Environmental Services cleans homes, offices, airports, hospitals, ministries, and universities in Colombo. 550+ permanent staff since 1999. Call 011 436 1614.">
+  <meta name="theme-color" content="#0F2557">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230F2557'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23D7262E' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23D7262E'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Target Environmental Services",
+    "foundingDate": "1999",
+    "telephone": "+94114361614",
+    "email": "target@sltnet.lk",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No. 38 Jethawana Road, Grandpass",
+      "addressLocality": "Colombo",
+      "postalCode": "01400",
+      "addressCountry": "LK"
+    },
+    "areaServed": "Colombo, Sri Lanka"
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0F2557;
+      --deep: #0A1A3F;
+      --red: #D7262E;
+      --red-hover: #B01E25;
+      --mist: #F4F7FB;
+      --ink: #0E1526;
+      --white: #ffffff;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --nav-h: 76px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--white);
+      color-scheme: light;
+    }
+    body.lock { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, .stat-value, .btn, .nav-panel a, .card-index, .faq-btn, .marquee li {
+      font-family: Manrope, Inter, sans-serif;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 3px;
+    }
+    .hero :focus-visible,
+    #why :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: var(--white);
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      z-index: 80;
+      transform: translateY(-150%);
+      background: var(--red);
+      color: var(--white);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip:focus { transform: none; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+    @media (min-width: 720px) {
+      .wrap { width: min(var(--max), calc(100% - 4rem)); }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--white);
+    }
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(14, 21, 38, 0.1);
+      opacity: 0;
+      transition: opacity 0.45s var(--ease);
+    }
+    .site-header.is-scrolled::after { opacity: 1; }
+    .nav-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--nav-h);
+      gap: 1rem;
+    }
+    .logo-link { display: flex; align-items: center; flex: none; }
+    .logo-link img { height: 44px; width: auto; }
+    .nav-toggle {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--navy);
+      transition: transform 0.45s var(--ease);
+    }
+    .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+    .nav-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.4rem 0 1rem;
+      background: var(--white);
+      border-top: 1px solid rgba(14, 21, 38, 0.08);
+      box-shadow: 0 18px 32px rgba(14, 21, 38, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .nav-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      pointer-events: auto;
+    }
+    .nav-panel a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--navy);
+      padding: 0.7rem 0;
+    }
+    .nav-cta {
+      align-self: flex-start;
+      margin-top: 0.35rem;
+    }
+
+    @media (min-width: 860px) {
+      .nav-toggle { display: none; }
+      .nav-panel {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.35rem;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+      }
+      .nav-panel a { padding: 0; font-size: 0.95rem; }
+      .nav-cta { margin-top: 0; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--red-hover); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+    .btn-ghost:hover { background: var(--white); color: var(--navy); }
+    .btn-block { width: 100%; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: calc(100svh - var(--nav-h));
+      background: var(--navy);
+      color: var(--white);
+      overflow: hidden;
+    }
+    @supports (height: 100dvh) {
+      .hero { min-height: calc(100dvh - var(--nav-h)); }
+    }
+    .hero-media { position: absolute; inset: 0; }
+    .hero-img {
+      position: absolute;
+      left: 0;
+      top: -12%;
+      width: 100%;
+      height: 124%;
+      object-fit: cover;
+      transform: scale(1.1);
+      animation: settle 1.5s var(--ease) forwards;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--navy);
+      opacity: 0.74;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 4.5rem 0 3.5rem;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .draw, .bar {
+      display: block;
+      width: 2.25rem;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left center;
+      flex: none;
+    }
+    .draw { animation: draw 0.8s var(--ease) 0.12s forwards; }
+    [data-reveal].in .bar { animation: draw 0.7s var(--ease) forwards; }
+    .hero h1 {
+      margin-top: 1rem;
+      font-size: clamp(2.4rem, 7.2vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+    .mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .rise {
+      display: block;
+      transform: translateY(110%);
+      animation: rise 0.95s var(--ease) forwards;
+    }
+    .mask:nth-child(2) .rise { animation-delay: 0.1s; }
+    .mask:nth-child(3) .rise { animation-delay: 0.2s; }
+    .hero-lede {
+      max-width: 36rem;
+      margin-top: 1.35rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    @keyframes rise { to { transform: translateY(0); } }
+    @keyframes draw { to { transform: scaleX(1); } }
+    @keyframes settle { to { transform: scale(1); } }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    [data-reveal].in {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+
+    section { padding: 5.25rem 0; }
+    @media (min-width: 900px) {
+      section { padding: 7.25rem 0; }
+      .hero-content { padding: 6rem 0 4.5rem; }
+    }
+    .section-head { max-width: 40rem; }
+    .section-head h2, #why h2, #quote h2 {
+      margin-top: 0.9rem;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .section-intro {
+      max-width: 38rem;
+      margin-top: 1rem;
+      color: rgba(14, 21, 38, 0.78);
+    }
+
+    .stats { padding: 3.5rem 0; }
+    @media (min-width: 900px) { .stats { padding: 4.5rem 0; } }
+    .stats-grid {
+      display: grid;
+      gap: 2.25rem;
+    }
+    @media (min-width: 700px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    }
+    .stat-value {
+      font-size: clamp(2.6rem, 5vw, 3.75rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label { margin-top: 0.45rem; }
+
+    #services { background: var(--mist); }
+    .cards {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.75rem;
+    }
+    @media (min-width: 720px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 1020px) {
+      .cards { grid-template-columns: repeat(12, 1fr); }
+      .card { grid-column: span 4; }
+      .card:nth-child(7) { grid-column: 5 / span 4; }
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-height: 100%;
+      padding: 1.5rem 1.4rem 1.6rem;
+      background: var(--white);
+      border: 1px solid rgba(14, 21, 38, 0.08);
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.45s var(--ease);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .card-index {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+    }
+    .arrow {
+      color: var(--red);
+      transition: transform 0.45s var(--ease);
+    }
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .card p { color: rgba(14, 21, 38, 0.78); font-size: 0.98rem; }
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-4px); }
+      .card:hover .arrow { transform: translateX(4px); }
+    }
+    .card:focus-visible { transform: translateY(-4px); }
+    .card:focus-visible .arrow { transform: translateX(4px); }
+
+    #why { background: var(--navy); color: var(--white); }
+    .why-grid { display: grid; gap: 2.75rem; }
+    @media (min-width: 900px) {
+      .why-grid { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; align-items: start; }
+    }
+    #why .section-intro { color: rgba(255, 255, 255, 0.84); }
+    .reasons { list-style: none; margin: 0; padding: 0; }
+    .reasons li { padding: 1.2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .reasons li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .reasons h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .reasons p { margin-top: 0.3rem; color: rgba(255, 255, 255, 0.84); }
+
+    .marquee {
+      margin-top: 2.75rem;
+      overflow: hidden;
+      background: var(--mist);
+      border-block: 1px solid rgba(14, 21, 38, 0.06);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 48s linear infinite;
+    }
+    .marquee:hover .marquee-track,
+    .marquee:focus-within .marquee-track { animation-play-state: paused; }
+    .marquee ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .marquee li {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      padding: 1.25rem 2.25rem 1.25rem 0;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .marquee li::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      flex: none;
+    }
+
+    #faq { background: var(--mist); }
+    .faq-list {
+      max-width: 760px;
+      margin: 2.75rem auto 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .faq {
+      background: var(--white);
+      border: 1px solid rgba(14, 21, 38, 0.08);
+      border-radius: 16px;
+    }
+    .faq h3 { margin: 0; }
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 1.15rem 1.25rem;
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+    }
+    .faq-btn svg {
+      flex: none;
+      color: var(--red);
+      transition: transform 0.5s var(--ease);
+    }
+    .faq.open .faq-btn svg { transform: rotate(180deg); }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s var(--ease);
+    }
+    .faq.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel-inner { overflow: hidden; min-height: 0; }
+    .faq-panel-inner p {
+      padding: 0 1.25rem 1.2rem;
+      color: rgba(14, 21, 38, 0.8);
+    }
+
+    .quote-grid { display: grid; gap: 2.5rem; }
+    @media (min-width: 900px) {
+      .quote-grid { grid-template-columns: 0.85fr 1.15fr; gap: 4rem; align-items: start; }
+    }
+    .contact-list {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .contact-list a { color: var(--navy); font-weight: 600; }
+    .form-card {
+      background: var(--mist);
+      border: 1px solid rgba(14, 21, 38, 0.06);
+      border-radius: 20px;
+      padding: 1.25rem;
+    }
+    @media (min-width: 700px) {
+      .form-card { padding: 2rem; }
+    }
+    .form { display: grid; gap: 1rem; }
+    .form-row { display: grid; gap: 1rem; }
+    @media (min-width: 700px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .optional { font-weight: 500; color: rgba(14, 21, 38, 0.62); }
+    input, select, textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid rgba(14, 21, 38, 0.16);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
+      min-height: 48px;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    .form-note {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: rgba(14, 21, 38, 0.72);
+    }
+
+    .site-footer {
+      background: var(--deep);
+      color: var(--white);
+      padding: 4.5rem 0 1.5rem;
+    }
+    .footer-grid { display: grid; gap: 2rem; }
+    @media (min-width: 800px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+    }
+    .site-footer h2 {
+      margin-top: 0.9rem;
+      font-size: 1.65rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .site-footer p { margin-top: 0.75rem; color: rgba(255, 255, 255, 0.82); }
+    .site-footer h3 { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+    .site-footer ul { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+    .site-footer a { text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .legal {
+      margin-top: 2.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .rise, .draw, .bar, .hero-img, [data-reveal], .nav-panel, .card, .arrow {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .nav-panel { pointer-events: auto; }
+      .marquee { overflow: visible; }
+      .marquee-track { width: auto; flex-wrap: wrap; }
+      .marquee ul:last-child { display: none; }
+      .marquee ul { flex-wrap: wrap; width: min(var(--max), calc(100% - 2.5rem)); margin-inline: auto; padding: 1rem 0; }
+      .card:hover, .card:focus-visible, .card:hover .arrow, .card:focus-visible .arrow { transform: none !important; }
+    }
+    @media (max-width: 859px) and (prefers-reduced-motion: reduce) {
+      .nav-panel { display: none; }
+      .nav-panel.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="logo-link" href="#top">
+        <img src="logo.png" alt="Target Environmental Services">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="nav-panel" class="nav-panel" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#why">Why us</a>
+        <a href="#clients">Clients</a>
+        <a href="#faq">FAQ</a>
+        <a href="tel:+94114361614">011 436 1614</a>
+        <a class="btn nav-cta" href="#quote">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-media">
+        <img class="hero-img" src="images/hero.jpg" alt="" onerror="this.remove()">
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <p class="eyebrow"><span class="draw" aria-hidden="true"></span> Colombo · Since 1999</p>
+        <h1>
+          <span class="mask"><span class="rise">Clean spaces.</span></span>
+          <span class="mask"><span class="rise">Trusted by</span></span>
+          <span class="mask"><span class="rise">the nation.</span></span>
+        </h1>
+        <p class="hero-lede">Homes, offices, hospitals, and the buildings Sri Lanka keeps open. Permanent staff, based in Grandpass.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#quote">Request a quote</a>
+          <a class="btn btn-ghost" href="tel:+94114361614">011 436 1614</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" data-reveal aria-label="Company figures">
+      <div class="wrap stats-grid">
+        <div>
+          <p class="stat-value" data-count="27" data-suffix="+">27+</p>
+          <p class="stat-label">Years in service</p>
+        </div>
+        <div>
+          <p class="stat-value" data-count="550" data-suffix="+">550+</p>
+          <p class="stat-label">Permanent staff</p>
+        </div>
+        <div>
+          <p class="stat-value" data-count="24" data-suffix="/7">24/7</p>
+          <p class="stat-label">Cover on critical sites</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" data-reveal aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="bar" aria-hidden="true"></span>
+          <h2 id="services-title">Seven ways we clean.</h2>
+          <p class="section-intro">Each visit is quoted from the space. Choose the work, and we will scope the crew.</p>
+        </div>
+        <div class="cards">
+          <a class="card" href="#quote" data-service="Residential">
+            <span class="card-top"><span class="card-index">01</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Residential</h3>
+            <p>Apartments and family homes, once or on a schedule. Kitchens, bathrooms, floors, and the surfaces people touch.</p>
+          </a>
+          <a class="card" href="#quote" data-service="Office &amp; Commercial">
+            <span class="card-top"><span class="card-index">02</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Office &amp; Commercial</h3>
+            <p>Desks, receptions, pantries, and washrooms, finished before the building opens or after it closes.</p>
+          </a>
+          <a class="card" href="#quote" data-service="Deep">
+            <span class="card-top"><span class="card-index">03</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Deep</h3>
+            <p>Behind appliances, inside cupboards, and through the grout. A reset, not a wipe-down.</p>
+          </a>
+          <a class="card" href="#quote" data-service="Move-In/Out">
+            <span class="card-top"><span class="card-index">04</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Move-In/Out</h3>
+            <p>Handover cleans for tenants, landlords, and property managers. Cabinets, appliances, glass, and floors.</p>
+          </a>
+          <a class="card" href="#quote" data-service="Carpet &amp; Upholstery">
+            <span class="card-top"><span class="card-index">05</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Carpet &amp; Upholstery</h3>
+            <p>Hot-water extraction for carpets, sofas, and mattresses. Soil, stains, and the damp that settles in Colombo.</p>
+          </a>
+          <a class="card" href="#quote" data-service="Post-Construction">
+            <span class="card-top"><span class="card-index">06</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Post-Construction</h3>
+            <p>Plaster dust, paint film, and cement haze lifted off new floors, glass, and fittings for handover.</p>
+          </a>
+          <a class="card" href="#quote" data-service="Disinfection">
+            <span class="card-top"><span class="card-index">07</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Disinfection</h3>
+            <p>Room and touch-point sanitizing for clinics, wards, schools, and workplaces that stay open.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" data-reveal aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <h2 id="why-title">Built for buildings that stay open.</h2>
+          <p class="section-intro">Crews are employed, trained, and supervised. The same standard runs from a Colombo home to a national facility.</p>
+        </div>
+        <ul class="reasons">
+          <li>
+            <h3>Permanent staff</h3>
+            <p>550+ people on the payroll, assigned to sites rather than gathered for a single job.</p>
+          </li>
+          <li>
+            <h3>Institutions already on contract</h3>
+            <p>Airport terminals, hospitals, ministries, and university campuses trust the work to continue.</p>
+          </li>
+          <li>
+            <h3>Here since 1999</h3>
+            <p>Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14.</p>
+          </li>
+          <li>
+            <h3>A result you can inspect</h3>
+            <p>Supervisors stay with the work. If a scoped area is missed, we return and re-clean it.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="clients" data-reveal aria-labelledby="clients-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="bar" aria-hidden="true"></span>
+          <h2 id="clients-title">Names on the contract.</h2>
+          <p class="section-intro">Ongoing work for organisations that cannot pause for a clean.</p>
+        </div>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <ul>
+            <li>Airport &amp; Aviation Services</li>
+            <li>Ministry of Public Administration</li>
+            <li>Department of Pensions</li>
+            <li>Sri Jayewardenepura General Hospital</li>
+            <li>Milco</li>
+            <li>Highland</li>
+            <li>Rajarata University</li>
+            <li>South Eastern University</li>
+            <li>Welisara Hospital</li>
+            <li>Colombo Municipal Council</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Airport &amp; Aviation Services</li>
+            <li>Ministry of Public Administration</li>
+            <li>Department of Pensions</li>
+            <li>Sri Jayewardenepura General Hospital</li>
+            <li>Milco</li>
+            <li>Highland</li>
+            <li>Rajarata University</li>
+            <li>South Eastern University</li>
+            <li>Welisara Hospital</li>
+            <li>Colombo Municipal Council</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" data-reveal aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="bar" aria-hidden="true"></span>
+          <h2 id="faq-title">Before you book.</h2>
+        </div>
+        <div class="faq-list">
+          <article class="faq">
+            <h3>
+              <button class="faq-btn" type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
+                <span>How do I receive a quotation?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" aria-hidden="true" inert>
+              <div class="faq-panel-inner">
+                <p>Quotations follow the property, the size, and the scope. Homes are priced from the layout. Commercial sites receive an itemised proposal after a visit. There are no hidden fees.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq">
+            <h3>
+              <button class="faq-btn" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+                <span>How far ahead should I book?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" aria-hidden="true" inert>
+              <div class="faq-panel-inner">
+                <p>A day or two is enough to hold a morning or afternoon. Same-day crews are often free for an urgent handover, depending on who is already deployed.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq">
+            <h3>
+              <button class="faq-btn" type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+                <span>Are the products safe around children and pets?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" aria-hidden="true" inert>
+              <div class="faq-panel-inner">
+                <p>We do not use harsh chlorine bleach or caustic aerosols. The formulations are biodegradable and chosen for homes with children, older people, and pets.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq">
+            <h3>
+              <button class="faq-btn" type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+                <span>Where do you work?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" aria-hidden="true" inert>
+              <div class="faq-panel-inner">
+                <p>From No. 38, Jethawana Road, Grandpass, Colombo 14, across Colombo 1–15 and greater Colombo, including Dehiwala, Nugegoda, Rajagiriya, and Battaramulla. Institutional contracts run further afield.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq">
+            <h3>
+              <button class="faq-btn" type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+                <span>What if something is missed?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" aria-hidden="true" inert>
+              <div class="faq-panel-inner">
+                <p>Tell the supervisor within 24 hours. We re-clean that part of the agreed scope at no charge.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq">
+            <h3>
+              <button class="faq-btn" type="button" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6">
+                <span>Do I need to supply equipment?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6" aria-hidden="true" inert>
+              <div class="faq-panel-inner">
+                <p>No. Crews arrive with commercial vacuums, cloths, and the products for the job. If you want us to use something you already keep, say so.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" data-reveal aria-labelledby="quote-title">
+      <div class="wrap quote-grid">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <h2 id="quote-title">Request a quotation.</h2>
+          <p class="section-intro">Tell us the space. The price follows the work, not a flat menu. This opens WhatsApp with your details.</p>
+          <ul class="contact-list">
+            <li><a href="tel:+94114361614">011 436 1614</a></li>
+            <li><a href="mailto:target@sltnet.lk">target@sltnet.lk</a></li>
+            <li>No. 38, Jethawana Road, Grandpass, Colombo 14</li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <form class="form" id="quote-form" action="https://wa.me/94777638087" method="get">
+            <div class="form-row">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+              </div>
+            </div>
+            <div>
+              <label for="email">Email <span class="optional">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email">
+            </div>
+            <div>
+              <label for="service">Service</label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Select a service</option>
+                <option>Residential</option>
+                <option>Office &amp; Commercial</option>
+                <option>Deep</option>
+                <option>Move-In/Out</option>
+                <option>Carpet &amp; Upholstery</option>
+                <option>Post-Construction</option>
+                <option>Disinfection</option>
+              </select>
+            </div>
+            <div>
+              <label for="details">Property details</label>
+              <textarea id="details" name="details" required placeholder="Address, size, and when you need us"></textarea>
+            </div>
+            <button class="btn btn-block" type="submit">Send on WhatsApp</button>
+            <p class="form-note">Opens a chat with +94 77 763 8087. Nothing is stored on this page.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-reveal>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <span class="bar" aria-hidden="true"></span>
+          <h2>Target Environmental Services</h2>
+          <p>Cleaning for homes, offices, and national facilities. Established in 1999 in Colombo.</p>
+        </div>
+        <div>
+          <h3>Visit</h3>
+          <ul>
+            <li>No. 38, Jethawana Road</li>
+            <li>Grandpass, Colombo 14</li>
+            <li>Sri Lanka</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+94114361614">011 436 1614</a></li>
+            <li><a href="mailto:target@sltnet.lk">target@sltnet.lk</a></li>
+            <li><a href="#quote">Request a quote</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">© 2026 Target Environmental Services. Colombo, Sri Lanka.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var easeX1 = 0.16, easeY1 = 1, easeX2 = 0.3, easeY2 = 1;
+      var header = document.querySelector(".site-header");
+      var toggle = document.querySelector(".nav-toggle");
+      var panel = document.getElementById("nav-panel");
+      var mq = window.matchMedia("(max-width: 859px)");
+      var heroImg = document.querySelector(".hero-img");
+      var hero = document.querySelector(".hero");
+      var heroReady = reduce;
+      var counted = false;
+
+      function bez(t, a, b) {
+        var u = 1 - t;
+        return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t;
+      }
+      function bezD(t, a, b) {
+        var u = 1 - t;
+        return 3 * u * u * a + 6 * u * t * (b - a) + 3 * t * t * (1 - b);
+      }
+      function ease(t) {
+        var s = t, i;
+        for (i = 0; i < 6; i++) {
+          var x = bez(s, easeX1, easeX2) - t;
+          var dx = bezD(s, easeX1, easeX2);
+          if (Math.abs(dx) < 1e-6) break;
+          s -= x / dx;
+        }
+        if (s < 0) s = 0;
+        if (s > 1) s = 1;
+        return bez(s, easeY1, easeY2);
+      }
+
+      function setMenu(open) {
+        if (!mq.matches) {
+          panel.classList.remove("open");
+          panel.inert = false;
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Menu");
+          document.body.classList.remove("lock");
+          return;
+        }
+        panel.classList.toggle("open", open);
+        panel.inert = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+        document.body.classList.toggle("lock", open);
+      }
+
+      if (mq.matches) panel.inert = true;
+      else panel.inert = false;
+
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") !== "true";
+        setMenu(open);
+        if (open) {
+          var first = panel.querySelector("a");
+          if (first) first.focus();
+        }
+      });
+
+      panel.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setMenu(false); });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+
+      mq.addEventListener("change", function () { setMenu(false); });
+
+      function parallax() {
+        if (!heroReady || reduce || !heroImg || !heroImg.isConnected) return;
+        var traveled = Math.min(Math.max(-hero.getBoundingClientRect().top, 0), hero.offsetHeight);
+        heroImg.style.transform = "translate3d(0," + (traveled * 0.22) + "px,0) scale(1)";
+      }
+
+      if (heroImg && !reduce) {
+        heroImg.addEventListener("animationend", function () {
+          heroReady = true;
+          parallax();
+        }, { once: true });
+        setTimeout(function () {
+          heroReady = true;
+          parallax();
+        }, 1600);
+      }
+
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          header.classList.toggle("is-scrolled", window.scrollY > 8);
+          parallax();
+          ticking = false;
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      function runCounts() {
+        if (counted) return;
+        counted = true;
+        document.querySelectorAll("[data-count]").forEach(function (el) {
+          var target = Number(el.getAttribute("data-count"));
+          var suffix = el.getAttribute("data-suffix") || "";
+          if (reduce) {
+            el.textContent = target + suffix;
+            return;
+          }
+          var start = performance.now();
+          function tick(now) {
+            var t = Math.min(1, (now - start) / 1100);
+            el.textContent = Math.round(target * ease(t)) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          el.textContent = "0" + suffix;
+          requestAnimationFrame(tick);
+        });
+      }
+
+      var reveals = document.querySelectorAll("[data-reveal]");
+      if (reduce || !("IntersectionObserver" in window)) {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+        runCounts();
+      } else {
+        document.querySelectorAll("[data-count]").forEach(function (el) {
+          el.textContent = "0" + (el.getAttribute("data-suffix") || "");
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in");
+            if (entry.target.classList.contains("stats")) runCounts();
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+
+      document.querySelectorAll(".faq").forEach(function (item) {
+        var btn = item.querySelector(".faq-btn");
+        var region = item.querySelector(".faq-panel");
+        btn.addEventListener("click", function () {
+          var willOpen = !item.classList.contains("open");
+          document.querySelectorAll(".faq.open").forEach(function (openItem) {
+            openItem.classList.remove("open");
+            openItem.querySelector(".faq-btn").setAttribute("aria-expanded", "false");
+            var openRegion = openItem.querySelector(".faq-panel");
+            openRegion.setAttribute("aria-hidden", "true");
+            openRegion.inert = true;
+          });
+          if (willOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+            region.setAttribute("aria-hidden", "false");
+            region.inert = false;
+          }
+        });
+      });
+
+      document.querySelectorAll(".card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          var select = document.getElementById("service");
+          if (select && card.dataset.service) select.value = card.dataset.service;
+        });
+      });
+
+      document.getElementById("quote-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!this.reportValidity()) return;
+        var data = new FormData(this);
+        var lines = [
+          "Hello Target Environmental Services,",
+          "",
+          "I would like a quotation.",
+          "",
+          "Name: " + String(data.get("name")).trim(),
+          "Phone: " + String(data.get("phone")).trim()
+        ];
+        var email = String(data.get("email") || "").trim();
+        if (email) lines.push("Email: " + email);
+        lines.push("Service: " + String(data.get("service")).trim());
+        lines.push("Details: " + String(data.get("details")).trim().slice(0, 800));
+        var url = "https://wa.me/94777638087?text=" + encodeURIComponent(lines.join("\n"));
+        var opened = window.open(url, "_blank", "noopener,noreferrer");
+        if (!opened) window.location.href = url;
+      });
+    })();
+  </script>
+</body>
+</html>
