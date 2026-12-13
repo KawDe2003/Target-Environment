@@ -23,7 +23,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 export const metadata: Metadata = {
   title: "About Us | Target Environmental Services Company (Pvt) Ltd. Colombo",
   description:
-    "Established in 1999. Target Environmental Services Company (Pvt) Ltd., founded by Mr. Sidath Rathnayake. Over 550+ police-vetted staff delivering eco-friendly commercial, hospital, and residential cleaning across Colombo 14 and Sri Lanka.",
+    "Established in 1999. Target Environmental Services Company (Pvt) Ltd., founded by Mr. Sidath Rathnayake. Over 550+ vetted staff delivering eco-friendly commercial, hospital, and residential cleaning across Colombo 14 and Sri Lanka.",
   keywords: [
     "Target Environmental Services",
     "Target Environmental Services Company Pvt Ltd",
@@ -82,7 +82,7 @@ export default function AboutPage() {
             About Target Environmental Services
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Established in 1999. Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14, delivering hospital-grade, eco-conscious cleaning standards across Colombo residencies and nationwide facilities.
+            Established in 1999 at No. 38, Jethawana Road, Grandpass, Colombo 14. Our 550+ permanent, vetted team delivers hospital-grade, eco-conscious cleaning across Colombo and Greater Colombo.
           </p>
         </div>
       </section>
