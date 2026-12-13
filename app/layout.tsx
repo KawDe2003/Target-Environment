@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Sora, Work_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,20 +8,6 @@ import BackToTop from "@/components/BackToTop";
 import RouteProgressBar from "@/components/RouteProgressBar";
 import FullScreenLoader from "@/components/FullScreenLoader";
 import { SITE_CONFIG } from "@/lib/config";
-
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-sora",
-  display: "swap",
-  weight: ["500", "600", "700", "800"],
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  variable: "--font-worksans",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
 
@@ -189,8 +174,14 @@ export default function RootLayout({
   const isDevMode = process.env.NODE_ENV !== "production";
 
   return (
-    <html lang="en" className={`scroll-smooth ${sora.variable} ${workSans.variable}`}>
+    <html lang="en" className="scroll-smooth">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
