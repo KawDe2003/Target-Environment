@@ -138,40 +138,24 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
 
   return (
     <div className="bg-white rounded-2xl p-4 sm:p-10 shadow-md border border-[#E2E8F0]">
-      <div className="mb-6 sm:mb-8">
-        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
+      <div className="mb-6">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-1">
           Quick Inquiry Desk
         </span>
-        <h3 className="text-lg sm:text-2xl font-black text-[#0B1B3D] font-heading">
-          Get Your Free Custom Cleaning Quote
+        <h3 className="text-lg sm:text-2xl font-bold text-[#0B1B3D] font-heading">
+          Get Your Free Cleaning Quote
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 mt-1">
-          Complete the details below to request a tailored quote for your property in Colombo.
+          {SITE_CONFIG.contact.coverageSummary}
         </p>
-
-        {/* Step Flow Bar */}
-        <div className="mt-4 sm:mt-6 grid grid-cols-3 gap-1.5 sm:gap-2 text-center text-[10px] sm:text-xs">
-          <div className="p-2 rounded-xl bg-[#F8FAFC] text-[#0F2557] font-bold flex items-center justify-center gap-1.5 border border-[#E2E8F0]">
-            <span className="w-5 h-5 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-[10px]">1</span>
-            <span>Property &amp; Service</span>
-          </div>
-          <div className="p-2 rounded-xl bg-[#F8FAFC] text-[#0F2557] font-bold flex items-center justify-center gap-1.5 border border-[#E2E8F0]">
-            <span className="w-5 h-5 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-[10px]">2</span>
-            <span>Location &amp; Date</span>
-          </div>
-          <div className="p-2 rounded-xl bg-[#F8FAFC] text-[#0F2557] font-bold flex items-center justify-center gap-1.5 border border-[#E2E8F0]">
-            <span className="w-5 h-5 rounded-full bg-[#0F2557] text-white flex items-center justify-center text-[10px]">3</span>
-            <span>Confirm &amp; Send</span>
-          </div>
-        </div>
       </div>
 
-      <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <form onSubmit={handleWhatsAppSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Service Needed */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-service">
-              1. Cleaning Service Needed
+              Service Needed
             </label>
             <select
               id="quote-service"
@@ -185,64 +169,6 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
                 </option>
               ))}
             </select>
-          </div>
-
-          {/* Property Type */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-prop">
-              2. Property Type
-            </label>
-            <select
-              id="quote-prop"
-              value={formData.propertyType}
-              onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
-            >
-              <option value="Apartment / High-Rise Condo">Apartment / High-Rise Condo</option>
-              <option value="Independent House / Villa">Independent House / Villa</option>
-              <option value="Corporate Office">Corporate Office Suite</option>
-              <option value="Retail / Commercial Space">Retail / Commercial Space</option>
-              <option value="Hospital / Healthcare Facility">Hospital / Healthcare Facility</option>
-              <option value="University / School Campus">University / School Campus</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {/* Approximate Size */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-size">
-              Size / Layout
-            </label>
-            <select
-              id="quote-size"
-              value={formData.propertySize}
-              onChange={(e) => setFormData({ ...formData, propertySize: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
-            >
-              <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
-              <option value="2 Bedrooms">2 Bedrooms</option>
-              <option value="3 Bedrooms">3 Bedrooms</option>
-              <option value="4+ Bedrooms / Large House">4+ Bedrooms / Large House</option>
-              <option value="Under 1,500 sq ft Office">Office Under 1,500 sq ft</option>
-              <option value="1,500 - 4,000 sq ft Office">Office 1,500 – 4,000 sq ft</option>
-              <option value="4,000+ sq ft Commercial">Commercial 4,000+ sq ft</option>
-              <option value="Large Campus / Facility">Large Campus / Complex</option>
-            </select>
-          </div>
-
-          {/* Preferred Date */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-date">
-              Preferred Date
-            </label>
-            <input
-              id="quote-date"
-              type="date"
-              value={formData.preferredDate}
-              onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
-            />
           </div>
 
           {/* Suburb Area in Colombo */}
@@ -267,7 +193,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
         </div>
 
         {/* Contact info */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Full Name */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-name">
@@ -319,21 +245,6 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
           />
         </div>
 
-        {/* Live Estimation Preview Strip */}
-        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div>
-            <span className="text-[#0F2557] font-bold block text-sm">
-              Quotation: {selectedService.startingPrice}
-            </span>
-            <span className="text-slate-600 text-[11px] block">
-              Estimated duration: {selectedService.turnaroundTime} • All detergents &amp; equipment provided
-            </span>
-          </div>
-          <span className="shrink-0 px-3 py-1 rounded-full bg-white text-[#0F2557] font-bold text-[11px] border border-[#E2E8F0]">
-            No Advance Deposit Required
-          </span>
-        </div>
-
         {/* Action Buttons */}
         <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <button
@@ -342,17 +253,7 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
             className="flex-1 min-h-[48px] px-6 py-3.5 rounded-lg font-bold text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60 group"
           >
             <MessageSquare className="w-5 h-5 text-[#4ADE80] transition-transform duration-200 group-hover:scale-105" />
-            <span>{isSubmitting ? "Registering..." : hasWa ? "Send Quote via WhatsApp (Instant)" : "Submit Quote Request"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleCopySummary}
-            className="sm:w-auto min-h-[48px] px-4 py-3.5 rounded-lg font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2 text-xs active:scale-98"
-            title="Copy formatted quote text"
-          >
-            {copied ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Copy className="w-4 h-4 text-slate-600" />}
-            <span>{copied ? "Copied!" : "Copy Details"}</span>
+            <span>{isSubmitting ? "Registering..." : hasWa ? "Send via WhatsApp" : "Submit Quote Request"}</span>
           </button>
 
           <button
