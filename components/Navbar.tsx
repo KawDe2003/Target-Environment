@@ -25,7 +25,7 @@ import {
   Users,
   ShieldCheck,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 
 // Structured Service Navigation
 const RESIDENTIAL_SERVICES = [
@@ -223,10 +223,9 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
-  const whatsappUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-    "Hello Target Environmental Services! I would like to inquire about your cleaning services in Colombo."
-  )}`;
+  const whatsappUrl = getWhatsAppUrl(
+    "Hello Target Environmental Services! We would like to inquire about your cleaning services."
+  );
 
   const isServicesActive = pathname.startsWith("/services");
 
@@ -314,159 +313,17 @@ export default function Navbar() {
               Home
             </Link>
 
-            {/* 2. Services Mega-Menu Dropdown (Hover-Intent + Click Toggle + Keyboard) */}
-            <div
-              ref={servicesDropdownRef}
-              className="relative"
-              onMouseEnter={handleServicesEnter}
-              onMouseLeave={handleServicesLeave}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setServicesDropdownOpen((prev) => !prev);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setServicesDropdownOpen((prev) => !prev);
-                  }
-                }}
-                aria-expanded={servicesDropdownOpen}
-                aria-haspopup="true"
-                className={`flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer ${
-                  isServicesActive || servicesDropdownOpen
-                    ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
-                    : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
-                }`}
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    servicesDropdownOpen ? "rotate-180 text-[#DC2626]" : "text-slate-600"
-                  }`}
-                />
-              </button>
-
-              {/* Invisible Hover Bridge (prevents mouseleave when cursor travels to dropdown) */}
-              <div className="absolute top-full left-0 right-0 h-3 pointer-events-auto" />
-
-              {/* Mega-Menu Panel: 100% Solid Opaque Background, z-[60], shadow-2xl */}
-              <AnimatePresence>
-                {servicesDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute top-[calc(100%+6px)] left-[-60px] sm:left-[-100px] lg:left-[-140px] xl:left-[-180px] w-[740px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 z-[60]"
-                    role="menu"
-                    aria-label="Services Mega-Menu"
-                    onMouseEnter={handleServicesEnter}
-                    onMouseLeave={handleServicesLeave}
-                  >
-                  <div className="grid grid-cols-2 gap-7">
-                    {/* Residential Services Column */}
-                    <div>
-                      <div className="flex items-center gap-2 pb-3 mb-3 border-b border-slate-100">
-                        <div className="w-7 h-7 rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0">
-                          <HomeIcon className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-black uppercase tracking-wider text-[#0F2557]">
-                            Residential Cleaning
-                          </p>
-                          <p className="text-[11px] text-slate-500">Homes, apartments &amp; residencies</p>
-                        </div>
-                      </div>
-
-                      <div className="space-y-1">
-                        {RESIDENTIAL_SERVICES.map((s) => (
-                          <Link
-                            key={s.href}
-                            href={s.href}
-                            prefetch={true}
-                            onClick={() => setServicesDropdownOpen(false)}
-                            className="block p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                            role="menuitem"
-                          >
-                            <span className="text-xs font-bold text-[#0B1B3D] group-hover:text-[#DC2626] flex items-center justify-between">
-                              <span>{s.name}</span>
-                              <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-0.5" />
-                            </span>
-                            <span className="text-[11px] text-slate-500 block leading-tight mt-0.5">
-                              {s.desc}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Commercial Services Column */}
-                    <div>
-                      <div className="flex items-center gap-2 pb-3 mb-3 border-b border-slate-100">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#0F2557] flex items-center justify-center shrink-0">
-                          <Building className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-black uppercase tracking-wider text-[#0F2557]">
-                            Commercial &amp; Institutional
-                          </p>
-                          <p className="text-[11px] text-slate-500">Corporate, healthcare &amp; state sites</p>
-                        </div>
-                      </div>
-
-                      <div className="space-y-1">
-                        {COMMERCIAL_SERVICES.map((s) => (
-                          <Link
-                            key={s.href}
-                            href={s.href}
-                            prefetch={true}
-                            onClick={() => setServicesDropdownOpen(false)}
-                            className="block p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                            role="menuitem"
-                          >
-                            <span className="text-xs font-bold text-[#0B1B3D] group-hover:text-[#DC2626] flex items-center justify-between">
-                              <span>{s.name}</span>
-                              <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-0.5" />
-                            </span>
-                            <span className="text-[11px] text-slate-500 block leading-tight mt-0.5">
-                              {s.desc}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Mega-Menu Footer Link */}
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between bg-slate-50 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                    <div className="flex items-center gap-2 text-xs text-slate-600">
-                      <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
-                      <span>550+ Permanent Staff • 100% Eco-Safe Bio Detergents</span>
-                    </div>
-                    <Link
-                      href="/services"
-                      prefetch={true}
-                      onClick={() => setServicesDropdownOpen(false)}
-                      className="text-xs font-extrabold text-[#DC2626] hover:text-[#B91C1C] flex items-center gap-1 group"
-                    >
-                      <span>Explore All 8 Services Hub</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-            </div>
-
-            {/* 3. Service Areas (Direct link to Coverage Map on Homepage) */}
+            {/* 2. Services (Direct clean link) */}
             <Link
-              href="/#service-areas"
+              href="/services"
               prefetch={true}
-              className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50 transition-all duration-150"
+              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
+                isServicesActive
+                  ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
+                  : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
+              }`}
             >
-              Service Areas
+              Services
             </Link>
 
             {/* 4. Packages & Quote */}

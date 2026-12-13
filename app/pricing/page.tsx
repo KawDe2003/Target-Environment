@@ -4,7 +4,6 @@ import Link from "next/link";
 import PricingTable from "@/components/PricingTable";
 import PricingCalculator from "@/components/PricingCalculator";
 import QuoteForm from "@/components/QuoteForm";
-import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: "Cleaning Packages & Free Quotation Request | Target Environmental Services",
@@ -81,9 +80,6 @@ export default function PricingPage() {
 
       {/* Tiered Packages & Feature Matrix moved to bottom */}
       <PricingTable isFullPage />
-
-      {/* Pricing FAQs */}
-      <FaqAccordion showCategoryFilter />
     </main>
   );
 }
