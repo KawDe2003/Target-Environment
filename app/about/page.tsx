@@ -16,7 +16,7 @@ import {
   ArrowRight,
   ArrowLeft,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 import CTASection from "@/components/CTASection";
 import FaqAccordion from "@/components/FaqAccordion";
 
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWaNumber = getCleanWhatsAppNumber();
 
   return (
     <main className="min-h-screen bg-slate-50">

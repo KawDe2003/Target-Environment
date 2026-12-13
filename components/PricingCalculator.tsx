@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { MessageSquare, Check, ArrowRight, Calculator } from "@/components/icons";
-import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
+import { SITE_CONFIG, getWhatsAppUrl, getCleanWhatsAppNumber } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 
 export default function PricingCalculator() {
@@ -41,7 +41,7 @@ export default function PricingCalculator() {
   };
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWaNumber = getCleanWhatsAppNumber();
 
   // Dynamic indicative market price calculation (LKR)
   const calculateIndicativeRange = () => {

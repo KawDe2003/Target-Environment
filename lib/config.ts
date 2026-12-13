@@ -102,8 +102,8 @@ export const SITE_CONFIG = {
     phoneSecondaryRaw: "+94114361615",
     hasRealPhone: true,
     
-    whatsappDisplay: "077 763 8087",
-    whatsappNumber: "+94777638087",
+    whatsappDisplay: "077 788 8637",
+    whatsappNumber: "+94777888637",
     hasRealWhatsApp: true,
     
     email: "target@sltnet.lk",

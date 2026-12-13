@@ -4,7 +4,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, Check, ServiceIcon, MessageSquare } from "@/components/icons";
-import { SERVICES, SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
+import { SERVICES, SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 import Reveal from "@/components/Reveal";
 import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
 
@@ -56,7 +56,7 @@ export default function ServicesGrid({
   });
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWaNumber = getCleanWhatsAppNumber();
 
   // HOME TEASER VIEW: Condensed, fast-scannable 8-grid with link to /services
   if (isHomeTeaser) {

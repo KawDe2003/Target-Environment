@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Get a Free Cleaning Quote in Colombo | Call 011 436 1614",
   description:
-    "Get a fast, transparent cleaning quote in Colombo. Call 011 436 1614 or message WhatsApp 077 763 8087. Free on-site inspection for homes, commercial offices, hospitals, and tenders.",
+    "Get a fast, transparent cleaning quote in Colombo. Call 011 436 1614 or message WhatsApp 077 788 8637. Free on-site inspection for homes, commercial offices, hospitals, and tenders.",
   alternates: { canonical: "https://target-env.vercel.app/contact" },
   openGraph: {
     title: "Get a Free Cleaning Quote in Colombo | Call 011 436 1614",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Get a Free Cleaning Quote in Colombo | Call 011 436 1614",
-    description: "Direct Colombo dispatch desk: 011 436 1614 / WhatsApp 077 763 8087. No hidden fees.",
+    description: "Direct Colombo dispatch desk: 011 436 1614 / WhatsApp 077 788 8637. No hidden fees.",
     images: ["/images/og-preview.png"],
   },
 };

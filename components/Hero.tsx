@@ -21,7 +21,7 @@ const HERO_SLIDES = [
   {
     image: "/images/hero-cleaning-staff-sri-lanka.jpg",
     alt: "Target Environmental Services uniformed cleaning team in Colombo",
-    caption: "550+ Permanent, Police-Vetted Uniformed Crew",
+    caption: "550+ Permanent Uniformed Crew",
   },
   {
     image: "/images/hero-slide-2.jpg",
@@ -75,7 +75,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Our 550+ permanent, <strong className="text-[#0B1B3D] font-semibold">police-vetted</strong> team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
+              Our 550+ permanent team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
             </p>
 
             {/* Primary & Secondary Action Buttons */}
@@ -97,7 +97,7 @@ export default function Hero() {
                 title="Chat on WhatsApp"
               >
                 <MessageSquare className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <span>WhatsApp: 077 763 8087</span>
+                <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
               </a>
             </div>
 

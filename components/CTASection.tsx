@@ -1,11 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { Phone, MessageSquare, ArrowRight, ShieldCheck, CheckCircle } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 
 export default function CTASection() {
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWaNumber = getCleanWhatsAppNumber();
   const whatsappUrl = hasWa
     ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
         "Hello Target Environmental Services! I would like to book a cleaning service in Colombo."

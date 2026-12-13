@@ -4,7 +4,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Building, Users, MapPin, CheckCircle2, Award, ArrowRight, ShieldCheck, Phone, MessageSquare, FileText } from "@/components/icons";
-import { VERIFIED_CLIENTS, SITE_CONFIG } from "@/lib/config";
+import { VERIFIED_CLIENTS, getWhatsAppUrl } from "@/lib/config";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 import InstitutionalTenderModal from "@/components/InstitutionalTenderModal";
 import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
@@ -18,7 +18,7 @@ interface ClientContractsProps {
 
 export default function ClientContracts({
   title = "Our Trusted Client Base & Major Ongoing Contracts",
-  subtitle = "Our 550+ permanent, police-vetted team maintains major national aviation hubs, state ministries, universities, hospitals, and industrial facilities in Sri Lanka.",
+  subtitle = "Our 550+ permanent team maintains major national aviation hubs, state ministries, universities, hospitals, and industrial facilities in Sri Lanka.",
   isHomeView = false,
   hideHeader = false,
 }: ClientContractsProps) {
@@ -248,7 +248,7 @@ export default function ClientContracts({
               </button>
 
               <a
-                href={`https://wa.me/${(SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}`}
+                href={getWhatsAppUrl("Hello Target Environmental Services! We would like to inquire about commercial cleaning and facility contract services.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-lg font-semibold text-xs text-white bg-white/10 hover:bg-white/15 border border-white/25 transition-colors flex items-center justify-center gap-2 active:scale-98"

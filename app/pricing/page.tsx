@@ -2,7 +2,6 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PricingTable from "@/components/PricingTable";
-import PricingCalculator from "@/components/PricingCalculator";
 import QuoteForm from "@/components/QuoteForm";
 
 export const metadata: Metadata = {
@@ -74,9 +73,6 @@ export default function PricingPage() {
           </Suspense>
         </div>
       </section>
-
-      {/* Interactive Price Estimator */}
-      <PricingCalculator />
 
       {/* Tiered Packages & Feature Matrix moved to bottom */}
       <PricingTable isFullPage />

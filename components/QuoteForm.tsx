@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { MessageSquare, Mail, CheckCircle2, Check, Copy } from "@/components/icons";
-import { SERVICES, SITE_CONFIG } from "@/lib/config";
+import { SERVICES, SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 
 export default function QuoteForm() {
@@ -37,7 +37,7 @@ export default function QuoteForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWaNumber = getCleanWhatsAppNumber();
 
   const selectedService = SERVICES.find((s) => s.id === formData.serviceId) || SERVICES[0];
 

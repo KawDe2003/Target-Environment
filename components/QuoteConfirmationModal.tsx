@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { CheckCircle2, MessageSquare, Phone, Copy, Check, Printer, X, ShieldCheck } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 
 export interface QuoteModalData {
   referenceId: string;
@@ -73,7 +73,7 @@ export default function QuoteConfirmationModal({
 
   if (!isOpen || !data) return null;
 
-  const cleanWa = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWa = getCleanWhatsAppNumber();
   const waMessage = `*TARGET ENVIRONMENTAL SERVICES - QUOTE CONFIRMATION*
 Reference ID: ${data.referenceId}
 Client: ${data.name}

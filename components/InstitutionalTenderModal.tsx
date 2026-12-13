@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { Building, CheckCircle2, ShieldCheck, FileText, Download, MessageSquare, Phone, X } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 
 interface InstitutionalTenderModalProps {
   isOpen: boolean;
@@ -100,7 +100,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
     }
   };
 
-  const cleanWa = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWa = getCleanWhatsAppNumber();
   const tenderWaUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
     `*TARGET ENVIRONMENTAL SERVICES - INSTITUTIONAL TENDER INQUIRY*\nReference ID: ${submittedId || "TENDER-DIRECT"}\nOrganization: ${formData.orgName}\nOfficer: ${formData.contactPerson} (${formData.designation})\nPhone: ${formData.phone}\nFacility: ${formData.facilityType}\nPersonnel Scope: ${formData.staffCount}\n\nPlease share tender documentation and formal capability statement.`
   )}`;

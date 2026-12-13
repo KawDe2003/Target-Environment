@@ -58,7 +58,7 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Logo variant="footer" showTagline />
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              Established in 1999. Our 550+ permanent, police-vetted team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
+              Established in 1999. Our 550+ permanent team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
             </p>
 
             {/* Highlighted Vision & Mission */}

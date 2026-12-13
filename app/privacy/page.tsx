@@ -101,7 +101,7 @@ export default function PrivacyPage() {
             <div className="bg-[#F8FAFC] p-4 rounded-xl border border-slate-200 space-y-1.5 text-xs">
               <p><strong>Company:</strong> Target Environmental Services Company (Pvt) Ltd.</p>
               <p><strong>Address:</strong> No. 38, Jethawana Road, Colombo 14, Sri Lanka</p>
-              <p><strong>Phone:</strong> 011 436 1614 / 077 763 8087</p>
+              <p><strong>Phone:</strong> 011 436 1614 / 077 788 8637</p>
               <p><strong>Email:</strong> target@sltnet.lk</p>
             </div>
           </div>

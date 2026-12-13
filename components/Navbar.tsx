@@ -399,7 +399,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center active:scale-95 transition-all shadow-2xs"
               aria-label="Direct WhatsApp Consultation"
-              title="Chat on WhatsApp: 077 763 8087"
+              title={`Chat on WhatsApp: ${SITE_CONFIG.contact.whatsappDisplay}`}
             >
               <MessageSquare className="w-5 h-5 text-emerald-600" />
             </a>
@@ -692,7 +692,7 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center justify-center gap-1 min-h-[44px] py-2 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0B1B3D] text-xs font-semibold active:scale-98 transition-colors text-center leading-tight truncate"
-                        title="WhatsApp Operations: 077 763 8087"
+                        title={`WhatsApp Operations: ${SITE_CONFIG.contact.whatsappDisplay}`}
                       >
                         <MessageSquare className="w-3.5 h-3.5 shrink-0 text-[#16A34A]" />
                         <span className="truncate">WhatsApp</span>
