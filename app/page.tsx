@@ -2,8 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ServicesGrid from "@/components/ServicesGrid";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import ServiceAreaMap from "@/components/ServiceAreaMap";
 import ContactSection from "@/components/ContactSection";
 
 export const metadata: Metadata = {
@@ -44,13 +42,7 @@ export default function Home() {
       {/* 2. Core Services Overview -> links to /services */}
       <ServicesGrid isHomeTeaser={true} />
 
-      {/* 3. Why Choose Us */}
-      <WhyChooseUs />
-
-      {/* 4. Colombo 1–15 Service Areas */}
-      <ServiceAreaMap />
-
-      {/* 5. Direct Contact & Quick Inquiry */}
+      {/* 3. Direct Contact & Quick Inquiry */}
       <ContactSection />
     </main>
   );
