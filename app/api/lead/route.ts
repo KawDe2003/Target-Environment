@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { QuoteLeadSchema, checkRateLimit, sanitizeText } from "@/lib/security";
+import { SITE_CONFIG } from "@/lib/config";
 
 export async function POST(request: Request) {
   try {
@@ -78,13 +79,45 @@ export async function POST(request: Request) {
       `[TES-LEAD] Valid inquiry logged: ${sanitizedLead.referenceId} | ${sanitizedLead.name} (${sanitizedLead.service} in ${sanitizedLead.suburb})`
     );
 
+    // Optional email delivery via Resend if RESEND_API_KEY is configured
+    let emailDelivered = false;
+    const resendKey = process.env.RESEND_API_KEY;
+    if (resendKey) {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM_EMAIL || "Target Website <onboarding@resend.dev>",
+          to: [process.env.LEAD_RECIPIENT_EMAIL || SITE_CONFIG.contact.email],
+          subject: `[${referenceId}] New Enquiry from ${sanitizedLead.name}`,
+          text: [
+            `Reference: ${referenceId}`,
+            `Name: ${sanitizedLead.name}`,
+            `Phone: ${sanitizedLead.phone}`,
+            `Email: ${sanitizedLead.email}`,
+            `Service: ${sanitizedLead.service}`,
+            `Notes / Enquiry: ${sanitizedLead.notes || "None"}`,
+            `Received: ${receivedAt}`,
+          ].join("\n"),
+        }),
+      });
+      emailDelivered = resendRes.ok;
+      if (!resendRes.ok) {
+        console.error("[TES-LEAD-EMAIL] Resend delivery failed:", await resendRes.text());
+      }
+    }
+
     return NextResponse.json(
       {
         success: true,
         referenceId,
+        emailDelivered,
         message: "Your cleaning service inquiry has been securely registered with Target Environmental Services.",
         dispatchDesk: "No. 38, Jethawana Road, Grandpass, Colombo 14",
-        hotlines: ["011 436 1614", "077 763 8087"],
+        hotlines: ["011 436 1614", SITE_CONFIG.contact.whatsappDisplay],
       },
       {
         status: 200,

@@ -66,22 +66,18 @@ export default function ClientsPage() {
             National Enterprise &amp; Institutional Clients
           </span>
 
-          <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
-            Verified Institutional Portfolio &amp; Major National Contracts
+          <h1 className="fluid-h1 font-bold text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
+            Verified Institutional &amp; Corporate Clients
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Target Environmental Services Company (Pvt) Ltd. manages ongoing environmental, hospital, airport, and academic facility operations. Browse our official verified contracts below.
+          <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Our 550+ permanent team manages ongoing airport, hospital, ministry, university, and commercial contracts across Sri Lanka.
           </p>
         </div>
       </section>
 
       {/* Full Client Contracts Portfolio with Category Filters and All 12 Verified Clients */}
-      <ClientContracts
-        isHomeView={false}
-        title="Permanent Crew Deployed Facilities Across Sri Lanka"
-        subtitle="Filter by sector to inspect deployed permanent cleaning personnel across state ministries, airports, hospitals, and universities."
-      />
+      <ClientContracts isHomeView={false} hideHeader />
 
       {/* Sector Case Study Spotlights & Institutional Compliance Standards */}
       <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
@@ -90,8 +86,8 @@ export default function ClientsPage() {
             <span className="text-xs font-black uppercase tracking-wider text-[#DC2626] block mb-2">
               Proven Track Record
             </span>
-            <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-              Sector Case Studies &amp; High-Security Facility Deployments
+            <h2 className="fluid-h2 font-bold text-[#0B1B3D] tracking-tight">
+              Sector Case Studies &amp; Facility Deployments
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
               Examining our operational methodology across aviation hubs, healthcare complexes, and state ministries.

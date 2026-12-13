@@ -120,6 +120,7 @@ export const SITE_CONFIG = {
     postalCode: "01400",
     establishedText: "Established in 1999 • Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 with 550+ deployed staff nationwide",
     workingHours: "Monday – Sunday: 7:30 AM – 7:30 PM (24/7 commercial & hospital shifts active)",
+    coverageSummary: "Serving Colombo and Greater Colombo within a 30 km radius.",
     emergencyAvailable: true,
   },
 
@@ -159,6 +160,26 @@ export const SITE_CONFIG = {
     { name: "Battaramulla & Pelawatte", postal: "Administrative Capital", primary: false },
   ],
 };
+
+/** Single source of truth for WhatsApp digits across the site. */
+export function getCleanWhatsAppNumber(): string {
+  return SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
+}
+
+/** Build a pre-filled WhatsApp URL using the single configured WhatsApp number. */
+export function getWhatsAppUrl(
+  message = "Hello Target Environmental Services, our team/property would like to request a quick cleaning quote or enquiry."
+): string {
+  return `https://wa.me/${getCleanWhatsAppNumber()}?text=${encodeURIComponent(message)}`;
+}
+
+/** Build a pre-filled mailto URL using the configured company email. */
+export function getEmailUrl(
+  subject = "Cleaning Quote / Enquiry — Target Environmental Services",
+  body = "Hello Target Environmental Services team,\n\nI would like to request a cleaning quote / enquiry.\n\nName:\nPhone:\nLocation:\nDetails:\n"
+): string {
+  return `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 // Official Client Portfolio & Ongoing Major Contracts (Verified from Company Records)
 export const VERIFIED_CLIENTS: ClientContractItem[] = [

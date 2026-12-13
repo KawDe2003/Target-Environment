@@ -3,83 +3,61 @@
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowLeft, CheckCircle2, ShieldCheck } from "@/components/icons";
-import { SITE_CONFIG, SERVICES } from "@/lib/config";
+import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowLeft, CheckCircle2 } from "@/components/icons";
+import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
 
 function ContactPageContent() {
   const searchParams = useSearchParams();
-  const paramService = searchParams.get("service");
-  const paramProperty = searchParams.get("propertyType");
-  const paramBedrooms = searchParams.get("bedrooms");
   const paramEstimate = searchParams.get("estimate");
   const paramTier = searchParams.get("tier");
   const paramStandard = searchParams.get("standard");
 
-  const [formData, setFormData] = useState(() => {
-    let serviceTitle = SERVICES[0]?.title || "Residential / House Cleaning";
-    if (paramService) {
-      const matched = SERVICES.find(
-        (s) => s.id === paramService || s.title.toLowerCase().includes(paramService.toLowerCase())
-      );
-      if (matched) serviceTitle = matched.title;
-    }
-    let propertyType = "Apartment / High-Rise Condo";
-    if (paramProperty) {
-      if (paramProperty.toLowerCase().includes("house")) propertyType = "Single Family House / Villa";
-      else if (paramProperty.toLowerCase().includes("office")) propertyType = "Commercial Office / Workspace";
-    }
-    let notes = "";
-    if (paramEstimate) {
-      notes = `Calculated Estimate from Calculator: ${paramEstimate}${paramStandard ? ` (${paramStandard} care)` : ""}.`;
-    } else if (paramTier) {
-      notes = `Inquiring about ${paramTier.replace(/-/g, " ")} package.`;
-    }
-
-    return {
-      name: "",
-      phone: "",
-      email: "",
-      service: serviceTitle,
-      propertyType: propertyType,
-      size: paramBedrooms ? `${paramBedrooms} Bedrooms` : "2 Bedrooms",
-      suburb: "Grandpass & Jethawana (Depot) (Colombo 14)",
-      preferredDate: "",
-      notes: notes,
-      // Honeypot field for bot spam protection
-      company_website: "",
-    };
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    enquiry: paramEstimate
+      ? `Estimate inquiry: ${paramEstimate}${paramStandard ? ` (${paramStandard} care)` : ""}.`
+      : paramTier
+      ? `Inquiring about ${paramTier.replace(/-/g, " ")} package.`
+      : "",
+    company_website: "",
   });
 
-  const [formErrors, setFormErrors] = useState<{ name?: string; phone?: string }>({});
+  const [formErrors, setFormErrors] = useState<{ name?: string; phone?: string; enquiry?: string }>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [modalData, setModalData] = useState<QuoteModalData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const whatsappUrl = getWhatsAppUrl("Hello Target Environmental Services, we have a quick enquiry.");
 
   const hasPhone = Boolean(SITE_CONFIG.contact.phoneRaw && SITE_CONFIG.contact.phoneRaw.length > 5);
   const hasEmail = Boolean(SITE_CONFIG.contact.emailRaw && SITE_CONFIG.contact.emailRaw.length > 3);
 
-  // Sanitize input strings to prevent CRLF injection
   const sanitize = (val: string) => val.replace(/[\r\n\t]/g, " ").trim();
 
   const validate = () => {
-    const errors: { name?: string; phone?: string } = {};
+    const errors: { name?: string; phone?: string; enquiry?: string } = {};
     if (!formData.name.trim() || formData.name.trim().length < 2) {
-      errors.name = "Please enter your full name (at least 2 characters).";
+      errors.name = "Please enter your name (at least 2 characters).";
     }
     if (!formData.phone.trim() || formData.phone.trim().length < 9) {
-      errors.phone = "Please enter a valid phone or WhatsApp number (at least 9 digits).";
+      errors.phone = "Please enter a valid mobile number (at least 9 digits).";
+    }
+    if (!formData.enquiry.trim() || formData.enquiry.trim().length < 3) {
+      errors.enquiry = "Please enter your enquiry.";
     }
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
 
-  const handleFormSubmission = async (sendViaWhatsApp: boolean) => {
+  const handleEnquirySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!validate()) return;
     if (formData.company_website) {
       setSubmitted(true);
@@ -87,6 +65,7 @@ function ContactPageContent() {
     }
 
     setIsSubmitting(true);
+    setSubmitError(null);
     let refId = `TES-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
     try {
@@ -97,66 +76,41 @@ function ContactPageContent() {
           name: sanitize(formData.name),
           phone: sanitize(formData.phone),
           email: sanitize(formData.email),
-          service: sanitize(formData.service),
-          propertyType: sanitize(formData.propertyType),
-          size: sanitize(formData.size),
-          suburb: sanitize(formData.suburb),
-          date: sanitize(formData.preferredDate),
-          notes: sanitize(formData.notes),
+          service: "General Enquiry",
+          notes: sanitize(formData.enquiry),
           source: "contact_page",
         }),
       });
       const result = await res.json();
-      if (result.success && result.referenceId) {
+      if (!res.ok || !result.success) {
+        setSubmitError(result.error || "Could not submit your enquiry. Please try WhatsApp or phone.");
+        return;
+      }
+      if (result.referenceId) {
         refId = result.referenceId;
       }
-    } catch {
-      // Offline / fallback refId is retained
-    } finally {
-      setIsSubmitting(false);
+
       const modalPayload: QuoteModalData = {
         referenceId: refId,
         name: sanitize(formData.name),
         phone: sanitize(formData.phone),
         email: sanitize(formData.email),
-        service: sanitize(formData.service),
-        propertyType: sanitize(formData.propertyType),
-        size: sanitize(formData.size),
-        suburb: sanitize(formData.suburb),
-        date: sanitize(formData.preferredDate),
-        notes: sanitize(formData.notes),
+        service: "General Enquiry",
+        propertyType: "Contact Enquiry",
+        size: "N/A",
+        suburb: "Colombo & Greater Colombo",
+        date: "Earliest Available",
+        notes: sanitize(formData.enquiry),
       };
 
       setModalData(modalPayload);
       setIsModalOpen(true);
       setSubmitted(true);
-
-      if (sendViaWhatsApp && hasWa) {
-        const msg = `*CLEANING INQUIRY - TARGET ENVIRONMENTAL SERVICES*
-Reference ID: ${refId}
-Client: ${sanitize(formData.name)}
-Phone: ${sanitize(formData.phone)}
-Location: ${sanitize(formData.suburb)}
-Service: ${sanitize(formData.service)}
-Property: ${sanitize(formData.propertyType)} (${sanitize(formData.size)})
-Date: ${sanitize(formData.preferredDate) || "Earliest Available"}
-Notes: ${sanitize(formData.notes) || "None"}`;
-
-        const encoded = encodeURIComponent(msg);
-        const waUrl = `https://wa.me/${cleanWaNumber}?text=${encoded}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-      }
+    } catch {
+      setSubmitError("Network error while submitting. Please contact us via WhatsApp or phone.");
+    } finally {
+      setIsSubmitting(false);
     }
-  };
-
-  const handleWhatsAppSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    handleFormSubmission(true);
-  };
-
-  const handleEmailSend = () => {
-    if (!validate()) return;
-    handleFormSubmission(false);
   };
 
   return (
@@ -174,11 +128,11 @@ Notes: ${sanitize(formData.notes) || "None"}`;
             </Link>
           </div>
 
-          <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
-            Contact Operations &amp; Book an Inspection
+          <h1 className="fluid-h1 font-bold text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
+            Contact Our Team
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Reach out for fast quotes, on-site inspections, or ongoing facility contracts across Grandpass, Kotahena, Colombo 1–15, and Greater Colombo.
+          <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            {SITE_CONFIG.contact.coverageSummary} Reach our team directly or send a quick enquiry below.
           </p>
         </div>
       </section>
@@ -192,7 +146,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm border border-slate-200">
                 <h2 className="text-xl font-bold text-[#0B1B3D] font-heading mb-6">
-                  Headquarters &amp; Direct Lines
+                  Contact Our Team
                 </h2>
 
                 <div className="space-y-6 text-sm">
@@ -231,15 +185,9 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                       </span>
                       {hasWa ? (
                         <a
-                          href={`https://wa.me/${cleanWaNumber}`}
+                          href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => {
-                            if (typeof window !== "undefined") {
-                              e.preventDefault();
-                              window.open(`https://wa.me/${cleanWaNumber}`, "_blank", "noopener,noreferrer");
-                            }
-                          }}
                           className="font-bold text-[#0F2557] hover:text-[#16A34A] text-base"
                         >
                           {SITE_CONFIG.contact.whatsappDisplay}
@@ -291,7 +239,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                         {SITE_CONFIG.contact.address}
                       </p>
                       <span className="text-[11px] text-[#0F2557] font-semibold mt-1 block">
-                        Fax: {SITE_CONFIG.contact.fax} • Serving Colombo 1–15 &amp; Nationwide
+                        Fax: {SITE_CONFIG.contact.fax} • {SITE_CONFIG.contact.coverageSummary}
                       </span>
                     </div>
                   </div>
@@ -314,22 +262,19 @@ Notes: ${sanitize(formData.notes) || "None"}`;
               </div>
             </div>
 
-            {/* Comprehensive Booking & Quote Form (Right) */}
+            {/* Simple Enquiry Form (Right) */}
             <div className="lg:col-span-7 scroll-mt-24" id="quote">
               <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 shadow-sm border border-slate-200">
                 <div className="mb-6">
-                  <span className="text-xs font-bold text-[#0F2557] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#0F2557]/15 inline-block mb-2">
-                    Official Quotation Form
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#0B1B3D] font-heading">
-                    Request an Inspection &amp; Estimate
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#0B1B3D] font-heading">
+                    Send Us an Enquiry
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                    Fill in your property specifications. We will prepare an upfront quote with no hidden charges.
+                    Leave your details below and our team will respond promptly.
                   </p>
                 </div>
 
-                <form onSubmit={handleWhatsAppSend} className="space-y-4">
+                <form onSubmit={handleEnquirySubmit} className="space-y-4">
                   {/* Invisible Honeypot field for bot spam detection */}
                   <div style={{ display: "none" }} aria-hidden="true">
                     <label htmlFor="company_website">Do not fill this</label>
@@ -344,38 +289,55 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                     />
                   </div>
 
-                  {/* Name and Phone */}
+                  {/* Name */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-name">
+                      Name <span className="text-[#DC2626]">*</span>
+                    </label>
+                    <input
+                      id="c-name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      placeholder="Your name or company name"
+                      value={formData.name}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (formErrors.name) setFormErrors({ ...formErrors, name: undefined });
+                      }}
+                      className={`w-full px-4 py-2.5 rounded-xl border text-base transition-colors ${
+                        formErrors.name
+                          ? "border-red-500 bg-red-50/30 focus:border-red-600"
+                          : "border-slate-300 focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10"
+                      }`}
+                    />
+                    {formErrors.name && (
+                      <span className="text-[11px] text-red-600 font-semibold mt-1 block">
+                        {formErrors.name}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Email & Mobile Number */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-name">
-                        Your Full Name <span className="text-[#DC2626]">*</span>
+                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-email">
+                        Email
                       </label>
                       <input
-                        id="c-name"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        placeholder="e.g. A. Perera / Company Name"
-                        value={formData.name}
-                        onChange={(e) => {
-                          setFormData({ ...formData, name: e.target.value });
-                          if (formErrors.name) setFormErrors({ ...formErrors, name: undefined });
-                        }}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-base transition-colors ${
-                          formErrors.name
-                            ? "border-red-500 bg-red-50/30 focus:border-red-600"
-                            : "border-slate-300 focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10"
-                        }`}
+                        id="c-email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
                       />
-                      {formErrors.name && (
-                        <span className="text-[11px] text-red-600 font-semibold mt-1 block">
-                          {formErrors.name}
-                        </span>
-                      )}
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-phone">
-                        Phone / WhatsApp <span className="text-[#DC2626]">*</span>
+                        Mobile Number <span className="text-[#DC2626]">*</span>
                       </label>
                       <input
                         id="c-phone"
@@ -403,156 +365,48 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                     </div>
                   </div>
 
-                  {/* Email & Suburb */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-email">
-                        Email Address (Optional)
-                      </label>
-                      <input
-                        id="c-email"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        placeholder="yourname@domain.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-suburb">
-                        Area in Colombo <span className="text-[#DC2626]">*</span>
-                      </label>
-                      <select
-                        id="c-suburb"
-                        value={formData.suburb}
-                        onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
-                      >
-                        {SITE_CONFIG.serviceAreas.map((area, idx) => (
-                          <option key={idx} value={`${area.name} (${area.postal})`}>
-                            {area.name} ({area.postal})
-                          </option>
-                        ))}
-                        <option value="Other Colombo Suburb">Other Western Province Suburb</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Service Needed & Property Type */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-service">
-                        Service Required <span className="text-[#DC2626]">*</span>
-                      </label>
-                      <select
-                        id="c-service"
-                        value={formData.service}
-                        onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
-                      >
-                        {SERVICES.map((s) => (
-                          <option key={s.id} value={s.title}>
-                            {s.title}
-                          </option>
-                        ))}
-                        <option value="Annual Facility Contract">
-                          Annual Facility Contract (Custom Scope)
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-type">
-                        Property Type
-                      </label>
-                      <select
-                        id="c-type"
-                        value={formData.propertyType}
-                        onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
-                      >
-                        <option value="Apartment / High-Rise Condo">Apartment / High-Rise Condo</option>
-                        <option value="Independent House / Villa">Independent House / Villa</option>
-                        <option value="Corporate Office / Commercial Floor">Corporate Office / Commercial Floor</option>
-                        <option value="Hospital / Healthcare Clinic">Hospital / Healthcare Clinic</option>
-                        <option value="University / Educational Campus">University / Educational Campus</option>
-                        <option value="Industrial / Food Processing Facility">Industrial / Food Processing Facility</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Size and Preferred Date */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-size">
-                        Property Size / Layout
-                      </label>
-                      <select
-                        id="c-size"
-                        value={formData.size}
-                        onChange={(e) => setFormData({ ...formData, size: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] bg-white transition-colors"
-                      >
-                        <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
-                        <option value="2 Bedrooms">2 Bedrooms</option>
-                        <option value="3 Bedrooms">3 Bedrooms</option>
-                        <option value="4+ Bedrooms / Large House">4+ Bedrooms / Large House</option>
-                        <option value="Office Under 1,500 sq ft">Office Under 1,500 sq ft</option>
-                        <option value="Office 1,500 – 4,000 sq ft">Office 1,500 – 4,000 sq ft</option>
-                        <option value="Commercial 4,000+ sq ft">Commercial 4,000+ sq ft</option>
-                        <option value="Large Campus / Multi-Story Building">Large Campus / Multi-Story Building</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-date">
-                        Preferred Cleaning Date
-                      </label>
-                      <input
-                        id="c-date"
-                        type="date"
-                        value={formData.preferredDate}
-                        onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Additional Notes */}
+                  {/* Enquiry */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-notes">
-                      Special Requirements or Access Notes (Optional)
+                    <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="c-enquiry">
+                      Enquiry <span className="text-[#DC2626]">*</span>
                     </label>
                     <textarea
-                      id="c-notes"
-                      rows={3}
-                      placeholder="Specify stubborn stains, grease accumulation, balcony requirements, after-hours commercial timing, or specific questions..."
-                      value={formData.notes}
-                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                      id="c-enquiry"
+                      rows={4}
+                      required
+                      placeholder="Tell us about your cleaning requirement..."
+                      value={formData.enquiry}
+                      onChange={(e) => {
+                        setFormData({ ...formData, enquiry: e.target.value });
+                        if (formErrors.enquiry) setFormErrors({ ...formErrors, enquiry: undefined });
+                      }}
+                      className={`w-full px-4 py-2.5 rounded-xl border text-base transition-colors ${
+                        formErrors.enquiry
+                          ? "border-red-500 bg-red-50/30 focus:border-red-600"
+                          : "border-slate-300 focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10"
+                      }`}
                     />
+                    {formErrors.enquiry && (
+                      <span className="text-[11px] text-red-600 font-semibold mt-1 block">
+                        {formErrors.enquiry}
+                      </span>
+                    )}
                   </div>
 
-                  {/* Submission buttons */}
-                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                  {submitError && (
+                    <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-medium">
+                      {submitError}
+                    </div>
+                  )}
+
+                  {/* Submit Button */}
+                  <div className="pt-2">
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 min-h-[48px] px-6 py-3.5 rounded-lg font-bold text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60"
+                      className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-lg font-bold text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors flex items-center justify-center gap-2 active:scale-98 disabled:opacity-60"
                     >
-                      <MessageSquare className="w-4 h-4 text-[#4ADE80]" />
-                      <span>{isSubmitting ? "Registering Quote..." : hasWa ? "Send via WhatsApp & Get Quote ID" : "Submit Quote Request"}</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isSubmitting}
-                      onClick={handleEmailSend}
-                      className="sm:w-auto min-h-[48px] px-5 py-3.5 rounded-lg font-semibold text-[#0F2557] bg-[#F8FAFC] hover:bg-slate-100 border border-slate-300 transition-colors flex items-center justify-center gap-2 text-sm active:scale-98 disabled:opacity-60"
-                    >
-                      <Mail className="w-4 h-4 text-[#0F2557]" />
-                      <span>Generate Quote Summary</span>
+                      <span>{isSubmitting ? "Submitting..." : "Submit"}</span>
                     </button>
                   </div>
 
@@ -560,7 +414,7 @@ Notes: ${sanitize(formData.notes) || "None"}`;
                     <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
-                        <span>Quotation registered with Reference ID: <strong>{modalData?.referenceId || "Confirmed"}</strong></span>
+                        <span>Enquiry submitted with Reference ID: <strong>{modalData?.referenceId || "Confirmed"}</strong></span>
                       </div>
                       <button
                         type="button"

@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { MessageSquare, Check, ArrowRight, Calculator } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 
 export default function PricingCalculator() {
@@ -147,8 +147,7 @@ ${contactName.trim() ? `*Client:* ${contactName.trim()}\n` : ""}${contactPhone.t
 ----------------------------------------
 _Please provide a tailored quotation and confirm crew availability for my Colombo property._`;
 
-      const encoded = encodeURIComponent(msg);
-      window.open(`https://wa.me/${cleanWaNumber}?text=${encoded}`, "_blank", "noopener,noreferrer");
+      window.open(getWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     }
   };
 
@@ -157,14 +156,11 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
-            Interactive Scope &amp; Quotation Estimator
-          </span>
-          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-            Configure Scope &amp; Request a Quote
+          <h2 className="fluid-h2 font-bold text-[#0B1B3D] tracking-tight">
+            Price Estimator
           </h2>
           <p className="mt-2 text-xs sm:text-base text-slate-600">
-            Select your property type, layout, and specialty add-ons below to request a tailored quotation.
+            Select your property type, layout, and add-ons below to estimate your quote.
           </p>
 
           {/* Quotation disclaimer */}

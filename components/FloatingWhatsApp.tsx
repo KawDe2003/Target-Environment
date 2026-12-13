@@ -1,64 +1,53 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { MessageSquare } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import { MessageSquare, Mail } from "@/components/icons";
+import { getWhatsAppUrl, getEmailUrl } from "@/lib/config";
 
 export default function FloatingWhatsApp() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [hovered, setHovered] = useState<"wa" | "email" | null>(null);
 
-  const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
-  const whatsappUrl = hasWa
-    ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-        "Hello Target Environmental Services! I would like to inquire about cleaning services in Colombo."
-      )}`
-    : "/contact";
+  const whatsappUrl = getWhatsAppUrl(
+    "Hello Target Environmental Services! We would like a quick cleaning quote or enquiry."
+  );
+  const emailUrl = getEmailUrl();
 
   return (
-    // Strictly hidden on mobile (<768px); on desktop positioned with safe bottom/right margins
     <aside
-      aria-label="WhatsApp quick chat"
-      className="hidden md:flex fixed bottom-6 right-6 md:bottom-7 md:right-7 z-40 items-center pointer-events-auto"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      aria-label="Quick contact channels"
+      className="flex fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 items-center gap-2 pointer-events-auto"
     >
-      {/* Subtle hover tooltip only (no auto-popup blocking the page) */}
-      {isHovered && (
-        <div className="mr-2.5 bg-[#0B1B3D] text-white px-3 py-1.5 rounded-xl shadow-xl text-xs font-semibold whitespace-nowrap animate-fade-in border border-slate-700">
-          Chat with Operations on WhatsApp
+      {hovered && (
+        <div className="hidden md:block bg-[#0B1B3D] text-white px-3 py-1.5 rounded-xl shadow-xl text-xs font-semibold whitespace-nowrap border border-slate-700">
+          {hovered === "wa" ? "Quick Quote via WhatsApp" : "Quick Enquiry via Email"}
         </div>
       )}
 
-      {/* Floating Action Button */}
-      {hasWa ? (
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => {
-            if (typeof window !== "undefined") {
-              e.preventDefault();
-              window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-            }
-          }}
-          className="relative flex items-center justify-center w-12 h-12 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-105 active:scale-95 group"
-          aria-label="Chat with cleaning team on WhatsApp"
-        >
-          <MessageSquare className="w-6 h-6 text-white fill-current transition-transform duration-200 group-hover:scale-110" />
-          <span className="sr-only">WhatsApp Chat</span>
-        </a>
-      ) : (
-        <Link
-          href="/contact"
-          className="relative flex items-center justify-center w-12 h-12 rounded-full bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-lg hover:shadow-2xl transition-all duration-200 transform hover:scale-105 active:scale-95 group"
-          aria-label="Contact cleaning team online"
-        >
-          <MessageSquare className="w-6 h-6 text-white fill-current transition-transform duration-200 group-hover:scale-110" />
-          <span className="sr-only">Contact Us</span>
-        </Link>
-      )}
+      {/* 1-Click Email Button */}
+      <a
+        href={emailUrl}
+        onMouseEnter={() => setHovered("email")}
+        onMouseLeave={() => setHovered(null)}
+        className="flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#0F2557] hover:bg-[#0B1B3D] text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 active:scale-95"
+        aria-label="Send quick enquiry via Email"
+        title="Quick Email"
+      >
+        <Mail className="w-5 h-5 text-white" />
+      </a>
+
+      {/* 1-Click WhatsApp Button */}
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={() => setHovered("wa")}
+        onMouseLeave={() => setHovered(null)}
+        className="flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 active:scale-95"
+        aria-label="Chat with our team on WhatsApp"
+        title="Quick WhatsApp"
+      >
+        <MessageSquare className="w-5 h-5 text-white fill-current" />
+      </a>
     </aside>
   );
 }

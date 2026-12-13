@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { MapPin, Check, Clock, MessageSquare, ArrowRight } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 
 export default function ServiceAreaMap() {
   const [selectedArea, setSelectedArea] = useState<string>("Kotahena");
@@ -32,11 +32,10 @@ export default function ServiceAreaMap() {
   }, []);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
   const whatsappUrl = hasWa
-    ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-        `Hello Target Environmental Services! Are you available to clean my property in ${selectedArea}, Colombo?`
-      )}`
+    ? getWhatsAppUrl(
+        `Hello Target Environmental Services! Are you available to clean our property in ${selectedArea}?`
+      )
     : "/contact";
 
   // Grouped areas by geographic zones
@@ -88,16 +87,10 @@ export default function ServiceAreaMap() {
   return (
     <section className="py-10 sm:py-16 md:py-24 bg-[#F8FAFC] border-t border-[#E2E8F0] scroll-mt-20" id="service-areas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#DC2626] block mb-2">
-            Service Coverage Matrix
-          </span>
-          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-            Serving Kotahena, Colombo 1–15 &amp; Suburbs
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 (Postal Code 01400), our mobile cleaning teams provide daily on-site service across all Colombo postal districts and Western Province suburban hubs.
+        {/* Coverage Summary */}
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <p className="text-sm sm:text-base font-medium text-slate-700">
+            Serving Colombo and Greater Colombo within a 30 km radius.
           </p>
         </div>
 

@@ -287,6 +287,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   <option value="Hospital / Healthcare Complex">Hospital / Healthcare Complex</option>
                   <option value="State University / Educational Campus">State University / Educational Campus</option>
                   <option value="Corporate Headquarters / Bank Building">Corporate Headquarters / Bank Building</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
             </div>

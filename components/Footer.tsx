@@ -3,16 +3,12 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { Phone, Mail, MapPin, Clock, MessageSquare, ShieldCheck, HeartHandshake, CheckCircle2 } from "@/components/icons";
 import { Code2 } from "lucide-react";
-import { SITE_CONFIG, SERVICES } from "@/lib/config";
+import { SITE_CONFIG, SERVICES, getWhatsAppUrl } from "@/lib/config";
 
 export default function Footer() {
-  const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWa = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
-  const whatsappUrl = hasWa
-    ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
-        "Hello Target Environmental Services! I would like to book a cleaning service in Colombo."
-      )}`
-    : "/contact";
+  const whatsappUrl = getWhatsAppUrl(
+    "Hello Target Environmental Services! We would like to inquire about your cleaning services."
+  );
 
   return (
     <footer className="bg-[#0B1B3D] text-slate-300 pt-10 sm:pt-16 pb-10 md:pb-12 border-t border-slate-800">
@@ -57,62 +53,38 @@ export default function Footer() {
         </div>
 
         {/* Main Footer Links Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 py-8 sm:py-12">
-          {/* Brand & Context Column */}
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 py-8 sm:py-12">
+          {/* Brand & Highlighted Vision / Mission Column */}
+          <div className="lg:col-span-4 space-y-4">
             <Logo variant="footer" showTagline />
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              Established in 1999. Target Environmental Services Company (Pvt) Ltd provides professional residential, corporate office, and institutional facility cleaning across Grandpass, Kotahena, Colombo 1–15, and nationwide.
+              Established in 1999. Our 550+ permanent, police-vetted team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
             </p>
 
-            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 space-y-1.5 max-w-sm">
-              <p className="leading-snug">
-                <span className="text-[#FCA5A5] font-extrabold uppercase tracking-wider text-[10px] block mb-0.5">Vision:</span>
-                <span className="italic text-slate-200 font-medium">&ldquo;A cleaner, healthier Sri Lanka, built on trust.&rdquo;</span>
-              </p>
-              <p className="leading-snug pt-1.5 border-t border-slate-800/80">
-                <span className="text-[#86EFAC] font-extrabold uppercase tracking-wider text-[10px] block mb-0.5">Mission:</span>
-                <span className="italic text-slate-200 font-medium">&ldquo;Reliable, eco-safe cleaning delivered by vetted professionals and guaranteed every time.&rdquo;</span>
-              </p>
-            </div>
-
-            <div className="pt-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-2">
-                Direct Contact Channels
-              </span>
-              <ul className="space-y-2.5 text-xs text-slate-200">
-                <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#FCA5A5] shrink-0" />
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-slate-300">Phone:</span>
-                    <a href="tel:+94114361614" className="text-white font-bold underline decoration-white/25 hover:text-[#FCA5A5] transition-colors">011 436 1614</a>
-                    <span className="text-slate-600">/</span>
-                    <a href="tel:+94114361615" className="text-white font-bold underline decoration-white/25 hover:text-[#FCA5A5] transition-colors">011 436 1615</a>
-                  </div>
-                </li>
-                <li className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[#86EFAC] shrink-0" />
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                    WhatsApp: <strong className="text-white font-bold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.whatsappDisplay}</strong>
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#93C5FD] shrink-0" />
-                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors">
-                    Email: <strong className="text-white font-bold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.email}</strong>
-                  </a>
-                </li>
-                <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#FCA5A5] shrink-0 mt-0.5" />
-                  <span>Address: <strong className="text-white font-bold">{SITE_CONFIG.contact.address}</strong></span>
-                </li>
-              </ul>
+            {/* Highlighted Vision & Mission */}
+            <div className="p-4 rounded-xl bg-gradient-to-br from-[#0F2557] to-[#0B1B3D] border border-white/25 shadow-md text-xs space-y-3 max-w-sm">
+              <div className="border-l-2 border-[#FCA5A5] pl-3">
+                <span className="text-[#FCA5A5] font-bold uppercase tracking-wider text-[11px] block mb-0.5">
+                  Our Vision
+                </span>
+                <p className="text-white font-semibold leading-snug">
+                  &ldquo;{SITE_CONFIG.vision}&rdquo;
+                </p>
+              </div>
+              <div className="border-l-2 border-[#86EFAC] pl-3 pt-2 border-t border-white/10">
+                <span className="text-[#86EFAC] font-bold uppercase tracking-wider text-[11px] block mb-0.5">
+                  Our Mission
+                </span>
+                <p className="text-white font-semibold leading-snug">
+                  &ldquo;{SITE_CONFIG.mission}&rdquo;
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Quick Nav Links */}
-          <div>
-            <h3 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
+          {/* Quick Nav Links (Explore Pages kept as is) */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-bold !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
               Explore Pages
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
@@ -140,10 +112,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* All 8 Genuine Services */}
-          <div>
-            <h3 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#DC2626] pl-2.5">
-              Our 8 Services
+          {/* Our Services (renamed from Our 8 Services) */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-bold !text-white uppercase tracking-wider mb-4 border-l-2 border-[#DC2626] pl-2.5">
+              Our Services
             </h3>
             <ul className="space-y-2 text-xs text-slate-300 font-medium">
               {SERVICES.map((srv) => (
@@ -160,24 +132,51 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Colombo Service Areas & Working Hours */}
-          <div>
-            <h3 className="text-sm font-black !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
-              Colombo Coverage
+          {/* Contact Our Team + Business Hours placed side by side */}
+          <div className="lg:col-span-4">
+            <h3 className="text-sm font-bold !text-white uppercase tracking-wider mb-4 border-l-2 border-[#0F2557] pl-2.5">
+              Contact Our Team
             </h3>
-            <p className="text-xs text-slate-300 mb-3 leading-relaxed">
-              Centrally dispatched from Grandpass (HQ Colombo 14), serving Kotahena, Pettah, Fort, Maradana, Kollupitiya, Cinnamon Gardens, Havelock Town, Wellawatte, Dehiwala, Mount Lavinia, and Nugegoda.
-            </p>
-            <div className="bg-white/5 p-3.5 rounded-xl border border-white/10 text-xs">
-              <span className="text-white block mb-1 font-bold uppercase tracking-wider text-[11px]">
-                Business Hours:
-              </span>
-              <p className="text-white font-bold">{SITE_CONFIG.contact.workingHours}</p>
-              <div className="mt-2.5 pt-2.5 border-t border-slate-800 flex items-center justify-between">
-                <span className="text-[11px] text-[#4ADE80] font-semibold">● Operating Daily</span>
-                <Link href="/contact#quote" className="text-[#FCA5A5] hover:text-white hover:underline font-bold text-[11px]">
-                  Book Shift
-                </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+              <ul className="space-y-2.5 text-xs text-slate-200">
+                <li className="flex items-start gap-2">
+                  <Phone className="w-4 h-4 text-[#FCA5A5] shrink-0 mt-0.5" />
+                  <div className="flex items-center gap-1 flex-wrap">
+                    <a href="tel:+94114361614" className="text-white font-semibold underline decoration-white/25 hover:text-[#FCA5A5] transition-colors">011 436 1614</a>
+                    <span className="text-slate-600">/</span>
+                    <a href="tel:+94114361615" className="text-white font-semibold underline decoration-white/25 hover:text-[#FCA5A5] transition-colors">011 436 1615</a>
+                  </div>
+                </li>
+                <li className="flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4 text-[#86EFAC] shrink-0" />
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                    WhatsApp: <strong className="text-white font-semibold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.whatsappDisplay}</strong>
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#93C5FD] shrink-0" />
+                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors">
+                    <strong className="text-white font-semibold underline decoration-white/25 underline-offset-2">{SITE_CONFIG.contact.email}</strong>
+                  </a>
+                </li>
+                <li className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#FCA5A5] shrink-0 mt-0.5" />
+                  <span>{SITE_CONFIG.contact.address}</span>
+                </li>
+              </ul>
+
+              <div className="bg-white/5 p-3.5 rounded-xl border border-white/10 text-xs">
+                <span className="text-white flex items-center gap-1.5 mb-1.5 font-bold uppercase tracking-wider text-[11px]">
+                  <Clock className="w-3.5 h-3.5 text-[#86EFAC]" />
+                  Business Hours
+                </span>
+                <p className="text-white font-semibold leading-relaxed">{SITE_CONFIG.contact.workingHours}</p>
+                <div className="mt-2.5 pt-2.5 border-t border-slate-800 flex items-center justify-between">
+                  <span className="text-[11px] text-[#4ADE80] font-semibold">● Operating Daily</span>
+                  <Link href="/contact#quote" className="text-[#FCA5A5] hover:text-white hover:underline font-bold text-[11px]">
+                    Book Shift
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { SERVICES, SITE_CONFIG } from "@/lib/config";
+import { SERVICES, getWhatsAppUrl } from "@/lib/config";
 import { ServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/components/icons";
 import CTASection from "@/components/CTASection";
 
@@ -47,8 +47,7 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const hasWa = true;
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -64,11 +63,11 @@ export default function ServicesPage() {
             </Link>
           </div>
 
-          <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
-            Our 8 Cleaning Services in Colombo
+          <h1 className="fluid-h1 font-bold text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
+            Services Across Colombo and Greater Colombo
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
-            Every service is executed with eco-friendly non-toxic supplies, commercial HEPA vacuums, and full liability coverage. Select any service below to explore the detailed checklist.
+          <p className="mt-4 text-sm sm:text-base text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
+            Our 550+ permanent, police-vetted team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo. Serving Colombo and Greater Colombo within a 30 km radius.
           </p>
 
           {/* Quick jump navigation pills */}
@@ -90,9 +89,9 @@ export default function ServicesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-8 sm:space-y-16">
         {SERVICES.map((service, sIdx) => {
           const serviceWaUrl = hasWa
-            ? `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-                `Hello Target Environmental Services! I would like to inquire about "${service.title}" in Colombo.`
-              )}`
+            ? getWhatsAppUrl(
+                `Hello Target Environmental Services! I would like to inquire about "${service.title}".`
+              )
             : "/contact";
 
           return (

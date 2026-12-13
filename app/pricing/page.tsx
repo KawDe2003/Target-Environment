@@ -58,29 +58,29 @@ export default function PricingPage() {
             </Link>
           </div>
 
-          <h1 className="fluid-h1 font-black text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
-            Tailored Service Packages &amp; Quotation
+          <h1 className="fluid-h1 font-bold text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
+            Service Packages &amp; Quotation
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
-            Transparent, customized service scopes with zero hidden fees. Review our packages below or configure your exact property layout for an instant quotation.
+          <p className="mt-3 text-sm sm:text-base text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
+            Request a quick quote below or compare our service tiers at the bottom of the page.
           </p>
         </div>
       </section>
 
-      {/* Tiered Packages Section */}
-      <PricingTable isFullPage />
-
-      {/* Interactive Pricing Estimator */}
-      <PricingCalculator />
-
-      {/* Interactive Quote Form Section */}
-      <section className="py-16 bg-slate-100 border-t border-slate-200" id="quote-generator">
+      {/* Quick Inquiry Desk moved to top */}
+      <section className="py-10 sm:py-14 bg-slate-100 border-b border-slate-200" id="quote-generator">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Suspense fallback={<div className="p-8 text-center text-slate-500">Loading quote generator...</div>}>
             <QuoteForm />
           </Suspense>
         </div>
       </section>
+
+      {/* Interactive Price Estimator */}
+      <PricingCalculator />
+
+      {/* Tiered Packages & Feature Matrix moved to bottom */}
+      <PricingTable isFullPage />
 
       {/* Pricing FAQs */}
       <FaqAccordion showCategoryFilter />

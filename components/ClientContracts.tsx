@@ -13,12 +13,14 @@ interface ClientContractsProps {
   title?: string;
   subtitle?: string;
   isHomeView?: boolean;
+  hideHeader?: boolean;
 }
 
 export default function ClientContracts({
   title = "Our Trusted Client Base & Major Ongoing Contracts",
-  subtitle = "Target Environmental Services Company (Pvt) Ltd. deploys 550+ vetted personnel across major national aviation hubs, state ministries, universities, hospitals, and industrial facilities in Sri Lanka.",
+  subtitle = "Our 550+ permanent, police-vetted team maintains major national aviation hubs, state ministries, universities, hospitals, and industrial facilities in Sri Lanka.",
   isHomeView = false,
+  hideHeader = false,
 }: ClientContractsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [isTenderModalOpen, setIsTenderModalOpen] = useState(false);
@@ -43,20 +45,22 @@ export default function ClientContracts({
     <section className="py-10 sm:py-16 md:py-24 bg-white border-b border-slate-200 scroll-mt-20" id="clients">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#0F2557]/15">
-            <Award className="w-3.5 h-3.5 text-[#DC2626]" />
-            <span>Verified Corporate &amp; Institutional Customer Base</span>
+        {!hideHeader && (
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] text-[#0F2557] text-xs font-bold mb-3 border border-[#0F2557]/15">
+              <Award className="w-3.5 h-3.5 text-[#DC2626]" />
+              <span>Verified Corporate &amp; Institutional Customer Base</span>
+            </div>
+
+            <h2 className="fluid-h2 font-bold text-[#0B1B3D] tracking-tight">
+              {title}
+            </h2>
+
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              {subtitle}
+            </p>
           </div>
-
-          <h2 className="fluid-h2 font-black text-[#0B1B3D] tracking-tight">
-            {title}
-          </h2>
-
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            {subtitle}
-          </p>
-        </div>
+        )}
 
         {/* Real Metrics Strip (Verified from Company Ongoing Contracts) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-10">

@@ -4,7 +4,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, Check, ServiceIcon, MessageSquare } from "@/components/icons";
-import { SERVICES, SITE_CONFIG } from "@/lib/config";
+import { SERVICES, SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 import Reveal from "@/components/Reveal";
 import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
 
@@ -16,14 +16,14 @@ interface ServicesGridProps {
 
 export default function ServicesGrid({
   isHomeTeaser = false,
-  title = "Our 8 Professional Cleaning Services in Colombo",
-  subtitle = "Tailored for private residences, luxury condominiums, commercial headquarters, and institutional facilities across Colombo 01–15.",
+  title = "Services Across Colombo and Greater Colombo",
+  subtitle = "Serving Colombo and Greater Colombo within a 30 km radius.",
 }: ServicesGridProps) {
   const [filter, setFilter] = useState<string>("All");
   const teaserScrollRef = useRef<HTMLDivElement>(null);
 
   const categories = [
-    { id: "All", label: "All 8 Services" },
+    { id: "All", label: "All Services" },
     { id: "Residential", label: "Home & Move-In" },
     { id: "Commercial", label: "Office & Facilities" },
     { id: "Specialty", label: "Deep & Restoration" },

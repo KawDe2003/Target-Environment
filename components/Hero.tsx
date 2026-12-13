@@ -9,7 +9,7 @@ import {
   CheckCircle,
   ArrowRight,
 } from "@/components/icons";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 
 const HERO_SLIDES = [
@@ -50,11 +50,9 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
-
-  const whatsappUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-    "Hello Target Environmental Services! I would like to inquire about cleaning services in Colombo."
-  )}`;
+  const whatsappUrl = getWhatsAppUrl(
+    "Hello Target Environmental Services! We would like to inquire about cleaning services."
+  );
 
   const currentSlide = HERO_SLIDES[slideIndex] || HERO_SLIDES[0];
 
@@ -72,12 +70,12 @@ export default function Hero() {
               Established 1999 &middot; Colombo 14, Sri Lanka
             </p>
 
-            <h1 className="text-[clamp(1.85rem,6vw,2.6rem)] md:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight leading-[1.12]">
+            <h1 className="text-[clamp(1.65rem,4.5vw,2.35rem)] md:text-3xl lg:text-4xl font-bold text-[#0B1B3D] tracking-tight leading-[1.15]">
               Commercial, Hospital &amp; Residential Cleaning in Colombo
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Backed by <strong className="text-[#0B1B3D] font-semibold">550+ permanent, police-vetted staff</strong>, we maintain Bandaranaike International Airport, state hospitals, ministries, universities, and private properties across Greater Colombo.
+            <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Our 550+ permanent, <strong className="text-[#0B1B3D] font-semibold">police-vetted</strong> team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
             </p>
 
             {/* Primary & Secondary Action Buttons */}
