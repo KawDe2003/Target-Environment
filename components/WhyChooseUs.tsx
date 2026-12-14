@@ -15,9 +15,9 @@ const USPs = [
   {
     icon: ShieldCheck,
     title: "550+ Permanent Staff (No Casual Daily Hires)",
-    desc: "Every cleaner deployed to your home or facility is a permanent, full-time company employee. All staff hold verified police background reports, wear official company uniforms, and are covered by liability insurance.",
-    badge: "Police Vetted",
-    distinction: "Permanent personnel with clean police reports",
+    desc: "Every cleaner sent to your home or office is a permanent, full-time employee with a verified background, company uniform, and insurance coverage.",
+    badge: "Trusted Staff",
+    distinction: "Permanent staff with verified backgrounds",
   },
   {
     icon: Leaf,

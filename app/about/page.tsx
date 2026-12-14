@@ -189,7 +189,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <p className="text-xs text-slate-600 mt-5 pt-4 border-t border-slate-100 leading-relaxed">
-                Backed by 550+ police-cleared personnel, biodegradable plant formulations, commercial HEPA extractors, and our free 24-hour supervisor re-clean guarantee.
+                Our 550+ permanent team uses eco-safe cleaning products, commercial vacuums, and includes a free 24-hour re-clean guarantee.
               </p>
             </div>
           </div>
@@ -250,9 +250,9 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">Police Background-Checked</h3>
+                <h3 className="font-bold text-[#0B1B3D] text-sm mb-1">Verified &amp; Background-Checked</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Every employee undergoes strict identity and police background vetting before entering client premises.
+                  Every team member completes identity and background checks before entering client premises.
                 </p>
               </div>
 
@@ -327,8 +327,8 @@ export default function AboutPage() {
                       2
                     </span>
                     <div>
-                      <h4 className="text-xs font-bold text-[#0B1B3D]">Sri Lanka Police Criminal Clearance</h4>
-                      <p className="text-[11px] text-slate-500">Official police background record check to guarantee zero criminal record history.</p>
+                      <h4 className="text-xs font-bold text-[#0B1B3D]">Verified Background Check</h4>
+                      <p className="text-[11px] text-slate-500">Full background and reference checks for every permanent team member.</p>
                     </div>
                   </div>
 

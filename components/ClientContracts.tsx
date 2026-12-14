@@ -105,7 +105,7 @@ export default function ClientContracts({
               100%
             </span>
             <span className="text-[11px] sm:text-xs font-bold text-[#0B1B3D] block">
-              Insured &amp; Police Vetted
+              Insured &amp; Trained
             </span>
             <span className="text-[10px] sm:text-[11px] text-slate-500">
               Complete liability &amp; compliance

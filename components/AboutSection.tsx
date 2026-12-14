@@ -163,9 +163,9 @@ export default function AboutSection({ isHomeTeaser = false }: AboutSectionProps
             <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] text-[#0F2557] flex items-center justify-center mb-3 border border-[#E2E8F0]">
               <ShieldCheck className="w-5 h-5 text-[#0F2557]" />
             </div>
-            <h3 className="font-bold text-[#0B1B3D] text-sm mb-1.5">100% Police Vetted Personnel</h3>
+            <h3 className="font-bold text-[#0B1B3D] text-sm mb-1.5">100% Permanent Trained Staff</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Every cleaner is a direct full-time employee with verified identity, police clearance, and liability insurance coverage.
+              Every cleaner is a full-time company employee with verified ID and full insurance coverage.
             </p>
           </div>
 

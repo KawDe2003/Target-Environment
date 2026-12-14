@@ -167,7 +167,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
               <div className="font-bold text-[#0B1B3D]">Included in Corporate Dossier:</div>
               <ul className="space-y-1 text-slate-600 list-disc list-inside">
                 <li>Certificate of Incorporation (PVT LTD) &amp; Business Registration</li>
-                <li>EPF/ETF compliance and police vetting verification statements</li>
+                <li>EPF/ETF compliance and staff verification records</li>
                 <li>Institutional track record (BIA Airport, Welisara, SJGH, Rajarata University)</li>
                 <li>Commercial liability insurance and eco-detergent chemical safety data sheets</li>
               </ul>

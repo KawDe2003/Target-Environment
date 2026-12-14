@@ -83,7 +83,7 @@ export default function CTASection() {
         <div className="mt-10 pt-6 border-t border-slate-700/80 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-200 font-semibold">
           <span className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#16A34A]" />
-            <span>Insured &amp; Police Background-Checked</span>
+            <span>Insured &amp; Trusted Staff</span>
           </span>
           <span className="flex items-center gap-2">
             <CheckCircle className="w-5 h-5 text-[#16A34A]" />

@@ -143,12 +143,12 @@ export default function ClientsPage() {
                   Ministry of Public Administration
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                  Maintaining executive ministerial complexes at Independence Square. 100% of staff carry verified clean police clearances and official company photo ID badges to operate within restricted government perimeters.
+                  Maintaining executive ministerial complexes at Independence Square. All staff carry verified company photo ID badges to operate within restricted government buildings.
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-200 text-xs font-bold text-[#0F2557] flex items-center justify-between">
                 <span>40 Staff Deployed</span>
-                <span className="text-[#16A34A]">Police Vetted</span>
+                <span className="text-[#16A34A]">Trusted Staff</span>
               </div>
             </div>
           </div>
@@ -161,9 +161,9 @@ export default function ClientsPage() {
               <span className="text-[10px] text-slate-400">All personnel permanent</span>
             </div>
             <div>
-              <span className="text-2xl font-black text-[#16A34A] block mb-1">Police Cleared</span>
-              <span className="text-xs font-bold text-slate-200 block">Criminal Background Vetted</span>
-              <span className="text-[10px] text-slate-400">Zero casual street hires</span>
+              <span className="text-2xl font-bold text-[#16A34A] block mb-1">Verified</span>
+              <span className="text-xs font-bold text-slate-200 block">Permanent Trained Staff</span>
+              <span className="text-[10px] text-slate-400">No casual daily hires</span>
             </div>
             <div>
               <span className="text-2xl font-black text-[#60A5FA] block mb-1">Fully Insured</span>

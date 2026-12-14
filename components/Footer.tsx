@@ -22,7 +22,7 @@ export default function Footer() {
             <div>
               <h3 className="font-black !text-white text-sm sm:text-base mb-1">550+ Insured &amp; Vetted Crew</h3>
               <p className="text-slate-200 text-xs leading-relaxed">
-                Full liability coverage and police background-checked permanent personnel across Colombo.
+                Full insurance coverage and trained permanent staff across Colombo.
               </p>
             </div>
           </div>

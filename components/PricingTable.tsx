@@ -284,7 +284,7 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-slate-50"><Check className="w-4 h-4 mx-auto inline" /></td>
                 </tr>
                 <tr>
-                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-3 sm:p-4 font-semibold text-slate-800 max-w-[140px] sm:max-w-[220px] md:max-w-none leading-snug">Police-cleared permanent uniformed crew</td>
+                  <td className="sticky left-0 bg-white z-10 shadow-[2px_0_6px_rgba(0,0,0,0.04)] p-3 sm:p-4 font-semibold text-slate-800 max-w-[140px] sm:max-w-[220px] md:max-w-none leading-snug">Trained permanent uniformed staff</td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold bg-blue-50/20"><Check className="w-4 h-4 mx-auto inline" /></td>
                   <td className="p-4 text-center text-[#16A34A] font-bold"><Check className="w-4 h-4 mx-auto inline" /></td>
