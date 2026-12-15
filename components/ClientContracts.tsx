@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Building, Users, MapPin, CheckCircle2, Award, ArrowRight, ShieldCheck, Phone, MessageSquare, FileText } from "@/components/icons";
 import { VERIFIED_CLIENTS, getWhatsAppUrl } from "@/lib/config";
-import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 import InstitutionalTenderModal from "@/components/InstitutionalTenderModal";
 import MobileCarouselIndicators from "@/components/MobileCarouselIndicators";
 
@@ -111,11 +110,6 @@ export default function ClientContracts({
               Complete liability &amp; compliance
             </span>
           </div>
-        </div>
-
-        {/* Moving Client Logos Marquee Strip (Left-to-Right / Right-to-Left Ticker) */}
-        <div className="mb-8 sm:mb-14 p-2 sm:p-6 bg-slate-50/70 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-2xs">
-          <ClientLogoMarquee initialDirection="left" showControls={true} />
         </div>
 
         {/* Category Filter Chips (Only shown on full /clients page) */}

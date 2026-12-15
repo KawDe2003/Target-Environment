@@ -10,7 +10,6 @@ import {
   ArrowRight,
 } from "@/components/icons";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
-import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 
 const HERO_SLIDES = [
   {
@@ -169,29 +168,6 @@ export default function Hero() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Client Trust Strip */}
-        <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-slate-200">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0F2557] block">
-                Trusted by National Institutions &amp; Commercial Leaders
-              </span>
-              <p className="text-xs text-slate-600 mt-0.5">
-                Ongoing facility contracts across Sri Lanka&apos;s airports, state hospitals, ministries, and universities.
-              </p>
-            </div>
-            <Link
-              href="/clients"
-              className="shrink-0 text-xs font-bold text-[#0F2557] hover:text-[#DC2626] transition-colors inline-flex items-center gap-1.5 group"
-            >
-              <span>View all 12 institutional clients</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
-          </div>
-
-          <ClientLogoMarquee showControls={false} initialDirection="left" />
         </div>
       </div>
     </section>
