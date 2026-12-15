@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { MessageSquare, Mail, CheckCircle2, Check, Copy } from "@/components/icons";
+import { ChevronDown } from "lucide-react";
+import { MessageSquare, Mail, CheckCircle2, Check } from "@/components/icons";
 import { SERVICES, SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
 
@@ -35,6 +36,25 @@ export default function QuoteForm() {
   const [modalData, setModalData] = useState<QuoteModalData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [serviceMenuOpen, setServiceMenuOpen] = useState(false);
+  const serviceMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (serviceMenuRef.current && !serviceMenuRef.current.contains(e.target as Node)) {
+        setServiceMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServiceMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, []);
 
   const hasWa = Boolean(SITE_CONFIG.contact.whatsappNumber && SITE_CONFIG.contact.whatsappNumber.length > 5);
   const cleanWaNumber = getCleanWhatsAppNumber();
@@ -152,23 +172,57 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
 
       <form onSubmit={handleWhatsAppSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Service Needed */}
-          <div>
+          {/* Service Needed (Custom themed dropdown) */}
+          <div className="relative" ref={serviceMenuRef}>
             <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-service">
               Service Needed
             </label>
-            <select
+            <button
               id="quote-service"
-              value={formData.serviceId}
-              onChange={(e) => setFormData({ ...formData, serviceId: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded={serviceMenuOpen}
+              onClick={() => setServiceMenuOpen((prev) => !prev)}
+              className="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 text-base text-left text-[#0B1B3D] bg-white hover:border-[#0F2557]/50 focus:outline-none focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors flex items-center justify-between gap-2"
             >
-              {SERVICES.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.title}
-                </option>
-              ))}
-            </select>
+              <span className="truncate">{selectedService.title}</span>
+              <ChevronDown
+                className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-150 ${
+                  serviceMenuOpen ? "rotate-180 text-[#0F2557]" : ""
+                }`}
+              />
+            </button>
+
+            {serviceMenuOpen && (
+              <ul
+                role="listbox"
+                aria-label="Select cleaning service"
+                className="absolute z-30 mt-1.5 w-full max-h-64 overflow-auto rounded-xl border border-slate-200 bg-white shadow-xl py-1.5"
+              >
+                {SERVICES.map((s) => {
+                  const isSelected = s.id === formData.serviceId;
+                  return (
+                    <li key={s.id} role="option" aria-selected={isSelected}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData({ ...formData, serviceId: s.id });
+                          setServiceMenuOpen(false);
+                        }}
+                        className={`w-full min-h-[44px] px-4 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors ${
+                          isSelected
+                            ? "bg-[#0F2557] text-white font-semibold"
+                            : "text-[#0B1B3D] hover:bg-[#F8FAFC]"
+                        }`}
+                      >
+                        <span>{s.title}</span>
+                        {isSelected && <Check className="w-4 h-4 text-white shrink-0" />}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
 
           {/* Location (plain text) */}
