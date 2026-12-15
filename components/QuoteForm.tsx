@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MessageSquare, Mail, CheckCircle2, Check } from "@/components/icons";
 import { SERVICES, SITE_CONFIG, getCleanWhatsAppNumber } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
@@ -38,6 +39,7 @@ export default function QuoteForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serviceMenuOpen, setServiceMenuOpen] = useState(false);
   const serviceMenuRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -193,36 +195,42 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
               />
             </button>
 
-            {serviceMenuOpen && (
-              <ul
-                role="listbox"
-                aria-label="Select cleaning service"
-                className="absolute z-30 mt-1.5 w-full max-h-64 overflow-auto rounded-xl border border-slate-200 bg-white shadow-xl py-1.5"
-              >
-                {SERVICES.map((s) => {
-                  const isSelected = s.id === formData.serviceId;
-                  return (
-                    <li key={s.id} role="option" aria-selected={isSelected}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFormData({ ...formData, serviceId: s.id });
-                          setServiceMenuOpen(false);
-                        }}
-                        className={`w-full min-h-[44px] px-4 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors ${
-                          isSelected
-                            ? "bg-[#0F2557] text-white font-semibold"
-                            : "text-[#0B1B3D] hover:bg-[#F8FAFC]"
-                        }`}
-                      >
-                        <span>{s.title}</span>
-                        {isSelected && <Check className="w-4 h-4 text-white shrink-0" />}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            <AnimatePresence>
+              {serviceMenuOpen && (
+                <motion.ul
+                  role="listbox"
+                  aria-label="Select cleaning service"
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+                  animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute z-30 mt-1.5 w-full max-h-64 overflow-auto rounded-xl border border-slate-200 bg-white shadow-xl py-1.5 origin-top"
+                >
+                  {SERVICES.map((s) => {
+                    const isSelected = s.id === formData.serviceId;
+                    return (
+                      <li key={s.id} role="option" aria-selected={isSelected}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormData({ ...formData, serviceId: s.id });
+                            setServiceMenuOpen(false);
+                          }}
+                          className={`w-full min-h-[44px] px-4 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors duration-150 active:scale-[0.99] ${
+                            isSelected
+                              ? "bg-[#0F2557] text-white font-semibold"
+                              : "text-[#0B1B3D] hover:bg-[#F8FAFC]"
+                          }`}
+                        >
+                          <span>{s.title}</span>
+                          {isSelected && <Check className="w-4 h-4 text-white shrink-0" />}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </motion.ul>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Location (plain text) */}

@@ -53,21 +53,21 @@ export default function Home() {
       <section className="py-10 sm:py-12 bg-[#F8FAFC] border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-2xs flex items-start gap-3.5">
+            <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#0F2557]/30 transition-all duration-200 flex items-start gap-3.5">
               <span className="w-8 h-8 rounded-lg bg-[#0F2557] text-white text-xs font-bold flex items-center justify-center shrink-0">01</span>
               <div>
                 <h3 className="text-sm font-bold text-[#0B1B3D]">Message or Call Us</h3>
                 <p className="text-xs text-slate-600 mt-1">Share your property type and location in one click.</p>
               </div>
             </div>
-            <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-2xs flex items-start gap-3.5">
+            <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#0F2557]/30 transition-all duration-200 flex items-start gap-3.5">
               <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-xs font-bold flex items-center justify-center shrink-0">02</span>
               <div>
                 <h3 className="text-sm font-bold text-[#0B1B3D]">Free Site Inspection</h3>
                 <p className="text-xs text-slate-600 mt-1">We confirm a clear, itemised quote with no advance fees.</p>
               </div>
             </div>
-            <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-2xs flex items-start gap-3.5">
+            <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#0F2557]/30 transition-all duration-200 flex items-start gap-3.5">
               <span className="w-8 h-8 rounded-lg bg-[#16A34A] text-white text-xs font-bold flex items-center justify-center shrink-0">03</span>
               <div>
                 <h3 className="text-sm font-bold text-[#0B1B3D]">Spotless Handover</h3>
