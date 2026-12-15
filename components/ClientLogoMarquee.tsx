@@ -106,24 +106,13 @@ export default function ClientLogoMarquee({
         {/* Right Fade Mask */}
         <div className="absolute right-0 top-0 bottom-0 w-6 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
 
-        {/* Line 1: Moving Right-to-Left (←) */}
+        {/* Single Marquee Track */}
         <div className="animate-marquee-left flex items-center gap-4 sm:gap-6">
           {row1Items.map((client, idx) =>
             renderCard(
               client,
               `r1-${client.id}-${idx}`,
               idx >= balancedRow1.length
-            )
-          )}
-        </div>
-
-        {/* Line 2: Moving Left-to-Right (→) (Against Line 1) */}
-        <div className="animate-marquee-right flex items-center gap-4 sm:gap-6">
-          {row2Items.map((client, idx) =>
-            renderCard(
-              client,
-              `r2-${client.id}-${idx}`,
-              idx >= balancedRow2.length
             )
           )}
         </div>
