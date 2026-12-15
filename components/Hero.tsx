@@ -80,23 +80,23 @@ export default function Hero() {
             {/* Primary & Secondary Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1 w-full">
               <a
-                href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-lg font-bold text-sm text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors flex items-center justify-center gap-2"
-                title="Call Target Environmental Services Hotline"
-              >
-                <Phone className="w-4 h-4 text-white shrink-0" />
-                <span>Call Hotline: 011 436 1614</span>
-              </a>
-
-              <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-lg font-semibold text-sm text-[#0B1B3D] bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#0F2557]/40 transition-colors flex items-center justify-center gap-2"
-                title="Chat on WhatsApp"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl font-bold text-sm text-white bg-[#16A34A] hover:bg-[#15803D] shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2"
+                title="Get a Quote on WhatsApp"
               >
-                <MessageSquare className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
+                <MessageSquare className="w-4 h-4 text-white shrink-0" />
+                <span>WhatsApp Quote: {SITE_CONFIG.contact.whatsappDisplay}</span>
+              </a>
+
+              <a
+                href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl font-semibold text-sm text-[#0B1B3D] bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#0F2557]/40 transition-all flex items-center justify-center gap-2"
+                title="Call Target Environmental Services Hotline"
+              >
+                <Phone className="w-4 h-4 text-[#0F2557] shrink-0" />
+                <span>Call: 011 436 1614</span>
               </a>
             </div>
 
@@ -121,9 +121,13 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Clean Photo Showcase */}
+          {/* Right Column: Clean Photo Showcase with Glassmorphic Trust Badge */}
           <div className="lg:col-span-5">
-            <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[460px] rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-[#0B1B3D]">
+            <div className="relative w-full h-[270px] sm:h-[360px] lg:h-[460px] rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 bg-[#0B1B3D]">
+              <div className="absolute top-3.5 left-3.5 z-30 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold text-[#0B1B3D] shadow-sm border border-white/60">
+                <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
+                <span>{SITE_CONFIG.yearsInBusiness} Years &middot; 550+ Permanent Team</span>
+              </div>
               {HERO_SLIDES.map((slide, sIdx) => (
                 <div
                   key={slide.image}
