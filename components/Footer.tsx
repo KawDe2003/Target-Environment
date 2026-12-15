@@ -107,6 +107,9 @@ export default function Footer() {
                 <Link href="/contact" prefetch={true} className="hover:text-white transition-colors">Contact &amp; Dispatch Desk</Link>
               </li>
               <li>
+                <Link href="/faq" prefetch={true} className="hover:text-white transition-colors">FAQ</Link>
+              </li>
+              <li>
                 <Link href="/privacy" prefetch={true} className="text-slate-300 hover:text-white transition-colors">Privacy Policy</Link>
               </li>
             </ul>

@@ -3,9 +3,9 @@
  * All phone, WhatsApp, email, address, coverage, and feature flags live here.
  */
 
-// TODO: CONFIRM WITH CLIENT (077 763 8087 in footer/contact vs 077 788 8637)
-export const WHATSAPP_NUMBER = "+94777638087";
-export const WHATSAPP_DISPLAY = "077 763 8087";
+// Confirmed WhatsApp number
+export const WHATSAPP_NUMBER = "+94777888637";
+export const WHATSAPP_DISPLAY = "077 788 8637";
 
 export const SHOW_BLOG = false;
 export const SHOW_TESTIMONIALS = false;

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { SERVICES, getWhatsAppUrl } from "@/lib/config";
 import { ServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/components/icons";
 import CTASection from "@/components/CTASection";
+import MiniFaq from "@/components/MiniFaq";
 
 export const metadata: Metadata = {
   title: "8 Professional Cleaning & Sanitization Services in Colombo | Target Environmental Services",
@@ -256,6 +257,9 @@ export default function ServicesPage() {
           );
         })}
       </div>
+
+      {/* 3-Question Mini FAQ */}
+      <MiniFaq />
 
       {/* CTA Section */}
       <CTASection />

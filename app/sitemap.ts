@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/clients", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/about", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/faq", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/privacy", priority: 0.5, changeFrequency: "yearly" as const },
   ];
 
