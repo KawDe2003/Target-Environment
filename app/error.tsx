@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { AlertCircle, RotateCcw, Home, Phone, MessageSquare } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { getCleanWhatsAppNumber } from "@/lib/siteConfig";
 
 export default function ErrorBoundary({
   error,
@@ -17,7 +17,7 @@ export default function ErrorBoundary({
     console.error("[Target Environmental Services] Uncaught client error:", error);
   }, [error]);
 
-  const cleanWa = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
+  const cleanWa = getCleanWhatsAppNumber();
 
   return (
     <main className="min-h-[75vh] flex items-center justify-center bg-slate-50 px-4 py-16">

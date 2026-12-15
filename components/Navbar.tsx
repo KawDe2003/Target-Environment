@@ -25,7 +25,7 @@ import {
   Users,
   ShieldCheck,
 } from "lucide-react";
-import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
+import { SITE_CONFIG, getWhatsAppUrl, getTelUrl } from "@/lib/config";
 
 // Structured Service Navigation
 const RESIDENTIAL_SERVICES = [
@@ -326,7 +326,7 @@ export default function Navbar() {
               Services
             </Link>
 
-            {/* 4. Packages & Quote */}
+            {/* 3. Price Estimator */}
             <Link
               href="/pricing"
               prefetch={true}
@@ -336,10 +336,10 @@ export default function Navbar() {
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
-              Packages &amp; Quote
+              Price Estimator
             </Link>
 
-            {/* 5. Clients & Results */}
+            {/* 4. Clients */}
             <Link
               href="/clients"
               prefetch={true}
@@ -349,7 +349,7 @@ export default function Navbar() {
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
-              Clients &amp; Results
+              Clients
             </Link>
 
             {/* 6. About */}
@@ -379,20 +379,29 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Desktop Primary CTA Button */}
+          {/* Desktop Primary CTA Button (1-click WhatsApp) */}
           <div className="hidden lg:flex items-center gap-3">
-            <Link
-              href="/contact#quote"
-              prefetch={true}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg font-bold text-xs text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-xs transition-colors duration-150 active:scale-98 group"
             >
               <span>Get Free Quote</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
+            </a>
           </div>
 
-          {/* Mobile Right Action: WhatsApp Quick Action + 44x44px Hamburger Button */}
+          {/* Mobile Right Action: Phone + WhatsApp Icons + 44x44px Hamburger Button */}
           <div className="flex lg:hidden items-center gap-2">
+            <a
+              href={getTelUrl()}
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-slate-50 text-[#0F2557] hover:bg-slate-100 border border-slate-200 flex items-center justify-center active:scale-95 transition-all shadow-2xs"
+              aria-label="Call Hotline"
+              title="Call 011 436 1614"
+            >
+              <Phone className="w-5 h-5" />
+            </a>
             <a
               href={whatsappUrl}
               target="_blank"
@@ -576,21 +585,7 @@ export default function Navbar() {
                       </div>
                     </div>
 
-                    {/* 3. Service Areas (Direct link to Coverage Map) */}
-                    <Link
-                      href="/#service-areas"
-                      prefetch={true}
-                      onClick={closeDrawerForNavigation}
-                      className="min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0F2557] hover:bg-slate-50 transition-colors"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <MapPin className="w-4 h-4 text-[#0F2557]" />
-                        <span>Service Areas</span>
-                      </div>
-                      <ChevronRight className="w-4 h-4 text-slate-400" />
-                    </Link>
-
-                    {/* 4. Packages & Quote */}
+                    {/* 3. Price Estimator */}
                     <Link
                       href="/pricing"
                       prefetch={true}
@@ -603,12 +598,12 @@ export default function Navbar() {
                     >
                       <div className="flex items-center gap-2.5">
                         <Tag className="w-4 h-4 text-slate-500" />
-                        <span>Packages &amp; Quote</span>
+                        <span>Price Estimator</span>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
                     </Link>
 
-                    {/* 5. Clients & Results */}
+                    {/* 4. Clients */}
                     <Link
                       href="/clients"
                       prefetch={true}
@@ -621,12 +616,12 @@ export default function Navbar() {
                     >
                       <div className="flex items-center gap-2.5">
                         <Building2 className="w-4 h-4 text-slate-500" />
-                        <span>Clients &amp; Results</span>
+                        <span>Clients</span>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
                     </Link>
 
-                    {/* 6. About */}
+                    {/* 5. About */}
                     <Link
                       href="/about"
                       prefetch={true}
@@ -639,12 +634,12 @@ export default function Navbar() {
                     >
                       <div className="flex items-center gap-2.5">
                         <Users className="w-4 h-4 text-slate-500" />
-                        <span>About Target Environmental</span>
+                        <span>About</span>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
                     </Link>
 
-                    {/* 7. Contact */}
+                    {/* 6. Contact */}
                     <Link
                       href="/contact"
                       prefetch={true}
@@ -657,7 +652,7 @@ export default function Navbar() {
                     >
                       <div className="flex items-center gap-2.5">
                         <Phone className="w-4 h-4 text-slate-500" />
-                        <span>Contact Headquarters</span>
+                        <span>Contact</span>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
                     </Link>

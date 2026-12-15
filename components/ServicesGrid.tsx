@@ -78,65 +78,50 @@ export default function ServicesGrid({
             </p>
           </div>
 
-          {/* Mobile Swipe Hint */}
-          <div className="sm:hidden flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
-            <span className="font-semibold">Swipe to explore our services</span>
-            <span className="text-[#0F2557] font-bold text-[11px]">Services &rarr;</span>
-          </div>
-
-          {/* 8 Services: Horizontal Swipe Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
-          <div
-            ref={teaserScrollRef}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-6 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 mb-2 sm:mb-12 scrollbar-none"
-          >
+          {/* Simple responsive grid (no carousel or swipe hint) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-10">
             {SERVICES.map((service, idx) => (
-              <Reveal key={service.id} delayMs={idx * 50} className="shrink-0 w-[72vw] max-w-[275px] sm:w-auto snap-center h-full">
+              <Reveal key={service.id} delayMs={idx * 40} className="h-full">
                 <Link
                   href={`/services/${service.id}`}
                   prefetch={true}
-                  className="group rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between h-full overflow-hidden"
+                  className="group rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F2557]/50 hover:bg-white shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between h-full overflow-hidden"
                 >
                   <div>
-                    {/* 16:9 Photographic Header Banner */}
-                    <div className="relative w-full h-32 sm:h-40 bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
+                    <div className="relative w-full h-36 sm:h-40 bg-slate-100 overflow-hidden border-b border-[#E2E8F0]">
                       <Image
                         src={service.image || "/images/after-kitchen.jpg"}
-                        alt={`${service.title} in Colombo`}
+                        alt={service.title}
                         fill
-                        sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute top-2.5 left-2.5 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/95 backdrop-blur-xs text-[#0F2557] flex items-center justify-center shadow-md border border-white/60 group-hover:bg-[#0F2557] group-hover:text-white transition-all duration-200">
-                        <ServiceIcon iconName={service.iconName} className="w-4 h-4 sm:w-5 sm:h-5 transition-colors" />
+                      <div className="absolute top-2.5 left-2.5 w-9 h-9 rounded-xl bg-white/95 text-[#0F2557] flex items-center justify-center shadow-sm border border-white/60 group-hover:bg-[#0F2557] group-hover:text-white transition-colors duration-200">
+                        <ServiceIcon iconName={service.iconName} className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                     </div>
 
-                    <div className="p-4 sm:p-6 pb-2">
-                      <h3 className="text-sm sm:text-base font-bold text-[#0B1B3D] font-heading mb-1.5 sm:mb-2 group-hover:text-[#0F2557] transition-colors leading-snug">
+                    <div className="p-4 sm:p-5 pb-2">
+                      <h3 className="text-sm sm:text-base font-bold text-[#0B1B3D] font-heading mb-1.5 group-hover:text-[#0F2557] transition-colors leading-snug">
                         {service.title}
                       </h3>
 
-                      <p className="text-xs text-slate-500 leading-relaxed min-h-[38px] sm:min-h-[44px] mb-2 line-clamp-2">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
                         {service.shortDesc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-2.5 sm:pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                    <span className="font-extrabold text-[#0F2557] text-[11px] sm:text-xs">
-                      Free Custom Quote
-                    </span>
-                    <span className="inline-flex items-center text-slate-500 group-hover:text-[#DC2626] font-semibold text-[11px] transition-colors">
+                  <div className="px-4 sm:px-5 pb-4 pt-3 border-t border-slate-200/70 flex items-center justify-end text-xs">
+                    <span className="inline-flex items-center text-[#0F2557] group-hover:text-[#DC2626] font-semibold transition-colors">
                       <span>Details</span>
-                      <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform duration-200 group-hover:translate-x-1.5" />
+                      <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
               </Reveal>
             ))}
           </div>
-
-          <MobileCarouselIndicators containerRef={teaserScrollRef} total={SERVICES.length} className="mb-6" />
 
           {/* CTA Link to Full /services page */}
           <div className="text-center">

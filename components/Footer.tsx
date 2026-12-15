@@ -92,19 +92,19 @@ export default function Footer() {
                 <Link href="/" prefetch={true} className="hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/services" prefetch={true} className="hover:text-white transition-colors">Services Catalog</Link>
+                <Link href="/services" prefetch={true} className="hover:text-white transition-colors">Services</Link>
               </li>
               <li>
-                <Link href="/pricing" prefetch={true} className="hover:text-white transition-colors">Packages &amp; Quotation</Link>
+                <Link href="/pricing" prefetch={true} className="hover:text-white transition-colors">Price Estimator</Link>
               </li>
               <li>
-                <Link href="/clients" prefetch={true} className="hover:text-white transition-colors">Clients &amp; Results</Link>
+                <Link href="/clients" prefetch={true} className="hover:text-white transition-colors">Clients</Link>
               </li>
               <li>
-                <Link href="/about" prefetch={true} className="hover:text-white transition-colors">About &amp; Leadership</Link>
+                <Link href="/about" prefetch={true} className="hover:text-white transition-colors">About</Link>
               </li>
               <li>
-                <Link href="/contact" prefetch={true} className="hover:text-white transition-colors">Contact &amp; Dispatch Desk</Link>
+                <Link href="/contact" prefetch={true} className="hover:text-white transition-colors">Contact</Link>
               </li>
               <li>
                 <Link href="/faq" prefetch={true} className="hover:text-white transition-colors">FAQ</Link>

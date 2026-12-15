@@ -7,9 +7,9 @@ import QuoteForm from "@/components/QuoteForm";
 import MiniFaq from "@/components/MiniFaq";
 
 export const metadata: Metadata = {
-  title: "Cleaning Packages & Free Quotation Request | Target Environmental Services",
+  title: "Price Estimator",
   description:
-    "Tailored cleaning service packages and free quotations in Colombo. Customize your property requirements and receive an itemized quote with zero advance fees.",
+    "Request a fast cleaning quote, use our Price Estimator, and compare service packages across Colombo and Greater Colombo within a 30 km radius.",
   keywords: [
     "cleaning quotation Colombo",
     "cleaning packages Colombo",
@@ -59,10 +59,10 @@ export default function PricingPage() {
           </div>
 
           <h1 className="fluid-h1 font-bold text-[#0B1B3D] tracking-tight max-w-4xl mx-auto">
-            Service Packages &amp; Quotation
+            Price Estimator
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
-            Request a quick quote below or compare our service tiers at the bottom of the page.
+            Request a quick quote, estimate your price range, or compare our packages below.
           </p>
         </div>
       </section>

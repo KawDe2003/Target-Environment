@@ -10,6 +10,8 @@ import {
   ALL_SERVICE_SLUGS,
   FAQS,
 } from "@/lib/config";
+import { SITE_INFO, FOUNDED_YEAR, getWhatsAppUrl } from "@/lib/siteConfig";
+import MiniFaq from "@/components/MiniFaq";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -50,8 +52,8 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const serviceImage = service.image || "/images/hero-slide-1.jpg";
 
   return {
-    title: `${service.title} in Colombo, Sri Lanka | 550+ Vetted Crew`,
-    description: `${service.shortDesc} Professional ${service.title.toLowerCase()} across Colombo 1–15 & Western Province suburbs by Target Environmental Services (Est. 1999). 100% eco-safe, police-cleared personnel.`,
+    title: `${service.title} | ${SITE_INFO.name}`,
+    description: `${service.shortDesc} ${SITE_INFO.coverage} Established ${FOUNDED_YEAR}.`,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -86,10 +88,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     notFound();
   }
 
-  const cleanWaNumber = (SITE_CONFIG.contact.whatsappNumber || "94777638087").replace(/[^0-9]/g, "");
-  const waInquiryUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-    `Hello Target Environmental Services! I would like to book or inquire about your "${service.title}" in Colombo.`
-  )}`;
+  const waInquiryUrl = getWhatsAppUrl(
+    `Hello Target Environmental Services! We would like a quote for "${service.title}".`
+  );
 
   // Find other services for related services section
   const relatedServices = SERVICES.filter((s) => s.id !== service.id).slice(0, 3);
@@ -476,6 +477,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
         </div>
       </section>
+
+      {/* 3-Question Mini FAQ */}
+      <MiniFaq />
 
       {/* Global CTA Banner */}
       <CTASection />

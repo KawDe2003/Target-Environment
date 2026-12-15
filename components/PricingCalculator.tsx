@@ -166,7 +166,7 @@ _Please provide a tailored quotation and confirm crew availability for my Colomb
           {/* Quotation disclaimer */}
           <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F2557] text-[11px] sm:text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-            <span>All services are custom quoted • Itemized quote confirmed upon inspection</span>
+            <span>Indicative only, final quote after free inspection</span>
           </div>
         </div>
 

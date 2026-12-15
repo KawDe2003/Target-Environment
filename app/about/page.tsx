@@ -2,8 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Phone, MessageSquare, Mail } from "lucide-react";
-import { SITE_CONFIG, SITE_INFO, getWhatsAppUrl, getEmailUrl, getTelUrl } from "@/lib/config";
+import { ArrowLeft, Phone, MessageSquare, Mail, ShieldCheck, Leaf, CheckCircle2 } from "lucide-react";
+import { SITE_CONFIG, SITE_INFO, FOUNDED_YEAR, getWhatsAppUrl, getEmailUrl, getTelUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "About Us | Target Environmental Services Company (Pvt) Ltd.",
@@ -30,7 +30,7 @@ export default function AboutPage() {
             About Us
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-            Established in 1999 at No. 38, Jethawana Road, Grandpass, Colombo 14. {SITE_INFO.coverage}
+            Established in {FOUNDED_YEAR} at No. 38, Jethawana Road, Grandpass, Colombo 14. {SITE_INFO.coverage}
           </p>
         </div>
       </section>
@@ -43,8 +43,27 @@ export default function AboutPage() {
             <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 space-y-3">
               <h2 className="text-lg font-bold text-[#0B1B3D]">Our Story</h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Since 1999, our team has grown to 550+ permanent staff supporting airports, state hospitals, ministries, universities, and private properties across Greater Colombo.
+                Since {FOUNDED_YEAR}, our team has grown to 550+ permanent staff supporting airports, state hospitals, ministries, universities, and private properties across Greater Colombo.
               </p>
+            </div>
+
+            {/* 3-Point Why Choose Us Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <ShieldCheck className="w-5 h-5 text-[#0F2557] mb-2" />
+                <p className="text-xs font-bold text-[#0B1B3D]">550+ Permanent Staff</p>
+                <p className="text-xs text-slate-600 mt-1">Police-vetted, uniformed, insured team.</p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <Leaf className="w-5 h-5 text-[#16A34A] mb-2" />
+                <p className="text-xs font-bold text-[#0B1B3D]">Eco-Safe Products</p>
+                <p className="text-xs text-slate-600 mt-1">Non-toxic cleaners safe for homes &amp; clinics.</p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <CheckCircle2 className="w-5 h-5 text-[#DC2626] mb-2" />
+                <p className="text-xs font-bold text-[#0B1B3D]">24-Hour Guarantee</p>
+                <p className="text-xs text-slate-600 mt-1">Free re-clean if any area is missed.</p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

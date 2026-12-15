@@ -1,11 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import ServicesGrid from "@/components/ServicesGrid";
 import ClientContracts from "@/components/ClientContracts";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 import BlogSection from "@/components/BlogSection";
-import MiniFaq from "@/components/MiniFaq";
 import CTASection from "@/components/CTASection";
 import { SITE_INFO, SHOW_BLOG, SHOW_TESTIMONIALS } from "@/lib/config";
 
@@ -59,8 +59,15 @@ export default function Home() {
       {SHOW_TESTIMONIALS && <TestimonialCarousel />}
       {SHOW_BLOG && <BlogSection />}
 
-      {/* Compact FAQ Section */}
-      <MiniFaq />
+      {/* Compact FAQ link */}
+      <div className="py-5 bg-slate-50 border-t border-slate-200 text-center px-4">
+        <p className="text-xs sm:text-sm text-slate-600">
+          Have a question?{" "}
+          <Link href="/faq" className="font-semibold text-[#0F2557] hover:text-[#DC2626] underline underline-offset-4">
+            See our FAQ
+          </Link>
+        </p>
+      </div>
 
       {/* 4. Clear Quote / WhatsApp / Email CTA */}
       <CTASection />

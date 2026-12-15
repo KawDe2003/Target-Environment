@@ -7,14 +7,18 @@
 export const WHATSAPP_NUMBER = "+94777888637";
 export const WHATSAPP_DISPLAY = "077 788 8637";
 
+// TODO: CONFIRM WITH CLIENT (older company materials say established 1996, incorporated 2004; the site currently says 1999)
+export const FOUNDED_YEAR = 1999;
+export const YEARS_IN_BUSINESS = `${new Date().getFullYear() - FOUNDED_YEAR}+`;
+
 export const SHOW_BLOG = false;
 export const SHOW_TESTIMONIALS = false;
 
 export const SITE_INFO = {
   name: "Target Environmental Services",
   legalName: "Target Environmental Services Company (Pvt) Ltd.",
-  establishedYear: 1999,
-  yearsInBusiness: "27+",
+  establishedYear: FOUNDED_YEAR,
+  yearsInBusiness: YEARS_IN_BUSINESS,
   vision: "A cleaner, healthier Sri Lanka, built on trust.",
   mission: "Reliable, eco-safe cleaning delivered by trained professionals and guaranteed every time.",
   coverage: "Serving Colombo and Greater Colombo within a 30 km radius.",
