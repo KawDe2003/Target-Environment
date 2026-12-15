@@ -7,6 +7,8 @@ import ProcessSteps from "@/components/ProcessSteps";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
+import BlogSection from "@/components/BlogSection";
+import FaqAccordion from "@/components/FaqAccordion";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 
@@ -53,7 +55,17 @@ export default function Home() {
         <TestimonialCarousel />
       </Reveal>
 
-      {/* 8. Final Conversion CTA */}
+      {/* 8. Blog & Cleaning Guides */}
+      <Reveal>
+        <BlogSection />
+      </Reveal>
+
+      {/* 9. Frequently Asked Questions */}
+      <Reveal>
+        <FaqAccordion />
+      </Reveal>
+
+      {/* 10. Final Conversion CTA */}
       <Reveal>
         <CTASection />
       </Reveal>
