@@ -85,14 +85,9 @@ export default function ClientLogoMarquee({
         <div className="flex items-center justify-between gap-4 mb-3 sm:mb-4 px-1 sm:px-2">
           <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-[#16A34A]" />
-            <span className="text-[11px] sm:text-xs font-extrabold text-[#0F2557] tracking-wide uppercase">
-              Ongoing National Client Portfolio (12 Verified Contracts)
+            <span className="text-[11px] sm:text-xs font-bold text-[#0F2557] tracking-wide uppercase">
+              Our Trusted Clients
             </span>
-          </div>
-
-          <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-500 font-semibold bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
-            <span>Dual Opposing Tracks • Hover to Pause</span>
           </div>
         </div>
       )}

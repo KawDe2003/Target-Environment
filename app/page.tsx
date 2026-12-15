@@ -13,10 +13,35 @@ import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
+  title: "Cleaning Services in Colombo & Greater Colombo | Target Environmental Services",
   description:
-    "Established in 1999. Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning in Colombo 14, Sri Lanka. 550+ permanent staff.",
+    "Established in 1999. Target Environmental Services Company (Pvt) Ltd. provides trusted home, office, hospital, and commercial cleaning across Colombo and Greater Colombo within a 30 km radius. 550+ permanent staff.",
+  keywords: [
+    "cleaning services Colombo",
+    "house cleaning Colombo",
+    "office cleaning Sri Lanka",
+    "commercial cleaning Colombo",
+    "deep cleaning Colombo",
+    "carpet cleaning Colombo",
+    "hospital cleaning Sri Lanka",
+    "Target Environmental Services",
+  ],
   alternates: { canonical: "https://target-env.vercel.app" },
+  openGraph: {
+    title: "Cleaning Services in Colombo & Greater Colombo | Target Environmental Services",
+    description:
+      "550+ permanent staff providing home, office, hospital, and commercial cleaning across Colombo and Greater Colombo.",
+    url: "https://target-env.vercel.app",
+    locale: "en_LK",
+    type: "website",
+    images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: "Target Environmental Services Colombo" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cleaning Services in Colombo | Target Environmental Services",
+    description: "Trusted home, office, and commercial cleaning in Colombo since 1999.",
+    images: ["/images/og-preview.png"],
+  },
 };
 
 export default function Home() {
