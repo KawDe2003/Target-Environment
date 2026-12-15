@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { AlertCircle, RotateCcw, Home, Phone, MessageSquare } from "lucide-react";
-import { getCleanWhatsAppNumber } from "@/lib/siteConfig";
+import { getCleanWhatsAppNumber, getTelUrl } from "@/lib/siteConfig";
 
 export default function ErrorBoundary({
   error,
@@ -63,7 +63,7 @@ export default function ErrorBoundary({
           </p>
           <div className="grid grid-cols-2 gap-2 pt-1">
             <a
-              href={`tel:${SITE_CONFIG.contact.phoneRaw}`}
+              href={getTelUrl()}
               className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#0F2557] hover:bg-slate-100 transition-all"
             >
               <Phone className="w-3.5 h-3.5 text-[#DC2626]" />

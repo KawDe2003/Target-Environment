@@ -1,5 +1,7 @@
 import {
   SITE_INFO,
+  FOUNDED_YEAR,
+  YEARS_IN_BUSINESS,
   SHOW_BLOG,
   SHOW_TESTIMONIALS,
   getCleanWhatsAppNumber,
@@ -10,6 +12,8 @@ import {
 
 export {
   SITE_INFO,
+  FOUNDED_YEAR,
+  YEARS_IN_BUSINESS,
   SHOW_BLOG,
   SHOW_TESTIMONIALS,
   getCleanWhatsAppNumber,
