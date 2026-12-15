@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
-import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 import ServicesGrid from "@/components/ServicesGrid";
 import ProcessSteps from "@/components/ProcessSteps";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
@@ -50,12 +49,7 @@ export default function Home() {
       {/* 1. Hero Section */}
       <Hero />
 
-      {/* 2. Animated Trusted Client Logos */}
-      <Reveal>
-        <ClientLogoMarquee />
-      </Reveal>
-
-      {/* 3. Services Overview */}
+      {/* 2. Services Overview */}
       <Reveal>
         <ServicesGrid isHomeTeaser={true} />
       </Reveal>
