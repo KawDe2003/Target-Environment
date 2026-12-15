@@ -80,8 +80,8 @@ export default function ServicesGrid({
 
           {/* Mobile Swipe Hint */}
           <div className="sm:hidden flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
-            <span className="font-semibold">Swipe to explore 8 specialized services</span>
-            <span className="text-[#0F2557] font-bold text-[11px]">8 Services →</span>
+            <span className="font-semibold">Swipe to explore our services</span>
+            <span className="text-[#0F2557] font-bold text-[11px]">Services &rarr;</span>
           </div>
 
           {/* 8 Services: Horizontal Swipe Carousel on Mobile (<640px), Grid on Tablet & Desktop */}
@@ -145,7 +145,7 @@ export default function ServicesGrid({
               prefetch={true}
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-8 py-3.5 rounded-lg font-bold text-sm sm:text-base text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-sm transition-colors duration-200 active:scale-98"
             >
-              <span>Explore All 8 Services &amp; Full Scope</span>
+              <span>Explore All Services</span>
               <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>

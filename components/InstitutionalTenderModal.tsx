@@ -17,6 +17,7 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
     phone: "",
     email: "",
     facilityType: "Government Ministry / State Department",
+    otherFacilityType: "",
     staffCount: "10–25 Permanent Crew",
     tenderRef: "",
   });
@@ -289,6 +290,16 @@ export default function InstitutionalTenderModal({ isOpen, onClose }: Institutio
                   <option value="Corporate Headquarters / Bank Building">Corporate Headquarters / Bank Building</option>
                   <option value="Other">Other</option>
                 </select>
+                {formData.facilityType === "Other" && (
+                  <input
+                    type="text"
+                    required
+                    placeholder="Please specify facility sector *"
+                    value={formData.otherFacilityType}
+                    onChange={(e) => setFormData({ ...formData, otherFacilityType: e.target.value })}
+                    className="mt-2 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base text-[#0B1B3D] focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 transition-colors"
+                  />
+                )}
               </div>
             </div>
 

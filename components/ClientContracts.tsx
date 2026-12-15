@@ -165,7 +165,16 @@ export default function ClientContracts({
                     className="max-w-full max-h-full object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
-                  <Building className="w-14 h-14 text-[#0F2557]/40" />
+                  <div className="w-20 h-20 rounded-2xl bg-[#0F2557]/10 border border-[#0F2557]/20 flex items-center justify-center">
+                    <span className="text-lg font-bold tracking-wider text-[#0F2557]">
+                      {(client.shortName || client.name)
+                        .split(/\s+/)
+                        .filter((w) => /^[A-Za-z]/.test(w))
+                        .slice(0, 3)
+                        .map((w) => w[0].toUpperCase())
+                        .join("")}
+                    </span>
+                  </div>
                 )}
               </div>
 

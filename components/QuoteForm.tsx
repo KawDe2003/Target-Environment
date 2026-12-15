@@ -25,7 +25,7 @@ export default function QuoteForm() {
       serviceId: defaultService,
       propertySize: "2 Bedrooms",
       preferredDate: "",
-      colomboArea: paramArea ? `${paramArea}` : "Grandpass & Jethawana (Depot) (Colombo 14)",
+      colomboArea: paramArea ? `${paramArea}` : "",
       specialNotes: paramTier ? `Inquiring about ${paramTier.replace(/-/g, " ")} package.` : "",
     };
   });
@@ -171,24 +171,19 @@ Date: ${formData.preferredDate || "Earliest Available"}`;
             </select>
           </div>
 
-          {/* Suburb Area in Colombo */}
+          {/* Location (plain text) */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5" htmlFor="quote-area">
-              Area / Suburb
+              Location
             </label>
-            <select
+            <input
               id="quote-area"
+              type="text"
+              placeholder="e.g. Colombo 03, Nugegoda, Dehiwala"
               value={formData.colomboArea}
               onChange={(e) => setFormData({ ...formData, colomboArea: e.target.value })}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:border-[#0F2557] focus:ring-2 focus:ring-[#0F2557]/10 bg-white transition-colors"
-            >
-              {SITE_CONFIG.serviceAreas.map((area, idx) => (
-                <option key={idx} value={`${area.name} (${area.postal})`}>
-                  {area.name} ({area.postal})
-                </option>
-              ))}
-              <option value="Other Colombo Suburb">Other Suburb</option>
-            </select>
+            />
           </div>
         </div>
 

@@ -294,24 +294,6 @@ export default function PricingTable({ isFullPage = false }: PricingTableProps) 
             </table>
           </div>
         </div>
-
-        {/* Custom Quote Notice */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h3 className="text-sm font-bold text-[#0B1B3D] mb-1">
-              Need a Custom Scope for Commercial or Large Facilities?
-            </h3>
-            <p className="text-xs text-slate-600">
-              We provide free on-site consultations for corporate offices, warehouses, and apartment residences.
-            </p>
-          </div>
-          <Link
-            href="/contact#quote"
-            className="shrink-0 min-h-[44px] flex items-center justify-center px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-[#0F2557] hover:bg-[#0B1B3D] shadow-xs"
-          >
-            Request Consultation
-          </Link>
-        </div>
       </div>
     </section>
   );

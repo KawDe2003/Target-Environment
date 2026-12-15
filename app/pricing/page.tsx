@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PricingTable from "@/components/PricingTable";
+import PricingCalculator from "@/components/PricingCalculator";
 import QuoteForm from "@/components/QuoteForm";
 
 export const metadata: Metadata = {
@@ -65,16 +66,19 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Quick Inquiry Desk moved to top */}
+      {/* Quick Inquiry Desk at top */}
       <section className="py-10 sm:py-14 bg-slate-100 border-b border-slate-200" id="quote-generator">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={<div className="p-8 text-center text-slate-500">Loading quote generator...</div>}>
+          <Suspense fallback={<div className="p-8 text-center text-slate-500">Loading quote form...</div>}>
             <QuoteForm />
           </Suspense>
         </div>
       </section>
 
-      {/* Tiered Packages & Feature Matrix moved to bottom */}
+      {/* Price Estimator */}
+      <PricingCalculator />
+
+      {/* Service Packages & Feature Matrix at bottom */}
       <PricingTable isFullPage />
     </main>
   );

@@ -1,3 +1,23 @@
+import {
+  SITE_INFO,
+  SHOW_BLOG,
+  SHOW_TESTIMONIALS,
+  getCleanWhatsAppNumber,
+  getWhatsAppUrl,
+  getEmailUrl,
+  getTelUrl,
+} from "./siteConfig";
+
+export {
+  SITE_INFO,
+  SHOW_BLOG,
+  SHOW_TESTIMONIALS,
+  getCleanWhatsAppNumber,
+  getWhatsAppUrl,
+  getEmailUrl,
+  getTelUrl,
+};
+
 export interface ClientContractItem {
   id: string;
   name: string;
@@ -95,32 +115,32 @@ export const SITE_CONFIG = {
   pricingDisclaimer: "All services are custom quoted based on property size, layout, and required scope",
   draftPricingNotice: "All services are custom quoted based on property size, layout, and required scope",
 
-  // Verified Official Contact Details (from Company Letterhead)
+  // Verified Official Contact Details (from lib/siteConfig.ts)
   contact: {
-    phoneDisplay: "011 436 1614 / 011 436 1615",
-    phoneRaw: "+94114361614",
-    phoneSecondaryRaw: "+94114361615",
+    phoneDisplay: `${SITE_INFO.phones[0].display} / ${SITE_INFO.phones[1].display}`,
+    phoneRaw: SITE_INFO.phones[0].raw,
+    phoneSecondaryRaw: SITE_INFO.phones[1].raw,
     hasRealPhone: true,
-    
-    whatsappDisplay: "077 788 8637",
-    whatsappNumber: "+94777888637",
-    hasRealWhatsApp: true,
-    
-    email: "target@sltnet.lk",
-    emailRaw: "target@sltnet.lk",
-    hasRealEmail: true,
-    
-    fax: "011 239 2180",
 
-    address: "No. 38, Jethawana Road, Grandpass, Colombo 14, Sri Lanka",
-    addressDisplay: "No. 38, Jethawana Road, Grandpass, Colombo 14, Sri Lanka",
+    whatsappDisplay: SITE_INFO.whatsapp.display,
+    whatsappNumber: SITE_INFO.whatsapp.raw,
+    hasRealWhatsApp: true,
+
+    email: SITE_INFO.email,
+    emailRaw: SITE_INFO.email,
+    hasRealEmail: true,
+
+    fax: SITE_INFO.fax,
+
+    address: SITE_INFO.address,
+    addressDisplay: SITE_INFO.address,
     city: "Colombo",
     province: "Western Province",
     country: "Sri Lanka",
     postalCode: "01400",
-    establishedText: "Established in 1999 • Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14 with 550+ deployed staff nationwide",
-    workingHours: "Monday – Sunday: 7:30 AM – 7:30 PM (24/7 commercial & hospital shifts active)",
-    coverageSummary: "Serving Colombo and Greater Colombo within a 30 km radius.",
+    establishedText: `Established in 1999 • Headquartered at ${SITE_INFO.address} with 550+ permanent staff`,
+    workingHours: SITE_INFO.workingHours,
+    coverageSummary: SITE_INFO.coverage,
     emergencyAvailable: true,
   },
 
@@ -160,26 +180,6 @@ export const SITE_CONFIG = {
     { name: "Battaramulla & Pelawatte", postal: "Administrative Capital", primary: false },
   ],
 };
-
-/** Single source of truth for WhatsApp digits across the site. */
-export function getCleanWhatsAppNumber(): string {
-  return SITE_CONFIG.contact.whatsappNumber.replace(/[^0-9]/g, "");
-}
-
-/** Build a pre-filled WhatsApp URL using the single configured WhatsApp number. */
-export function getWhatsAppUrl(
-  message = "Hello Target Environmental Services, our team/property would like to request a quick cleaning quote or enquiry."
-): string {
-  return `https://wa.me/${getCleanWhatsAppNumber()}?text=${encodeURIComponent(message)}`;
-}
-
-/** Build a pre-filled mailto URL using the configured company email. */
-export function getEmailUrl(
-  subject = "Cleaning Quote / Enquiry — Target Environmental Services",
-  body = "Hello Target Environmental Services team,\n\nI would like to request a cleaning quote / enquiry.\n\nName:\nPhone:\nLocation:\nDetails:\n"
-): string {
-  return `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
 
 // Official Client Portfolio & Ongoing Major Contracts (Verified from Company Records)
 export const VERIFIED_CLIENTS: ClientContractItem[] = [
@@ -301,7 +301,6 @@ export const VERIFIED_CLIENTS: ClientContractItem[] = [
     scope: "Municipal Administrative Chambers, Public Libraries & Community Centers",
     location: "Town Hall, Colombo 07",
     staffCount: 30,
-    logo: "/images/clients/ministry-public-admin.png",
   },
 ];
 
@@ -806,7 +805,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-4",
     category: "Service Coverage",
     question: "What areas do you service across Colombo?",
-    answer: "Headquartered at No. 38, Jethawana Road, Grandpass, Colombo 14, our mobile cleaning teams operate across all of Colombo 1 through 15 (Fort, Pettah, Kotahena, Kollupitiya, Bambalapitiya, Cinnamon Gardens, Borella, Maradana, etc.) as well as suburban Western Province hubs including Dehiwala, Mount Lavinia, Nugegoda, Rajagiriya, Nawala, and Battaramulla.",
+    answer: "Serving Colombo and Greater Colombo within a 30 km radius from our Grandpass, Colombo 14 headquarters.",
   },
   {
     id: "faq-5",

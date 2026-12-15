@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowLeft, CheckCircle2 } from "@/components/icons";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
-import ServiceAreaMap from "@/components/ServiceAreaMap";
 
 function ContactPageContent() {
   const searchParams = useSearchParams();
@@ -431,9 +430,6 @@ function ContactPageContent() {
           </div>
         </div>
       </section>
-
-      {/* Colombo 1-15 Coverage Matrix & Dispatch Zones */}
-      <ServiceAreaMap />
 
       {/* Confirmation & Printable Quote Slip Modal */}
       <QuoteConfirmationModal

@@ -67,7 +67,10 @@ export default function ServicesPage() {
             Services Across Colombo and Greater Colombo
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
-            Our 550+ permanent team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo. Serving Colombo and Greater Colombo within a 30 km radius.
+            Our 550+ permanent, <strong className="font-semibold text-[#0B1B3D]">police-vetted</strong> team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
+          </p>
+          <p className="mt-2 text-xs sm:text-sm font-medium text-slate-600">
+            Serving Colombo and Greater Colombo within a 30 km radius.
           </p>
 
           {/* Quick jump navigation pills */}

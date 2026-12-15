@@ -149,12 +149,7 @@ export default function RootLayout({
     "priceRange": "$$",
     "currenciesAccepted": "LKR",
     "paymentAccepted": "Cash, Bank Transfer, LankaQR",
-    "areaServed": [
-      "Colombo 1", "Colombo 2", "Colombo 3", "Colombo 4", "Colombo 5",
-      "Colombo 6", "Colombo 7", "Colombo 8", "Colombo 9", "Colombo 10",
-      "Colombo 11", "Colombo 12", "Colombo 13", "Colombo 14", "Colombo 15",
-      "Sri Jayawardenepura Kotte", "Dehiwala", "Mount Lavinia", "Nugegoda", "Rajagiriya", "Sri Lanka",
-    ],
+    "areaServed": "Colombo and Greater Colombo within a 30 km radius",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Cleaning Services",

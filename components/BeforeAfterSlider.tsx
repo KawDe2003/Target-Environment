@@ -86,29 +86,6 @@ export default function BeforeAfterSlider({ showTeaserOnly = false }: BeforeAfte
             </div>
 
             {/* Quick 1-Click Comparison Presets for Mobile & Desktop */}
-            <div className="flex items-center gap-1.5 bg-[#F8FAFC] p-1 rounded-xl text-xs font-semibold border border-[#E2E8F0]">
-              <button
-                type="button"
-                onClick={() => setSliderPosition(100)}
-                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 100 ? "bg-white text-[#0B1B3D] shadow-xs font-bold" : "text-slate-600 hover:text-[#0F2557]"}`}
-              >
-                Before
-              </button>
-              <button
-                type="button"
-                onClick={() => setSliderPosition(50)}
-                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 50 ? "bg-[#0F2557] text-white shadow-xs font-bold" : "text-slate-600 hover:text-[#0F2557]"}`}
-              >
-                Split 50/50
-              </button>
-              <button
-                type="button"
-                onClick={() => setSliderPosition(0)}
-                className={`px-3 py-1.5 rounded-lg btn-pressable transition-all duration-150 ${sliderPosition === 0 ? "bg-white text-[#0B1B3D] shadow-xs font-bold" : "text-slate-600 hover:text-[#0F2557]"}`}
-              >
-                After
-              </button>
-            </div>
           </div>
 
           {/* Slider Container with Touch and Mouse Drag Support */}

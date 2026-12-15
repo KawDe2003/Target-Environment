@@ -2,19 +2,15 @@ import React from "react";
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ServicesGrid from "@/components/ServicesGrid";
-import ProcessSteps from "@/components/ProcessSteps";
-import BeforeAfterSlider from "@/components/BeforeAfterSlider";
-import WhyChooseUs from "@/components/WhyChooseUs";
+import ClientContracts from "@/components/ClientContracts";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 import BlogSection from "@/components/BlogSection";
-import FaqAccordion from "@/components/FaqAccordion";
 import CTASection from "@/components/CTASection";
-import Reveal from "@/components/Reveal";
+import { SITE_INFO, SHOW_BLOG, SHOW_TESTIMONIALS } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Cleaning Services in Colombo & Greater Colombo | Target Environmental Services",
-  description:
-    "Established in 1999. Target Environmental Services Company (Pvt) Ltd. provides trusted home, office, hospital, and commercial cleaning across Colombo and Greater Colombo within a 30 km radius. 550+ permanent staff.",
+  description: `Established in 1999. ${SITE_INFO.name} provides home, office, hospital, and commercial cleaning. ${SITE_INFO.coverage} 550+ permanent staff.`,
   keywords: [
     "cleaning services Colombo",
     "house cleaning Colombo",
@@ -28,8 +24,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://target-env.vercel.app" },
   openGraph: {
     title: "Cleaning Services in Colombo & Greater Colombo | Target Environmental Services",
-    description:
-      "550+ permanent staff providing home, office, hospital, and commercial cleaning across Colombo and Greater Colombo.",
+    description: `550+ permanent staff providing home, office, hospital, and commercial cleaning. ${SITE_INFO.coverage}`,
     url: "https://target-env.vercel.app",
     locale: "en_LK",
     type: "website",
@@ -38,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Cleaning Services in Colombo | Target Environmental Services",
-    description: "Trusted home, office, and commercial cleaning in Colombo since 1999.",
+    description: `Trusted home, office, and commercial cleaning in Colombo since 1999. ${SITE_INFO.coverage}`,
     images: ["/images/og-preview.png"],
   },
 };
@@ -46,48 +41,25 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-white">
-      {/* 1. Hero Section */}
+      {/* 1. Hero */}
       <Hero />
 
       {/* 2. Services Overview */}
-      <Reveal>
-        <ServicesGrid isHomeTeaser={true} />
-      </Reveal>
+      <ServicesGrid isHomeTeaser={true} />
 
-      {/* 4. Simple 3-Step Booking & Cleaning Process */}
-      <Reveal>
-        <ProcessSteps />
-      </Reveal>
+      {/* 3. Short Clients Strip */}
+      <ClientContracts
+        isHomeView={true}
+        title="Our Institutional & Corporate Clients"
+        subtitle="We support airports, state hospitals, ministries, universities, and private properties across Sri Lanka."
+      />
 
-      {/* 5. Interactive Before & After Results */}
-      <Reveal>
-        <BeforeAfterSlider />
-      </Reveal>
+      {/* Optional Phase 2 sections gated behind config flags */}
+      {SHOW_TESTIMONIALS && <TestimonialCarousel />}
+      {SHOW_BLOG && <BlogSection />}
 
-      {/* 6. Why Choose Target */}
-      <Reveal>
-        <WhyChooseUs />
-      </Reveal>
-
-      {/* 7. Client Testimonials */}
-      <Reveal>
-        <TestimonialCarousel />
-      </Reveal>
-
-      {/* 8. Blog & Cleaning Guides */}
-      <Reveal>
-        <BlogSection />
-      </Reveal>
-
-      {/* 9. Frequently Asked Questions */}
-      <Reveal>
-        <FaqAccordion />
-      </Reveal>
-
-      {/* 10. Final Conversion CTA */}
-      <Reveal>
-        <CTASection />
-      </Reveal>
+      {/* 4. Clear Quote / WhatsApp / Email CTA */}
+      <CTASection />
     </main>
   );
 }
