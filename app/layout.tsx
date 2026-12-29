@@ -9,7 +9,7 @@ import RouteProgressBar from "@/components/RouteProgressBar";
 import FullScreenLoader from "@/components/FullScreenLoader";
 import { SITE_CONFIG } from "@/lib/config";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://targetenviro.com";
 
 export const metadata: Metadata = {
   title: {

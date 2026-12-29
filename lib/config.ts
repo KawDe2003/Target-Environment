@@ -105,7 +105,7 @@ export const SITE_CONFIG = {
   mission: "Reliable, eco-safe cleaning delivered by vetted professionals and guaranteed every time.",
   slogan: "A cleaner, healthier Sri Lanka, built on trust.",
   description: "Target Environmental Services Company (Pvt) Ltd. provides professional commercial, hospital, university, and residential cleaning services headquartered at Colombo 14, Sri Lanka. Vetted staff, eco-safe formulations, and guaranteed standards.",
-  url: "https://target-env.vercel.app",
+  url: "https://targetenviro.com",
   
   // Leadership & Team details
   founder: {

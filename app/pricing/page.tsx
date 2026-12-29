@@ -19,11 +19,11 @@ export const metadata: Metadata = {
     "commercial cleaning annual contract",
     "residential cleaning quote Colombo",
   ],
-  alternates: { canonical: "https://target-env.vercel.app/pricing" },
+  alternates: { canonical: "https://targetenviro.com/pricing" },
   openGraph: {
     title: "Cleaning Packages & Free Quotation Request | Target Environmental Services",
     description: "Tailored cleaning packages and free quotations with zero hidden fees across Colombo.",
-    url: "https://target-env.vercel.app/pricing",
+    url: "https://targetenviro.com/pricing",
     locale: "en_LK",
     type: "website",
     images: [

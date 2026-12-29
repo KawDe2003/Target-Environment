@@ -4,11 +4,11 @@ export const metadata: Metadata = {
   title: "Get a Free Cleaning Quote in Colombo | Call 011 436 1614",
   description:
     "Get a fast, transparent cleaning quote in Colombo. Call 011 436 1614 or message WhatsApp 077 788 8637. Free on-site inspection for homes, commercial offices, hospitals, and tenders.",
-  alternates: { canonical: "https://target-env.vercel.app/contact" },
+  alternates: { canonical: "https://targetenviro.com/contact" },
   openGraph: {
     title: "Get a Free Cleaning Quote in Colombo | Call 011 436 1614",
     description: "Reach our Colombo 14 operations desk directly for fast cleaning estimates, scheduled shifts, and commercial contracts.",
-    url: "https://target-env.vercel.app/contact",
+    url: "https://targetenviro.com/contact",
     locale: "en_LK",
     type: "website",
     images: [

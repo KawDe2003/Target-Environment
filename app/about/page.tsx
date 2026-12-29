@@ -8,7 +8,7 @@ import { SITE_CONFIG, SITE_INFO, FOUNDED_YEAR, getWhatsAppUrl, getEmailUrl, getT
 export const metadata: Metadata = {
   title: "About Us | Target Environmental Services Company (Pvt) Ltd.",
   description: `Established in 1999 at Grandpass, Colombo 14. Our 550+ permanent team delivers residential, commercial, and institutional cleaning. ${SITE_INFO.coverage}`,
-  alternates: { canonical: "https://target-env.vercel.app/about" },
+  alternates: { canonical: "https://targetenviro.com/about" },
 };
 
 export default function AboutPage() {

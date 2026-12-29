@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://targetenviro.com";
   const now = new Date();
 
   const mainRoutes = [

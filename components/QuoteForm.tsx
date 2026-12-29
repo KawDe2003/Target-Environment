@@ -76,7 +76,7 @@ export default function QuoteForm() {
 *Colombo Location:* ${formData.colomboArea}
 *Special Notes:* ${formData.specialNotes || "None"}
 ----------------------------------------
-_Sent via target-env.vercel.app online quote tool_`;
+_Sent via targetenviro.com online quote tool_`;
   };
 
   const handleWhatsAppSubmit = async (e: React.FormEvent) => {

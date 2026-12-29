@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     "institutional cleaning Colombo",
     "facility management Sri Lanka",
   ],
-  alternates: { canonical: "https://target-env.vercel.app/clients" },
+  alternates: { canonical: "https://targetenviro.com/clients" },
   openGraph: {
     title: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka | Target Environmental Services",
     description: "550+ permanent staff deployed across BIA Airport, government ministries, state hospitals, and national universities. Verified ongoing contracts.",
-    url: "https://target-env.vercel.app/clients",
+    url: "https://targetenviro.com/clients",
     locale: "en_LK",
     type: "website",
     images: [

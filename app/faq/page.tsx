@@ -9,11 +9,11 @@ import { SITE_INFO } from "@/lib/siteConfig";
 export const metadata: Metadata = {
   title: "FAQ | Target Environmental Services, Colombo",
   description: `Answers to common questions about our cleaning quotes, 30 km Greater Colombo coverage, trained staff, eco-safe products, and 24-hour guarantee.`,
-  alternates: { canonical: "https://target-env.vercel.app/faq" },
+  alternates: { canonical: "https://targetenviro.com/faq" },
   openGraph: {
     title: "FAQ | Target Environmental Services, Colombo",
     description: `Common questions about cleaning quotes, coverage, safety, and payment. ${SITE_INFO.coverage}`,
-    url: "https://target-env.vercel.app/faq",
+    url: "https://targetenviro.com/faq",
     locale: "en_LK",
     type: "website",
   },

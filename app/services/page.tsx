@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     "disinfection fogging Colombo",
     "eco cleaning services Sri Lanka",
   ],
-  alternates: { canonical: "https://target-env.vercel.app/services" },
+  alternates: { canonical: "https://targetenviro.com/services" },
   openGraph: {
     title: "8 Professional Cleaning & Sanitization Services in Colombo | Target Environmental Services",
     description: "8 eco-friendly cleaning services — homes, offices, hospitals, and universities across Greater Colombo. Vetted staff, satisfaction guaranteed.",
-    url: "https://target-env.vercel.app/services",
+    url: "https://targetenviro.com/services",
     locale: "en_LK",
     type: "website",
     images: [

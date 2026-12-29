@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: "Privacy Policy | Target Environmental Services",
   description:
     "Privacy Policy for Target Environmental Services Company (Pvt) Ltd. Explaining how we collect, use, and protect customer lead and booking information in accordance with Sri Lanka personal data protection standards.",
-  alternates: { canonical: "https://target-env.vercel.app/privacy" },
+  alternates: { canonical: "https://targetenviro.com/privacy" },
   openGraph: {
     title: "Privacy Policy | Target Environmental Services",
     description: "Our commitment to protecting your personal information and booking details.",
-    url: "https://target-env.vercel.app/privacy",
+    url: "https://targetenviro.com/privacy",
   },
 };
 

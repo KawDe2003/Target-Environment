@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     "hospital cleaning Sri Lanka",
     "Target Environmental Services",
   ],
-  alternates: { canonical: "https://target-env.vercel.app" },
+  alternates: { canonical: "https://targetenviro.com" },
   openGraph: {
     title: "Cleaning Services in Colombo & Greater Colombo | Target Environmental Services",
     description: `550+ permanent staff providing home, office, hospital, and commercial cleaning. ${SITE_INFO.coverage}`,
-    url: "https://target-env.vercel.app",
+    url: "https://targetenviro.com",
     locale: "en_LK",
     type: "website",
     images: [{ url: "/images/og-preview.png", width: 1200, height: 630, alt: "Target Environmental Services Colombo" }],

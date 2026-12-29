@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://targetenviro.com";
   const canonicalUrl = `${siteUrl}/services/${slug}`;
   const serviceImage = service.image || "/images/hero-slide-1.jpg";
 
@@ -98,7 +98,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   // Relevant FAQs
   const relevantFaqs = FAQS.slice(0, 4);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://target-env.vercel.app";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://targetenviro.com";
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
