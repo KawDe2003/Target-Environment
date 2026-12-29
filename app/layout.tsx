@@ -13,7 +13,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://targetenviro.com";
 
 export const metadata: Metadata = {
   title: {
-    default: "Commercial, Hospital & Residential Cleaning Services in Colombo | Target Environmental Services",
+    default: "Sri Lanka's No. 01 Cleaning Service | Target Environmental Services",
     template: "%s | Target Environmental Services — Colombo, Sri Lanka",
   },
   description:
@@ -23,7 +23,8 @@ export const metadata: Metadata = {
     "commercial cleaning Colombo",
     "hospital cleaning Sri Lanka",
     "university cleaning Sri Lanka",
-    "office cleaning Kotahena",
+    "Sri Lanka No 01 cleaning service",
+    "office cleaning Colombo 14",
     "house cleaning Colombo 14",
     "deep cleaning services Sri Lanka",
     "environmental services company Colombo",

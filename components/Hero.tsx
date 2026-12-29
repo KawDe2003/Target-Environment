@@ -66,7 +66,7 @@ export default function Hero() {
           {/* Left Column: Clean Headline, Concise Copy & Direct Actions */}
           <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
             <p className="text-xs font-bold uppercase tracking-widest text-[#DC2626]">
-              Established 1999 &middot; Colombo 14, Sri Lanka
+              Sri Lanka&apos;s No. 01 Cleaning Service &middot; Est. 1999 &middot; Colombo 14
             </p>
 
             <h1 className="text-[clamp(1.65rem,4.5vw,2.35rem)] md:text-3xl lg:text-4xl font-bold text-[#0B1B3D] tracking-tight leading-[1.15]">

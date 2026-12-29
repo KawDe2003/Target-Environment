@@ -11,9 +11,10 @@ import CTASection from "@/components/CTASection";
 import { SITE_INFO, SHOW_BLOG, SHOW_TESTIMONIALS } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Cleaning Services in Colombo & Greater Colombo | Target Environmental Services",
-  description: `Established in 1999. ${SITE_INFO.name} provides home, office, hospital, and commercial cleaning. ${SITE_INFO.coverage} 550+ permanent staff.`,
+  title: "Sri Lanka's No. 01 Cleaning Service | Target Environmental Services",
+  description: `Sri Lanka's No. 01 cleaning service since 1999. ${SITE_INFO.name} provides home, office, hospital, and commercial cleaning. ${SITE_INFO.coverage} 550+ permanent staff.`,
   keywords: [
+    "Sri Lanka No 01 cleaning service",
     "cleaning services Colombo",
     "house cleaning Colombo",
     "office cleaning Sri Lanka",
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://targetenviro.com" },
   openGraph: {
-    title: "Cleaning Services in Colombo & Greater Colombo | Target Environmental Services",
-    description: `550+ permanent staff providing home, office, hospital, and commercial cleaning. ${SITE_INFO.coverage}`,
+    title: "Sri Lanka's No. 01 Cleaning Service | Target Environmental Services",
+    description: `Sri Lanka's No. 01 cleaning service. 550+ permanent staff providing home, office, hospital, and commercial cleaning. ${SITE_INFO.coverage}`,
     url: "https://targetenviro.com",
     locale: "en_LK",
     type: "website",
