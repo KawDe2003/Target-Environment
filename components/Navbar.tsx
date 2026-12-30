@@ -304,9 +304,9 @@ export default function Navbar() {
             <Link
               href="/"
               prefetch={true}
-              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
+              className={`px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/"
-                  ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
+                  ? "text-[#DC2626] font-bold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
@@ -317,9 +317,9 @@ export default function Navbar() {
             <Link
               href="/services"
               prefetch={true}
-              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
+              className={`px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-150 ${
                 isServicesActive
-                  ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
+                  ? "text-[#DC2626] font-bold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
@@ -330,9 +330,9 @@ export default function Navbar() {
             <Link
               href="/pricing"
               prefetch={true}
-              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
+              className={`px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/pricing"
-                  ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
+                  ? "text-[#DC2626] font-bold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
@@ -343,9 +343,9 @@ export default function Navbar() {
             <Link
               href="/clients"
               prefetch={true}
-              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
+              className={`px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/clients"
-                  ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
+                  ? "text-[#DC2626] font-bold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
@@ -356,9 +356,9 @@ export default function Navbar() {
             <Link
               href="/about"
               prefetch={true}
-              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
+              className={`px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/about"
-                  ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
+                  ? "text-[#DC2626] font-bold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
@@ -369,9 +369,9 @@ export default function Navbar() {
             <Link
               href="/contact"
               prefetch={true}
-              className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-150 ${
+              className={`px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-150 ${
                 pathname === "/contact"
-                  ? "text-[#DC2626] font-extrabold bg-[#F8FAFC]"
+                  ? "text-[#DC2626] font-bold bg-[#F8FAFC]"
                   : "text-[#0F2557] hover:text-[#DC2626] hover:bg-slate-50"
               }`}
             >
@@ -385,7 +385,7 @@ export default function Navbar() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg font-bold text-xs text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-xs transition-colors duration-150 active:scale-98 group"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg font-bold text-sm text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-xs transition-colors duration-150 active:scale-98 group whitespace-nowrap"
             >
               <span>Get Free Quote</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5" />
