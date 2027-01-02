@@ -30,11 +30,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   font-family: var(--font-body);
   color: #0F2557;
   background-color: #FFFFFF;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
 }
 
 body {

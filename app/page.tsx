@@ -1,8 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import Hero from "@/components/Hero";
+import ServicesGrid from "@/components/ServicesGrid";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import ClientContracts from "@/components/ClientContracts";
+import MiniFaq from "@/components/MiniFaq";
+import CTASection from "@/components/CTASection";
 import { SITE_INFO } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -36,38 +39,42 @@ export const metadata: Metadata = {
   },
 };
 
-const QUICK_PAGES = [
-  { label: "Services", href: "/services" },
-  { label: "Price Estimator", href: "/pricing" },
-  { label: "Clients", href: "/clients" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-];
-
 export default function Home() {
   return (
     <main className="bg-white">
-      <Hero />
+      {/* Page 1: Hero */}
+      <div className="snap-start min-h-[calc(100dvh-64px)] flex flex-col justify-center">
+        <Hero />
+      </div>
 
-      {/* Compact single-row page navigation strip */}
-      <nav
-        aria-label="Explore sections"
-        className="bg-[#F8FAFC] border-b border-slate-200 py-4 px-4"
-      >
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          {QUICK_PAGES.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-[#0F2557] hover:border-[#0F2557]/50 hover:text-[#DC2626] transition-colors shadow-2xs"
-            >
-              <span>{item.label}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          ))}
-        </div>
-      </nav>
+      {/* Page 2: Services Overview */}
+      <div className="snap-start min-h-[calc(100dvh-64px)] flex flex-col justify-center">
+        <ServicesGrid isHomeTeaser={true} />
+      </div>
+
+      {/* Page 3: Before & After Results */}
+      <div className="snap-start min-h-[calc(100dvh-64px)] flex flex-col justify-center">
+        <BeforeAfterSlider />
+      </div>
+
+      {/* Page 4: Trusted Clients */}
+      <div className="snap-start min-h-[calc(100dvh-64px)] flex flex-col justify-center">
+        <ClientContracts
+          isHomeView={true}
+          title="Our Institutional & Corporate Clients"
+          subtitle="We support airports, state hospitals, ministries, universities, and private properties across Sri Lanka."
+        />
+      </div>
+
+      {/* Page 5: Quick FAQ */}
+      <div className="snap-start min-h-[calc(100dvh-64px)] flex flex-col justify-center bg-slate-50">
+        <MiniFaq />
+      </div>
+
+      {/* Page 6: Final CTA */}
+      <div className="snap-start">
+        <CTASection />
+      </div>
     </main>
   );
 }
