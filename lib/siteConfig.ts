@@ -17,6 +17,7 @@ export const SHOW_TESTIMONIALS = false;
 export const SITE_INFO = {
   name: "Target Environmental Services",
   legalName: "Target Environmental Services Company (Pvt) Ltd.",
+  url: "https://targetenviro.com",
   establishedYear: FOUNDED_YEAR,
   yearsInBusiness: YEARS_IN_BUSINESS,
   vision: "A cleaner, healthier Sri Lanka, built on trust.",

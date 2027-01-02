@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowLeft, CheckCircle2 } from "@/components/icons";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/config";
 import QuoteConfirmationModal, { QuoteModalData } from "@/components/QuoteConfirmationModal";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 function ContactPageContent() {
   const searchParams = useSearchParams();
@@ -114,6 +115,7 @@ function ContactPageContent() {
 
   return (
     <main className="min-h-screen bg-slate-50">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       {/* Header with Back to Home Breadcrumb */}
       <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

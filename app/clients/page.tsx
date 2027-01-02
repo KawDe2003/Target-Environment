@@ -6,6 +6,7 @@ import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 import CTASection from "@/components/CTASection";
 import { ArrowLeft } from "@/components/icons";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Institutional, Hospital & Corporate Cleaning Contracts in Sri Lanka | Target Environmental Services",
@@ -48,6 +49,7 @@ export const metadata: Metadata = {
 export default function ClientsPage() {
   return (
     <main className="min-h-screen bg-slate-50">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Clients", path: "/clients" }]} />
       {/* Page Header */}
       <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

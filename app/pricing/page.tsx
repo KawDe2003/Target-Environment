@@ -5,6 +5,7 @@ import PricingTable from "@/components/PricingTable";
 import PricingCalculator from "@/components/PricingCalculator";
 import QuoteForm from "@/components/QuoteForm";
 import MiniFaq from "@/components/MiniFaq";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Price Estimator",
@@ -46,6 +47,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <main className="min-h-screen bg-slate-50">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Price Estimator", path: "/pricing" }]} />
       {/* Header with Back to Home Link */}
       <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

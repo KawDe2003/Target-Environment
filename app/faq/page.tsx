@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import FaqList from "@/components/FaqList";
 import { FAQS } from "@/data/faqs";
 import { SITE_INFO } from "@/lib/siteConfig";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "FAQ | Target Environmental Services, Colombo",
@@ -35,6 +36,7 @@ export default function FaqPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

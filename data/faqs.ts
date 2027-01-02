@@ -95,9 +95,9 @@ export const FAQS: FaqEntry[] = [
   {
     id: "staff-permanent-vetted",
     category: "Staff & Safety",
-    question: "Are your cleaners permanent and police-vetted?",
+    question: "Are your cleaners permanent and trained?",
     answer:
-      "Yes. Our 550+ team are permanent employees, police-vetted, uniformed and insured. We do not use casual daily hires.",
+      "Yes. Our 550+ team are permanent employees, trained, uniformed and insured. We do not use casual daily hires.",
   },
   {
     id: "present-during-cleaning",

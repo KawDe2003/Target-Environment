@@ -117,7 +117,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     },
     "areaServed": {
       "@type": "AdministrativeArea",
-      "name": "Colombo, Sri Lanka",
+      "name": "Colombo and Greater Colombo within a 30 km radius",
     },
     "serviceType": service.title,
     "offers": {
@@ -225,7 +225,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
                     <span>Crew Standard</span>
                   </div>
-                  <span className="font-black text-xs sm:text-sm text-[#0B1B3D]">Police-Vetted</span>
+                  <span className="font-bold text-xs sm:text-sm text-[#0B1B3D]">Trained &amp; Trusted</span>
                 </div>
 
                 <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs col-span-2 sm:col-span-1">
@@ -359,7 +359,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <div>
                 <h3 className="font-bold text-sm text-[#0B1B3D] mb-1">550+ Permanent Staff</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Never casual daily-wage contractors. All staff are full-time company employees with verified police background records.
+                  Never casual daily hires. All staff are permanent company employees who are trained, uniformed, and insured.
                 </p>
               </div>
             </div>

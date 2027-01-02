@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Phone, MessageSquare, Mail, ShieldCheck, Leaf, CheckCircle2 } from "lucide-react";
 import { SITE_CONFIG, SITE_INFO, FOUNDED_YEAR, getWhatsAppUrl, getEmailUrl, getTelUrl } from "@/lib/config";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "About Us | Target Environmental Services Company (Pvt) Ltd.",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-slate-50">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
       {/* Compact Header */}
       <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-12 border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -52,7 +54,7 @@ export default function AboutPage() {
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <ShieldCheck className="w-5 h-5 text-[#0F2557] mb-2" />
                 <p className="text-xs font-bold text-[#0B1B3D]">550+ Permanent Staff</p>
-                <p className="text-xs text-slate-600 mt-1">Police-vetted, uniformed, insured team.</p>
+                <p className="text-xs text-slate-600 mt-1">Trained, uniformed, and insured team.</p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <Leaf className="w-5 h-5 text-[#16A34A] mb-2" />

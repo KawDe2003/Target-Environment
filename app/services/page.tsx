@@ -6,6 +6,7 @@ import { SERVICES, getWhatsAppUrl } from "@/lib/config";
 import { ServiceIcon, Check, Clock, ArrowRight, MessageSquare } from "@/components/icons";
 import CTASection from "@/components/CTASection";
 import MiniFaq from "@/components/MiniFaq";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "8 Professional Cleaning & Sanitization Services in Colombo | Target Environmental Services",
@@ -52,6 +53,7 @@ export default function ServicesPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
       {/* Page Header with Back to Home Link */}
       <section className="bg-gradient-to-b from-[#F8FAFC] to-white py-8 sm:py-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -68,7 +70,7 @@ export default function ServicesPage() {
             Services Across Colombo and Greater Colombo
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#0B1B3D]/80 max-w-2xl mx-auto leading-relaxed">
-            Our 550+ permanent, <strong className="font-semibold text-[#0B1B3D]">police-vetted</strong> team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
+            Our 550+ permanent, trained team maintains airports, hospitals, ministries, universities and private properties across Greater Colombo.
           </p>
           <p className="mt-2 text-xs sm:text-sm font-medium text-slate-600">
             Serving Colombo and Greater Colombo within a 30 km radius.
