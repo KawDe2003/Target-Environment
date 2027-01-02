@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { Building2, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
 import { VERIFIED_CLIENTS } from "@/lib/config";
@@ -16,16 +16,49 @@ export default function ClientLogoMarquee({
   className = "",
 }: ClientLogoMarqueeProps) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
   const clientsWithLogos = VERIFIED_CLIENTS.filter((c) => Boolean(c.logo));
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = setInterval(() => {
+      const el = trackRef.current;
+      if (!el || isPaused) return;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+      if (atEnd) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: 280, behavior: "smooth" });
+      }
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
   const scrollByAmount = (direction: "left" | "right") => {
-    if (!trackRef.current) return;
-    const distance = direction === "left" ? -340 : 340;
-    trackRef.current.scrollBy({ left: distance, behavior: "smooth" });
+    const el = trackRef.current;
+    if (!el) return;
+    if (direction === "left" && el.scrollLeft <= 4) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      return;
+    }
+    if (direction === "right" && el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+    el.scrollBy({ left: direction === "left" ? -300 : 300, behavior: "smooth" });
   };
 
   return (
-    <div className={`relative w-full ${className}`}>
+    <div
+      className={`relative w-full ${className}`}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+    >
       {/* Header + Left/Right Controls */}
       <div className="flex items-center justify-between gap-4 mb-3 sm:mb-4 px-1">
         {showControls ? (
@@ -61,7 +94,7 @@ export default function ClientLogoMarquee({
         </div>
       </div>
 
-      {/* Movable Horizontal Carousel */}
+      {/* Movable Auto-Scrolling Horizontal Carousel */}
       <div
         ref={trackRef}
         className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-1 no-scrollbar"
