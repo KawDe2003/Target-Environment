@@ -306,6 +306,36 @@ export const VERIFIED_CLIENTS: ClientContractItem[] = [
     location: "Town Hall, Colombo 07",
     staffCount: 30,
   },
+  {
+    id: "mattala-airport",
+    name: "Mattala Rajapaksa International Airport (MRIA)",
+    shortName: "Mattala International Airport",
+    category: "Aviation & Transport",
+    scope: "International Airport Terminal & Aviation Facilities",
+    location: "Mattala, Hambantota",
+    staffCount: 45,
+    logo: "/images/clients/mattala-airport.jpg",
+  },
+  {
+    id: "inland-revenue",
+    name: "Department of Inland Revenue Sri Lanka",
+    shortName: "Inland Revenue Sri Lanka",
+    category: "Government & Ministries",
+    scope: "Headquarters & Tax Administrative Complexes",
+    location: "Colombo 02",
+    staffCount: 35,
+    logo: "/images/clients/inland-revenue.jpg",
+  },
+  {
+    id: "slbc",
+    name: "Sri Lanka Broadcasting Corporation (SLBC)",
+    shortName: "Sri Lanka Broadcasting Corp (SLBC)",
+    category: "Government & Ministries",
+    scope: "National Broadcasting Studios & Administrative Complex",
+    location: "Torrington Square, Colombo 07",
+    staffCount: 25,
+    logo: "/images/clients/slbc.jpg",
+  },
 ];
 
 // Exactly 8 genuine services

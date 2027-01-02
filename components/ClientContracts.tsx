@@ -27,7 +27,7 @@ export default function ClientContracts({
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const categories = [
-    { id: "All", label: "All Contracts (12)" },
+    { id: "All", label: `All Contracts (${VERIFIED_CLIENTS.length})` },
     { id: "Aviation & Transport", label: "Aviation & Transport" },
     { id: "Government & Ministries", label: "Government Ministries" },
     { id: "Higher Education", label: "State Universities" },
