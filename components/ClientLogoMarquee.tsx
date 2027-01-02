@@ -69,31 +69,33 @@ export default function ClientLogoMarquee({
         {clientsWithLogos.map((client) => (
           <div
             key={client.id}
-            className="group/card shrink-0 snap-start w-[265px] sm:w-[320px] flex items-center gap-4 px-4 sm:px-5 py-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-[#0F2557]/40 transition-all duration-200"
+            className="group/card shrink-0 snap-start w-[240px] sm:w-[270px] flex flex-col rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-[#0F2557]/40 transition-all duration-200 overflow-hidden"
           >
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-2 shrink-0 overflow-hidden">
+            {/* Large Logo Banner on Top */}
+            <div className="w-full h-36 sm:h-40 bg-[#F8FAFC] border-b border-slate-100 flex items-center justify-center p-5 overflow-hidden">
               {client.logo ? (
                 <Image
                   src={client.logo}
                   alt={client.shortName || client.name}
-                  width={80}
-                  height={80}
+                  width={220}
+                  height={120}
                   className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover/card:scale-105"
                 />
               ) : (
-                <Building2 className="w-8 h-8 text-[#0F2557]/40" />
+                <Building2 className="w-12 h-12 text-[#0F2557]/40" />
               )}
             </div>
 
-            <div className="flex flex-col min-w-0">
+            {/* Client Name & Text Below Logo */}
+            <div className="p-4 flex flex-col min-w-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#DC2626] truncate">
                 {client.category.split("&")[0].trim()}
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#0B1B3D] leading-snug line-clamp-2 mt-0.5">
+              <span className="text-sm font-bold text-[#0B1B3D] leading-snug line-clamp-2 mt-1">
                 {client.shortName || client.name}
               </span>
-              <span className="text-[11px] text-slate-500 flex items-center gap-1 mt-1 truncate">
-                <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+              <span className="text-xs text-slate-500 flex items-center gap-1 mt-1.5 truncate">
+                <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span className="truncate">{client.location.split(",")[0]}</span>
               </span>
             </div>
